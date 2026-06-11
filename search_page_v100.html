@@ -12,6 +12,8 @@
 <script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<!-- Shared mock database (single source of truth) -->
+<script src="data/mock-data.js"></script>
 <style>
     #map { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
     .maplibregl-ctrl-bottom-left,
@@ -708,16 +710,74 @@
         // In a real website, this list would come from your database.
         // Each property needs a lng (longitude) and lat (latitude) coordinate.
         // softgen.ai will replace this array with a real API call later.
-        const PROPERTIES = [
-            { id:1, title:'Modern Loft in Downtown',      price:'€450,000', priceNum:450000, rooms:2, surface:'120 m²', surfaceNum:120, type:'apartment', subtype:'loft',       furnished:true,  mode:'sale', address:'Sector 1, Bucharest',       lng:26.0975, lat:44.4378, photo:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&q=80', photos:['https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&h=400&fit=crop&q=80'], agencyId:1 },
-            { id:2, title:'Luxury Penthouse with View',   price:'€620,000', priceNum:620000, rooms:4, surface:'155 m²', surfaceNum:155, type:'apartment', subtype:'penthouse',  furnished:true,  mode:'sale', address:'Piața Victoriei, Bucharest', lng:26.0762, lat:44.4525, photo:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=80', photos:['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1560448075-cbc16bb4af8e?w=600&h=400&fit=crop&q=80'], agencyId:2 },
-            { id:3, title:'Cozy Family House',            price:'€310,000', priceNum:310000, rooms:4, surface:'200 m²', surfaceNum:200, type:'house',     subtype:'',           furnished:false, mode:'sale', address:'Floreasca, Bucharest',       lng:26.1021, lat:44.4601, photo:'https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=400&q=80', photos:['https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop&q=80'], agencyId:1 },
-            { id:4, title:'Studio near University',       price:'€89,000',  priceNum:89000,  rooms:1, surface:'38 m²',  surfaceNum:38,  type:'apartment', subtype:'studio',     furnished:true,  mode:'sale', address:'Sector 2, Bucharest',       lng:26.1019, lat:44.4368, photo:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&q=80', photos:['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop&q=80'], agencyId:3 },
-            { id:5, title:'Bright 3-Room Apartment',      price:'€175,000', priceNum:175000, rooms:3, surface:'85 m²',  surfaceNum:85,  type:'apartment', subtype:'',           furnished:false, mode:'sale', address:'Militari, Bucharest',        lng:25.9998, lat:44.4310, photo:'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=400&q=80', photos:['https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop&q=80'], agencyId:4 },
-            { id:6, title:'Penthouse Pipera',             price:'€520,000', priceNum:520000, rooms:5, surface:'210 m²', surfaceNum:210, type:'apartment', subtype:'penthouse',  furnished:true,  mode:'sale', address:'Pipera, Bucharest',          lng:26.1089, lat:44.4897, photo:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80', photos:['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop&q=80'], agencyId:6 },
-            { id:7, title:'Renovated Apartment Berceni',  price:'€98,000',  priceNum:98000,  rooms:2, surface:'62 m²',  surfaceNum:62,  type:'apartment', subtype:'',           furnished:false, mode:'rent',address:'Berceni, Bucharest',         lng:26.0850, lat:44.3921, photo:'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&q=80', photos:['https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop&q=80'], agencyId:8 },
-            { id:8, title:'Villa with Garden Băneasa',    price:'€890,000', priceNum:890000, rooms:6, surface:'320 m²', surfaceNum:320, type:'house',     subtype:'',           furnished:true,  mode:'sale', address:'Băneasa, Bucharest',         lng:26.0601, lat:44.5012, photo:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80', photos:['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&h=400&fit=crop&q=80'], agencyId:2 },
-        ];
+        // ---- DATA: now sourced from the shared mock database (data/mock-data.js) ----
+        const PROPERTIES = (window.IMOBIRO && IMOBIRO.searchView) ? IMOBIRO.searchView : [];
+
+        // Build one result-list card from a property record (apartment | house).
+        function buildCardHTML(p) {
+            var chip = function(icon, txt) {
+                return '<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800">' +
+                       '<span class="material-symbols-outlined text-gray-400 text-sm">' + icon + '</span> ' + txt + '</div>';
+            };
+            var chips = chip('bed', p.rooms + ' Rms') + chip('bathtub', (p.bathrooms||1) + ' Bths') + chip('square_foot', p.surface);
+            if (p.type === 'house') {
+                if (p.lotSize) chips += chip('landscape', p.lotSize + ' m² lot');
+                chips += chip('garage_home', (p.parking && p.parking !== '—') ? 'Garage' : 'No garage');
+                chips += chip('floor', 'P+' + Math.max(1, (p.totalFloors||2) - 1));
+            } else {
+                chips += chip('layers', (p.floor != null ? p.floor : '-') + '/' + (p.totalFloors||'-'));
+                if (p.balcony && p.balcony !== '—') chips += chip('balcony', p.balcony.split(' ')[0]);
+                if (p.parking && p.parking !== '—') chips += chip('local_parking', /\d/.test(p.parking) ? p.parking.match(/\d+/)[0] + ' spot' : 'Parking');
+            }
+            var badge = '';
+            if (p.status === 'New')        badge = '<div class="absolute top-2 left-2 z-10 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">New</div>';
+            else if (p.status === 'Price Drop') badge = '<div class="absolute top-2 left-2 z-10 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Price Drop</div>';
+            var safeTitle = (p.title || '').replace(/'/g, "\\'");
+            return '' +
+'<div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:shadow-primary/5" data-prop-id="' + p.id + '">' +
+  '<div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">' + badge +
+    '<img alt="' + (p.type === 'house' ? 'House' : 'Apartment') + '" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="' + p.photo + '"/>' +
+  '</div>' +
+  '<div class="p-4 flex flex-col justify-between w-full">' +
+    '<div>' +
+      '<div class="flex flex-col items-start gap-1">' +
+        '<h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">' + p.title + '</h3>' +
+        '<span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">' + p.price + '</span>' +
+      '</div>' +
+      '<p class="text-gray-500 dark:text-gray-400 text-xs mb-3 flex items-center gap-1 mt-2">' +
+        '<span class="material-symbols-outlined text-xs">location_on</span> ' + p.address +
+      '</p>' +
+      '<div class="card-chips flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300 mt-2">' + chips + '</div>' +
+    '</div>' +
+    '<div class="card-footer flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">' +
+      // Mortgage estimate only makes sense for purchases; rentals show monthly price instead.
+      (p.mode === 'rent'
+        ? '<div class="flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-300"><span class="material-symbols-outlined text-sm text-gray-400">payments</span> ' + p.price + '</div>'
+        : '<div class="mortgage-estimate flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-300" data-price="' + p.priceNum + '">' +
+            '<span class="material-symbols-outlined text-sm text-gray-400">calculate</span> Est.&nbsp;<span class="mortgage-val text-gray-900 dark:text-white font-bold"></span>' +
+          '</div>') +
+      '<div class="flex items-center gap-2 ml-auto">' +
+        '<button onclick="saveListing(' + p.id + ",'" + safeTitle + "'" + ')" title="Save to portfolio" class="save-btn flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg transition"><span class="material-symbols-outlined text-sm">bookmark_border</span></button>' +
+        '<button class="compare-btn text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1" onclick="toggleCompare(' + p.id + ",'" + safeTitle + "','" + p.priceNum + "'" + ',this)" title="Add to compare"><span class="material-symbols-outlined text-sm">compare_arrows</span></button>' +
+        '<button class="contact-agent-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>' +
+'</div>';
+        }
+
+        // Inject all data cards into #cards-list (between the agency banner and the pagination footer).
+        function renderInitialCards() {
+            var list = document.getElementById('cards-list');
+            if (!list) return;
+            var pag = document.getElementById('prop-pagination');
+            var html = PROPERTIES.map(buildCardHTML).join('');
+            var frag = document.createElement('div');
+            frag.innerHTML = html;
+            while (frag.firstChild) { list.insertBefore(frag.firstChild, pag); }
+        }
+        // Run before the other DOMContentLoaded handlers (markers, click wiring, mortgage) so cards exist.
+        document.addEventListener('DOMContentLoaded', renderInitialCards);
 
         function addPropertyMarkers(map) {
             _allMarkerWrappers = [];
@@ -5259,278 +5319,6 @@ Complexes
   <button onclick="clearAgencyFilter()" class="shrink-0 flex items-center gap-0.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 hover:text-[#2563EB] dark:hover:text-white transition ml-2">
     <span class="material-symbols-outlined" style="font-size:14px">close</span>Clear
   </button>
-</div>
-
-<div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:shadow-primary/5" data-prop-id="1">
-<div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
-<div class="absolute top-2 left-2 z-10 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">New</div>
-<img alt="Apartment" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDttgHDRqDmFoUEsg0lzfbUoHisY1Z9zPKdhH4Nm-9PCgB2Mb8RPPJnClXInor7UEb0X5GEE2xX7o2I4j1CWEHJ-uJlGL_XzrgdG2kzNmXRftV3chxYmBWIxEh_yDNz6xkESHO1It-oKhvdiBgYt0eKWN4ahq364LeoK9IPbgL6xdKn7ZH6S2RCw8T7zbSu2e6fbksWGV2e0fhI6JwDWhuWnR5mQhpdyn9uokaIwmTVw1wVO9rhGMC6DaE3BO87Gr1YFJWpSIKC7I4"/>
-</div>
-<div class="p-4 flex flex-col justify-between w-full">
-<div>
-<div class="flex flex-col items-start gap-1">
-<h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">Modern Loft in Downtown</h3>
-<span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">€ 450,000</span>
-</div>
-<p class="text-gray-500 dark:text-gray-400 text-xs mb-3 flex items-center gap-1 mt-2">
-<span class="material-symbols-outlined text-xs">location_on</span> Sector 1, Bucharest
-</p>
-<div class="card-chips flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300 mt-2">
-<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bed</span> 2 Rms</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bathtub</span> 2 Bths</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">square_foot</span> 120 m²</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">layers</span> 4/10</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">balcony</span> Balcony</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">local_parking</span> 1 spot</div>
-</div>
-</div>
-<div class="card-footer flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">
-<div class="mortgage-estimate flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-300" data-price="450000">
-<span class="material-symbols-outlined text-sm text-gray-400">calculate</span>
-Est.&nbsp;<span class="mortgage-val text-gray-900 dark:text-white font-bold"></span>
-</div>
-<div class="flex items-center gap-2 ml-auto">
-<button onclick="saveListing(1,'Modern Loft in Downtown')" title="Save to portfolio" class="save-btn flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-<span class="material-symbols-outlined text-sm">bookmark_border</span>
-</button>
-<button class="compare-btn text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1" onclick="toggleCompare(1,'Modern Loft in Downtown','450000',this)" title="Add to compare">
-<span class="material-symbols-outlined text-sm">compare_arrows</span>
-</button>
-<button class="contact-agent-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</button>
-</div>
-</div>
-</div>
-</div>
-<div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:shadow-primary/5" data-prop-id="2">
-<div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
-<div class="absolute top-2 left-2 z-10 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Price Drop</div>
-<img alt="Apartment" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDttgHDRqDmFoUEsg0lzfbUoHisY1Z9zPKdhH4Nm-9PCgB2Mb8RPPJnClXInor7UEb0X5GEE2xX7o2I4j1CWEHJ-uJlGL_XzrgdG2kzNmXRftV3chxYmBWIxEh_yDNz6xkESHO1It-oKhvdiBgYt0eKWN4ahq364LeoK9IPbgL6xdKn7ZH6S2RCw8T7zbSu2e6fbksWGV2e0fhI6JwDWhuWnR5mQhpdyn9uokaIwmTVw1wVO9rhGMC6DaE3BO87Gr1YFJWpSIKC7I4"/>
-</div>
-<div class="p-4 flex flex-col justify-between w-full">
-<div>
-<div class="flex flex-col items-start gap-1">
-<h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">Luxury Penthouse with View</h3>
-<span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">€ 620,000</span>
-</div>
-<p class="text-gray-500 dark:text-gray-400 text-xs mb-3 flex items-center gap-1 mt-2">
-<span class="material-symbols-outlined text-xs">location_on</span> Victory Square, Bucharest
-</p>
-<div class="card-chips flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300 mt-2">
-<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bed</span> 4 Rms</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bathtub</span> 3 Bths</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">square_foot</span> 155 m²</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">layers</span> 12/12</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">balcony</span> Terrace</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">local_parking</span> 2 spots</div>
-</div>
-</div>
-<div class="card-footer flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">
-<div class="mortgage-estimate flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-300" data-price="620000">
-<span class="material-symbols-outlined text-sm text-gray-400">calculate</span>
-Est.&nbsp;<span class="mortgage-val text-gray-900 dark:text-white font-bold"></span>
-</div>
-<div class="flex items-center gap-2 ml-auto">
-<button onclick="saveListing(2,'Luxury Penthouse with View')" title="Save to portfolio" class="save-btn flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-<span class="material-symbols-outlined text-sm">bookmark_border</span>
-</button>
-<button class="compare-btn text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1" onclick="toggleCompare(2,'Luxury Penthouse with View','620000',this)" title="Add to compare">
-<span class="material-symbols-outlined text-sm">compare_arrows</span>
-</button>
-<button class="contact-agent-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</button>
-</div>
-</div>
-</div>
-</div>
-<div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:shadow-primary/5" data-prop-id="3">
-<div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
-
-<img alt="House" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDttgHDRqDmFoUEsg0lzfbUoHisY1Z9zPKdhH4Nm-9PCgB2Mb8RPPJnClXInor7UEb0X5GEE2xX7o2I4j1CWEHJ-uJlGL_XzrgdG2kzNmXRftV3chxYmBWIxEh_yDNz6xkESHO1It-oKhvdiBgYt0eKWN4ahq364LeoK9IPbgL6xdKn7ZH6S2RCw8T7zbSu2e6fbksWGV2e0fhI6JwDWhuWnR5mQhpdyn9uokaIwmTVw1wVO9rhGMC6DaE3BO87Gr1YFJWpSIKC7I4"/>
-</div>
-<div class="p-4 flex flex-col justify-between w-full">
-<div>
-<div class="flex flex-col items-start gap-1">
-<h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">Cozy Family House</h3>
-<span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">€ 315,000</span>
-</div>
-<p class="text-gray-500 dark:text-gray-400 text-xs mb-3 flex items-center gap-1 mt-2">
-<span class="material-symbols-outlined text-xs">location_on</span> Pipera, Bucharest
-</p>
-<div class="card-chips flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300 mt-2">
-<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bed</span> 4 Rms</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bathtub</span> 3 Bths</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">square_foot</span> 180 m²</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">landscape</span> 400 m² lot</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">garage_home</span> Garage</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">floor</span> P+1</div>
-</div>
-</div>
-<div class="card-footer flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">
-<div class="mortgage-estimate flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-300" data-price="315000">
-<span class="material-symbols-outlined text-sm text-gray-400">calculate</span>
-Est.&nbsp;<span class="mortgage-val text-gray-900 dark:text-white font-bold"></span>
-</div>
-<div class="flex items-center gap-2 ml-auto">
-<button onclick="saveListing(3,'Cozy Family House')" title="Save to portfolio" class="save-btn flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-<span class="material-symbols-outlined text-sm">bookmark_border</span>
-</button>
-<button class="compare-btn text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1" onclick="toggleCompare(3,'Cozy Family House','315000',this)" title="Add to compare">
-<span class="material-symbols-outlined text-sm">compare_arrows</span>
-</button>
-<button class="contact-agent-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</button>
-</div>
-</div>
-</div>
-</div>
-<div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:shadow-primary/5" data-prop-id="4">
-<div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
-<div class="absolute top-2 left-2 z-10 bg-purple-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Duplex</div>
-<img alt="House" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDttgHDRqDmFoUEsg0lzfbUoHisY1Z9zPKdhH4Nm-9PCgB2Mb8RPPJnClXInor7UEb0X5GEE2xX7o2I4j1CWEHJ-uJlGL_XzrgdG2kzNmXRftV3chxYmBWIxEh_yDNz6xkESHO1It-oKhvdiBgYt0eKWN4ahq364LeoK9IPbgL6xdKn7ZH6S2RCw8T7zbSu2e6fbksWGV2e0fhI6JwDWhuWnR5mQhpdyn9uokaIwmTVw1wVO9rhGMC6DaE3BO87Gr1YFJWpSIKC7I4"/>
-</div>
-<div class="p-4 flex flex-col justify-between w-full">
-<div>
-<div class="flex flex-col items-start gap-1">
-<h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">Modern Duplex Unit</h3>
-<span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">€ 285,000</span>
-</div>
-<p class="text-gray-500 dark:text-gray-400 text-xs mb-3 flex items-center gap-1 mt-2">
-<span class="material-symbols-outlined text-xs">location_on</span> Corbeanca, Bucharest
-</p>
-<div class="card-chips flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300 mt-2">
-<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bed</span> 3 Rms</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bathtub</span> 2 Bths</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">square_foot</span> 140 m²</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">landscape</span> 250 m² lot</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">local_parking</span> 2 spots</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">floor</span> P+1</div>
-</div>
-</div>
-<div class="card-footer flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">
-<div class="mortgage-estimate flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-300" data-price="285000">
-<span class="material-symbols-outlined text-sm text-gray-400">calculate</span>
-Est.&nbsp;<span class="mortgage-val text-gray-900 dark:text-white font-bold"></span>
-</div>
-<div class="flex items-center gap-2 ml-auto">
-<button onclick="saveListing(4,'Modern Duplex Unit')" title="Save to portfolio" class="save-btn flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-<span class="material-symbols-outlined text-sm">bookmark_border</span>
-</button>
-<button class="compare-btn text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1" onclick="toggleCompare(4,'Modern Duplex Unit','285000',this)" title="Add to compare">
-<span class="material-symbols-outlined text-sm">compare_arrows</span>
-</button>
-<button class="contact-agent-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</button>
-</div>
-</div>
-</div>
-</div>
-<div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:shadow-primary/5" data-prop-id="5">
-<div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
-
-<img alt="House" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDttgHDRqDmFoUEsg0lzfbUoHisY1Z9zPKdhH4Nm-9PCgB2Mb8RPPJnClXInor7UEb0X5GEE2xX7o2I4j1CWEHJ-uJlGL_XzrgdG2kzNmXRftV3chxYmBWIxEh_yDNz6xkESHO1It-oKhvdiBgYt0eKWN4ahq364LeoK9IPbgL6xdKn7ZH6S2RCw8T7zbSu2e6fbksWGV2e0fhI6JwDWhuWnR5mQhpdyn9uokaIwmTVw1wVO9rhGMC6DaE3BO87Gr1YFJWpSIKC7I4"/>
-</div>
-<div class="p-4 flex flex-col justify-between w-full">
-<div>
-<div class="flex flex-col items-start gap-1">
-<h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">Luxury Villa with Pool</h3>
-<span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">€ 1,250,000</span>
-</div>
-<p class="text-gray-500 dark:text-gray-400 text-xs mb-3 flex items-center gap-1 mt-2">
-<span class="material-symbols-outlined text-xs">location_on</span> Primaverii, Bucharest
-</p>
-<div class="card-chips flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300 mt-2">
-<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bed</span> 6 Rms</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bathtub</span> 4 Bths</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">square_foot</span> 420 m²</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">landscape</span> 900 m² lot</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">pool</span> Pool</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">garage_home</span> 2-car Garage</div>
-</div>
-</div>
-<div class="card-footer flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">
-<div class="mortgage-estimate flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-300" data-price="1250000">
-<span class="material-symbols-outlined text-sm text-gray-400">calculate</span>
-Est.&nbsp;<span class="mortgage-val text-gray-900 dark:text-white font-bold"></span>
-</div>
-<div class="flex items-center gap-2 ml-auto">
-<button onclick="saveListing(5,'Luxury Villa with Pool')" title="Save to portfolio" class="save-btn flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-<span class="material-symbols-outlined text-sm">bookmark_border</span>
-</button>
-<button class="compare-btn text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1" onclick="toggleCompare(5,'Luxury Villa with Pool','1250000',this)" title="Add to compare">
-<span class="material-symbols-outlined text-sm">compare_arrows</span>
-</button>
-<button class="contact-agent-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</button>
-</div>
-</div>
-</div>
-</div>
-<div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:shadow-primary/5" data-prop-id="6">
-<div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
-
-<img alt="Commercial" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDttgHDRqDmFoUEsg0lzfbUoHisY1Z9zPKdhH4Nm-9PCgB2Mb8RPPJnClXInor7UEb0X5GEE2xX7o2I4j1CWEHJ-uJlGL_XzrgdG2kzNmXRftV3chxYmBWIxEh_yDNz6xkESHO1It-oKhvdiBgYt0eKWN4ahq364LeoK9IPbgL6xdKn7ZH6S2RCw8T7zbSu2e6fbksWGV2e0fhI6JwDWhuWnR5mQhpdyn9uokaIwmTVw1wVO9rhGMC6DaE3BO87Gr1YFJWpSIKC7I4"/>
-</div>
-<div class="p-4 flex flex-col justify-between w-full">
-<div>
-<div class="flex flex-col items-start gap-1">
-<h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">Logistics Center Warehouse</h3>
-<span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">€ 12,000/mo</span>
-</div>
-<p class="text-gray-500 dark:text-gray-400 text-xs mb-3 flex items-center gap-1 mt-2">
-<span class="material-symbols-outlined text-xs">location_on</span> Industrial Zone, Bucharest
-</p>
-<div class="card-chips flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300 mt-2">
-<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">warehouse</span> Warehouse</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">meeting_room</span> 3 Offices</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">square_foot</span> 2,500 m²</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">local_shipping</span> 40T capacity</div>
-</div>
-</div>
-<div class="flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">
-<div class="text-xs font-semibold text-gray-500 dark:text-gray-400">Price/m²: <span class="text-gray-900 dark:text-white font-bold">€4.80</span></div>
-<div class="flex items-center gap-2 ml-auto">
-<button onclick="saveListing(6,'Logistics Center Warehouse')" title="Save to portfolio" class="save-btn flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-<span class="material-symbols-outlined text-sm">bookmark_border</span>
-</button>
-<button class="compare-btn text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1" onclick="toggleCompare(6,'Logistics Center Warehouse','0',this)" title="Add to compare">
-<span class="material-symbols-outlined text-sm">compare_arrows</span>
-</button>
-<button class="contact-agent-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</button>
-</div>
-</div>
-</div>
-</div>
-<div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:shadow-primary/5" data-prop-id="7">
-<div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
-
-<img alt="Land" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDttgHDRqDmFoUEsg0lzfbUoHisY1Z9zPKdhH4Nm-9PCgB2Mb8RPPJnClXInor7UEb0X5GEE2xX7o2I4j1CWEHJ-uJlGL_XzrgdG2kzNmXRftV3chxYmBWIxEh_yDNz6xkESHO1It-oKhvdiBgYt0eKWN4ahq364LeoK9IPbgL6xdKn7ZH6S2RCw8T7zbSu2e6fbksWGV2e0fhI6JwDWhuWnR5mQhpdyn9uokaIwmTVw1wVO9rhGMC6DaE3BO87Gr1YFJWpSIKC7I4"/>
-</div>
-<div class="p-4 flex flex-col justify-between w-full">
-<div>
-<div class="flex flex-col items-start gap-1">
-<h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">Residential Development Land</h3>
-<span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">€ 185,000</span>
-</div>
-<p class="text-gray-500 dark:text-gray-400 text-xs mb-3 flex items-center gap-1 mt-2">
-<span class="material-symbols-outlined text-xs">location_on</span> Baneasa Area, Bucharest
-</p>
-<div class="card-chips flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300 mt-2">
-<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">landscape</span> 1,200 m²</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">category</span> Residential</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">add_road</span> Asphalt Access</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bolt</span> All Utilities</div>
-</div>
-</div>
-<div class="flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">
-<div class="text-xs font-semibold text-gray-500 dark:text-gray-400">Price/m²: <span class="text-gray-900 dark:text-white font-bold">€154</span></div>
-<div class="flex items-center gap-2 ml-auto">
-<button onclick="saveListing(7,'Residential Development Land')" title="Save to portfolio" class="save-btn flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-<span class="material-symbols-outlined text-sm">bookmark_border</span>
-</button>
-<button class="compare-btn text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1" onclick="toggleCompare(7,'Residential Development Land','0',this)" title="Add to compare">
-<span class="material-symbols-outlined text-sm">compare_arrows</span>
-</button>
-<button class="contact-agent-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</button>
-</div>
-</div>
-</div>
-</div>
-<div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:shadow-primary/5" data-prop-id="8">
-<div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
-
-<img alt="Land" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDttgHDRqDmFoUEsg0lzfbUoHisY1Z9zPKdhH4Nm-9PCgB2Mb8RPPJnClXInor7UEb0X5GEE2xX7o2I4j1CWEHJ-uJlGL_XzrgdG2kzNmXRftV3chxYmBWIxEh_yDNz6xkESHO1It-oKhvdiBgYt0eKWN4ahq364LeoK9IPbgL6xdKn7ZH6S2RCw8T7zbSu2e6fbksWGV2e0fhI6JwDWhuWnR5mQhpdyn9uokaIwmTVw1wVO9rhGMC6DaE3BO87Gr1YFJWpSIKC7I4"/>
-</div>
-<div class="p-4 flex flex-col justify-between w-full">
-<div>
-<div class="flex flex-col items-start gap-1">
-<h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">Industrial Lot for Warehouse</h3>
-<span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">€ 540,000</span>
-</div>
-<p class="text-gray-500 dark:text-gray-400 text-xs mb-3 flex items-center gap-1 mt-2">
-<span class="material-symbols-outlined text-xs">location_on</span> Beltway, Bucharest
-</p>
-<div class="card-chips flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300 mt-2">
-<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">landscape</span> 6,500 m²</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">factory</span> Industrial</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">traffic</span> Heavy Truck Road</div><div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">water_drop</span> Partial Utilities</div>
-</div>
-</div>
-<div class="flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">
-<div class="text-xs font-semibold text-gray-500 dark:text-gray-400">Price/m²: <span class="text-gray-900 dark:text-white font-bold">€83</span></div>
-<div class="flex items-center gap-2 ml-auto">
-<button onclick="saveListing(8,'Industrial Lot for Warehouse')" title="Save to portfolio" class="save-btn flex items-center gap-1 text-xs font-bold px-2.5 py-1.5 rounded-lg transition">
-<span class="material-symbols-outlined text-sm">bookmark_border</span>
-</button>
-<button class="compare-btn text-xs font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1" onclick="toggleCompare(8,'Industrial Lot for Warehouse','0',this)" title="Add to compare">
-<span class="material-symbols-outlined text-sm">compare_arrows</span>
-</button>
-<button class="contact-agent-btn text-xs font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</button>
-</div>
-</div>
-</div>
 </div>
 <div id="prop-pagination"></div>
 </div><!-- /cards-list -->
