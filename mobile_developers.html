@@ -7,6 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<!-- Shared mock database -->
+<script src="data/mock-data.js"></script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -283,32 +285,7 @@ var AVATAR_COLORS = [
   { bg:'#7c3aed', text:'#ffffff' }, { bg:'#d97706', text:'#ffffff' }
 ];
 
-var DEVELOPERS = [
-  { id:1, name:'Nordis Group',           initials:'NG',  location:'Sector 1, Bucharest',  founded:2018,
-    description:'Nordis Group is one of Romania\'s most active developers, specializing in premium residential projects and fully-serviced resort-style complexes.',
-    specialties:['Residential','Mixed'],              completed:6,  ongoing:3, units:2800,  phone:'+40 21 123 4567', email:'contact@nordis.ro' },
-  { id:2, name:'One United Properties',  initials:'ONE', location:'Sector 2, Bucharest',  founded:2012,
-    description:'One United Properties develops premium and luxury real estate in Bucharest, focused on residences, Class A offices, and mixed-use urban districts.',
-    specialties:['Residential','Offices','Mixed'],    completed:14, ongoing:4, units:5200,  phone:'+40 21 234 5678', email:'office@one.ro' },
-  { id:3, name:'Vastint Romania',        initials:'VR',  location:'Floreasca, Bucharest', founded:2006,
-    description:'Vastint Romania is part of Ingka Group and develops high-quality mixed-use projects in major European city centres, with a focus on sustainability.',
-    specialties:['Mixed','Offices','Commercial'],     completed:8,  ongoing:1, units:1200,  phone:'+40 21 345 6789', email:'office@vastint.ro' },
-  { id:4, name:'Impact Developer',       initials:'ID',  location:'Voluntari, Ilfov',     founded:1992,
-    description:'Impact Developer & Contractor is one of Romania\'s real estate pioneers with over 30 years of experience building large-scale residential communities.',
-    specialties:['Residential'],                      completed:28, ongoing:2, units:8500,  phone:'+40 21 456 7890', email:'contact@impact.ro' },
-  { id:5, name:'Prime Kapital',          initials:'PK',  location:'Sector 1, Bucharest',  founded:2015,
-    description:'Prime Kapital is a pan-European developer and investor with a diversified portfolio of retail, residential, and mixed-use projects in Romania and Central Europe.',
-    specialties:['Commercial','Residential','Mixed'], completed:10, ongoing:5, units:3100,  phone:'+40 21 567 8901', email:'info@primekapital.ro' },
-  { id:6, name:'River Development',      initials:'RD',  location:'Sector 6, Bucharest',  founded:2012,
-    description:'River Development builds modern residential communities with full amenities, oriented around quality of life and European construction standards.',
-    specialties:['Residential','Mixed'],              completed:9,  ongoing:3, units:2600,  phone:'+40 21 678 9012', email:'contact@riverdevelopment.ro' },
-  { id:7, name:'Cordia Romania',         initials:'CR',  location:'Sector 3, Bucharest',  founded:2016,
-    description:'Cordia Romania is part of the Futureal Group and specializes in accessible residential projects with high-quality standards in Romania\'s major cities.',
-    specialties:['Residential'],                      completed:5,  ongoing:4, units:1800,  phone:'+40 21 789 0123', email:'office@cordia.ro' },
-  { id:8, name:'Speedwell',              initials:'SW',  location:'Sector 2, Bucharest',  founded:2014,
-    description:'Speedwell is an international developer active in Romania with industrial logistics, residential, and office projects distributed across key economic hubs.',
-    specialties:['Industrial','Residential','Offices'], completed:12, ongoing:6, units:3200, phone:'+40 21 890 1234', email:'contact@speedwell.ro' }
-];
+var DEVELOPERS = (window.IMOBIRO ? IMOBIRO.developers : []);
 
 var currentSpec = 'all';
 
