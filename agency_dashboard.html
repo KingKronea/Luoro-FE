@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Imobiro – Agency Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.css"/>
+<script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<!-- Charts are pure SVG — no library needed -->
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#2563EB',
+        'primary-dark': '#1d4ed8',
+        'surface-dark': '#111111',
+        'elevated-dark': '#1a1a1a',
+      },
+      fontFamily: { sans: ['Inter', 'sans-serif'] }
+    }
+  }
+}
+</script>
+<style>
+* { font-family: Inter, sans-serif; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+html.dark ::-webkit-scrollbar-thumb { background: #333; }
+::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+
+/* Map */
+.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right,
+.maplibregl-ctrl-top-left,.maplibregl-ctrl-top-right { display: none; }
+
+/* Map pins */
+.mp-wrap { display:flex; flex-direction:column; align-items:center; width:max-content; cursor:pointer; z-index:1; }
+.mp-wrap:hover { z-index:100 !important; }
+.mp-pill {
+  position:relative; font-family:Inter,sans-serif; font-size:12px; font-weight:700;
+  padding:5px 11px; border-radius:20px; white-space:nowrap; user-select:none;
+  border:2.5px solid; line-height:1.3; box-shadow:0 2px 8px rgba(0,0,0,0.18);
+  margin-bottom:11px; transition:background .15s,color .15s,border-color .15s,transform .15s;
+  transform-origin:bottom center;
+}
+.mp-pill::before,.mp-pill::after {
+  content:''; position:absolute; left:50%; transform:translateX(-50%);
+  width:0; height:0; border-left:solid transparent; border-right:solid transparent;
+  border-top:solid; pointer-events:none;
+}
+.mp-pill::before { border-left-width:7px; border-right-width:7px; border-top-width:9px; bottom:-12px; z-index:0; }
+.mp-pill::after  { border-left-width:5px; border-right-width:5px; border-top-width:7px; bottom:-10px; z-index:1; }
+html.dark .mp-pill { background:#2563EB; color:white; border-color:white; }
+html.dark .mp-pill::before { border-top-color:white; }
+html.dark .mp-pill::after  { border-top-color:#2563EB; }
+html.dark .mp-wrap:hover .mp-pill { background:white; color:#2563EB; border-color:#2563EB; transform:scale(1.1); }
+html.dark .mp-wrap:hover .mp-pill::before { border-top-color:#2563EB; }
+html.dark .mp-wrap:hover .mp-pill::after  { border-top-color:white; }
+html:not(.dark) .mp-pill { background:white; color:#2563EB; border-color:#2563EB; }
+html:not(.dark) .mp-pill::before { border-top-color:#2563EB; }
+html:not(.dark) .mp-pill::after  { border-top-color:white; }
+html:not(.dark) .mp-wrap:hover .mp-pill { background:#2563EB; color:white; border-color:white; transform:scale(1.1); }
+html:not(.dark) .mp-wrap:hover .mp-pill::before { border-top-color:white; }
+html:not(.dark) .mp-wrap:hover .mp-pill::after  { border-top-color:#2563EB; }
+.mp-pill.pin-hl { background:#2563EB !important; color:white !important; border-color:white !important; transform:scale(1.15) !important; }
+html:not(.dark) .mp-pill.pin-hl { background:#2563EB !important; color:white !important; border-color:white !important; }
+.mp-pill.pin-hl::before { border-top-color:white !important; }
+.mp-pill.pin-hl::after  { border-top-color:#2563EB !important; }
+
+/* Nav items */
+.nav-item { display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:8px; cursor:pointer; transition:all .15s; font-size:14px; font-weight:500; color:#6b7280; }
+html.dark .nav-item { color:#9ca3af; }
+.nav-item:hover { background:#F3F4F6; color:#111827; }
+html.dark .nav-item:hover { background:#1a1a1a; color:#e5e5e5; }
+.nav-item.active { background:rgba(37,99,235,0.08); color:#2563EB; font-weight:600; }
+html.dark .nav-item.active { background:rgba(37,99,235,0.15); color:#60a5fa; }
+.nav-item.active .nav-icon { font-variation-settings:'FILL' 1; }
+
+/* Filter pills */
+.ftype-sub { transition:all .15s; padding:4px 12px; border-radius:9999px; font-size:12px; font-weight:500; border:1px solid; display:inline-flex; align-items:center; cursor:pointer; white-space:nowrap; }
+.ftype-sub.active-sub { border-color:#2563EB !important; background:rgba(37,99,235,0.1) !important; color:#2563EB !important; }
+html.dark .ftype-sub.active-sub { color:#60a5fa !important; border-color:#3b82f6 !important; background:rgba(59,130,246,0.15) !important; }
+.ftype-sub:not(.active-sub) { border-color:#d1d5db !important; color:#6b7280 !important; background:transparent; }
+html.dark .ftype-sub:not(.active-sub) { border-color:#374151 !important; color:#9ca3af !important; }
+
+/* Folder pills */
+.folder-pill { display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:9999px; font-size:12px; font-weight:500; border:1px solid; cursor:pointer; transition:all .15s; white-space:nowrap; }
+.folder-pill.active { border-color:#2563EB; background:rgba(37,99,235,0.1); color:#2563EB; }
+html.dark .folder-pill.active { border-color:#3b82f6; background:rgba(59,130,246,0.15); color:#60a5fa; }
+.folder-pill:not(.active) { border-color:#e5e7eb; color:#6b7280; background:white; }
+html.dark .folder-pill:not(.active) { border-color:#222; color:#9ca3af; background:#111; }
+.folder-pill:not(.active):hover { border-color:#2563EB; color:#2563EB; }
+
+/* Messages */
+.msg-bubble-in { background:#F3F4F6; border-radius:0 12px 12px 12px; }
+html.dark .msg-bubble-in { background:#1a1a1a; }
+.msg-bubble-out { background:#2563EB; color:white; border-radius:12px 0 12px 12px; }
+
+/* Card buttons */
+.save-btn,.compare-btn,.contact-agent-btn {
+  display:inline-flex; align-items:center; justify-content:center;
+  height:30px; box-sizing:border-box; cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s; border:1.5px solid;
+}
+
+/* Tab buttons */
+.dtab { transition:all .15s; cursor:pointer; padding:8px 16px; border-radius:8px; font-size:13px; font-weight:500; white-space:nowrap; }
+.dtab:not(.dtab-active) { color:#6b7280; }
+html.dark .dtab:not(.dtab-active) { color:#9ca3af; }
+.dtab:not(.dtab-active):hover { background:#F3F4F6; color:#111827; }
+html.dark .dtab:not(.dtab-active):hover { background:#1a1a1a; color:#e5e5e5; }
+.dtab.dtab-active { background:rgba(37,99,235,0.08); color:#2563EB; font-weight:600; }
+html.dark .dtab.dtab-active { background:rgba(37,99,235,0.15); color:#60a5fa; }
+
+/* SVG Charts */
+.svg-chart { width:100%; height:100%; }
+.svg-chart text { font-family:Inter,sans-serif; }
+.chart-tooltip { position:absolute; pointer-events:none; padding:8px 12px; border-radius:8px; font-size:12px; font-family:Inter,sans-serif; z-index:10; opacity:0; transition:opacity .15s; white-space:nowrap; }
+html:not(.dark) .chart-tooltip { background:#fff; color:#111827; border:1px solid #e5e7eb; }
+html.dark .chart-tooltip { background:#1a1a1a; color:#e5e5e5; border:1px solid #222; }
+.chart-tooltip.visible { opacity:1; }
+.chart-dot { transition:r .15s; }
+
+/* Toast */
+#toast { transition:opacity .3s,transform .3s; }
+
+/* Agent row */
+.agent-row { transition:border-color .15s; }
+.agent-row:hover { border-color:#2563EB !important; }
+
+/* Inputs */
+input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
+
+/* Slot bar */
+.slot-bar { height:8px; border-radius:4px; overflow:hidden; }
+.slot-bar-fill { height:100%; border-radius:4px; transition:width .5s ease; }
+</style>
+</head>
+<body class="bg-[#F3F4F6] dark:bg-black text-[#111827] dark:text-[#e5e5e5]">
+
+<!-- ─── NAVBAR ──────────────────────────────────────────────────────── -->
+<nav class="fixed top-0 left-0 right-0 h-16 z-50 bg-white dark:bg-black border-b border-[#e5e7eb] dark:border-[#222] flex items-center px-4 sm:px-6 lg:px-8 gap-4">
+  <a href="HOMEPAGE_v100.html" class="flex items-center gap-1 shrink-0">
+    <span class="text-xl font-extrabold text-[#111827] dark:text-white">Imobiro<span class="text-[#2563EB]">.</span></span>
+  </a>
+  <div class="hidden lg:flex items-center gap-1 ml-4">
+    <a href="search_page_v100.html" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]">Buy</a>
+    <a href="search_page_v100.html" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]">Rent</a>
+    <a href="search_page_v100.html" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]">New Developments</a>
+  </div>
+  <div class="flex items-center gap-2 ml-auto">
+    <button onclick="toggleDark()" class="w-9 h-9 flex items-center justify-center rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition">
+      <span class="material-symbols-outlined text-[#6b7280] dark:text-[#9ca3af] text-xl" id="theme-icon">light_mode</span>
+    </button>
+    <a href="list_property_v73.html" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm font-bold bg-[#2563EB] text-white rounded-lg hover:bg-[#1d4ed8] transition">
+      <span class="material-symbols-outlined text-sm">add</span> Post Listing
+    </a>
+    <div class="relative" id="user-menu-wrap">
+      <button onclick="toggleUserMenu()" class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition">
+        <div class="w-7 h-7 rounded-full bg-[#2563EB] flex items-center justify-center text-white text-xs font-bold shrink-0">RC</div>
+        <span class="text-sm font-medium hidden sm:block">Radu C.</span>
+        <span class="material-symbols-outlined text-[#6b7280] text-sm">expand_more</span>
+      </button>
+      <div id="user-menu" class="hidden absolute right-0 top-full mt-2 w-48 bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden z-50">
+        <a href="account_dashboard_v2.html" class="flex items-center gap-3 px-4 py-3 text-sm hover:bg-gray-50 dark:hover:bg-[#1a1a1a]"><span class="material-symbols-outlined text-sm text-[#6b7280]">person</span> My Account</a>
+        <div class="border-t border-[#e5e7eb] dark:border-[#222]"></div>
+        <a href="#" class="flex items-center gap-3 px-4 py-3 text-sm text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20"><span class="material-symbols-outlined text-sm">logout</span> Sign Out</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── DASHBOARD SHELL ─────────────────────────────────────────────── -->
+<div class="flex" style="height:calc(100vh - 64px);margin-top:64px;">
+
+  <!-- SIDEBAR -->
+  <aside class="w-64 shrink-0 bg-white dark:bg-[#111] border-r border-[#e5e7eb] dark:border-[#222] flex flex-col overflow-y-auto">
+    <!-- Agency card -->
+    <div class="p-4 border-b border-[#e5e7eb] dark:border-[#222]">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#2563EB] flex items-center justify-center text-white font-bold text-sm shrink-0">RC</div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold truncate">Remax Central</div>
+          <div class="text-xs text-[#6b7280] dark:text-[#9ca3af] truncate">Agency Account</div>
+        </div>
+      </div>
+      <div class="mt-3 flex items-center gap-2 flex-wrap">
+        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#2563EB] text-white">Agency</span>
+        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Active</span>
+      </div>
+      <!-- Slot usage mini bar -->
+      <div class="mt-3">
+        <div class="flex items-center justify-between text-[10px] text-[#6b7280] dark:text-[#9ca3af] mb-1">
+          <span>Active Slots</span>
+          <span class="font-bold text-[#111827] dark:text-white" id="sidebar-slot-label">37 / 50</span>
+        </div>
+        <div class="slot-bar bg-[#F3F4F6] dark:bg-[#1a1a1a]">
+          <div class="slot-bar-fill bg-[#2563EB]" id="sidebar-slot-bar" style="width:74%"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Nav -->
+    <nav class="p-3 flex-1 space-y-0.5">
+      <div class="nav-item active" id="nav-overview" onclick="switchSection('overview')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">dashboard</span>
+        <span class="flex-1">Overview</span>
+      </div>
+      <div class="nav-item" id="nav-listings" onclick="switchSection('listings')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">home_work</span>
+        <span class="flex-1">Listings</span>
+        <span class="text-[10px] font-semibold bg-[#2563EB] text-white px-1.5 py-0.5 rounded-full" id="nav-listing-count">37</span>
+      </div>
+      <div class="nav-item" id="nav-agents" onclick="switchSection('agents')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">groups</span>
+        <span class="flex-1">Agents</span>
+        <span class="text-[10px] font-semibold bg-[#F3F4F6] dark:bg-[#1a1a1a] text-[#6b7280] dark:text-[#9ca3af] px-1.5 py-0.5 rounded-full">5</span>
+      </div>
+      <div class="nav-item" id="nav-leads" onclick="switchSection('leads')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">contact_phone</span>
+        <span class="flex-1">Leads / CRM</span>
+        <span class="text-[10px] font-semibold bg-[#2563EB] text-white px-1.5 py-0.5 rounded-full">12</span>
+      </div>
+      <div class="nav-item" id="nav-messages" onclick="switchSection('messages')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">chat_bubble</span>
+        <span class="flex-1">Messages</span>
+        <span class="text-[10px] font-semibold bg-[#2563EB] text-white px-1.5 py-0.5 rounded-full">8</span>
+      </div>
+      <div class="nav-item" id="nav-analytics" onclick="switchSection('analytics')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">analytics</span>
+        <span class="flex-1">Analytics</span>
+      </div>
+      <div class="nav-item" id="nav-reviews" onclick="switchSection('reviews')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">rate_review</span>
+        <span class="flex-1">Reviews</span>
+        <span class="text-[10px] font-semibold bg-[rgba(245,158,11,0.1)] text-[#d97706] px-1.5 py-0.5 rounded-full">4.6</span>
+      </div>
+      <div class="my-2 border-t border-[#e5e7eb] dark:border-[#222]"></div>
+      <div class="nav-item" id="nav-profile" onclick="switchSection('profile')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">storefront</span>
+        <span>Agency Profile</span>
+      </div>
+      <div class="nav-item" id="nav-billing" onclick="switchSection('billing')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">receipt_long</span>
+        <span class="flex-1">Billing</span>
+      </div>
+      <div class="nav-item" id="nav-boosts" onclick="switchSection('boosts')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">trending_up</span>
+        <span class="flex-1">Boosts</span>
+        <span class="text-[10px] font-semibold bg-[rgba(16,185,129,0.1)] text-[#059669] px-1.5 py-0.5 rounded-full" id="nav-boost-credits">5</span>
+      </div>
+      <div class="nav-item" id="nav-settings" onclick="switchSection('settings')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">settings</span>
+        <span>Settings</span>
+      </div>
+    </nav>
+    <div class="p-3 border-t border-[#e5e7eb] dark:border-[#222]">
+      <a href="agency_detail_v2.html" class="nav-item w-full text-[#2563EB] dark:text-[#60a5fa] hover:bg-[rgba(37,99,235,0.06)]">
+        <span class="material-symbols-outlined text-xl shrink-0">visibility</span>
+        <span>View Public Page</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 overflow-hidden min-w-0" id="main-content">
+
+    <!-- ═══════════ OVERVIEW ═══════════ -->
+    <div id="section-overview" class="overflow-y-auto h-full">
+      <div class="p-6">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-[28px] font-extrabold">Agency Dashboard</h1>
+            <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-1">Welcome back, Radu. Here's your agency overview.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="overview-period" onchange="updateOverviewPeriod()" class="h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280] dark:focus:border-[#737373]">
+              <option value="7d">Last 7 days</option>
+              <option value="30d" selected>Last 30 days</option>
+              <option value="90d">Last 90 days</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-4">
+            <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-sm text-[#6b7280]">home_work</span><span class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Active Listings</span></div>
+            <p class="text-2xl font-extrabold">37</p>
+            <div class="flex items-center gap-1 mt-1"><span class="text-[10px] text-[#059669] font-bold">+3 this month</span></div>
+            <div class="mt-2">
+              <div class="flex items-center justify-between text-[10px] text-[#6b7280] dark:text-[#9ca3af] mb-1"><span>37 / 50 slots</span><span class="font-bold">74%</span></div>
+              <div class="slot-bar bg-[#F3F4F6] dark:bg-[#1a1a1a]"><div class="slot-bar-fill bg-[#2563EB]" style="width:74%"></div></div>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-4">
+            <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-sm text-[#6b7280]">visibility</span><span class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Total Views</span></div>
+            <p class="text-2xl font-extrabold">12,847</p>
+            <div class="flex items-center gap-1 mt-1"><span class="text-[10px] text-[#059669] font-bold">+18.3% vs prev</span></div>
+          </div>
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-4">
+            <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-sm text-[#6b7280]">contact_phone</span><span class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Leads</span></div>
+            <p class="text-2xl font-extrabold">142</p>
+            <div class="flex items-center gap-1 mt-1"><span class="text-[10px] text-[#059669] font-bold">+24.5% vs prev</span></div>
+          </div>
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-4">
+            <div class="flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-sm text-[#6b7280]">swap_horiz</span><span class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Conversion Rate</span></div>
+            <p class="text-2xl font-extrabold">11.2%</p>
+            <div class="flex items-center gap-1 mt-1"><span class="text-[10px] text-[#059669] font-bold">+1.8pp vs prev</span></div>
+          </div>
+        </div>
+
+        <!-- Two-col: Agent performance + Recent leads -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <!-- Agent performance -->
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold flex items-center gap-2"><span class="material-symbols-outlined text-sm text-[#2563EB]">groups</span> Agent Performance</h3>
+              <button onclick="switchSection('agents')" class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]">View all</button>
+            </div>
+            <div class="space-y-3" id="overview-agents">
+              <!-- JS populated -->
+            </div>
+          </div>
+
+          <!-- Recent leads -->
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold flex items-center gap-2"><span class="material-symbols-outlined text-sm text-[#2563EB]">contact_phone</span> Recent Leads</h3>
+              <button onclick="switchSection('leads')" class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]">View all</button>
+            </div>
+            <div class="space-y-2" id="overview-leads">
+              <!-- JS populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Expiring soon + Boosts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <!-- Expiring listings -->
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold flex items-center gap-2"><span class="material-symbols-outlined text-sm text-amber-500">schedule</span> Expiring Soon</h3>
+            </div>
+            <div class="space-y-2" id="overview-expiring">
+              <!-- JS populated -->
+            </div>
+          </div>
+
+          <!-- Boost status -->
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold flex items-center gap-2"><span class="material-symbols-outlined text-sm text-[#2563EB]">trending_up</span> Boost Summary</h3>
+              <button onclick="switchSection('boosts')" class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]">Manage</button>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mb-4">
+              <div class="p-3 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg text-center">
+                <p class="text-lg font-extrabold">5</p>
+                <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Free credits</p>
+              </div>
+              <div class="p-3 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg text-center">
+                <p class="text-lg font-extrabold">8</p>
+                <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Active boosts</p>
+              </div>
+              <div class="p-3 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg text-center">
+                <p class="text-lg font-extrabold">12%</p>
+                <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Boost discount</p>
+              </div>
+            </div>
+            <p class="text-xs text-[#6b7280] dark:text-[#9ca3af]">Next free credit resets on <strong class="text-[#111827] dark:text-white">Jul 1, 2026</strong></p>
+          </div>
+        </div>
+
+        <!-- Bottom 3-col: Quick actions + Activity feed -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Quick actions -->
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <h3 class="text-base font-bold mb-4">Quick Actions</h3>
+            <div class="flex flex-col gap-2">
+              <a href="list_property_v73.html" class="flex items-center gap-2 px-4 py-2.5 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition"><span class="material-symbols-outlined text-sm">add</span> Add Listing</a>
+              <button onclick="switchSection('agents');showInviteAgent()" class="flex items-center gap-2 px-4 py-2.5 border border-[#2563EB] text-[#2563EB] text-sm font-bold rounded-lg hover:bg-[#2563EB] hover:text-white transition"><span class="material-symbols-outlined text-sm">person_add</span> Invite Agent</button>
+              <button onclick="switchSection('listings');filterPool('portfolio')" class="flex items-center gap-2 px-4 py-2.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] dark:text-[#9ca3af] text-sm font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">swap_horiz</span> Rotate Listings</button>
+              <button onclick="switchSection('profile')" class="flex items-center gap-2 px-4 py-2.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] dark:text-[#9ca3af] text-sm font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">edit</span> Edit Profile</button>
+            </div>
+          </div>
+
+          <!-- Recent activity feed (inspired by Efferd) -->
+          <div class="lg:col-span-2 bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold flex items-center gap-2"><span class="material-symbols-outlined text-sm text-[#2563EB]">history</span> Recent Activity</h3>
+            </div>
+            <div class="space-y-0" id="overview-activity">
+              <!-- JS populated -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ LISTINGS ═══════════ -->
+    <div id="section-listings" style="display:none;flex-direction:column;height:100%;">
+      <div class="bg-white dark:bg-[#111] border-b border-[#e5e7eb] dark:border-[#222] px-6 py-4 shrink-0">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h1 class="text-[22px] font-bold">Listings</h1>
+            <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-0.5">Manage active and portfolio listings</p>
+          </div>
+          <a href="list_property_v73.html" class="flex items-center gap-2 px-4 py-2 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">
+            <span class="material-symbols-outlined text-sm">add</span> Add Listing
+          </a>
+        </div>
+
+        <!-- Slot usage -->
+        <div class="flex items-center gap-3 mb-4 p-3 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+          <span class="material-symbols-outlined text-sm text-[#6b7280]">grid_view</span>
+          <span class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af]">Active Slots:</span>
+          <div class="flex-1 max-w-xs">
+            <div class="slot-bar bg-[#e5e7eb] dark:bg-[#222]"><div class="slot-bar-fill bg-[#2563EB]" id="listing-slot-bar" style="width:74%"></div></div>
+          </div>
+          <span class="text-xs font-bold" id="listing-slot-label">37 / 50 used</span>
+          <span class="text-xs text-[#6b7280] dark:text-[#9ca3af]">·</span>
+          <span class="text-xs text-[#6b7280] dark:text-[#9ca3af]" id="listing-portfolio-count">48 in portfolio</span>
+        </div>
+
+        <!-- Pool toggle: Active vs Portfolio -->
+        <div class="flex items-center gap-2 mb-4">
+          <button class="folder-pill active" id="pool-active" onclick="filterPool('active')">
+            <span class="material-symbols-outlined text-sm">check_circle</span> Active <span class="text-[10px] opacity-70">37</span>
+          </button>
+          <button class="folder-pill" id="pool-portfolio" onclick="filterPool('portfolio')">
+            <span class="material-symbols-outlined text-sm">inventory_2</span> Portfolio <span class="text-[10px] opacity-70">48</span>
+          </button>
+          <button class="folder-pill" id="pool-expired" onclick="filterPool('expired')">
+            <span class="material-symbols-outlined text-sm">timer_off</span> Expired <span class="text-[10px] opacity-70">6</span>
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button class="ftype-sub active-sub" onclick="filterListingType(this,'all')">All</button>
+            <button class="ftype-sub" onclick="filterListingType(this,'apartment')">Apartment</button>
+            <button class="ftype-sub" onclick="filterListingType(this,'house')">House</button>
+            <button class="ftype-sub" onclick="filterListingType(this,'land')">Land</button>
+            <button class="ftype-sub" onclick="filterListingType(this,'commercial')">Commercial</button>
+            <span class="w-px h-4 bg-[#e5e7eb] dark:bg-[#374151] mx-1"></span>
+            <select id="listing-agent-filter" onchange="filterListingsByAgent()" class="h-8 px-2 text-xs border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md">
+              <option value="all">All Agents</option>
+              <option value="agent-1">Maria Popescu</option>
+              <option value="agent-2">Andrei Dumitrescu</option>
+              <option value="agent-3">Elena Ionescu</option>
+              <option value="agent-4">Mihai Stanescu</option>
+              <option value="agent-5">Ana Radu</option>
+            </select>
+          </div>
+          <div class="ml-auto flex items-center gap-2">
+            <select id="listing-sort" onchange="sortListings()" class="h-8 px-2 text-xs border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md">
+              <option value="newest">Newest first</option>
+              <option value="views">Most views</option>
+              <option value="price-high">Price: High → Low</option>
+              <option value="price-low">Price: Low → High</option>
+              <option value="expiring">Expiring soon</option>
+            </select>
+            <button onclick="toggleMap('listings')" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] dark:text-[#9ca3af] hover:border-[#2563EB] hover:text-[#2563EB] transition">
+              <span class="material-symbols-outlined text-sm">map</span> Map
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing cards -->
+      <div class="flex flex-1 overflow-hidden">
+        <div class="flex-1 overflow-y-auto p-4 space-y-3" id="listings-cards">
+
+          <!-- Listing card: Active apartment -->
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all" data-type="apartment" data-pool="active" data-agent="agent-1" data-views="342" data-price="450000" data-expires="2026-07-15" data-posted="2026-05-15">
+            <div class="relative sm:w-52 h-36 sm:h-auto shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
+              <div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-[#2563EB]/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Active</div>
+              <div class="absolute top-2 right-2 z-10 flex items-center gap-1 bg-amber-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="material-symbols-outlined text-[10px]">trending_up</span> Boosted</div>
+              <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+            </div>
+            <div class="p-4 flex flex-col justify-between w-full min-w-0">
+              <div>
+                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                  <h3 class="text-base font-bold group-hover:text-[#2563EB] transition-colors">Modern Loft in Floreasca</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-[#2563EB]">For Sale</span>
+                </div>
+                <span class="text-[#2563EB] font-extrabold text-lg">€ 450,000</span>
+                <p class="text-[#6b7280] dark:text-[#9ca3af] text-xs mt-1 flex items-center gap-1"><span class="material-symbols-outlined text-xs">location_on</span> Floreasca, Bucharest</p>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <div class="flex items-center gap-1 text-[10px] font-medium bg-[#F3F4F6] dark:bg-black px-2 py-1 rounded border border-[#e5e7eb] dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-[#9ca3af] text-sm">bed</span> 3 Rooms</div>
+                  <div class="flex items-center gap-1 text-[10px] font-medium bg-[#F3F4F6] dark:bg-black px-2 py-1 rounded border border-[#e5e7eb] dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-[#9ca3af] text-sm">square_foot</span> 95 m²</div>
+                  <div class="flex items-center gap-1 text-[10px] font-medium bg-[#F3F4F6] dark:bg-black px-2 py-1 rounded border border-[#e5e7eb] dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-[#9ca3af] text-sm">layers</span> 5/8</div>
+                </div>
+                <div class="flex items-center gap-4 mt-2 text-xs text-[#6b7280] dark:text-[#9ca3af] flex-wrap">
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">visibility</span> 342 views</span>
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">phone_in_talk</span> 18 contacts</span>
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> Maria P.</span>
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> Expires Jul 15</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 mt-3 pt-3 border-t border-[#e5e7eb] dark:border-[#222]">
+                <button class="flex items-center gap-1.5 px-3 py-1.5 bg-[#2563EB] text-white text-xs font-bold rounded-lg hover:bg-[#1d4ed8] transition"><span class="material-symbols-outlined text-sm">edit</span> Edit</button>
+                <button class="flex items-center gap-1.5 px-3 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs font-bold rounded-lg hover:border-amber-400 hover:text-amber-500 transition"><span class="material-symbols-outlined text-sm">inventory_2</span> To Portfolio</button>
+                <button class="flex items-center gap-1.5 px-3 py-1.5 border border-[#2563EB] text-[#2563EB] text-xs font-bold rounded-lg hover:bg-[#2563EB] hover:text-white transition"><span class="material-symbols-outlined text-sm">trending_up</span> Boost</button>
+                <button class="flex items-center gap-1.5 px-3 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">swap_horiz</span> Reassign</button>
+                <button class="flex items-center gap-1 px-2 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs rounded-lg hover:border-red-400 hover:text-red-500 transition ml-auto"><span class="material-symbols-outlined text-sm">delete</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Listing card: Active house -->
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all" data-type="house" data-pool="active" data-agent="agent-2" data-views="521" data-price="890000" data-expires="2026-06-22" data-posted="2026-04-22">
+            <div class="relative sm:w-52 h-36 sm:h-auto shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
+              <div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-[#2563EB]/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Active</div>
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+            </div>
+            <div class="p-4 flex flex-col justify-between w-full min-w-0">
+              <div>
+                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                  <h3 class="text-base font-bold group-hover:text-[#2563EB] transition-colors">Family Villa with Garden – Băneasa</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-[#2563EB]">For Sale</span>
+                </div>
+                <span class="text-[#2563EB] font-extrabold text-lg">€ 890,000</span>
+                <p class="text-[#6b7280] dark:text-[#9ca3af] text-xs mt-1 flex items-center gap-1"><span class="material-symbols-outlined text-xs">location_on</span> Băneasa, Bucharest</p>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <div class="flex items-center gap-1 text-[10px] font-medium bg-[#F3F4F6] dark:bg-black px-2 py-1 rounded border border-[#e5e7eb] dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-[#9ca3af] text-sm">bed</span> 6 Rooms</div>
+                  <div class="flex items-center gap-1 text-[10px] font-medium bg-[#F3F4F6] dark:bg-black px-2 py-1 rounded border border-[#e5e7eb] dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-[#9ca3af] text-sm">square_foot</span> 320 m²</div>
+                  <div class="flex items-center gap-1 text-[10px] font-medium bg-[#F3F4F6] dark:bg-black px-2 py-1 rounded border border-[#e5e7eb] dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-[#9ca3af] text-sm">landscape</span> 800 m² lot</div>
+                </div>
+                <div class="flex items-center gap-4 mt-2 text-xs text-[#6b7280] dark:text-[#9ca3af] flex-wrap">
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">visibility</span> 521 views</span>
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">phone_in_talk</span> 24 contacts</span>
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> Andrei D.</span>
+                  <span class="flex items-center gap-1 text-amber-500"><span class="material-symbols-outlined text-sm">schedule</span> Expires Jun 22</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 mt-3 pt-3 border-t border-[#e5e7eb] dark:border-[#222]">
+                <button class="flex items-center gap-1.5 px-3 py-1.5 bg-[#2563EB] text-white text-xs font-bold rounded-lg hover:bg-[#1d4ed8] transition"><span class="material-symbols-outlined text-sm">edit</span> Edit</button>
+                <button class="flex items-center gap-1.5 px-3 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs font-bold rounded-lg hover:border-amber-400 hover:text-amber-500 transition"><span class="material-symbols-outlined text-sm">inventory_2</span> To Portfolio</button>
+                <button class="flex items-center gap-1.5 px-3 py-1.5 border border-amber-400 text-amber-500 text-xs font-bold rounded-lg hover:bg-amber-500 hover:text-white transition"><span class="material-symbols-outlined text-sm">refresh</span> Extend €1.99</button>
+                <button class="flex items-center gap-1 px-2 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs rounded-lg hover:border-red-400 hover:text-red-500 transition ml-auto"><span class="material-symbols-outlined text-sm">delete</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Listing card: Portfolio (not active) -->
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all opacity-60" data-type="apartment" data-pool="portfolio" data-agent="agent-3" data-views="0" data-price="125000" data-expires="" data-posted="2026-03-10" style="display:none;">
+            <div class="relative sm:w-52 h-36 sm:h-auto shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
+              <div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-[#6b7280]/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="material-symbols-outlined text-[10px]">inventory_2</span> Portfolio</div>
+              <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
+            </div>
+            <div class="p-4 flex flex-col justify-between w-full min-w-0">
+              <div>
+                <h3 class="text-base font-bold group-hover:text-[#2563EB] transition-colors">Studio in Militari Residence</h3>
+                <span class="text-[#2563EB] font-extrabold text-lg">€ 125,000</span>
+                <p class="text-[#6b7280] dark:text-[#9ca3af] text-xs mt-1 flex items-center gap-1"><span class="material-symbols-outlined text-xs">location_on</span> Militari, Bucharest</p>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <div class="flex items-center gap-1 text-[10px] font-medium bg-[#F3F4F6] dark:bg-black px-2 py-1 rounded border border-[#e5e7eb] dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-[#9ca3af] text-sm">bed</span> 2 Rooms</div>
+                  <div class="flex items-center gap-1 text-[10px] font-medium bg-[#F3F4F6] dark:bg-black px-2 py-1 rounded border border-[#e5e7eb] dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-[#9ca3af] text-sm">square_foot</span> 52 m²</div>
+                </div>
+                <div class="flex items-center gap-4 mt-2 text-xs text-[#6b7280] dark:text-[#9ca3af]">
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">person</span> Elena I.</span>
+                  <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">info</span> Not visible on site</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 mt-3 pt-3 border-t border-[#e5e7eb] dark:border-[#222]">
+                <button class="flex items-center gap-1.5 px-3 py-1.5 bg-[#2563EB] text-white text-xs font-bold rounded-lg hover:bg-[#1d4ed8] transition"><span class="material-symbols-outlined text-sm">check_circle</span> Activate</button>
+                <button class="flex items-center gap-1.5 px-3 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">edit</span> Edit</button>
+                <button class="flex items-center gap-1.5 px-3 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">swap_horiz</span> Reassign</button>
+                <button class="flex items-center gap-1 px-2 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs rounded-lg hover:border-red-400 hover:text-red-500 transition ml-auto"><span class="material-symbols-outlined text-sm">delete</span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- Map panel (hidden by default) -->
+        <div id="map-panel-listings" class="hidden w-[40%] shrink-0 border-l border-[#e5e7eb] dark:border-[#222]">
+          <div id="map-listings" class="w-full h-full"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ AGENTS ═══════════ -->
+    <div id="section-agents" style="display:none;" class="overflow-y-auto h-full">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-[22px] font-bold">Agents</h1>
+            <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-0.5">Manage your team — 5 / 5 sub-accounts used</p>
+          </div>
+          <button onclick="showInviteAgent()" class="flex items-center gap-2 px-4 py-2 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">
+            <span class="material-symbols-outlined text-sm">person_add</span> Invite Agent
+          </button>
+        </div>
+
+        <!-- Agent cards -->
+        <div class="space-y-4" id="agents-list">
+
+          <!-- Agent 1 -->
+          <div class="agent-row bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-[#2563EB] flex items-center justify-center text-white font-bold shrink-0">MP</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-base font-bold">Maria Popescu</h3>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Active</span>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-[#2563EB]">Top Agent</span>
+                </div>
+                <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-0.5">maria.popescu@remax.ro · Joined Feb 2026</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-3">
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Listings</p>
+                    <p class="text-sm font-bold">12</p>
+                  </div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Views (30d)</p>
+                    <p class="text-sm font-bold">4,230</p>
+                  </div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Leads (30d)</p>
+                    <p class="text-sm font-bold">48</p>
+                  </div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Conversion</p>
+                    <p class="text-sm font-bold">14.2%</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="showAgentListings('agent-1')" class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">home_work</span> Listings</button>
+                <button class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">edit</span> Edit</button>
+                <button class="flex items-center gap-1 px-2 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs rounded-lg hover:border-red-400 hover:text-red-500 transition"><span class="material-symbols-outlined text-sm">person_remove</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 2 -->
+          <div class="agent-row bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-[#059669] flex items-center justify-center text-white font-bold shrink-0">AD</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-base font-bold">Andrei Dumitrescu</h3>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Active</span>
+                </div>
+                <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-0.5">andrei.d@remax.ro · Joined Mar 2026</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-3">
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Listings</p>
+                    <p class="text-sm font-bold">9</p>
+                  </div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Views (30d)</p>
+                    <p class="text-sm font-bold">3,105</p>
+                  </div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Leads (30d)</p>
+                    <p class="text-sm font-bold">34</p>
+                  </div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Conversion</p>
+                    <p class="text-sm font-bold">10.8%</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="showAgentListings('agent-2')" class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">home_work</span> Listings</button>
+                <button class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">edit</span> Edit</button>
+                <button class="flex items-center gap-1 px-2 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs rounded-lg hover:border-red-400 hover:text-red-500 transition"><span class="material-symbols-outlined text-sm">person_remove</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 3 -->
+          <div class="agent-row bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-[#d97706] flex items-center justify-center text-white font-bold shrink-0">EI</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-base font-bold">Elena Ionescu</h3>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Active</span>
+                </div>
+                <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-0.5">elena.i@remax.ro · Joined Jan 2026</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-3">
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Listings</p>
+                    <p class="text-sm font-bold">8</p>
+                  </div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Views (30d)</p>
+                    <p class="text-sm font-bold">2,890</p>
+                  </div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Leads (30d)</p>
+                    <p class="text-sm font-bold">28</p>
+                  </div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+                    <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Conversion</p>
+                    <p class="text-sm font-bold">9.5%</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="showAgentListings('agent-3')" class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">home_work</span> Listings</button>
+                <button class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">edit</span> Edit</button>
+                <button class="flex items-center gap-1 px-2 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs rounded-lg hover:border-red-400 hover:text-red-500 transition"><span class="material-symbols-outlined text-sm">person_remove</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 4 -->
+          <div class="agent-row bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-[#6b7280] flex items-center justify-center text-white font-bold shrink-0">MS</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-base font-bold">Mihai Stanescu</h3>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Active</span>
+                </div>
+                <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-0.5">mihai.s@remax.ro · Joined Apr 2026</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-3">
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg"><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Listings</p><p class="text-sm font-bold">5</p></div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg"><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Views (30d)</p><p class="text-sm font-bold">1,580</p></div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg"><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Leads (30d)</p><p class="text-sm font-bold">19</p></div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg"><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Conversion</p><p class="text-sm font-bold">8.1%</p></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="showAgentListings('agent-4')" class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">home_work</span> Listings</button>
+                <button class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">edit</span> Edit</button>
+                <button class="flex items-center gap-1 px-2 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs rounded-lg hover:border-red-400 hover:text-red-500 transition"><span class="material-symbols-outlined text-sm">person_remove</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 5 -->
+          <div class="agent-row bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-[#dc2626] flex items-center justify-center text-white font-bold shrink-0">AR</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-base font-bold">Ana Radu</h3>
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(245,158,11,0.1)] text-[#d97706]">Pending</span>
+                </div>
+                <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-0.5">ana.radu@remax.ro · Invited May 2026</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-3">
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg"><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Listings</p><p class="text-sm font-bold">3</p></div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg"><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Views (30d)</p><p class="text-sm font-bold">1,042</p></div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg"><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Leads (30d)</p><p class="text-sm font-bold">13</p></div>
+                  <div class="p-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg"><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Conversion</p><p class="text-sm font-bold">7.2%</p></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="showAgentListings('agent-5')" class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">home_work</span> Listings</button>
+                <button class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">edit</span> Edit</button>
+                <button class="flex items-center gap-1 px-2 py-1.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-xs rounded-lg hover:border-red-400 hover:text-red-500 transition"><span class="material-symbols-outlined text-sm">person_remove</span></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ LEADS / CRM ═══════════ -->
+    <div id="section-leads" style="display:none;" class="overflow-y-auto h-full">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-[22px] font-bold">Leads / CRM</h1>
+            <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-0.5">Track and manage buyer inquiries</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="lead-status-filter" onchange="filterLeads()" class="h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md">
+              <option value="all">All Status</option>
+              <option value="new">New</option>
+              <option value="contacted">Contacted</option>
+              <option value="viewing">Viewing Scheduled</option>
+              <option value="negotiating">Negotiating</option>
+              <option value="closed">Closed</option>
+            </select>
+            <select id="lead-agent-filter" onchange="filterLeads()" class="h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md">
+              <option value="all">All Agents</option>
+              <option value="agent-1">Maria Popescu</option>
+              <option value="agent-2">Andrei Dumitrescu</option>
+              <option value="agent-3">Elena Ionescu</option>
+              <option value="agent-4">Mihai Stanescu</option>
+              <option value="agent-5">Ana Radu</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Lead pipeline summary -->
+        <div class="grid grid-cols-5 gap-3 mb-6">
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-3 text-center cursor-pointer hover:border-[#2563EB] transition" onclick="document.getElementById('lead-status-filter').value='new';filterLeads()">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">New</p>
+            <p class="text-xl font-extrabold text-[#2563EB]">12</p>
+          </div>
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-3 text-center cursor-pointer hover:border-[#2563EB] transition" onclick="document.getElementById('lead-status-filter').value='contacted';filterLeads()">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Contacted</p>
+            <p class="text-xl font-extrabold text-[#d97706]">24</p>
+          </div>
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-3 text-center cursor-pointer hover:border-[#2563EB] transition" onclick="document.getElementById('lead-status-filter').value='viewing';filterLeads()">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Viewing</p>
+            <p class="text-xl font-extrabold text-[#059669]">8</p>
+          </div>
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-3 text-center cursor-pointer hover:border-[#2563EB] transition" onclick="document.getElementById('lead-status-filter').value='negotiating';filterLeads()">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Negotiating</p>
+            <p class="text-xl font-extrabold text-[#7c3aed]">5</p>
+          </div>
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-3 text-center cursor-pointer hover:border-[#2563EB] transition" onclick="document.getElementById('lead-status-filter').value='closed';filterLeads()">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Closed</p>
+            <p class="text-xl font-extrabold">3</p>
+          </div>
+        </div>
+
+        <!-- Lead list -->
+        <div class="space-y-3" id="leads-list">
+          <!-- JS populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ MESSAGES ═══════════ -->
+    <div id="section-messages" style="display:none;flex-direction:column;height:100%;">
+      <div class="flex flex-1 overflow-hidden">
+        <!-- Conversation list -->
+        <div class="w-80 shrink-0 border-r border-[#e5e7eb] dark:border-[#222] overflow-y-auto bg-white dark:bg-[#111]">
+          <div class="p-4 border-b border-[#e5e7eb] dark:border-[#222]">
+            <h2 class="text-base font-bold mb-3">Messages</h2>
+            <input type="text" placeholder="Search conversations..." class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/>
+          </div>
+          <div id="msg-conversations">
+            <!-- JS populated -->
+          </div>
+        </div>
+        <!-- Chat area -->
+        <div class="flex-1 flex flex-col bg-[#F3F4F6] dark:bg-black">
+          <div class="p-4 bg-white dark:bg-[#111] border-b border-[#e5e7eb] dark:border-[#222] flex items-center gap-3" id="msg-header">
+            <div class="w-9 h-9 rounded-full bg-[#6b7280] flex items-center justify-center text-white text-xs font-bold">IC</div>
+            <div>
+              <p class="text-sm font-bold">Ion Constantinescu</p>
+              <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">Interested in: Modern Loft in Floreasca · Assigned to: Maria P.</p>
+            </div>
+            <div class="ml-auto flex items-center gap-2">
+              <button onclick="reassignLead()" class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">swap_horiz</span> Reassign</button>
+            </div>
+          </div>
+          <div class="flex-1 overflow-y-auto p-4 space-y-3" id="msg-chat">
+            <div class="flex justify-start"><div class="msg-bubble-in px-4 py-2 max-w-[70%]"><p class="text-sm">Hello, I'm interested in the Floreasca loft. Is it still available?</p><p class="text-[10px] text-[#9ca3af] mt-1">Jun 5, 10:24</p></div></div>
+            <div class="flex justify-end"><div class="msg-bubble-out px-4 py-2 max-w-[70%]"><p class="text-sm">Yes, the property is available. Would you like to schedule a viewing?</p><p class="text-[10px] text-white/60 mt-1">Jun 5, 10:31</p></div></div>
+            <div class="flex justify-start"><div class="msg-bubble-in px-4 py-2 max-w-[70%]"><p class="text-sm">That would be great! Can we do Saturday morning?</p><p class="text-[10px] text-[#9ca3af] mt-1">Jun 5, 10:45</p></div></div>
+            <div class="flex justify-end"><div class="msg-bubble-out px-4 py-2 max-w-[70%]"><p class="text-sm">Saturday at 10:00 works. I'll send you the exact address. See you then!</p><p class="text-[10px] text-white/60 mt-1">Jun 5, 11:02</p></div></div>
+          </div>
+          <div class="p-4 bg-white dark:bg-[#111] border-t border-[#e5e7eb] dark:border-[#222]">
+            <div class="flex items-center gap-2">
+              <input type="text" placeholder="Type a message..." class="flex-1 h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/>
+              <button class="h-[42px] px-4 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ ANALYTICS ═══════════ -->
+    <div id="section-analytics" style="display:none;" class="overflow-y-auto h-full">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-[22px] font-bold">Analytics</h1>
+            <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-0.5">Full funnel performance + team dashboard</p>
+          </div>
+          <select id="analytics-period" class="h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md">
+            <option value="7d">Last 7 days</option>
+            <option value="30d" selected>Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+          </select>
+        </div>
+
+        <!-- Views & Leads over time -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+          <div class="lg:col-span-2 bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold flex items-center gap-2"><span class="material-symbols-outlined text-sm text-[#2563EB]">show_chart</span> Views & Leads Over Time</h3>
+              <div class="flex items-center gap-4 text-xs">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span> Views</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span> Leads</span>
+              </div>
+            </div>
+            <div id="chart-views-leads" style="height:280px;position:relative;"></div>
+          </div>
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-base font-bold flex items-center gap-2"><span class="material-symbols-outlined text-sm text-[#2563EB]">donut_large</span> Leads by Source</h3>
+            </div>
+            <div id="chart-leads-source" style="height:220px;position:relative;"></div>
+            <div class="flex items-center justify-center gap-4 mt-3 text-xs">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span> Search</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span> Direct</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#d97706]"></span> Share Link</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#6b7280]"></span> Agency Page</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Funnel -->
+        <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 mb-6">
+          <h3 class="text-base font-bold mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-sm text-[#2563EB]">filter_alt</span> Conversion Funnel</h3>
+          <div class="grid grid-cols-5 gap-4">
+            <div class="text-center">
+              <div class="h-24 bg-[#2563EB] rounded-lg flex items-center justify-center"><span class="text-white font-extrabold text-xl">12,847</span></div>
+              <p class="text-xs font-bold mt-2">Views</p>
+              <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">100%</p>
+            </div>
+            <div class="text-center">
+              <div class="h-24 bg-[#2563EB]/80 rounded-lg flex items-center justify-center"><span class="text-white font-extrabold text-xl">1,842</span></div>
+              <p class="text-xs font-bold mt-2">Saves</p>
+              <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">14.3%</p>
+            </div>
+            <div class="text-center">
+              <div class="h-24 bg-[#2563EB]/60 rounded-lg flex items-center justify-center"><span class="text-white font-extrabold text-xl">687</span></div>
+              <p class="text-xs font-bold mt-2">Clicks</p>
+              <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">5.3%</p>
+            </div>
+            <div class="text-center">
+              <div class="h-24 bg-[#2563EB]/40 rounded-lg flex items-center justify-center"><span class="text-[#2563EB] font-extrabold text-xl">142</span></div>
+              <p class="text-xs font-bold mt-2">Contacts</p>
+              <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">1.1%</p>
+            </div>
+            <div class="text-center">
+              <div class="h-24 bg-[rgba(16,185,129,0.15)] rounded-lg flex items-center justify-center"><span class="text-[#059669] font-extrabold text-xl">16</span></div>
+              <p class="text-xs font-bold mt-2">Conversions</p>
+              <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">0.12%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-agent comparison -->
+        <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 mb-6">
+          <h3 class="text-base font-bold mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-sm text-[#2563EB]">groups</span> Agent Comparison</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-[#e5e7eb] dark:border-[#222]">
+                  <th class="text-left py-3 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Agent</th>
+                  <th class="text-right py-3 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Listings</th>
+                  <th class="text-right py-3 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Views</th>
+                  <th class="text-right py-3 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Leads</th>
+                  <th class="text-right py-3 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Conversion</th>
+                  <th class="text-right py-3 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Avg Response</th>
+                </tr>
+              </thead>
+              <tbody id="analytics-agent-table">
+                <!-- JS populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Market benchmarks -->
+        <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+          <h3 class="text-base font-bold mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-sm text-[#2563EB]">emoji_events</span> Market Benchmarks (Bucharest)</h3>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-3 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+              <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Avg. views/listing</p>
+              <p class="text-sm font-bold">Your: 347 <span class="text-[#059669]">vs Avg: 180</span></p>
+            </div>
+            <div class="p-3 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+              <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Avg. days on market</p>
+              <p class="text-sm font-bold">Your: 28d <span class="text-[#059669]">vs Avg: 45d</span></p>
+            </div>
+            <div class="p-3 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+              <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Avg. contact rate</p>
+              <p class="text-sm font-bold">Your: 3.8% <span class="text-[#059669]">vs Avg: 2.1%</span></p>
+            </div>
+            <div class="p-3 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+              <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] font-medium">Response time</p>
+              <p class="text-sm font-bold">Your: 1.2h <span class="text-[#059669]">vs Avg: 4.8h</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ REVIEWS ═══════════ -->
+    <div id="section-reviews" style="display:none;" class="overflow-y-auto h-full">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-[22px] font-bold">Reviews</h1>
+            <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-0.5">What clients are saying about your agency</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="review-star-filter" onchange="filterAndSortReviews()" class="h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]">
+              <option value="all">All Stars</option>
+              <option value="5">5 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="3">3 Stars</option>
+              <option value="2">2 Stars</option>
+              <option value="1">1 Star</option>
+            </select>
+            <select id="review-sort" onchange="filterAndSortReviews()" class="h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="highest">Highest rated</option>
+              <option value="lowest">Lowest rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Rating overview -->
+        <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 mb-6">
+          <div class="flex items-start gap-8">
+            <div class="text-center">
+              <p class="text-4xl font-extrabold">4.6</p>
+              <div class="flex items-center gap-0.5 mt-1 justify-center">
+                <span class="material-symbols-outlined text-sm" style="color:#d97706;font-variation-settings:'FILL' 1">star</span>
+                <span class="material-symbols-outlined text-sm" style="color:#d97706;font-variation-settings:'FILL' 1">star</span>
+                <span class="material-symbols-outlined text-sm" style="color:#d97706;font-variation-settings:'FILL' 1">star</span>
+                <span class="material-symbols-outlined text-sm" style="color:#d97706;font-variation-settings:'FILL' 1">star</span>
+                <span class="material-symbols-outlined text-sm" style="color:#d97706;font-variation-settings:'FILL' 0.5">star_half</span>
+              </div>
+              <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-1">23 reviews</p>
+            </div>
+            <div class="flex-1 space-y-1.5">
+              <div class="flex items-center gap-2"><span class="text-xs w-4">5</span><div class="flex-1 h-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-full"><div class="h-full bg-[#d97706] rounded-full" style="width:60%"></div></div><span class="text-xs text-[#6b7280] w-6 text-right">14</span></div>
+              <div class="flex items-center gap-2"><span class="text-xs w-4">4</span><div class="flex-1 h-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-full"><div class="h-full bg-[#d97706] rounded-full" style="width:26%"></div></div><span class="text-xs text-[#6b7280] w-6 text-right">6</span></div>
+              <div class="flex items-center gap-2"><span class="text-xs w-4">3</span><div class="flex-1 h-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-full"><div class="h-full bg-[#d97706] rounded-full" style="width:9%"></div></div><span class="text-xs text-[#6b7280] w-6 text-right">2</span></div>
+              <div class="flex items-center gap-2"><span class="text-xs w-4">2</span><div class="flex-1 h-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-full"><div class="h-full bg-[#d97706] rounded-full" style="width:4%"></div></div><span class="text-xs text-[#6b7280] w-6 text-right">1</span></div>
+              <div class="flex items-center gap-2"><span class="text-xs w-4">1</span><div class="flex-1 h-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-full"><div class="h-full bg-[#d97706] rounded-full" style="width:0%"></div></div><span class="text-xs text-[#6b7280] w-6 text-right">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review list -->
+        <div class="space-y-4" id="reviews-list">
+          <!-- JS populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ AGENCY PROFILE ═══════════ -->
+    <div id="section-profile" style="display:none;" class="overflow-y-auto h-full">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-[22px] font-bold">Agency Profile</h1>
+            <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-0.5">Edit your public agency profile visible on the directory</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button class="px-4 py-2.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-sm font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition">Cancel</button>
+            <button onclick="saveProfile()" class="flex items-center gap-2 px-6 py-2.5 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition"><span class="material-symbols-outlined text-sm">save</span> Save Changes</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- LEFT COLUMN -->
+          <div class="space-y-6">
+            <!-- Logo -->
+            <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+              <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-3 block">Agency Logo</label>
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-xl bg-[#2563EB] flex items-center justify-center text-white font-bold text-2xl shrink-0">RC</div>
+                <div>
+                  <button class="flex items-center gap-2 px-4 py-2 border border-[#2563EB] text-[#2563EB] text-sm font-bold rounded-lg hover:bg-[#2563EB] hover:text-white transition"><span class="material-symbols-outlined text-sm">upload</span> Upload Logo</button>
+                  <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-1">PNG or JPG, max 2MB, 400×400px recommended</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Basic info -->
+            <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 space-y-4">
+              <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] block">Basic Information</label>
+              <div>
+                <label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Agency Name</label>
+                <input type="text" value="Remax Central" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/>
+              </div>
+              <div>
+                <label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Tagline</label>
+                <input type="text" value="Your trusted partner in real estate since 2005" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/>
+              </div>
+              <div>
+                <label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Description</label>
+                <textarea rows="4" class="w-full px-3 py-2 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]">Remax Central is a full-service real estate agency specializing in residential and commercial properties across Bucharest. With over 18 years of experience, we offer expert guidance for buyers, sellers, and investors.</textarea>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Phone</label><input type="tel" value="+40 21 234 5678" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+                <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Email</label><input type="email" value="office@remax-central.ro" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+              </div>
+              <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Address</label><input type="text" value="Bd. Aviatorilor 42, Sector 1, București" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+              <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Website</label><input type="url" value="https://remax-central.ro" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div class="space-y-6">
+            <!-- Social links -->
+            <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 space-y-4">
+              <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] block">Social Media</label>
+              <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Facebook</label><input type="url" placeholder="https://facebook.com/..." class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+              <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Instagram</label><input type="url" placeholder="https://instagram.com/..." class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+              <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">LinkedIn</label><input type="url" placeholder="https://linkedin.com/company/..." class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+              <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">YouTube</label><input type="url" placeholder="https://youtube.com/@..." class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+            </div>
+
+            <!-- Specializations -->
+            <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+              <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-3 block">Specializations</label>
+              <div class="flex flex-wrap gap-2" id="profile-specializations">
+                <button class="ftype-sub active-sub" onclick="toggleSpec(this)">Residential</button>
+                <button class="ftype-sub active-sub" onclick="toggleSpec(this)">Commercial</button>
+                <button class="ftype-sub" onclick="toggleSpec(this)">Land</button>
+                <button class="ftype-sub active-sub" onclick="toggleSpec(this)">New Developments</button>
+                <button class="ftype-sub" onclick="toggleSpec(this)">Luxury</button>
+                <button class="ftype-sub" onclick="toggleSpec(this)">Investment</button>
+                <button class="ftype-sub active-sub" onclick="toggleSpec(this)">Property Management</button>
+              </div>
+            </div>
+
+            <!-- Areas served -->
+            <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+              <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-3 block">Areas Served</label>
+              <div class="flex flex-wrap gap-2" id="profile-areas">
+                <span class="ftype-sub active-sub">Sector 1</span>
+                <span class="ftype-sub active-sub">Sector 2</span>
+                <span class="ftype-sub active-sub">Băneasa</span>
+                <span class="ftype-sub active-sub">Floreasca</span>
+                <span class="ftype-sub active-sub">Pipera</span>
+                <span class="ftype-sub active-sub">Herăstrău</span>
+                <button class="ftype-sub"><span class="material-symbols-outlined text-sm">add</span> Add area</button>
+              </div>
+            </div>
+
+            <!-- Commission transparency -->
+            <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+              <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-3 block">Commission Transparency</label>
+              <div class="flex items-center gap-3">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" checked class="w-4 h-4 accent-[#2563EB] rounded"/>
+                  <span class="text-sm">Show commission on all listings</span>
+                </label>
+              </div>
+              <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-2">Agencies that display commission earn the transparency badge on search results</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ BILLING ═══════════ -->
+    <div id="section-billing" style="display:none;" class="overflow-y-auto h-full">
+      <div class="p-6">
+        <h1 class="text-[22px] font-bold mb-1">Billing</h1>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mb-6">Manage your agency subscription and payment methods</p>
+
+        <!-- Current plan -->
+        <div class="bg-white dark:bg-[#111] rounded-xl border border-[#2563EB] p-5 mb-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <h3 class="text-base font-bold">Agency Plan — 50 Slots</h3>
+                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Active</span>
+              </div>
+              <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">Bucharest region · 6-month bundle (15% off)</p>
+              <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-1">Renews on <strong class="text-[#111827] dark:text-white">Dec 15, 2026</strong></p>
+            </div>
+            <div class="text-right">
+              <p class="text-2xl font-extrabold text-[#2563EB]">€212.50<span class="text-sm font-normal text-[#6b7280]">/mo</span></p>
+              <p class="text-xs text-[#6b7280]">€250.00 → 15% off = €212.50</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot calculator -->
+        <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 mb-6">
+          <h3 class="text-base font-bold mb-4">Change Plan</h3>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Slots -->
+            <div>
+              <label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-2">Listing Slots</label>
+              <select id="billing-slots" onchange="updateBillingCalc()" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md">
+                <option value="20">20 slots</option>
+                <option value="30">30 slots</option>
+                <option value="40">40 slots</option>
+                <option value="50" selected>50 slots</option>
+                <option value="60">60 slots</option>
+                <option value="70">70 slots</option>
+                <option value="80">80 slots</option>
+                <option value="90">90 slots</option>
+                <option value="100">100 slots</option>
+                <option value="150">150 slots</option>
+                <option value="200">200 slots</option>
+                <option value="250">250 slots</option>
+                <option value="300">300 slots</option>
+                <option value="400">400 slots</option>
+                <option value="500">500 slots</option>
+                <option value="750">750 slots</option>
+                <option value="1000">1000+ slots — Contact sales</option>
+              </select>
+            </div>
+            <!-- Region -->
+            <div>
+              <label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-2">Region</label>
+              <select id="billing-region" onchange="updateBillingCalc()" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md">
+                <option value="bucharest" selected>Bucharest</option>
+                <option value="major">Major Cities (Cluj, Timișoara, Iași, etc.)</option>
+                <option value="rest">Rest of Romania</option>
+              </select>
+            </div>
+            <!-- Duration -->
+            <div>
+              <label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-2">Duration</label>
+              <select id="billing-duration" onchange="updateBillingCalc()" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md">
+                <option value="1">Monthly</option>
+                <option value="3">3 months (10% off)</option>
+                <option value="6" selected>6 months (15% off)</option>
+                <option value="12">12 months (25% off)</option>
+              </select>
+            </div>
+          </div>
+          <!-- Price display -->
+          <div class="mt-4 p-4 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg flex items-center justify-between">
+            <div>
+              <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">Estimated monthly cost</p>
+              <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-0.5" id="billing-breakdown">50 slots × €5.00/slot = €250.00 → 15% off</p>
+            </div>
+            <div class="text-right">
+              <p class="text-2xl font-extrabold text-[#2563EB]" id="billing-price">€212.50<span class="text-sm font-normal text-[#6b7280]">/mo</span></p>
+              <p class="text-xs text-[#6b7280] line-through" id="billing-original">€250.00/mo</p>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center gap-3">
+            <button onclick="showToast('Plan change request sent')" class="flex items-center gap-2 px-4 py-2 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">Update Plan</button>
+            <p class="text-xs text-[#6b7280] dark:text-[#9ca3af]">Changes take effect at next billing cycle</p>
+          </div>
+        </div>
+
+        <!-- Features + Payment side by side -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <!-- Included features -->
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <h3 class="text-base font-bold mb-3">What's Included</h3>
+            <div class="grid grid-cols-2 gap-3" id="billing-features">
+              <!-- JS populated based on slot range -->
+            </div>
+          </div>
+
+          <!-- Payment method -->
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+            <h3 class="text-base font-bold mb-4">Payment Method</h3>
+            <div class="flex items-center gap-3 p-3 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg mb-4">
+              <span class="material-symbols-outlined text-[#6b7280]">credit_card</span>
+              <div class="flex-1">
+                <p class="text-sm font-medium">Visa ending in 4242</p>
+                <p class="text-xs text-[#6b7280] dark:text-[#9ca3af]">Expires 12/2028</p>
+              </div>
+              <button class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]">Change</button>
+            </div>
+            <div class="flex items-center gap-3 p-3 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">
+              <span class="material-symbols-outlined text-[#6b7280]">account_balance</span>
+              <div class="flex-1">
+                <p class="text-sm font-medium">Bank Transfer</p>
+                <p class="text-xs text-[#6b7280] dark:text-[#9ca3af]">RO49 AAAA 1B31 0075 9384 0000</p>
+              </div>
+              <button class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]">Edit</button>
+            </div>
+            <button class="mt-4 flex items-center gap-2 text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]"><span class="material-symbols-outlined text-sm">add</span> Add payment method</button>
+          </div>
+        </div>
+
+        <!-- Invoice history -->
+        <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+          <h3 class="text-base font-bold mb-4">Invoice History</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-[#e5e7eb] dark:border-[#222]">
+                  <th class="text-left py-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]">Date</th>
+                  <th class="text-left py-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]">Description</th>
+                  <th class="text-right py-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]">Amount</th>
+                  <th class="text-right py-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]">Status</th>
+                  <th class="text-right py-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-[#e5e7eb] dark:border-[#222]">
+                  <td class="py-3 px-2">Jun 15, 2026</td>
+                  <td class="py-3 px-2">Agency Plan — 50 Slots (6mo)</td>
+                  <td class="py-3 px-2 text-right font-bold">€1,275.00</td>
+                  <td class="py-3 px-2 text-right"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Paid</span></td>
+                  <td class="py-3 px-2 text-right"><button class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]">PDF</button></td>
+                </tr>
+                <tr class="border-b border-[#e5e7eb] dark:border-[#222]">
+                  <td class="py-3 px-2">Jun 3, 2026</td>
+                  <td class="py-3 px-2">Boost × 3 (Bucharest)</td>
+                  <td class="py-3 px-2 text-right font-bold">€58.08</td>
+                  <td class="py-3 px-2 text-right"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Paid</span></td>
+                  <td class="py-3 px-2 text-right"><button class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]">PDF</button></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-2">May 15, 2026</td>
+                  <td class="py-3 px-2">Extension × 8</td>
+                  <td class="py-3 px-2 text-right font-bold">€12.42</td>
+                  <td class="py-3 px-2 text-right"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Paid</span></td>
+                  <td class="py-3 px-2 text-right"><button class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]">PDF</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ BOOSTS ═══════════ -->
+    <div id="section-boosts" style="display:none;" class="overflow-y-auto h-full">
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h1 class="text-[22px] font-bold">Boosts</h1>
+            <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-0.5">Manage listing visibility boosts</p>
+          </div>
+        </div>
+
+        <!-- Boost balance -->
+        <div class="grid grid-cols-3 gap-4 mb-6">
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1">Free Credits</p>
+            <p class="text-3xl font-extrabold text-[#059669]">5</p>
+            <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-1">Resets Jul 1</p>
+          </div>
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1">Active Boosts</p>
+            <p class="text-3xl font-extrabold text-[#2563EB]">8</p>
+            <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-1">5 Boost + 3 Extra</p>
+          </div>
+          <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 text-center">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1">Your Discount</p>
+            <p class="text-3xl font-extrabold">12%</p>
+            <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-1">Based on 50 slots</p>
+          </div>
+        </div>
+
+        <!-- Boost pricing -->
+        <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 mb-6">
+          <h3 class="text-base font-bold mb-4">Boost Pricing (with your 12% discount)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-[#e5e7eb] dark:border-[#222]">
+                  <th class="text-left py-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]">Type</th>
+                  <th class="text-right py-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]">Bucharest</th>
+                  <th class="text-right py-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]">Major Cities</th>
+                  <th class="text-right py-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-[#6b7280]">Rest</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-[#e5e7eb] dark:border-[#222]">
+                  <td class="py-3 px-3 font-medium">Boost (15 days)</td>
+                  <td class="py-3 px-3 text-right"><span class="line-through text-[#9ca3af] mr-1">€22</span> <strong class="text-[#2563EB]">€19.36</strong></td>
+                  <td class="py-3 px-3 text-right"><span class="line-through text-[#9ca3af] mr-1">€14</span> <strong class="text-[#2563EB]">€12.32</strong></td>
+                  <td class="py-3 px-3 text-right"><span class="line-through text-[#9ca3af] mr-1">€8</span> <strong class="text-[#2563EB]">€7.04</strong></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-medium">Extra (30 days)</td>
+                  <td class="py-3 px-3 text-right"><span class="line-through text-[#9ca3af] mr-1">€36</span> <strong class="text-[#2563EB]">€31.68</strong></td>
+                  <td class="py-3 px-3 text-right"><span class="line-through text-[#9ca3af] mr-1">€24</span> <strong class="text-[#2563EB]">€21.12</strong></td>
+                  <td class="py-3 px-3 text-right"><span class="line-through text-[#9ca3af] mr-1">€14</span> <strong class="text-[#2563EB]">€12.32</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Currently boosted listings -->
+        <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+          <h3 class="text-base font-bold mb-4">Currently Boosted</h3>
+          <div class="space-y-2" id="boosted-list">
+            <!-- JS populated -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ SETTINGS ═══════════ -->
+    <div id="section-settings" style="display:none;" class="overflow-y-auto h-full">
+      <div class="p-6">
+        <h1 class="text-[22px] font-bold mb-1">Settings</h1>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mb-6">Account and notification preferences</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- LEFT -->
+          <div class="space-y-6">
+            <!-- Notification preferences -->
+            <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+              <h3 class="text-base font-bold mb-4">Notification Preferences</h3>
+              <div class="space-y-3">
+                <label class="flex items-center justify-between cursor-pointer"><span class="text-sm">New lead notifications</span><input type="checkbox" checked class="w-4 h-4 accent-[#2563EB] rounded"/></label>
+                <label class="flex items-center justify-between cursor-pointer"><span class="text-sm">Listing expiry reminders (7 days)</span><input type="checkbox" checked class="w-4 h-4 accent-[#2563EB] rounded"/></label>
+                <label class="flex items-center justify-between cursor-pointer"><span class="text-sm">Listing expiry reminders (3 days)</span><input type="checkbox" checked class="w-4 h-4 accent-[#2563EB] rounded"/></label>
+                <label class="flex items-center justify-between cursor-pointer"><span class="text-sm">Boost expiry reminders</span><input type="checkbox" checked class="w-4 h-4 accent-[#2563EB] rounded"/></label>
+                <label class="flex items-center justify-between cursor-pointer"><span class="text-sm">Weekly performance report</span><input type="checkbox" checked class="w-4 h-4 accent-[#2563EB] rounded"/></label>
+                <label class="flex items-center justify-between cursor-pointer"><span class="text-sm">New review notifications</span><input type="checkbox" checked class="w-4 h-4 accent-[#2563EB] rounded"/></label>
+                <label class="flex items-center justify-between cursor-pointer"><span class="text-sm">Agent activity alerts</span><input type="checkbox" class="w-4 h-4 accent-[#2563EB] rounded"/></label>
+              </div>
+            </div>
+
+            <!-- Email preferences -->
+            <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+              <h3 class="text-base font-bold mb-4">Email Preferences</h3>
+              <div class="space-y-3">
+                <label class="flex items-center justify-between cursor-pointer"><span class="text-sm">Daily summary email</span><input type="checkbox" checked class="w-4 h-4 accent-[#2563EB] rounded"/></label>
+                <label class="flex items-center justify-between cursor-pointer"><span class="text-sm">Weekly performance digest</span><input type="checkbox" checked class="w-4 h-4 accent-[#2563EB] rounded"/></label>
+                <label class="flex items-center justify-between cursor-pointer"><span class="text-sm">Monthly billing receipt</span><input type="checkbox" checked class="w-4 h-4 accent-[#2563EB] rounded"/></label>
+                <label class="flex items-center justify-between cursor-pointer"><span class="text-sm">Product updates & tips</span><input type="checkbox" class="w-4 h-4 accent-[#2563EB] rounded"/></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT -->
+          <div class="space-y-6">
+            <!-- Security -->
+            <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
+              <h3 class="text-base font-bold mb-4">Security</h3>
+              <div class="space-y-4">
+                <div>
+                  <label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Current Password</label>
+                  <input type="password" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">New Password</label><input type="password" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+                  <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Confirm Password</label><input type="password" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+                </div>
+                <button class="px-4 py-2 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">Update Password</button>
+              </div>
+            </div>
+
+            <!-- Danger zone -->
+            <div class="bg-white dark:bg-[#111] rounded-xl border border-red-200 dark:border-red-900/30 p-5">
+              <h3 class="text-base font-bold text-red-500 mb-2">Danger Zone</h3>
+              <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mb-3">Cancelling your agency subscription will hide your profile from /agencies, remove branding from listings, and deactivate all sub-accounts.</p>
+              <button class="px-4 py-2 border border-red-400 text-red-500 text-sm font-bold rounded-lg hover:bg-red-500 hover:text-white transition">Cancel Subscription</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ─── INVITE AGENT MODAL ─────────────────────────────────────────── -->
+<div id="invite-modal" class="hidden fixed inset-0 z-[200] flex items-center justify-center bg-black/50">
+  <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] w-full max-w-md p-6 mx-4">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-base font-bold">Invite Agent</h3>
+      <button onclick="closeInviteAgent()" class="text-[#6b7280] hover:text-[#111827] dark:hover:text-white"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="space-y-4">
+      <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Full Name</label><input type="text" placeholder="e.g. Ana Radu" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+      <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Email</label><input type="email" placeholder="agent@remax.ro" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+      <div><label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-1">Phone</label><input type="tel" placeholder="+40 7XX XXX XXX" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/></div>
+      <button onclick="sendInvite()" class="w-full py-2.5 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">Send Invitation</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TOAST ──────────────────────────────────────────────────────── -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[300] bg-[#111] dark:bg-white text-white dark:text-[#111] px-5 py-3 rounded-xl text-sm font-medium flex items-center gap-2 opacity-0 translate-y-4 pointer-events-none">
+  <span class="material-symbols-outlined text-sm" id="toast-icon">check_circle</span>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- ─── JAVASCRIPT ─────────────────────────────────────────────────── -->
+<script>
+(function(){
+
+// ── DARK MODE ──────────────────────────────────────────────────────
+var _dark = document.documentElement.classList.contains('dark');
+function applyThemeIcon() {
+  var icon = document.getElementById('theme-icon');
+  if (icon) icon.textContent = _dark ? 'dark_mode' : 'light_mode';
+}
+applyThemeIcon();
+
+window.toggleDark = function() {
+  _dark = !_dark;
+  document.documentElement.classList.toggle('dark', _dark);
+  localStorage.theme = _dark ? 'dark' : 'light';
+  applyThemeIcon();
+  if (_chartsInited) renderDoughnut(); // re-render with new bg color
+};
+
+// ── USER MENU ──────────────────────────────────────────────────────
+window.toggleUserMenu = function() {
+  document.getElementById('user-menu').classList.toggle('hidden');
+};
+window.closeUserMenu = function() {
+  document.getElementById('user-menu').classList.add('hidden');
+};
+document.addEventListener('click', function(e) {
+  if (!document.getElementById('user-menu-wrap').contains(e.target)) closeUserMenu();
+});
+
+// ── SECTION SWITCHING ──────────────────────────────────────────────
+var _sections = ['overview','listings','agents','leads','messages','analytics','reviews','profile','billing','boosts','settings'];
+var _flexSections = { listings:true, messages:true };
+
+window.switchSection = function(name) {
+  _sections.forEach(function(s) {
+    var el = document.getElementById('section-' + s);
+    if (!el) return;
+    if (s === name) {
+      el.style.display = _flexSections[s] ? 'flex' : 'block';
+    } else {
+      el.style.display = 'none';
+    }
+  });
+  _sections.forEach(function(s) {
+    var nav = document.getElementById('nav-' + s);
+    if (nav) nav.classList.toggle('active', s === name);
+  });
+  closeUserMenu();
+};
+
+// ── TOAST ──────────────────────────────────────────────────────────
+var _toastTimer;
+window.showToast = function(msg, icon) {
+  var t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-icon').textContent = icon || 'check_circle';
+  t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(function() {
+    t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(16px)';
+  }, 3000);
+};
+
+// ── INVITE AGENT MODAL ─────────────────────────────────────────────
+window.showInviteAgent = function() {
+  document.getElementById('invite-modal').classList.remove('hidden');
+};
+window.closeInviteAgent = function() {
+  document.getElementById('invite-modal').classList.add('hidden');
+};
+window.sendInvite = function() {
+  closeInviteAgent();
+  showToast('Invitation sent successfully');
+};
+
+// ── LISTING POOL FILTER ────────────────────────────────────────────
+var _currentPool = 'active';
+window.filterPool = function(pool) {
+  _currentPool = pool;
+  ['active','portfolio','expired'].forEach(function(p) {
+    var btn = document.getElementById('pool-' + p);
+    if (btn) btn.classList.toggle('active', p === pool);
+  });
+  var cards = document.querySelectorAll('#listings-cards > div[data-pool]');
+  cards.forEach(function(c) {
+    var match = (pool === 'all') || c.dataset.pool === pool;
+    c.style.display = match ? '' : 'none';
+    c.classList.toggle('opacity-60', c.dataset.pool === 'portfolio');
+  });
+};
+
+// ── LISTING TYPE FILTER ────────────────────────────────────────────
+window.filterListingType = function(btn, type) {
+  var pills = btn.parentElement.querySelectorAll('.ftype-sub');
+  pills.forEach(function(p) { p.classList.remove('active-sub'); });
+  btn.classList.add('active-sub');
+  var cards = document.querySelectorAll('#listings-cards > div[data-type]');
+  cards.forEach(function(c) {
+    if (c.dataset.pool !== _currentPool) return;
+    c.style.display = (type === 'all' || c.dataset.type === type) ? '' : 'none';
+  });
+};
+
+// ── LISTING AGENT FILTER ───────────────────────────────────────────
+window.filterListingsByAgent = function() {
+  var val = document.getElementById('listing-agent-filter').value;
+  var cards = document.querySelectorAll('#listings-cards > div[data-agent]');
+  cards.forEach(function(c) {
+    if (c.dataset.pool !== _currentPool) return;
+    c.style.display = (val === 'all' || c.dataset.agent === val) ? '' : 'none';
+  });
+};
+
+// ── LISTING SORT ───────────────────────────────────────────────────
+window.sortListings = function() {
+  showToast('Listings sorted');
+};
+
+// ── MAP ────────────────────────────────────────────────────────────
+var _mapVisible = { listings: false };
+var _mapsInited = { listings: false };
+var MAPTILER_KEY = 'NpX3aDT6ZEUeVVf0C448';
+
+window.toggleMap = function(section) {
+  _mapVisible[section] = !_mapVisible[section];
+  var panel = document.getElementById('map-panel-' + section);
+  if (!panel) return;
+  if (_mapVisible[section]) {
+    panel.classList.remove('hidden');
+    panel.style.display = 'block';
+    if (!_mapsInited[section]) {
+      setTimeout(function() {
+        maptilersdk.config.apiKey = MAPTILER_KEY;
+        var map = new maptilersdk.Map({
+          container: 'map-' + section,
+          style: _dark ? maptilersdk.MapStyle.STREETS.DARK : maptilersdk.MapStyle.STREETS,
+          center: [26.0942, 44.4473],
+          zoom: 11,
+          minZoom: 5.5,
+        });
+        _mapsInited[section] = true;
+      }, 50);
+    }
+  } else {
+    panel.classList.add('hidden');
+    panel.style.display = 'none';
+  }
+};
+
+// ── SHOW AGENT LISTINGS ────────────────────────────────────────────
+window.showAgentListings = function(agentId) {
+  switchSection('listings');
+  document.getElementById('listing-agent-filter').value = agentId;
+  filterListingsByAgent();
+};
+
+// ── PROFILE ────────────────────────────────────────────────────────
+window.toggleSpec = function(btn) {
+  btn.classList.toggle('active-sub');
+};
+window.saveProfile = function() {
+  showToast('Profile saved successfully');
+};
+
+// ── BILLING CALCULATOR ─────────────────────────────────────────────
+var PRICING = {
+  bucharest: { 20:6.25, 30:5.80, 40:5.40, 50:5.00, 60:4.75, 70:4.55, 80:4.40, 90:4.30, 100:4.25, 150:3.80, 200:3.50, 250:3.35, 300:3.20, 400:3.00, 500:2.80, 750:2.65, 1000:2.50 },
+  major:     { 20:3.90, 30:3.60, 40:3.35, 50:3.10, 60:2.95, 70:2.85, 80:2.75, 90:2.70, 100:2.65, 150:2.35, 200:2.20, 250:2.10, 300:2.00, 400:1.88, 500:1.75, 750:1.65, 1000:1.55 },
+  rest:      { 20:2.50, 30:2.30, 40:2.15, 50:2.00, 60:1.90, 70:1.82, 80:1.76, 90:1.73, 100:1.70, 150:1.50, 200:1.40, 250:1.33, 300:1.25, 400:1.18, 500:1.10, 750:1.05, 1000:1.00 }
+};
+var DISCOUNTS = { 1:0, 3:0.10, 6:0.15, 12:0.25 };
+
+window.updateBillingCalc = function() {
+  var slots = parseInt(document.getElementById('billing-slots').value);
+  var region = document.getElementById('billing-region').value;
+  var duration = parseInt(document.getElementById('billing-duration').value);
+  if (slots >= 1000) {
+    document.getElementById('billing-price').innerHTML = 'Contact Sales';
+    document.getElementById('billing-breakdown').textContent = 'For 1000+ slots, please contact our sales team';
+    document.getElementById('billing-original').textContent = '';
+    return;
+  }
+  var perSlot = PRICING[region][slots] || 5.00;
+  var base = slots * perSlot;
+  var discount = DISCOUNTS[duration] || 0;
+  var final = base * (1 - discount);
+  document.getElementById('billing-breakdown').textContent = slots + ' slots × €' + perSlot.toFixed(2) + '/slot = €' + base.toFixed(2) + (discount > 0 ? ' → ' + (discount*100) + '% off' : '');
+  document.getElementById('billing-price').innerHTML = '€' + final.toFixed(2) + '<span class="text-sm font-normal text-[#6b7280]">/mo</span>';
+  document.getElementById('billing-original').textContent = discount > 0 ? '€' + base.toFixed(2) + '/mo' : '';
+  updateBillingFeatures(slots);
+};
+
+function updateBillingFeatures(slots) {
+  var features = [];
+  var sub, boost, disc, photos;
+  if (slots <= 40) { sub=2; boost=2; disc=10; photos=40; }
+  else if (slots <= 100) { sub=5; boost=5; disc=12; photos=45; }
+  else if (slots <= 200) { sub=10; boost=10; disc=15; photos=50; }
+  else if (slots <= 500) { sub=20; boost=20; disc=18; photos=55; }
+  else { sub=30; boost=30; disc=20; photos=60; }
+  features = [
+    { icon:'groups', text: sub + ' agent sub-accounts' },
+    { icon:'trending_up', text: boost + ' free Boost credits/mo' },
+    { icon:'percent', text: disc + '% Boost discount' },
+    { icon:'photo_camera', text: 'Max ' + photos + ' photos/listing' },
+    { icon:'schedule', text: '60-day listing duration' },
+    { icon:'swap_horiz', text: 'Unlimited rotations' },
+    { icon:'storefront', text: 'Agency profile on /agencies' },
+    { icon:'block', text: 'No competitor ads' },
+    { icon:'analytics', text: 'Full funnel analytics' },
+    { icon:'contact_phone', text: 'CRM & lead tracking' },
+    { icon:'draw', text: 'Floor planner (unlimited)' },
+    { icon:'verified', text: 'Commission badges' },
+  ];
+  var el = document.getElementById('billing-features');
+  el.innerHTML = features.map(function(f) {
+    return '<div class="flex items-center gap-2 text-sm"><span class="material-symbols-outlined text-sm text-[#059669]">check_circle</span>' + f.text + '</div>';
+  }).join('');
+}
+updateBillingCalc();
+
+// ── OVERVIEW: POPULATE AGENTS ──────────────────────────────────────
+var AGENTS = [
+  { name:'Maria Popescu', initials:'MP', color:'#2563EB', listings:12, views:4230, leads:48, conv:14.2 },
+  { name:'Andrei Dumitrescu', initials:'AD', color:'#059669', listings:9, views:3105, leads:34, conv:10.8 },
+  { name:'Elena Ionescu', initials:'EI', color:'#d97706', listings:8, views:2890, leads:28, conv:9.5 },
+  { name:'Mihai Stanescu', initials:'MS', color:'#6b7280', listings:5, views:1580, leads:19, conv:8.1 },
+  { name:'Ana Radu', initials:'AR', color:'#dc2626', listings:3, views:1042, leads:13, conv:7.2 },
+];
+
+function renderOverviewAgents() {
+  var el = document.getElementById('overview-agents');
+  el.innerHTML = AGENTS.map(function(a) {
+    return '<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition cursor-pointer">'
+      + '<div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:' + a.color + '">' + a.initials + '</div>'
+      + '<div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">' + a.name + '</p><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">' + a.listings + ' listings · ' + a.leads + ' leads</p></div>'
+      + '<div class="text-right"><p class="text-sm font-bold">' + a.conv + '%</p><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">conv.</p></div>'
+      + '</div>';
+  }).join('');
+}
+renderOverviewAgents();
+
+// ── OVERVIEW: POPULATE LEADS ───────────────────────────────────────
+var LEADS = [
+  { name:'Ion Constantinescu', property:'Modern Loft in Floreasca', status:'new', agent:'Maria P.', time:'2h ago' },
+  { name:'Andreea Mihai', property:'Family Villa – Băneasa', status:'viewing', agent:'Andrei D.', time:'5h ago' },
+  { name:'Bogdan Pavel', property:'Penthouse Herăstrău', status:'contacted', agent:'Elena I.', time:'1d ago' },
+  { name:'Cristina Enescu', property:'Studio Militari', status:'new', agent:'Mihai S.', time:'1d ago' },
+  { name:'Dan Florescu', property:'3-Room Drumul Taberei', status:'negotiating', agent:'Maria P.', time:'2d ago' },
+  { name:'Elena Barbu', property:'Modern Loft in Floreasca', status:'new', agent:'Maria P.', time:'3d ago' },
+];
+var STATUS_COLORS = {
+  'new': { bg:'rgba(37,99,235,0.1)', text:'#2563EB' },
+  'contacted': { bg:'rgba(245,158,11,0.1)', text:'#d97706' },
+  'viewing': { bg:'rgba(16,185,129,0.1)', text:'#059669' },
+  'negotiating': { bg:'rgba(124,58,237,0.1)', text:'#7c3aed' },
+  'closed': { bg:'rgba(107,114,128,0.1)', text:'#6b7280' },
+};
+
+function renderOverviewLeads() {
+  var el = document.getElementById('overview-leads');
+  el.innerHTML = LEADS.slice(0,5).map(function(l) {
+    var sc = STATUS_COLORS[l.status];
+    return '<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition cursor-pointer">'
+      + '<div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">' + l.name + '</p><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] truncate">' + l.property + ' · ' + l.agent + '</p></div>'
+      + '<span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0" style="background:' + sc.bg + ';color:' + sc.text + '">' + l.status + '</span>'
+      + '<span class="text-[10px] text-[#9ca3af] shrink-0 w-12 text-right">' + l.time + '</span>'
+      + '</div>';
+  }).join('');
+}
+renderOverviewLeads();
+
+// ── OVERVIEW: EXPIRING SOON ────────────────────────────────────────
+function renderOverviewExpiring() {
+  var el = document.getElementById('overview-expiring');
+  var items = [
+    { title:'Family Villa – Băneasa', expires:'Jun 22', days:14, price:'€890,000' },
+    { title:'Penthouse Herăstrău', expires:'Jun 25', days:17, price:'€1,250,000' },
+    { title:'2-Room Tineretului', expires:'Jul 1', days:23, price:'€95,000' },
+  ];
+  el.innerHTML = items.map(function(i) {
+    var urgency = i.days <= 7 ? 'text-red-500' : i.days <= 14 ? 'text-amber-500' : 'text-[#6b7280] dark:text-[#9ca3af]';
+    return '<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition cursor-pointer">'
+      + '<span class="material-symbols-outlined text-sm ' + urgency + '">schedule</span>'
+      + '<div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">' + i.title + '</p><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">' + i.price + '</p></div>'
+      + '<span class="text-xs font-bold ' + urgency + '">' + i.days + 'd left</span>'
+      + '<button class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8] shrink-0">Extend</button>'
+      + '</div>';
+  }).join('');
+}
+renderOverviewExpiring();
+
+// ── LEADS: FULL LIST ───────────────────────────────────────────────
+function renderLeadsList() {
+  var el = document.getElementById('leads-list');
+  el.innerHTML = LEADS.map(function(l) {
+    var sc = STATUS_COLORS[l.status];
+    return '<div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-4 flex items-center gap-4 hover:border-[#2563EB]/50 transition cursor-pointer" data-lead-status="' + l.status + '" data-lead-agent="' + l.agent + '">'
+      + '<div class="w-10 h-10 rounded-full bg-[#F3F4F6] dark:bg-[#1a1a1a] flex items-center justify-center text-[#6b7280] font-bold text-sm shrink-0">' + l.name.split(' ').map(function(n){return n[0]}).join('') + '</div>'
+      + '<div class="flex-1 min-w-0">'
+      + '<div class="flex items-center gap-2"><p class="text-sm font-bold">' + l.name + '</p><span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background:' + sc.bg + ';color:' + sc.text + '">' + l.status + '</span></div>'
+      + '<p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-0.5">' + l.property + '</p>'
+      + '</div>'
+      + '<div class="text-right shrink-0"><p class="text-xs font-medium">' + l.agent + '</p><p class="text-[10px] text-[#9ca3af]">' + l.time + '</p></div>'
+      + '<div class="flex items-center gap-1 shrink-0">'
+      + '<button class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">chat</span></button>'
+      + '<button class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">swap_horiz</span></button>'
+      + '<select class="h-8 px-2 text-[10px] border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md" onchange="updateLeadStatus(this)">'
+      + '<option' + (l.status==='new'?' selected':'') + '>New</option>'
+      + '<option' + (l.status==='contacted'?' selected':'') + '>Contacted</option>'
+      + '<option' + (l.status==='viewing'?' selected':'') + '>Viewing</option>'
+      + '<option' + (l.status==='negotiating'?' selected':'') + '>Negotiating</option>'
+      + '<option' + (l.status==='closed'?' selected':'') + '>Closed</option>'
+      + '</select>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+renderLeadsList();
+
+window.filterLeads = function() {
+  var status = document.getElementById('lead-status-filter').value;
+  var agent = document.getElementById('lead-agent-filter').value;
+  var cards = document.querySelectorAll('#leads-list > div[data-lead-status]');
+  cards.forEach(function(c) {
+    var matchStatus = status === 'all' || c.dataset.leadStatus === status;
+    c.style.display = matchStatus ? '' : 'none';
+  });
+};
+
+window.updateLeadStatus = function(sel) {
+  showToast('Status updated to: ' + sel.value);
+};
+
+window.reassignLead = function() {
+  showToast('Reassign lead — feature coming soon');
+};
+
+// ── MESSAGES: CONVERSATIONS ────────────────────────────────────────
+var CONVERSATIONS = [
+  { name:'Ion Constantinescu', initials:'IC', color:'#6b7280', preview:'Saturday at 10:00 works...', time:'11:02', unread:true, property:'Modern Loft in Floreasca', agent:'Maria P.' },
+  { name:'Andreea Mihai', initials:'AM', color:'#2563EB', preview:'Can you send more photos?', time:'Yesterday', unread:true, property:'Family Villa – Băneasa', agent:'Andrei D.' },
+  { name:'Bogdan Pavel', initials:'BP', color:'#059669', preview:'I\'ll think about it', time:'Jun 4', unread:false, property:'Penthouse Herăstrău', agent:'Elena I.' },
+  { name:'Cristina Enescu', initials:'CE', color:'#d97706', preview:'Is the price negotiable?', time:'Jun 3', unread:false, property:'Studio Militari', agent:'Mihai S.' },
+];
+
+function renderConversations() {
+  var el = document.getElementById('msg-conversations');
+  el.innerHTML = CONVERSATIONS.map(function(c, i) {
+    return '<div class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition' + (i===0 ? ' bg-[#F3F4F6] dark:bg-[#1a1a1a]' : '') + ' border-b border-[#e5e7eb] dark:border-[#222]">'
+      + '<div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:' + c.color + '">' + c.initials + '</div>'
+      + '<div class="flex-1 min-w-0">'
+      + '<div class="flex items-center justify-between"><p class="text-sm font-' + (c.unread?'bold':'medium') + ' truncate">' + c.name + '</p><span class="text-[10px] text-[#9ca3af] shrink-0">' + c.time + '</span></div>'
+      + '<p class="text-xs text-[#6b7280] dark:text-[#9ca3af] truncate">' + c.preview + '</p>'
+      + '<p class="text-[10px] text-[#9ca3af] truncate">' + c.property + ' · ' + c.agent + '</p>'
+      + '</div>'
+      + (c.unread ? '<div class="w-2 h-2 rounded-full bg-[#2563EB] shrink-0"></div>' : '')
+      + '</div>';
+  }).join('');
+}
+renderConversations();
+
+// ── ANALYTICS: AGENT TABLE ─────────────────────────────────────────
+function renderAnalyticsTable() {
+  var el = document.getElementById('analytics-agent-table');
+  var responses = ['45min','1.2h','2.1h','3.5h','1.8h'];
+  el.innerHTML = AGENTS.map(function(a, i) {
+    return '<tr class="border-b border-[#e5e7eb] dark:border-[#222] hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a]">'
+      + '<td class="py-3 px-2"><div class="flex items-center gap-2"><div class="w-6 h-6 rounded-full flex items-center justify-center text-white text-[10px] font-bold" style="background:' + a.color + '">' + a.initials + '</div><span class="text-sm font-medium">' + a.name + '</span></div></td>'
+      + '<td class="py-3 px-2 text-right">' + a.listings + '</td>'
+      + '<td class="py-3 px-2 text-right">' + a.views.toLocaleString() + '</td>'
+      + '<td class="py-3 px-2 text-right">' + a.leads + '</td>'
+      + '<td class="py-3 px-2 text-right font-bold">' + a.conv + '%</td>'
+      + '<td class="py-3 px-2 text-right">' + responses[i] + '</td>'
+      + '</tr>';
+  }).join('');
+}
+renderAnalyticsTable();
+
+// ── REVIEWS ────────────────────────────────────────────────────────
+var REVIEWS = [
+  { author:'Ion C.', rating:5, date:'Jun 3, 2026', ts:1748908800, agent:'Maria Popescu', text:'Maria was incredibly professional and patient. Found us the perfect apartment in Floreasca within two weeks. Highly recommended!', verified:true },
+  { author:'Andreea M.', rating:5, date:'May 28, 2026', ts:1748390400, agent:'Andrei Dumitrescu', text:'Great experience working with Andrei. Very knowledgeable about the Băneasa area and negotiated a fair price.', verified:true },
+  { author:'Bogdan P.', rating:4, date:'May 15, 2026', ts:1747267200, agent:'Elena Ionescu', text:'Good service overall. Elena was responsive and helpful, though the process took a bit longer than expected.', verified:false },
+  { author:'Dan F.', rating:5, date:'May 2, 2026', ts:1746144000, agent:'Maria Popescu', text:'Second time working with Remax Central. Consistent quality and professionalism. Maria is the best agent in Bucharest!', verified:true },
+  { author:'Laura S.', rating:3, date:'Apr 20, 2026', ts:1745107200, agent:'Mihai Stanescu', text:'The listing photos didn\'t match reality, which was disappointing. The agent was polite but could have been more upfront about the property condition.', verified:true },
+  { author:'Marius T.', rating:2, date:'Apr 10, 2026', ts:1744243200, agent:'Ana Radu', text:'Slow response times and had to follow up multiple times. Eventually got the viewing scheduled but not the experience I expected.', verified:false },
+  { author:'Catalin B.', rating:5, date:'Apr 5, 2026', ts:1743811200, agent:'Elena Ionescu', text:'Elena found us exactly what we were looking for in Pipera. Professional, fast, and transparent about the commission. Would use again.', verified:true },
+];
+
+function renderReviewCard(r) {
+  var stars = '';
+  for (var i = 0; i < 5; i++) {
+    stars += '<span class="material-symbols-outlined text-sm" style="color:' + (i < r.rating ? '#d97706' : '#d1d5db') + ';font-variation-settings:\'FILL\' ' + (i < r.rating ? '1' : '0') + '">star</span>';
+  }
+  return '<div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">'
+    + '<div class="flex items-center gap-3 mb-3">'
+    + '<div class="flex-1"><div class="flex items-center gap-2"><span class="text-sm font-bold">' + r.author + '</span>' + (r.verified ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Verified</span>' : '') + '</div><p class="text-xs text-[#6b7280] dark:text-[#9ca3af]">' + r.date + ' · Agent: ' + r.agent + '</p></div>'
+    + '<div class="flex items-center gap-0.5">' + stars + '</div>'
+    + '</div>'
+    + '<p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">' + r.text + '</p>'
+    + '<div class="mt-3 flex items-center gap-2"><button class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]">Reply</button></div>'
+    + '</div>';
+}
+
+window.filterAndSortReviews = function() {
+  var starFilter = document.getElementById('review-star-filter').value;
+  var sortVal = document.getElementById('review-sort').value;
+  var filtered = REVIEWS.filter(function(r) {
+    return starFilter === 'all' || r.rating === parseInt(starFilter);
+  });
+  filtered.sort(function(a, b) {
+    if (sortVal === 'newest') return b.ts - a.ts;
+    if (sortVal === 'oldest') return a.ts - b.ts;
+    if (sortVal === 'highest') return b.rating - a.rating || b.ts - a.ts;
+    if (sortVal === 'lowest') return a.rating - b.rating || b.ts - a.ts;
+    return 0;
+  });
+  var el = document.getElementById('reviews-list');
+  if (filtered.length === 0) {
+    el.innerHTML = '<div class="text-center py-8 text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-3xl mb-2 block">rate_review</span><p class="text-sm">No reviews match this filter</p></div>';
+  } else {
+    el.innerHTML = filtered.map(renderReviewCard).join('');
+  }
+};
+filterAndSortReviews();
+
+// ── OVERVIEW: ACTIVITY FEED ────────────────────────────────────────
+function renderActivityFeed() {
+  var el = document.getElementById('overview-activity');
+  var activities = [
+    { icon:'add_circle', color:'#2563EB', text:'Maria P. published <strong>Penthouse in Herăstrău</strong>', time:'12 min ago' },
+    { icon:'contact_phone', color:'#059669', text:'New lead from <strong>Ion Constantinescu</strong> on Modern Loft', time:'2h ago' },
+    { icon:'trending_up', color:'#d97706', text:'Boost activated on <strong>Family Villa – Băneasa</strong>', time:'3h ago' },
+    { icon:'swap_horiz', color:'#6b7280', text:'Andrei D. moved <strong>2-Room Unirii</strong> from portfolio to active', time:'5h ago' },
+    { icon:'rate_review', color:'#d97706', text:'New 5-star review from <strong>Ion C.</strong> for Maria P.', time:'1d ago' },
+    { icon:'person_add', color:'#2563EB', text:'<strong>Ana Radu</strong> accepted the invitation and joined the team', time:'1d ago' },
+    { icon:'edit', color:'#6b7280', text:'Elena I. updated listing <strong>Studio Militari Residence</strong>', time:'2d ago' },
+    { icon:'refresh', color:'#059669', text:'8 listings extended automatically (€12.42 charged)', time:'2d ago' },
+    { icon:'visibility', color:'#2563EB', text:'<strong>Modern Loft in Floreasca</strong> reached 300 views milestone', time:'3d ago' },
+    { icon:'chat', color:'#6b7280', text:'Maria P. replied to <strong>Andreea Mihai</strong>', time:'3d ago' },
+  ];
+  el.innerHTML = activities.map(function(a, i) {
+    return '<div class="flex items-start gap-3 py-3' + (i < activities.length - 1 ? ' border-b border-[#e5e7eb] dark:border-[#222]' : '') + '">'
+      + '<div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5" style="background:' + a.color + '15"><span class="material-symbols-outlined text-sm" style="color:' + a.color + '">' + a.icon + '</span></div>'
+      + '<div class="flex-1 min-w-0"><p class="text-sm">' + a.text + '</p></div>'
+      + '<span class="text-[10px] text-[#9ca3af] shrink-0 whitespace-nowrap">' + a.time + '</span>'
+      + '</div>';
+  }).join('');
+}
+renderActivityFeed();
+
+// ── BOOSTS: CURRENTLY BOOSTED ──────────────────────────────────────
+function renderBoostedList() {
+  var el = document.getElementById('boosted-list');
+  var items = [
+    { title:'Modern Loft in Floreasca', type:'Boost', days:8, price:'€19.36' },
+    { title:'Penthouse Herăstrău', type:'Extra', days:22, price:'€31.68' },
+    { title:'3-Room Drumul Taberei', type:'Boost', days:3, price:'Free credit' },
+    { title:'2-Room Unirii', type:'Boost', days:11, price:'€19.36' },
+    { title:'Family Villa – Băneasa', type:'Extra', days:18, price:'€31.68' },
+  ];
+  el.innerHTML = items.map(function(b) {
+    var urgency = b.days <= 3 ? 'text-amber-500' : '';
+    return '<div class="flex items-center gap-3 p-3 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-lg">'
+      + '<span class="material-symbols-outlined text-sm text-[#2563EB]">trending_up</span>'
+      + '<div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">' + b.title + '</p><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">' + b.type + ' · Paid: ' + b.price + '</p></div>'
+      + '<span class="text-xs font-bold ' + urgency + '">' + b.days + 'd left</span>'
+      + '</div>';
+  }).join('');
+}
+renderBoostedList();
+
+// ── OVERVIEW PERIOD ────────────────────────────────────────────────
+window.updateOverviewPeriod = function() {
+  showToast('Period updated');
+};
+
+// ── SVG CHARTS (pure vector — crisp at any zoom) ──────────────────
+var _chartsInited = false;
+var _lineChartData = null; // store for period updates
+
+// Catmull-Rom to cubic bezier smooth path
+function _smoothPath(pts, tension) {
+  tension = tension || 0.25;
+  if (pts.length < 2) return '';
+  var d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+  for (var i = 0; i < pts.length - 1; i++) {
+    var p0 = pts[Math.max(0, i - 1)];
+    var p1 = pts[i];
+    var p2 = pts[i + 1];
+    var p3 = pts[Math.min(pts.length - 1, i + 2)];
+    var cp1x = p1[0] + (p2[0] - p0[0]) * tension;
+    var cp1y = p1[1] + (p2[1] - p0[1]) * tension;
+    var cp2x = p2[0] - (p3[0] - p1[0]) * tension;
+    var cp2y = p2[1] - (p3[1] - p1[1]) * tension;
+    d += ' C' + cp1x.toFixed(1) + ',' + cp1y.toFixed(1) + ' ' + cp2x.toFixed(1) + ',' + cp2y.toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
+  }
+  return d;
+}
+
+// Generate chart data
+function _genData(days) {
+  var labels = [], views = [], leads = [], now = new Date();
+  for (var d = days - 1; d >= 0; d--) {
+    var dt = new Date(now); dt.setDate(dt.getDate() - d);
+    labels.push(dt.toLocaleDateString('en', { month: 'short', day: 'numeric' }));
+    views.push(Math.round(350 + Math.sin(d * 0.3) * 80 + Math.random() * 60));
+    leads.push(Math.round(3 + Math.sin(d * 0.25) * 2 + Math.random() * 3));
+  }
+  return { labels: labels, views: views, leads: leads };
+}
+
+// Nice axis ticks
+function _niceScale(min, max, ticks) {
+  var range = max - min || 1;
+  var rough = range / (ticks - 1);
+  var mag = Math.pow(10, Math.floor(Math.log10(rough)));
+  var residual = rough / mag;
+  var nice = residual <= 1.5 ? 1 : residual <= 3 ? 2 : residual <= 7 ? 5 : 10;
+  var step = nice * mag;
+  var lo = Math.floor(min / step) * step;
+  var hi = Math.ceil(max / step) * step;
+  var vals = [];
+  for (var v = lo; v <= hi + step * 0.01; v += step) vals.push(Math.round(v * 100) / 100);
+  return vals;
+}
+
+// ── LINE CHART ─────────────────────────────────────────────────────
+function renderLineChart(period) {
+  var el = document.getElementById('chart-views-leads');
+  if (!el) return;
+  var days = period === '7d' ? 7 : period === '90d' ? 90 : 30;
+  var data = _genData(days);
+  _lineChartData = data;
+
+  var textColor = _dark ? '#9ca3af' : '#6b7280';
+  var gridColor = _dark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+
+  // Layout
+  var W = 800, H = 260;
+  var padL = 48, padR = 44, padT = 12, padB = 28;
+  var cw = W - padL - padR, ch = H - padT - padB;
+
+  // Scales
+  var vMin = Math.min.apply(null, data.views), vMax = Math.max.apply(null, data.views);
+  var lMin = Math.min.apply(null, data.leads), lMax = Math.max.apply(null, data.leads);
+  var vTicks = _niceScale(vMin * 0.9, vMax * 1.05, 5);
+  var lTicks = _niceScale(lMin * 0.8, lMax * 1.2, 5);
+  var vLo = vTicks[0], vHi = vTicks[vTicks.length - 1];
+  var lLo = lTicks[0], lHi = lTicks[lTicks.length - 1];
+
+  function vY(v) { return padT + ch - ((v - vLo) / (vHi - vLo || 1)) * ch; }
+  function lY(v) { return padT + ch - ((v - lLo) / (lHi - lLo || 1)) * ch; }
+  function xPos(i) { return padL + (i / Math.max(1, data.labels.length - 1)) * cw; }
+
+  var s = '<svg class="svg-chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet">';
+
+  // Defs: gradients for fill
+  s += '<defs>';
+  s += '<linearGradient id="gv" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.15"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0"/></linearGradient>';
+  s += '<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#059669" stop-opacity="0.12"/><stop offset="100%" stop-color="#059669" stop-opacity="0"/></linearGradient>';
+  s += '</defs>';
+
+  // Grid lines (horizontal, from views axis)
+  vTicks.forEach(function(v) {
+    var y = vY(v);
+    s += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + gridColor + '" stroke-width="1" shape-rendering="crispEdges"/>';
+  });
+
+  // Y-axis labels — views (left)
+  vTicks.forEach(function(v) {
+    s += '<text x="' + (padL - 6) + '" y="' + vY(v).toFixed(1) + '" text-anchor="end" dominant-baseline="central" fill="' + textColor + '" font-size="10">' + v + '</text>';
+  });
+  // Y-axis labels — leads (right)
+  lTicks.forEach(function(v) {
+    s += '<text x="' + (W - padR + 6) + '" y="' + lY(v).toFixed(1) + '" text-anchor="start" dominant-baseline="central" fill="#059669" font-size="10">' + v + '</text>';
+  });
+
+  // X-axis labels
+  var maxLabels = days <= 7 ? 7 : days <= 30 ? 8 : 10;
+  var step = Math.max(1, Math.ceil(data.labels.length / maxLabels));
+  for (var i = 0; i < data.labels.length; i += step) {
+    s += '<text x="' + xPos(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" fill="' + textColor + '" font-size="10">' + data.labels[i] + '</text>';
+  }
+
+  // Build point arrays
+  var viewPts = data.views.map(function(v, i) { return [xPos(i), vY(v)]; });
+  var leadPts = data.leads.map(function(v, i) { return [xPos(i), lY(v)]; });
+
+  // Fill areas
+  var vPath = _smoothPath(viewPts, 0.22);
+  var lPath = _smoothPath(leadPts, 0.22);
+  var bottom = padT + ch;
+  s += '<path d="' + vPath + ' L' + xPos(data.views.length - 1).toFixed(1) + ',' + bottom + ' L' + padL + ',' + bottom + ' Z" fill="url(#gv)"/>';
+  s += '<path d="' + lPath + ' L' + xPos(data.leads.length - 1).toFixed(1) + ',' + bottom + ' L' + padL + ',' + bottom + ' Z" fill="url(#gl)"/>';
+
+  // Lines
+  s += '<path d="' + vPath + '" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+  s += '<path d="' + lPath + '" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+
+  // Invisible hover columns + dots
+  var colW = cw / data.labels.length;
+  for (var j = 0; j < data.labels.length; j++) {
+    var cx = xPos(j);
+    s += '<circle class="chart-dot" cx="' + cx.toFixed(1) + '" cy="' + vY(data.views[j]).toFixed(1) + '" r="0" fill="#2563EB" data-i="' + j + '" data-set="v"/>';
+    s += '<circle class="chart-dot" cx="' + cx.toFixed(1) + '" cy="' + lY(data.leads[j]).toFixed(1) + '" r="0" fill="#059669" data-i="' + j + '" data-set="l"/>';
+    s += '<rect x="' + (cx - colW / 2).toFixed(1) + '" y="' + padT + '" width="' + colW.toFixed(1) + '" height="' + ch + '" fill="transparent" data-hi="' + j + '" style="cursor:crosshair"/>';
+  }
+
+  // Vertical hover line (hidden by default)
+  s += '<line id="chart-vline" x1="0" y1="' + padT + '" x2="0" y2="' + (padT + ch) + '" stroke="' + textColor + '" stroke-width="1" stroke-dasharray="3,3" opacity="0"/>';
+
+  s += '</svg>';
+
+  // Tooltip div
+  s += '<div class="chart-tooltip" id="line-tooltip"></div>';
+
+  el.innerHTML = s;
+
+  // Hover events
+  var svg = el.querySelector('svg');
+  var vline = document.getElementById('chart-vline');
+  var tip = document.getElementById('line-tooltip');
+  var dots = el.querySelectorAll('.chart-dot');
+
+  svg.addEventListener('mousemove', function(e) {
+    var rect = svg.getBoundingClientRect();
+    var mx = (e.clientX - rect.left) / rect.width * W;
+    // find nearest index
+    var idx = Math.round(((mx - padL) / cw) * (data.labels.length - 1));
+    idx = Math.max(0, Math.min(data.labels.length - 1, idx));
+    var cx = xPos(idx);
+
+    vline.setAttribute('x1', cx.toFixed(1));
+    vline.setAttribute('x2', cx.toFixed(1));
+    vline.setAttribute('opacity', '0.5');
+
+    dots.forEach(function(d) {
+      var di = parseInt(d.dataset.i);
+      d.setAttribute('r', di === idx ? '4' : '0');
+    });
+
+    tip.innerHTML = '<strong>' + data.labels[idx] + '</strong><br><span style="color:#2563EB">Views: ' + data.views[idx].toLocaleString() + '</span><br><span style="color:#059669">Leads: ' + data.leads[idx] + '</span>';
+    tip.classList.add('visible');
+
+    // Position tooltip
+    var pxX = (cx / W) * rect.width;
+    var pxY = (vY(data.views[idx]) / H) * rect.height;
+    var tipLeft = pxX + 12;
+    if (tipLeft + 140 > rect.width) tipLeft = pxX - 140;
+    tip.style.left = tipLeft + 'px';
+    tip.style.top = (pxY - 20) + 'px';
+  });
+
+  svg.addEventListener('mouseleave', function() {
+    vline.setAttribute('opacity', '0');
+    dots.forEach(function(d) { d.setAttribute('r', '0'); });
+    tip.classList.remove('visible');
+  });
+}
+
+// ── DOUGHNUT CHART (SVG with rounded corners + gaps) ───────────────
+function renderDoughnut() {
+  var el = document.getElementById('chart-leads-source');
+  if (!el) return;
+
+  var data = [58, 22, 12, 8];
+  var colors = ['#2563EB', '#059669', '#d97706', '#6b7280'];
+  var total = 100;
+  var size = 220;
+  var cx = size / 2, cy = size / 2;
+  var outerR = 90, innerR = 46;
+  var gap = 5;
+  var cr = 6; // corner radius
+  var bgColor = _dark ? '#111111' : '#ffffff';
+  var F = function(v) { return v.toFixed(2); };
+
+  function slicePath(a1, a2) {
+    var sweep = a2 - a1;
+    // Adaptive corner radius for small slices
+    var c = cr;
+    var minArc = Math.min(sweep * outerR, sweep * innerR);
+    if (minArc < c * 4) c = Math.max(1, minArc / 4);
+
+    // Angular offsets for corners (how much to shorten arcs)
+    var coO = c / outerR; // at outer radius
+    var coI = c / innerR; // at inner radius
+
+    // Shorten outer arc by corner offset on each end
+    var oa1 = a1 + coO, oa2 = a2 - coO;
+    var ia1 = a1 + coI, ia2 = a2 - coI;
+    var oLrg = (oa2 - oa1 > Math.PI) ? 1 : 0;
+    var iLrg = (ia2 - ia1 > Math.PI) ? 1 : 0;
+
+    // Outer arc endpoints
+    var osx = cx+outerR*Math.cos(oa1), osy = cy+outerR*Math.sin(oa1);
+    var oex = cx+outerR*Math.cos(oa2), oey = cy+outerR*Math.sin(oa2);
+    // Inner arc endpoints
+    var isx = cx+innerR*Math.cos(ia2), isy = cy+innerR*Math.sin(ia2);
+    var iex = cx+innerR*Math.cos(ia1), iey = cy+innerR*Math.sin(ia1);
+    // Radial line endpoints (shortened by cr from each arc)
+    var rsOx = cx+(outerR-c)*Math.cos(a1), rsOy = cy+(outerR-c)*Math.sin(a1);
+    var rsIx = cx+(innerR+c)*Math.cos(a1), rsIy = cy+(innerR+c)*Math.sin(a1);
+    var reOx = cx+(outerR-c)*Math.cos(a2), reOy = cy+(outerR-c)*Math.sin(a2);
+    var reIx = cx+(innerR+c)*Math.cos(a2), reIy = cy+(innerR+c)*Math.sin(a2);
+
+    // Path: start-outer corner → outer arc → end-outer corner → radial down →
+    //        end-inner corner → inner arc (reverse) → start-inner corner → radial up → close
+    var d = 'M'+F(rsOx)+','+F(rsOy);
+    d += ' Q'+F(cx+outerR*Math.cos(a1))+','+F(cy+outerR*Math.sin(a1))+' '+F(osx)+','+F(osy);
+    d += ' A'+outerR+','+outerR+' 0 '+oLrg+',1 '+F(oex)+','+F(oey);
+    d += ' Q'+F(cx+outerR*Math.cos(a2))+','+F(cy+outerR*Math.sin(a2))+' '+F(reOx)+','+F(reOy);
+    d += ' L'+F(reIx)+','+F(reIy);
+    d += ' Q'+F(cx+innerR*Math.cos(a2))+','+F(cy+innerR*Math.sin(a2))+' '+F(isx)+','+F(isy);
+    d += ' A'+innerR+','+innerR+' 0 '+iLrg+',0 '+F(iex)+','+F(iey);
+    d += ' Q'+F(cx+innerR*Math.cos(a1))+','+F(cy+innerR*Math.sin(a1))+' '+F(rsIx)+','+F(rsIy);
+    d += ' Z';
+    return d;
+  }
+
+  var s = '<svg class="svg-chart" viewBox="0 0 '+size+' '+size+'" preserveAspectRatio="xMidYMid meet">';
+  var angle = -Math.PI / 2;
+
+  data.forEach(function(val, i) {
+    var sweep = (val / total) * 2 * Math.PI;
+    var d = slicePath(angle, angle + sweep);
+    s += '<path d="'+d+'" fill="'+colors[i]+'" stroke="'+bgColor+'" stroke-width="'+gap+'" style="cursor:pointer;transition:opacity .15s" onmouseenter="this.style.opacity=0.8" onmouseleave="this.style.opacity=1"/>';
+
+    if (val >= 10) {
+      var midA = angle + sweep / 2;
+      var lr = (outerR + innerR) / 2;
+      s += '<text x="'+F(cx+lr*Math.cos(midA))+'" y="'+F(cy+lr*Math.sin(midA))+'" text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="12" font-weight="700" style="pointer-events:none">'+val+'%</text>';
+    }
+    angle += sweep;
+  });
+
+  s += '</svg>';
+  el.innerHTML = s;
+}
+
+// ── INIT & PERIOD SWITCHING ────────────────────────────────────────
+function initCharts() {
+  if (_chartsInited) return;
+  renderLineChart('30d');
+  renderDoughnut();
+  _chartsInited = true;
+}
+
+var _origSwitch = window.switchSection;
+window.switchSection = function(name) {
+  _origSwitch(name);
+  if (name === 'analytics') setTimeout(initCharts, 50);
+};
+
+document.getElementById('analytics-period').addEventListener('change', function() {
+  _chartsInited = false;
+  renderLineChart(this.value);
+  _chartsInited = true;
+});
+
+})();
+</script>
+
+<!-- Cookie & Currency (shared utilities) -->
+<script src="cookie-banner.js"></script>
+<script src="currency.js"></script>
+</body>
+</html>

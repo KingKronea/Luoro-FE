@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Agent Profile | Imobiro.ro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#2563EB", "primary-dark": "#1d4ed8",
+        "background-light": "#F3F4F6", "background-dark": "#000000",
+        "surface-dark": "#111111", "surface-light": "#FFFFFF"
+      },
+      fontFamily: { display:["Inter","sans-serif"], body:["Inter","sans-serif"] }
+    }
+  }
+};
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24 }
+  ::-webkit-scrollbar { width:8px }
+  ::-webkit-scrollbar-track { background:#f3f4f6 }
+  .dark ::-webkit-scrollbar-track { background:#111 }
+  ::-webkit-scrollbar-thumb { background:#d1d5db; border-radius:4px }
+  .dark ::-webkit-scrollbar-thumb { background:#333 }
+  ::-webkit-scrollbar-thumb:hover { background:#2563EB }
+
+  .tab-btn { transition: all 0.15s; cursor: pointer; }
+  .tab-btn.active { color: #2563EB !important; border-bottom-color: #2563EB !important; }
+  html.dark .tab-btn.active { color: #60a5fa !important; border-bottom-color: #3b82f6 !important; }
+  .tab-btn:not(.active) { color: #6b7280 !important; border-bottom-color: transparent !important; }
+  html.dark .tab-btn:not(.active) { color: #9ca3af !important; }
+
+  .star-filled { color: #d97706; font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24 }
+  .star-empty  { color: #d1d5db; }
+  html.dark .star-empty { color: #374151; }
+
+  /* Property card buttons */
+  .save-btn, .contact-agent-btn {
+    display:inline-flex; align-items:center; justify-content:center;
+    height:30px; box-sizing:border-box; cursor:pointer;
+    transition:background 0.15s, color 0.15s, border-color 0.15s; border:1.5px solid;
+  }
+  .save-btn { color:#6b7280; border-color:#d1d5db; background:transparent; }
+  html.dark .save-btn { color:#6b7280; border-color:#374151; background:transparent; }
+  .save-btn:hover { color:#2563EB; border-color:#2563EB; background:rgba(37,99,235,0.06); }
+  html.dark .save-btn:hover { color:#60a5fa; border-color:#3b82f6; background:rgba(59,130,246,0.12); }
+  .contact-agent-btn { background:#2563EB; color:white; border-color:#2563EB; }
+  .contact-agent-btn:hover { background:#1d4ed8; border-color:#1d4ed8; }
+  html.dark .contact-agent-btn { background:transparent; color:#2563EB; border-color:#2563EB; }
+  html.dark .contact-agent-btn:hover { background:#2563EB; color:white; }
+
+  /* Rating bar */
+  .rating-bar-fill { background: #d97706; border-radius: 9999px; }
+  .rating-bar-bg   { background: #f3f4f6; border-radius: 9999px; }
+  html.dark .rating-bar-bg { background: #1a1a1a; }
+</style>
+</head>
+
+<body class="font-body bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 antialiased">
+<script>
+(function(){
+  var d = document.documentElement;
+  if (localStorage.theme==='dark'||(!('theme' in localStorage)&&window.matchMedia('(prefers-color-scheme:dark)').matches))
+    d.classList.add('dark');
+  else d.classList.remove('dark');
+})();
+</script>
+
+<!-- ─── NAV ──────────────────────────────────────────────────────────────── -->
+<nav class="fixed w-full z-[100] top-0 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 h-16 shrink-0 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+    <div class="flex justify-between h-full items-center gap-4">
+      <div class="flex items-center gap-8 shrink-0">
+        <a href="mobile_homepage_v2.html" class="flex-shrink-0 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-3xl">home</span>
+          <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+        </a>
+        <div class="hidden xl:flex items-center space-x-6">
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="ImobiroSearchMobile_v4.1.html">Buy</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="ImobiroSearchMobile_v4.1.html">Rent</a>
+          <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="mobile_agencies.html">Agencies</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="mobile_developers.html">Developers</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition" href="ImobiroListPropertyMobile_v1.0.html">
+          <span class="material-symbols-outlined" style="font-size:20px">add_circle</span>List Property
+        </a>
+        <div class="relative z-50 hidden sm:block">
+          <details class="group relative">
+            <summary class="list-none cursor-pointer flex items-center gap-1 bg-gray-100 dark:bg-surface-dark px-2 py-1 rounded border border-gray-200 dark:border-gray-700 text-xs font-bold text-gray-700 dark:text-gray-300 hover:border-primary transition select-none">
+              EUR <span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="absolute top-full right-0 mt-2 w-24 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden flex flex-col py-1 z-50">
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium dark:text-gray-300 flex items-center justify-between text-primary">EUR <span class="material-symbols-outlined text-[14px]">check</span></button>
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">RON</button>
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">USD</button>
+            </div>
+          </details>
+        </div>
+        <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition" onclick="toggleTheme()">
+          <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+          <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+        </button>
+        <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition flex items-center gap-1.5" href="#">
+          <span class="material-symbols-outlined text-sm">login</span>Sign In
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div id="page-root" class="pt-16"></div>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer class="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 pt-12 pb-8 mt-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary" style="font-size:22px">home</span>
+          <span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span>
+        </div>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+        <div class="flex gap-3">
+          <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">public</span></a>
+          <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">email</span></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li><a class="hover:text-primary" href="mobile_homepage_v2.html">Home</a></li>
+          <li><a class="hover:text-primary" href="ImobiroSearchMobile_v4.1.html">Properties</a></li>
+          <li><a class="hover:text-primary" href="mobile_agencies.html">Agencies</a></li>
+          <li><a class="hover:text-primary" href="mobile_developers.html">Developers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Property Types</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li><a class="hover:text-primary" href="#">Apartments</a></li>
+          <li><a class="hover:text-primary" href="#">Houses</a></li>
+          <li><a class="hover:text-primary" href="#">Commercial</a></li>
+          <li><a class="hover:text-primary" href="#">Land</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li>Str. Proprietarilor 1</li>
+          <li>Bucharest, Romania</li>
+          <li>info@imobiro.ro</li>
+          <li>+40 123 456 789</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="text-xs text-gray-400">&copy; 2026 Imobiro.ro. All rights reserved.</span>
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-gray-400" style="font-size:16px">language</span>
+        <select class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
+          style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em">
+          <option value="ro">Română</option>
+          <option value="en" selected>English</option>
+          <option value="hu">Magyar</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── JAVASCRIPT ─────────────────────────────────────────────────────────── -->
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  if (d.classList.contains('dark')) { d.classList.remove('dark'); localStorage.theme='light'; }
+  else { d.classList.add('dark'); localStorage.theme='dark'; }
+  applyDarkThemePills();
+}
+
+var AVATAR_COLORS = [
+  { bg:'#2563EB', text:'#ffffff' }, { bg:'#111827', text:'#ffffff' },
+  { bg:'#1d4ed8', text:'#ffffff' }, { bg:'#059669', text:'#ffffff' },
+  { bg:'#374151', text:'#ffffff' }, { bg:'#0ea5e9', text:'#ffffff' },
+  { bg:'#7c3aed', text:'#ffffff' }, { bg:'#d97706', text:'#ffffff' },
+  { bg:'#dc2626', text:'#ffffff' }, { bg:'#0f766e', text:'#ffffff' }
+];
+
+// ── All agents (flat list, mirrors mobile_agency_detail.html) ─────────────────────
+var AGENTS = [
+  { id:1,  name:'Andrei Popescu',    initials:'AP', colorIdx:0, agencyId:1, agencyName:'RE/MAX România',         title:'Senior Sales Agent',        bio:'Andrei has over 8 years of experience in the Bucharest residential market, with a focus on Sector 1 and Floreasca. Known for his straightforward approach and deep knowledge of property valuations, he has closed over 300 transactions and consistently ranks among the top agents at RE/MAX România. He holds a degree in economics from ASE Bucharest and is fluent in Romanian, English, and French.',          specialties:['Residential','Luxury'],       listings:87, rating:4.9, reviews:34, yearsActive:8,  phone:'+40 721 100 001', email:'a.popescu@remax.ro',            languages:['Romanian','English','French'] },
+  { id:2,  name:'Maria Ionescu',     initials:'MI', colorIdx:3, agencyId:1, agencyName:'RE/MAX România',         title:'Residential Specialist',    bio:'Maria specialises in family homes and mid-range apartments across northern Bucharest. Her patient, consultative style has earned her a loyal client base and a 95% referral rate. She has been with RE/MAX România since 2019 and was named top residential agent in 2024. Maria is particularly skilled at helping first-time buyers navigate the process.',                                                                          specialties:['Residential','Rentals'],      listings:74, rating:4.8, reviews:28, yearsActive:7,  phone:'+40 721 100 002', email:'m.ionescu@remax.ro',            languages:['Romanian','English'] },
+  { id:3,  name:'Bogdan Radu',       initials:'BR', colorIdx:1, agencyId:1, agencyName:'RE/MAX România',         title:'Commercial Agent',          bio:'Bogdan focuses on commercial real estate including offices, retail units, and mixed-use buildings across Bucharest. Before joining RE/MAX, he spent five years in corporate banking, which gives him a strong grasp of investment analysis and financing structures. He is the go-to agent for landlords looking to lease commercial spaces to corporate tenants.',                                        specialties:['Commercial','Residential'],   listings:62, rating:4.7, reviews:19, yearsActive:6,  phone:'+40 721 100 003', email:'b.radu@remax.ro',               languages:['Romanian','English','German'] },
+  { id:4,  name:'Elena Constantin',  initials:'EC', colorIdx:6, agencyId:1, agencyName:'RE/MAX România',         title:'Rentals Manager',           bio:'Elena manages one of the largest rental portfolios at RE/MAX România, overseeing both long-term and short-term leases. She works with both landlords and tenants, offering full property management services. Her background in interior design helps landlords prepare their properties for maximum rental yield.',                                                                                specialties:['Rentals','Residential'],      listings:58, rating:4.8, reviews:22, yearsActive:5,  phone:'+40 721 100 004', email:'e.constantin@remax.ro',         languages:['Romanian','English','Italian'] },
+  { id:5,  name:'Vlad Dumitrescu',   initials:'VD', colorIdx:4, agencyId:1, agencyName:'RE/MAX România',         title:'Investment Advisor',        bio:'Vlad specialises in investment property, helping clients build residential rental portfolios across Bucharest. He provides detailed yield analysis, market forecasting, and financing guidance. His clients range from individual buy-to-let investors to family offices managing multi-unit portfolios.',                                                                                specialties:['Residential','Commercial'],   listings:49, rating:4.9, reviews:18, yearsActive:4,  phone:'+40 721 100 005', email:'v.dumitrescu@remax.ro',         languages:['Romanian','English'] },
+  { id:6,  name:'Ioana Stanescu',    initials:'IS', colorIdx:7, agencyId:1, agencyName:'RE/MAX România',         title:'Luxury Residential Agent',  bio:'Ioana handles the luxury segment at RE/MAX România, with expertise in penthouses, high-end villas, and premium new developments in Herăstrău, Primăverii, and Aviatorilor. She is accustomed to working with high-net-worth individuals and understands the importance of discretion and personalised service.',                                                           specialties:['Luxury','Residential'],       listings:41, rating:5.0, reviews:15, yearsActive:3,  phone:'+40 721 100 006', email:'i.stanescu@remax.ro',           languages:['Romanian','English','French','Arabic'] },
+  { id:7,  name:'Cristian Marin',    initials:'CM', colorIdx:1, agencyId:2, agencyName:'Coldwell Banker România',title:'Luxury Property Advisor',   bio:'Cristian is one of Coldwell Banker România\'s top performers, specialising in luxury residential properties in Bucharest\'s northern districts. With a background in architecture, he offers clients a unique perspective on design, quality of construction, and space optimisation. He has facilitated some of the highest-value transactions in the Bucharest market.',           specialties:['Luxury','Residential'],       listings:68, rating:4.9, reviews:27, yearsActive:9,  phone:'+40 722 200 001', email:'c.marin@coldwellbanker.ro',     languages:['Romanian','English','Italian'] },
+  { id:8,  name:'Ana Popa',          initials:'AP', colorIdx:5, agencyId:2, agencyName:'Coldwell Banker România',title:'Residential Sales Agent',   bio:'Ana helps buyers and sellers across Bucharest\'s residential market with a strong focus on premium apartments and new developments. She is known for her thorough market research and ability to match clients with properties that fit their lifestyle and budget. Ana has been with Coldwell Banker since 2021 and regularly exceeds her annual targets.',                           specialties:['Residential','Rentals'],      listings:55, rating:4.7, reviews:21, yearsActive:5,  phone:'+40 722 200 002', email:'a.popa@coldwellbanker.ro',      languages:['Romanian','English','Spanish'] },
+  { id:9,  name:'Mihai Georgescu',   initials:'MG', colorIdx:2, agencyId:2, agencyName:'Coldwell Banker România',title:'Commercial Specialist',     bio:'Mihai focuses on commercial real estate transactions for Coldwell Banker România, including office leasing, retail acquisitions, and investment sales. He has extensive experience with international clients and cross-border transactions, having worked previously in Luxembourg and Vienna.',                                                                       specialties:['Commercial'],                 listings:47, rating:4.6, reviews:14, yearsActive:7,  phone:'+40 722 200 003', email:'m.georgescu@coldwellbanker.ro', languages:['Romanian','English','French','German'] },
+  { id:10, name:'Laura Petrescu',    initials:'LP', colorIdx:8, agencyId:2, agencyName:'Coldwell Banker România',title:'Buyer\'s Agent',            bio:'Laura dedicates 100% of her time to buyers, offering an exclusive buyer representation service at Coldwell Banker România. She negotiates on her clients\' behalf, coordinates due diligence, and manages the entire purchasing process from search to closing. Her clients consistently report saving time, money, and stress by working exclusively with Laura.',   specialties:['Residential','Luxury'],       listings:38, rating:4.8, reviews:16, yearsActive:4,  phone:'+40 722 200 004', email:'l.petrescu@coldwellbanker.ro',  languages:['Romanian','English'] },
+  { id:11, name:'Dan Moldovan',      initials:'DM', colorIdx:2, agencyId:3, agencyName:'Imobiliare Pro',         title:'Residential Sales Lead',    bio:'Dan leads the sales team at Imobiliare Pro and has an encyclopaedic knowledge of Cluj-Napoca\'s residential market. He has lived in Cluj his entire life and knows every neighbourhood\'s character, infrastructure, and price trends in detail. Buyers trust Dan to cut through the noise and give them an honest picture of what they\'re getting.',     specialties:['Residential'],                listings:64, rating:4.8, reviews:26, yearsActive:10, phone:'+40 730 300 001', email:'d.moldovan@imobiliare-pro.ro',  languages:['Romanian','English','Hungarian'] },
+  { id:12, name:'Raluca Bîrsan',     initials:'RB', colorIdx:7, agencyId:3, agencyName:'Imobiliare Pro',         title:'Rentals Specialist',        bio:'Raluca manages all rental transactions at Imobiliare Pro, from studio apartments for students to executive rentals for corporate expats. She also runs a property management service for investor clients, handling tenant sourcing, contracts, maintenance coordination, and monthly reporting.',                                                                    specialties:['Rentals'],                    listings:58, rating:4.7, reviews:19, yearsActive:6,  phone:'+40 730 300 002', email:'r.birsan@imobiliare-pro.ro',   languages:['Romanian','English'] },
+  { id:13, name:'Sorin Avram',       initials:'SA', colorIdx:0, agencyId:3, agencyName:'Imobiliare Pro',         title:'Residential Agent',         bio:'Sorin covers the mid-range residential segment in Cluj-Napoca, specialising in apartments for young families and professionals relocating to the city. His straightforward communication style and quick response times have earned him a loyal client base with a strong referral rate.',                                                                           specialties:['Residential'],                listings:44, rating:4.5, reviews:12, yearsActive:4,  phone:'+40 730 300 003', email:'s.avram@imobiliare-pro.ro',    languages:['Romanian','English'] },
+  { id:14, name:'Gheorghe Neagu',    initials:'GN', colorIdx:3, agencyId:4, agencyName:'Rin Grand Imobiliare',   title:'Commercial Director',       bio:'Gheorghe is a veteran of the Bucharest real estate market with nearly 25 years of experience. He leads commercial transactions at Rin Grand Imobiliare and has built lasting relationships with major landlords, developers, and corporate occupiers. His network is unmatched and his ability to structure complex multi-party deals is rarely equalled.',           specialties:['Commercial','Industrial'],    listings:95, rating:4.9, reviews:41, yearsActive:25, phone:'+40 723 400 001', email:'g.neagu@ringrand.ro',           languages:['Romanian','English','French'] },
+  { id:15, name:'Teodora Luca',      initials:'TL', colorIdx:5, agencyId:4, agencyName:'Rin Grand Imobiliare',   title:'Residential Manager',       bio:'Teodora leads the residential team at Rin Grand Imobiliare and has extensive experience across Bucharest\'s diverse neighbourhoods. She is particularly strong at accurately pricing properties and managing vendor expectations to achieve fast, clean sales. She has worked with Rin Grand for over 12 years.',                                                       specialties:['Residential'],                listings:82, rating:4.7, reviews:33, yearsActive:12, phone:'+40 723 400 002', email:'t.luca@ringrand.ro',            languages:['Romanian','English'] },
+  { id:16, name:'Alexandru Dima',    initials:'AD', colorIdx:1, agencyId:4, agencyName:'Rin Grand Imobiliare',   title:'Industrial Specialist',     bio:'Alexandru specialises in industrial and logistics properties — warehouses, manufacturing facilities, and logistics parks across the Bucharest metropolitan area and national logistics corridors. He works primarily with owner-occupiers and investors, providing detailed technical due diligence support.',                                                      specialties:['Industrial','Commercial'],    listings:61, rating:4.6, reviews:18, yearsActive:8,  phone:'+40 723 400 003', email:'a.dima@ringrand.ro',            languages:['Romanian','English','German'] },
+  { id:17, name:'Simona Voicu',      initials:'SV', colorIdx:9, agencyId:4, agencyName:'Rin Grand Imobiliare',   title:'Residential Agent',         bio:'Simona covers the Berceni, Timpuri Noi, and Tineretului areas of Bucharest, offering buyers and sellers expert guidance on these evolving neighbourhoods. She is known for her detailed property reports and transparent approach to pricing.',                                                                                                       specialties:['Residential','Rentals'],      listings:53, rating:4.5, reviews:14, yearsActive:5,  phone:'+40 723 400 004', email:'s.voicu@ringrand.ro',           languages:['Romanian','English'] },
+  { id:18, name:'Radu Chiriac',      initials:'RC', colorIdx:4, agencyId:5, agencyName:'Esop Consulting',        title:'Office Leasing Director',   bio:'Radu leads office leasing at Esop Consulting and is one of the most recognised commercial real estate advisors in Bucharest. He has advised on over 1,000,000 m² of office transactions and has long-standing relationships with all major landlords in every business district. His market reports are used by developers and investors across Romania.',   specialties:['Commercial'],                 listings:72, rating:5.0, reviews:29, yearsActive:14, phone:'+40 724 500 001', email:'r.chiriac@esop.ro',             languages:['Romanian','English','German'] },
+  { id:19, name:'Isabela Florea',    initials:'IF', colorIdx:6, agencyId:5, agencyName:'Esop Consulting',        title:'Industrial Specialist',     bio:'Isabela handles industrial and logistics transactions at Esop Consulting, advising occupiers and landlords on warehouse leasing, land acquisition for logistics development, and sale-leaseback structures. She has a deep understanding of supply chain requirements and works with e-commerce, FMCG, and manufacturing clients.',                       specialties:['Industrial'],                 listings:55, rating:4.9, reviews:17, yearsActive:7,  phone:'+40 724 500 002', email:'i.florea@esop.ro',             languages:['Romanian','English'] },
+  { id:20, name:'Paul Enache',       initials:'PE', colorIdx:0, agencyId:5, agencyName:'Esop Consulting',        title:'Retail Leasing Agent',      bio:'Paul specialises in high-street retail and shopping centre leasing at Esop Consulting. He works with both retailers seeking new locations and landlords optimising their retail mix. His clients include international fashion brands, F&B concepts, and local retail chains expanding across Romania.',                                                         specialties:['Commercial'],                 listings:43, rating:4.7, reviews:13, yearsActive:5,  phone:'+40 724 500 003', email:'p.enache@esop.ro',             languages:['Romanian','English','French'] },
+  { id:21, name:'Sebastian Crăciun', initials:'SC', colorIdx:5, agencyId:6, agencyName:'Premium Estate',         title:'Luxury Sales Director',     bio:'Sebastian founded and leads the sales team at Premium Estate. With a background in private banking, he is experienced in serving high-net-worth clients with complex needs, from multi-property portfolios to off-market acquisitions. He maintains a small, curated client list to ensure personalised attention for every transaction.',       specialties:['Luxury'],                     listings:58, rating:5.0, reviews:22, yearsActive:11, phone:'+40 725 600 001', email:'s.craciun@premiumestate.ro',    languages:['Romanian','English','French','Italian'] },
+  { id:22, name:'Andreea Florescu',  initials:'AF', colorIdx:8, agencyId:6, agencyName:'Premium Estate',         title:'Luxury Residential Agent',  bio:'Andreea handles the most prestigious residential transactions at Premium Estate. She has a particular talent for matching international buyers with the right property, drawing on her experience living in London and Dubai. Her language skills and cultural awareness set her apart in the luxury segment.',                               specialties:['Luxury','Residential'],       listings:46, rating:4.9, reviews:18, yearsActive:6,  phone:'+40 725 600 002', email:'a.florescu@premiumestate.ro',   languages:['Romanian','English','French','Arabic'] },
+  { id:23, name:'Octavian Nistor',   initials:'ON', colorIdx:2, agencyId:6, agencyName:'Premium Estate',         title:'Investment Advisor',        bio:'Octavian advises premium property investors at Premium Estate on acquisition strategy, yield optimisation, and portfolio diversification. His background in real estate private equity gives him a rigorous analytical approach to investment underwriting and exit planning.',                                                                  specialties:['Luxury','Residential'],       listings:38, rating:4.8, reviews:14, yearsActive:5,  phone:'+40 725 600 003', email:'o.nistor@premiumestate.ro',    languages:['Romanian','English'] },
+  { id:24, name:'Ion Cojocaru',      initials:'IC', colorIdx:6, agencyId:7, agencyName:'TerenRural.ro',          title:'Land Sales Specialist',     bio:'Ion is TerenRural.ro\'s senior land specialist with 15 years of experience in rural and agricultural property. He has a background in agronomy and understands the land market at a technical level — soil quality, crop potential, irrigation infrastructure, and cadastral complexity. Buyers trust Ion to identify risks and opportunities that generalist agents miss.',   specialties:['Land'],                       listings:88, rating:4.7, reviews:31, yearsActive:15, phone:'+40 726 700 001', email:'i.cojocaru@teren-rural.ro',     languages:['Romanian','English'] },
+  { id:25, name:'Vasile Rotaru',     initials:'VR', colorIdx:3, agencyId:7, agencyName:'TerenRural.ro',          title:'Agricultural Land Expert',  bio:'Vasile focuses exclusively on agricultural land transactions — buying, selling, and leasing farmland across Moldavia, Muntenia, and Dobrogea. He works with both Romanian farmers consolidating their land holdings and international agricultural investment funds entering the Romanian market.',                                                              specialties:['Land'],                       listings:74, rating:4.5, reviews:20, yearsActive:10, phone:'+40 726 700 002', email:'v.rotaru@teren-rural.ro',      languages:['Romanian','English','German'] },
+  { id:26, name:'Carmen Iacob',      initials:'CI', colorIdx:7, agencyId:7, agencyName:'TerenRural.ro',          title:'Forest & Rural Parcels',    bio:'Carmen specialises in forest land, hunting grounds, and rural retreats. She works with private buyers seeking lifestyle properties, as well as timber companies and conservation organisations acquiring forest parcels. Carmen has expert knowledge of forest cadastre, harvesting rights, and environmental regulations.',                       specialties:['Land'],                       listings:62, rating:4.4, reviews:15, yearsActive:8,  phone:'+40 726 700 003', email:'c.iacob@teren-rural.ro',       languages:['Romanian','English'] },
+  { id:27, name:'Liviu Petrea',      initials:'LP', colorIdx:7, agencyId:8, agencyName:'Activ Imobiliare',        title:'Residential Sales Lead',    bio:'Liviu is the top-performing agent at Activ Imobiliare and has an unmatched knowledge of the Timișoara residential market. He grew up in Fabric and knows the city\'s neighbourhoods as intimately as anyone in the business. His clients benefit from his strong network of contacts with developers, notaries, and banks.',                              specialties:['Residential'],                listings:91, rating:4.9, reviews:38, yearsActive:11, phone:'+40 727 800 001', email:'l.petrea@activ-imobiliare.ro',  languages:['Romanian','English','Hungarian'] },
+  { id:28, name:'Mirela Costea',     initials:'MC', colorIdx:0, agencyId:8, agencyName:'Activ Imobiliare',        title:'Commercial Specialist',     bio:'Mirela handles commercial transactions at Activ Imobiliare across western Romania, with a particular strength in Timișoara\'s growing tech and industrial districts. She has helped numerous international companies establish their Romanian offices and production facilities in the region.',                                                             specialties:['Commercial','Industrial'],    listings:68, rating:4.7, reviews:24, yearsActive:8,  phone:'+40 727 800 002', email:'m.costea@activ-imobiliare.ro',  languages:['Romanian','English','German','Hungarian'] },
+  { id:29, name:'Flaviu Sabău',      initials:'FS', colorIdx:4, agencyId:8, agencyName:'Activ Imobiliare',        title:'Residential Agent',         bio:'Flaviu covers the new-build residential segment in Timișoara, working closely with local developers to offer buyers early access to projects and pre-sale pricing. He has a strong following among young professionals buying their first home in Timișoara.',                                                                           specialties:['Residential'],                listings:55, rating:4.6, reviews:17, yearsActive:5,  phone:'+40 727 800 003', email:'f.sabau@activ-imobiliare.ro',   languages:['Romanian','English'] },
+  { id:30, name:'Oana Mureșan',      initials:'OM', colorIdx:9, agencyId:8, agencyName:'Activ Imobiliare',        title:'Rentals Manager',           bio:'Oana manages the rentals portfolio at Activ Imobiliare, offering both residential and commercial rental services across Timișoara and the wider Timiș county. She also provides property management for landlords who prefer a hands-off approach.',                                                                             specialties:['Rentals','Residential'],      listings:47, rating:4.6, reviews:14, yearsActive:4,  phone:'+40 727 800 004', email:'o.muresan@activ-imobiliare.ro', languages:['Romanian','English','Hungarian'] },
+  { id:31, name:'Ciprian Manea',     initials:'CM', colorIdx:8, agencyId:9, agencyName:'Invest Imobil',           title:'New-Build Specialist',      bio:'Ciprian is Invest Imobil\'s lead new-build specialist, with exclusive relationships with several major Bucharest developers. He provides clients with access to off-plan pricing, floor plan selection, and customisation options before projects go to the open market. His investment analysis service helps clients calculate expected rental yields before they commit.',   specialties:['Residential'],                listings:78, rating:4.9, reviews:25, yearsActive:7,  phone:'+40 728 900 001', email:'c.manea@investimobil.ro',      languages:['Romanian','English','Italian'] },
+  { id:32, name:'Diana Oprea',       initials:'DO', colorIdx:5, agencyId:9, agencyName:'Invest Imobil',           title:'Investment Advisor',        bio:'Diana advises clients on building residential investment portfolios in Bucharest. She models cash flows, assesses capital growth scenarios, and recommends optimal financing strategies. Her background in financial analysis makes her particularly valuable for clients approaching property investment systematically.',                              specialties:['Residential','Luxury'],       listings:64, rating:4.8, reviews:20, yearsActive:6,  phone:'+40 728 900 002', email:'d.oprea@investimobil.ro',      languages:['Romanian','English'] },
+  { id:33, name:'Florin Stoica',     initials:'FS', colorIdx:1, agencyId:9, agencyName:'Invest Imobil',           title:'Luxury New-Build Agent',    bio:'Florin handles the premium end of Invest Imobil\'s portfolio, working with developers of high-end new-build projects in Floreasca, Herăstrău, and Aviatorilor. He targets buyers who want the quality of luxury living with the advantage of new construction standards and energy efficiency.',                                       specialties:['Luxury','Residential'],       listings:52, rating:4.7, reviews:16, yearsActive:5,  phone:'+40 728 900 003', email:'f.stoica@investimobil.ro',     languages:['Romanian','English','French'] },
+  { id:34, name:'Cristina Bran',     initials:'CB', colorIdx:9, agencyId:10, agencyName:'GreenSpace Properties',  title:'Mountain Property Expert',  bio:'Cristina is GreenSpace Properties\' principal mountain real estate advisor, with 10 years of experience in the Brașov, Sinaia, and Poiana Brașov property markets. She has helped hundreds of buyers find their ideal mountain retreat and understands the nuances of holiday property ownership including Airbnb potential, seasonal demand, and HOA fees.',   specialties:['Residential','Rentals'],      listings:69, rating:4.8, reviews:27, yearsActive:10, phone:'+40 729 000 001', email:'c.bran@greenspace.ro',         languages:['Romanian','English','German'] },
+  { id:35, name:'Mihai Câmpean',     initials:'MC', colorIdx:0, agencyId:10, agencyName:'GreenSpace Properties',  title:'Holiday Home Specialist',   bio:'Mihai focuses on holiday home purchases across the Carpathian region, from ski chalets near Poiana Brașov to summer retreats in the Apuseni mountains. He is particularly good at helping buyers understand the rental income potential of holiday properties and connecting them with management services.',                                          specialties:['Residential','Rentals'],      listings:57, rating:4.7, reviews:19, yearsActive:7,  phone:'+40 729 000 002', email:'m.campean@greenspace.ro',     languages:['Romanian','English'] },
+  { id:36, name:'Teodora Voinea',    initials:'TV', colorIdx:3, agencyId:10, agencyName:'GreenSpace Properties',  title:'Rental Management',         bio:'Teodora runs GreenSpace Properties\' rental management division, overseeing a portfolio of short-term holiday rental properties across the Brașov region. She handles everything from Airbnb listing optimisation and guest communication to maintenance coordination and monthly owner reports.',                                                      specialties:['Rentals'],                    listings:44, rating:4.6, reviews:14, yearsActive:5,  phone:'+40 729 000 003', email:'t.voinea@greenspace.ro',      languages:['Romanian','English'] }
+];
+
+// ── Sample listings per agent ─────────────────────────────────────────────────
+var AGENT_LISTINGS = {
+  1:  [
+    { title:'Modern Loft in Downtown',   mode:'sale', price:'€450,000', surface:'120 m²', rooms:2, address:'Sector 1, Bucharest',   photo:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80' },
+    { title:'Cozy 2-Room Floreasca',     mode:'rent', price:'€700/mo',  surface:'55 m²',  rooms:2, address:'Floreasca, Bucharest',  photo:'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80' },
+    { title:'Premium Studio Dorobanți',  mode:'sale', price:'€98,000',  surface:'36 m²',  rooms:1, address:'Dorobanți, Bucharest',  photo:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80' }
+  ],
+  7:  [
+    { title:'Luxury Penthouse Herăstrău',mode:'sale', price:'€890,000', surface:'180 m²', rooms:4, address:'Herăstrău, Bucharest',  photo:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80' },
+    { title:'Villa with Pool Primăverii',mode:'sale', price:'€1,600,000',surface:'520 m²',rooms:7, address:'Primăverii, Bucharest', photo:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80' },
+    { title:'High-end Apartment Piața Victoriei',mode:'rent',price:'€2,400/mo',surface:'110 m²',rooms:3,address:'Piața Victoriei, Bucharest',photo:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80' }
+  ],
+  11: [
+    { title:'Bright 2-Room Mărăști',     mode:'sale', price:'€98,000',  surface:'58 m²',  rooms:2, address:'Mărăști, Cluj-Napoca',  photo:'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80' },
+    { title:'3-Room Grigorescu',         mode:'sale', price:'€125,000', surface:'75 m²',  rooms:3, address:'Grigorescu, Cluj-Napoca',photo:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80' },
+    { title:'New Build Bună Ziua',       mode:'sale', price:'€140,000', surface:'82 m²',  rooms:3, address:'Bună Ziua, Cluj-Napoca',photo:'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80' }
+  ],
+  14: [
+    { title:'Office Building Sector 4',  mode:'sale', price:'€2,800,000',surface:'1,200 m²',rooms:0,address:'Sector 4, Bucharest',  photo:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80' },
+    { title:'Retail Space Berceni',      mode:'rent', price:'€15/m²/mo',surface:'380 m²', rooms:0, address:'Berceni, Bucharest',    photo:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80' },
+    { title:'Mixed-Use Building',        mode:'sale', price:'€1,100,000',surface:'650 m²', rooms:0, address:'Sector 3, Bucharest',  photo:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80' }
+  ],
+  18: [
+    { title:'Grade A Office Floreasca',  mode:'rent', price:'€18/m²/mo',surface:'900 m²', rooms:0, address:'Floreasca, Bucharest',  photo:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80' },
+    { title:'Open Space Pipera',         mode:'rent', price:'€14/m²/mo',surface:'600 m²', rooms:0, address:'Pipera, Ilfov',         photo:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80' },
+    { title:'Boutique Offices Victoriei',mode:'rent', price:'€22/m²/mo',surface:'320 m²', rooms:0, address:'Calea Victoriei, Bucharest',photo:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80' }
+  ],
+  21: [
+    { title:'Exclusive Penthouse Aviatorilor',mode:'sale',price:'€1,200,000',surface:'240 m²',rooms:5,address:'Aviatorilor, Bucharest',photo:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80' },
+    { title:'Villa with Pool Dorobanți', mode:'sale', price:'€2,100,000',surface:'600 m²',rooms:7, address:'Dorobanți, Bucharest',   photo:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80' },
+    { title:'Luxury Apartment Herăstrău',mode:'sale', price:'€750,000', surface:'190 m²', rooms:4, address:'Herăstrău, Bucharest',   photo:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80' }
+  ],
+  24: [
+    { title:'Agricultural Land 25ha',    mode:'sale', price:'€62,500',  surface:'25 ha',  rooms:0, address:'Iași County',            photo:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80' },
+    { title:'Building Plot 1,200 m²',    mode:'sale', price:'€72,000',  surface:'1,200 m²',rooms:0,address:'Iași outskirts',         photo:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80' },
+    { title:'Agricultural Land 80ha',    mode:'sale', price:'€200,000', surface:'80 ha',  rooms:0, address:'Vaslui County',           photo:'https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=80' }
+  ],
+  27: [
+    { title:'2-Room Apartment Fabric',   mode:'sale', price:'€88,000',  surface:'55 m²',  rooms:2, address:'Fabric, Timișoara',      photo:'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80' },
+    { title:'3-Room Apartment Circumvalațiunii',mode:'rent',price:'€550/mo',surface:'72 m²',rooms:3,address:'Circumvalațiunii, Timișoara',photo:'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80' },
+    { title:'Family House Timișoara',    mode:'sale', price:'€195,000', surface:'160 m²', rooms:5, address:'Mehala, Timișoara',       photo:'https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600&q=80' }
+  ],
+  31: [
+    { title:'New-Build 2-Room Pipera',   mode:'sale', price:'€118,000', surface:'62 m²',  rooms:2, address:'Pipera, Ilfov',          photo:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80' },
+    { title:'Off-Plan Penthouse Floreasca',mode:'sale',price:'€380,000',surface:'145 m²', rooms:4, address:'Floreasca, Bucharest',   photo:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80' },
+    { title:'New Studio Sector 3',       mode:'sale', price:'€72,000',  surface:'35 m²',  rooms:1, address:'Sector 3, Bucharest',    photo:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80' }
+  ],
+  34: [
+    { title:'Ski Chalet Poiana Brașov',  mode:'sale', price:'€210,000', surface:'90 m²',  rooms:3, address:'Poiana Brașov',          photo:'https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=600&q=80' },
+    { title:'Mountain Apartment Sinaia', mode:'sale', price:'€85,000',  surface:'52 m²',  rooms:2, address:'Sinaia, Prahova',        photo:'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80' },
+    { title:'Panoramic Chalet Râșnov',   mode:'sale', price:'€165,000', surface:'75 m²',  rooms:3, address:'Râșnov, Brașov',         photo:'https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=600&q=80' }
+  ]
+};
+
+// ── State ────────────────────────────────────────────────────────────────────
+var currentAgent = null;
+var currentTab   = 'overview';
+
+// ── Utils ────────────────────────────────────────────────────────────────────
+function getQueryParam(name) {
+  return new URLSearchParams(window.location.search).get(name);
+}
+
+function renderStars(rating, size) {
+  size = size || 14;
+  var full = Math.floor(rating);
+  var html = '';
+  for (var i = 1; i <= 5; i++) {
+    var filled = i <= full;
+    html += '<span class="material-symbols-outlined ' + (filled ? 'star-filled' : 'star-empty') + '" style="font-size:' + size + 'px;font-variation-settings:\'FILL\' ' + (filled ? 1 : 0) + ',\'wght\' 400,\'GRAD\' 0,\'opsz\' 24">star</span>';
+  }
+  return html;
+}
+
+// ── Property card (search-page format) ───────────────────────────────────────
+function renderPropCard(listing) {
+  var modeLabel = listing.mode === 'rent' ? 'For Rent' : 'For Sale';
+  var badgeBg   = listing.mode === 'rent' ? '#059669' : '#2563EB';
+  var pills = [];
+  if (listing.rooms > 0) pills.push({ icon:'bed',        text: listing.rooms + ' rooms' });
+  pills.push(              { icon:'square_foot', text: listing.surface });
+  var pillsHtml = pills.map(function(p) {
+    return '<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800">' +
+      '<span class="material-symbols-outlined text-gray-400 text-sm">' + p.icon + '</span> ' + p.text + '</div>';
+  }).join('');
+
+  return (
+    '<div class="group bg-white dark:bg-[#111111] rounded-xl border border-[#e5e7eb] dark:border-[#222] overflow-hidden hover:border-primary transition-all duration-200 flex flex-col sm:flex-row">' +
+      '<div class="relative sm:w-48 h-36 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">' +
+        '<div style="position:absolute;top:8px;left:8px;z-index:10;background:' + badgeBg + ';color:white;font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:0.05em;text-transform:uppercase">' + modeLabel + '</div>' +
+        '<img src="' + listing.photo + '" alt="Property" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"/>' +
+      '</div>' +
+      '<div class="p-4 flex flex-col justify-between w-full">' +
+        '<div>' +
+          '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white truncate group-hover:text-primary transition-colors mb-0.5">' + listing.title + '</h3>' +
+          '<span class="text-primary font-extrabold text-[16px]">' + listing.price + '</span>' +
+          '<p class="text-gray-500 dark:text-gray-400 text-[12px] flex items-center gap-1 mt-1 mb-2">' +
+            '<span class="material-symbols-outlined" style="font-size:12px">location_on</span>' + listing.address +
+          '</p>' +
+          '<div class="flex flex-wrap items-center gap-1.5">' + pillsHtml + '</div>' +
+        '</div>' +
+        '<div class="flex items-center gap-2 mt-3 pt-3 border-t border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+          '<button class="save-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm">bookmark_border</span></button>' +
+          '<button class="ml-auto contact-agent-btn text-[12px] font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+// ── Tab: Overview ─────────────────────────────────────────────────────────────
+function renderOverview(agent) {
+  var color    = AVATAR_COLORS[agent.colorIdx % AVATAR_COLORS.length];
+  var listings = (AGENT_LISTINGS[agent.id] || []).slice(0, 3);
+
+  var specPills = agent.specialties.map(function(s) {
+    return '<span class="theme-spec-pill inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#1a1a1a] bg-[#F3F4F6] dark:bg-black text-gray-600 dark:text-gray-400">' + s + '</span>';
+  }).join('');
+
+  var langPills = agent.languages.map(function(l) {
+    return '<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#222] bg-white dark:bg-[#111] text-gray-600 dark:text-gray-400">' +
+      '<span class="material-symbols-outlined" style="font-size:12px">translate</span>' + l + '</span>';
+  }).join('');
+
+  var statsHtml =
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Stats</h3></div>' +
+      '<div class="grid grid-cols-2 sm:grid-cols-4">' +
+        statBlock(agent.listings, 'Listings',     'text-primary', true) +
+        statBlock(agent.rating.toFixed(1), 'Rating', 'text-gray-900 dark:text-white', true) +
+        statBlock(agent.reviews,  'Reviews',      'text-gray-900 dark:text-white', true) +
+        statBlock(agent.yearsActive + ' yrs', 'Experience', 'text-gray-900 dark:text-white', false) +
+      '</div>' +
+    '</div>';
+
+  var aboutHtml =
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">About</h3></div>' +
+      '<div class="p-5 space-y-4">' +
+        '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">' + agent.bio + '</p>' +
+        '<div>' +
+          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Specialties</div>' +
+          '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Languages</div>' +
+          '<div class="flex flex-wrap gap-2">' + langPills + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  var listingsHtml =
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a] flex items-center justify-between">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Featured Listings</h3>' +
+        '<button onclick="switchTab(\'listings\')" class="text-[12px] font-medium text-primary hover:text-primary-dark transition">View all ' + agent.listings + ' →</button>' +
+      '</div>' +
+      '<div class="p-4 space-y-3">' +
+        (listings.length > 0
+          ? listings.map(function(l) { return renderPropCard(l); }).join('')
+          : '<p class="text-[13px] text-gray-500 text-center py-6">No listings yet.</p>') +
+      '</div>' +
+    '</div>';
+
+  return statsHtml + aboutHtml + listingsHtml;
+}
+
+function statBlock(val, label, cls, hasBorder) {
+  return '<div class="py-5 text-center' + (hasBorder ? ' border-r border-[#f3f4f6] dark:border-[#1a1a1a]' : '') + '">' +
+    '<div class="text-[22px] font-extrabold ' + cls + ' leading-none mb-1">' + val + '</div>' +
+    '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">' + label + '</div>' +
+  '</div>';
+}
+
+// ── Tab: Listings ─────────────────────────────────────────────────────────────
+function renderListingsTab(agent) {
+  var all = AGENT_LISTINGS[agent.id] || [];
+  return (
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">All Listings <span class="font-normal text-gray-500 dark:text-gray-400">(' + agent.listings + ')</span></h3>' +
+      '</div>' +
+      '<div class="p-4 space-y-3">' +
+        (all.length > 0
+          ? all.map(function(l) { return renderPropCard(l); }).join('')
+          : '<p class="text-[13px] text-gray-500 text-center py-8">No sample listings available.</p>') +
+      '</div>' +
+    '</div>'
+  );
+}
+
+// ── Tab: Contact ──────────────────────────────────────────────────────────────
+function renderContact(agent) {
+  return (
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Send a Message</h3>' +
+      '</div>' +
+      '<div class="p-5 space-y-4">' +
+        '<p class="text-[13px] text-gray-500 dark:text-gray-400">Fill in the form below and ' + agent.name.split(' ')[0] + ' will get back to you as soon as possible.</p>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+          formField('text',  'full-name',  'Your Full Name',   'person') +
+          formField('email', 'email-inp',  'Email Address',    'mail') +
+          formField('tel',   'phone-inp',  'Phone Number',     'call') +
+        '</div>' +
+        '<div>' +
+          '<label class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1.5">Message</label>' +
+          '<textarea rows="5" placeholder="I am interested in one of your listings and would like to arrange a viewing…" ' +
+            'class="w-full bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-md px-3 py-2.5 text-[13px] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-[#6b7280] dark:focus:border-[#737373] resize-none transition"></textarea>' +
+        '</div>' +
+        '<button class="w-full bg-primary hover:bg-primary-dark text-white font-bold text-[13px] py-2.5 rounded-lg transition flex items-center justify-center gap-2">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">send</span>Send Message to ' + agent.name.split(' ')[0] +
+        '</button>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function formField(type, id, placeholder, icon) {
+  return '<div>' +
+    '<label class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1.5">' + placeholder + '</label>' +
+    '<div class="relative">' +
+      '<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" style="font-size:16px">' + icon + '</span>' +
+      '<input type="' + type + '" id="' + id + '" placeholder="' + placeholder + '" ' +
+        'class="w-full pl-9 pr-3 bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-[#6b7280] dark:focus:border-[#737373] rounded-md text-[13px] transition" style="height:42px"/>' +
+    '</div>' +
+  '</div>';
+}
+
+// ── Tab content router ────────────────────────────────────────────────────────
+function renderTabContent(agent) {
+  if (currentTab === 'overview')  return renderOverview(agent);
+  if (currentTab === 'listings')  return renderListingsTab(agent);
+  if (currentTab === 'contact')   return renderContact(agent);
+  return '';
+}
+
+// ── Sidebar ───────────────────────────────────────────────────────────────────
+function renderSidebar(agent) {
+  var quickStats = [
+    ['Agency',      agent.agencyName],
+    ['Title',       agent.title],
+    ['Experience',  agent.yearsActive + ' years'],
+    ['Listings',    agent.listings + ' active'],
+    ['Rating',      agent.rating.toFixed(1) + ' / 5'],
+    ['Reviews',     agent.reviews],
+  ];
+
+  return (
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Contact</h3></div>' +
+      '<div class="p-5 space-y-4">' +
+        contactRow('call',  'Phone',   agent.phone, 'tel:' + agent.phone) +
+        contactRow('mail',  'Email',   agent.email, 'mailto:' + agent.email) +
+        '<a href="#" onclick="switchTab(\'contact\');return false;" class="mt-2 flex items-center justify-center gap-2 w-full bg-primary hover:bg-primary-dark text-white font-bold text-[13px] py-2.5 rounded-lg transition">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">mail</span>Send a Message' +
+        '</a>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Agent Info</h3></div>' +
+      '<div class="px-5 py-1">' +
+        quickStats.map(function(r, i) {
+          return '<div class="flex items-start justify-between gap-4 py-2.5' + (i < quickStats.length - 1 ? ' border-b border-[#f3f4f6] dark:border-[#1a1a1a]' : '') + '">' +
+            '<span class="text-[12px] text-gray-500 dark:text-gray-400 shrink-0">' + r[0] + '</span>' +
+            '<span class="text-[12px] font-semibold text-gray-900 dark:text-white text-right">' + r[1] + '</span>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Browse More</h3></div>' +
+      '<div class="p-4 space-y-2">' +
+        '<a href="mobile_agency_detail.html?id=' + agent.agencyId + '" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">corporate_fare</span>' + agent.agencyName +
+        '</a>' +
+        '<a href="mobile_agencies.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">group</span>All Agencies' +
+        '</a>' +
+        '<a href="ImobiroSearchMobile_v4.1.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">search</span>Search Properties' +
+        '</a>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function contactRow(icon, label, value, href) {
+  return '<div class="flex items-start gap-3">' +
+    '<span class="material-symbols-outlined text-primary mt-0.5" style="font-size:18px">' + icon + '</span>' +
+    '<div class="min-w-0">' +
+      '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-0.5">' + label + '</div>' +
+      '<a href="' + href + '" class="text-[13px] font-medium text-gray-900 dark:text-white hover:text-primary transition truncate block">' + value + '</a>' +
+    '</div>' +
+  '</div>';
+}
+
+// ── Full page render ──────────────────────────────────────────────────────────
+function renderPage(agent) {
+  var color       = AVATAR_COLORS[agent.colorIdx % AVATAR_COLORS.length];
+  var yearsActive = agent.yearsActive;
+
+  var specPills = agent.specialties.map(function(s) {
+    return '<span class="theme-spec-pill inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#1a1a1a] bg-[#F3F4F6] dark:bg-black text-gray-600 dark:text-gray-400">' + s + '</span>';
+  }).join('');
+
+  var tabHtml = function(id, label) {
+    return '<button id="tab-' + id + '" class="tab-btn' + (currentTab === id ? ' active' : '') + ' px-1 pb-3 text-[14px] font-semibold border-b-2 -mb-px" onclick="switchTab(\'' + id + '\')">' + label + '</button>';
+  };
+
+  document.getElementById('page-root').innerHTML =
+
+    '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">' +
+      '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">' +
+        '<a href="mobile_homepage_v2.html" class="hover:text-primary transition">Home</a>' +
+        '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
+        '<a href="mobile_agencies.html" class="hover:text-primary transition">Agencies</a>' +
+        '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
+        '<a href="mobile_agency_detail.html?id=' + agent.agencyId + '" class="hover:text-primary transition">' + agent.agencyName + '</a>' +
+        '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
+        '<span class="text-gray-900 dark:text-white font-medium">' + agent.name + '</span>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">' +
+      '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">' +
+        '<a href="mobile_agency_detail.html?id=' + agent.agencyId + '" class="inline-flex items-center gap-1 text-[13px] font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition mb-6">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>Back to ' + agent.agencyName +
+        '</a>' +
+        '<div class="flex flex-col lg:flex-row lg:items-start gap-6">' +
+
+          '<div class="flex items-start gap-5 flex-1 min-w-0">' +
+            '<div style="width:80px;height:80px;border-radius:50%;background:' + color.bg + ';color:' + color.text + ';display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-weight:800;font-size:22px;flex-shrink:0;letter-spacing:-0.5px">' + agent.initials + '</div>' +
+            '<div class="flex-1 min-w-0">' +
+              '<h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white leading-tight mb-1">' + agent.name + '</h1>' +
+              '<div class="flex flex-wrap items-center gap-3 mb-2 text-[13px] text-gray-500 dark:text-gray-400">' +
+                '<span class="font-semibold text-gray-700 dark:text-gray-300">' + agent.title + '</span>' +
+                '<span>·</span>' +
+                '<a href="mobile_agency_detail.html?id=' + agent.agencyId + '" class="flex items-center gap-1 hover:text-primary transition">' +
+                  '<span class="material-symbols-outlined" style="font-size:13px">corporate_fare</span>' + agent.agencyName +
+                '</a>' +
+                '<span>·</span>' +
+                '<span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:13px">history</span>' + yearsActive + ' yrs</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-1.5 mb-3">' +
+                renderStars(agent.rating, 15) +
+                '<span class="text-[13px] font-bold text-gray-800 dark:text-gray-200 ml-0.5">' + agent.rating.toFixed(1) + '</span>' +
+                '<span class="text-[12px] text-gray-400 dark:text-gray-500">(' + agent.reviews + ' reviews)</span>' +
+              '</div>' +
+              '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="flex lg:flex-col gap-4 lg:gap-2 shrink-0">' +
+            heroStat(agent.listings, 'Listings') +
+            heroStat(agent.rating.toFixed(1), 'Rating') +
+            heroStat(agent.yearsActive + ' yrs', 'Experience') +
+          '</div>' +
+
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 sticky top-16 z-40">' +
+      '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">' +
+        '<div class="flex items-center gap-6">' +
+          tabHtml('overview', 'Overview') +
+          tabHtml('listings', 'Listings (' + agent.listings + ')') +
+          tabHtml('contact',  'Contact') +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">' +
+      '<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">' +
+        '<div class="lg:col-span-2" id="tab-content">' + renderTabContent(agent) + '</div>' +
+        '<div id="sidebar-content">' + renderSidebar(agent) + '</div>' +
+      '</div>' +
+    '</div>';
+
+  applyDarkThemePills();
+  document.title = agent.name + ' | Imobiro.ro';
+}
+
+function heroStat(val, label) {
+  return '<div class="text-center bg-[#F3F4F6] dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl px-5 py-3 min-w-[90px]">' +
+    '<div class="text-[20px] font-extrabold text-primary leading-none mb-0.5">' + val + '</div>' +
+    '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">' + label + '</div>' +
+  '</div>';
+}
+
+// ── Tab switching ────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  var btn = document.getElementById('tab-' + tab);
+  if (btn) btn.classList.add('active');
+  document.getElementById('tab-content').innerHTML = renderTabContent(currentAgent);
+  applyDarkThemePills();
+}
+
+// ── Dark mode pills ──────────────────────────────────────────────────────────
+function applyDarkThemePills() {
+  var isDark = document.documentElement.classList.contains('dark');
+  document.querySelectorAll('.theme-spec-pill').forEach(function(el) {
+    el.style.borderColor = isDark ? '#1a1a1a' : '#e5e7eb';
+    el.style.background  = isDark ? '#000000' : '#F3F4F6';
+    el.style.color       = isDark ? '#9ca3af' : '#6b7280';
+  });
+}
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+(function init() {
+  var idParam  = getQueryParam('id');
+  var agentId  = idParam ? parseInt(idParam, 10) : null;
+  currentAgent = AGENTS.find(function(a) { return a.id === agentId; }) || AGENTS[0];
+  renderPage(currentAgent);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Real Estate Developers | Imobiro.ro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#2563EB",
+        "primary-dark": "#1d4ed8",
+        "background-light": "#F3F4F6",
+        "background-dark": "#000000",
+        "surface-dark": "#111111",
+        "surface-light": "#FFFFFF"
+      },
+      fontFamily: {
+        display: ["Inter","sans-serif"],
+        body: ["Inter","sans-serif"]
+      }
+    }
+  }
+};
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24 }
+  ::-webkit-scrollbar { width: 8px }
+  ::-webkit-scrollbar-track { background: #f3f4f6 }
+  .dark ::-webkit-scrollbar-track { background: #111 }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px }
+  .dark ::-webkit-scrollbar-thumb { background: #333 }
+  ::-webkit-scrollbar-thumb:hover { background: #2563EB }
+
+  .spec-pill { transition: all 0.15s; cursor: pointer; }
+  .spec-pill.active  { border-color: #2563EB !important; background: rgba(37,99,235,0.1) !important; color: #2563EB !important; }
+  html.dark .spec-pill.active { color: #60a5fa !important; border-color: #3b82f6 !important; background: rgba(59,130,246,0.15) !important; }
+  .spec-pill:not(.active) { border-color: #d1d5db !important; color: #6b7280 !important; }
+  html.dark .spec-pill:not(.active) { border-color: #374151 !important; color: #9ca3af !important; }
+
+  .dev-card { transition: border-color 0.15s; cursor: pointer; }
+  .dev-card:hover { border-color: #2563EB !important; }
+  .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  #dev-sort { -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+</style>
+</head>
+
+<body class="font-body bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 antialiased">
+<script>
+(function(){
+  var d = document.documentElement;
+  if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme:dark)').matches))
+    d.classList.add('dark');
+  else d.classList.remove('dark');
+})();
+</script>
+
+<!-- ─── NAV ──────────────────────────────────────────────────────────────── -->
+<nav class="fixed w-full z-[100] top-0 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 h-16 shrink-0 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+    <div class="flex justify-between h-full items-center gap-4">
+      <div class="flex items-center gap-8 shrink-0">
+        <a href="HOMEPAGE_v14.html" class="flex-shrink-0 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-3xl">home</span>
+          <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+        </a>
+        <div class="hidden xl:flex items-center space-x-6">
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Rent</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Agencies</a>
+          <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="#">Developers</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition" href="#">
+          <span class="material-symbols-outlined" style="font-size:20px">add_circle</span>List Property
+        </a>
+        <div class="relative z-50">
+          <details class="group relative">
+            <summary class="list-none cursor-pointer flex items-center gap-1 bg-gray-100 dark:bg-surface-dark px-2 py-1 rounded border border-gray-200 dark:border-gray-700 text-xs font-bold text-gray-700 dark:text-gray-300 hover:border-primary transition select-none">
+              EUR <span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="absolute top-full right-0 mt-2 w-24 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden flex flex-col py-1 z-50">
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium dark:text-gray-300 flex items-center justify-between text-primary">EUR <span class="material-symbols-outlined text-[14px]">check</span></button>
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">RON</button>
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">USD</button>
+            </div>
+          </details>
+        </div>
+        <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition" onclick="toggleTheme()">
+          <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+          <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+        </button>
+        <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition flex items-center gap-1.5" href="#">
+          <span class="material-symbols-outlined text-sm">login</span>Sign In
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── PAGE HEADER ───────────────────────────────────────────────────────── -->
+<div class="pt-16">
+  <div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 mb-3">
+            <a href="HOMEPAGE_v14.html" class="hover:text-primary transition">Home</a>
+            <span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>
+            <span class="text-gray-900 dark:text-white font-medium">Developers</span>
+          </div>
+          <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2 leading-tight">Real Estate Developers</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400 max-w-xl">Discover Romania's top real estate developers. Residential, commercial, and mixed-use projects across major cities.</p>
+        </div>
+        <div class="flex items-center gap-6 shrink-0">
+          <div class="text-center">
+            <div class="text-[22px] font-extrabold text-primary leading-none mb-1" id="stat-devs">8</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Developers</div>
+          </div>
+          <div class="w-px h-10 bg-gray-200 dark:bg-gray-800"></div>
+          <div class="text-center">
+            <div class="text-[22px] font-extrabold text-gray-900 dark:text-white leading-none mb-1">92</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Projects</div>
+          </div>
+          <div class="w-px h-10 bg-gray-200 dark:bg-gray-800"></div>
+          <div class="text-center">
+            <div class="text-[22px] font-extrabold text-gray-900 dark:text-white leading-none mb-1">28,400+</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Units</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FILTERS BAR ───────────────────────────────────────────────────────── -->
+<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 sticky top-16 z-40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <div class="flex flex-wrap gap-3 items-center">
+      <div class="relative" style="min-width:220px">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" style="font-size:18px">search</span>
+        <input type="text" id="dev-search" placeholder="Search developers…" autocomplete="off"
+          oninput="filterDevs()"
+          class="w-full pl-9 pr-3 bg-gray-100 dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-[#6b7280] dark:focus:border-[#737373] rounded-md text-sm transition"
+          style="height:42px"/>
+      </div>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button class="spec-pill active px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="all"          onclick="setSpec(this)">All</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Residential"         onclick="setSpec(this)">Residential</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Commercial"          onclick="setSpec(this)">Commercial</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Mixed"               onclick="setSpec(this)">Mixed</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Offices"             onclick="setSpec(this)">Offices</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Industrial"          onclick="setSpec(this)">Industrial</button>
+      </div>
+      <div class="flex items-center gap-2 ml-auto shrink-0">
+        <span class="text-xs text-gray-500 dark:text-gray-400 hidden sm:inline">Sort:</span>
+        <div class="relative">
+          <select id="dev-sort" onchange="filterDevs()"
+            class="bg-gray-100 dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] text-gray-700 dark:text-gray-300 text-xs font-medium rounded-md pl-3 pr-8 focus:outline-none focus:border-[#6b7280] cursor-pointer transition"
+            style="height:36px; background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.5rem center; background-size:1em 1em;">
+            <option value="name-asc">Name A–Z</option>
+            <option value="name-desc">Name Z–A</option>
+            <option value="projects-desc">Most Active</option>
+            <option value="units-desc">Most Units</option>
+            <option value="founded-asc">Oldest First</option>
+            <option value="founded-desc">Newest First</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MAIN CONTENT ──────────────────────────────────────────────────────── -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex items-center justify-between mb-6">
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      <span id="results-count" class="font-bold text-gray-900 dark:text-white">8</span> developers found
+    </p>
+  </div>
+
+  <div id="dev-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+  <div id="dev-empty" class="hidden py-20 flex flex-col items-center text-center">
+    <span class="material-symbols-outlined text-gray-300 dark:text-gray-700 mb-4" style="font-size:56px">domain_disabled</span>
+    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">No developers found</h3>
+    <p class="text-sm text-gray-500 dark:text-gray-500 mb-5">Try different keywords or reset the filters.</p>
+    <button onclick="resetFilters()"
+      class="px-4 py-2 border border-[#d1d5db] dark:border-[#374151] rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition">
+      Reset Filters
+    </button>
+  </div>
+
+  <div class="mt-14 bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div>
+      <h3 class="text-[22px] font-bold text-gray-900 dark:text-white mb-1">Are you a real estate developer?</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400 max-w-lg">List your projects on Imobiro.ro and reach thousands of active buyers across Romania.</p>
+    </div>
+    <a href="#" class="shrink-0 bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-lg font-bold text-sm transition flex items-center gap-2">
+      <span class="material-symbols-outlined" style="font-size:18px">add_business</span>Get Listed
+    </a>
+  </div>
+</div>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer class="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 pt-12 pb-8 mt-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary" style="font-size:22px">home</span>
+          <span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span>
+        </div>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+        <div class="flex gap-3">
+          <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">public</span></a>
+          <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">email</span></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li><a class="hover:text-primary" href="#">Home</a></li>
+          <li><a class="hover:text-primary" href="#">Properties</a></li>
+          <li><a class="hover:text-primary" href="#">Agencies</a></li>
+          <li><a class="hover:text-primary" href="#">Developers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Property Types</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li><a class="hover:text-primary" href="#">Apartments</a></li>
+          <li><a class="hover:text-primary" href="#">Houses</a></li>
+          <li><a class="hover:text-primary" href="#">Commercial</a></li>
+          <li><a class="hover:text-primary" href="#">Land</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li>Str. Proprietarilor 1</li>
+          <li>Bucharest, Romania</li>
+          <li>info@imobiro.ro</li>
+          <li>+40 123 456 789</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="text-xs text-gray-400">&copy; 2025 Imobiro.ro. All rights reserved.</span>
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-gray-400" style="font-size:16px">language</span>
+        <select class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
+          style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em">
+          <option value="ro">Română</option>
+          <option value="en">English</option>
+          <option value="hu">Magyar</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── JAVASCRIPT ─────────────────────────────────────────────────────────── -->
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  if (d.classList.contains('dark')) { d.classList.remove('dark'); localStorage.theme = 'light'; }
+  else { d.classList.add('dark'); localStorage.theme = 'dark'; }
+  applyDarkSpecPills();
+}
+
+var AVATAR_COLORS = [
+  { bg:'#2563EB', text:'#ffffff' }, { bg:'#111827', text:'#ffffff' },
+  { bg:'#1d4ed8', text:'#ffffff' }, { bg:'#059669', text:'#ffffff' },
+  { bg:'#374151', text:'#ffffff' }, { bg:'#0ea5e9', text:'#ffffff' },
+  { bg:'#7c3aed', text:'#ffffff' }, { bg:'#d97706', text:'#ffffff' }
+];
+
+var DEVELOPERS = [
+  { id:1, name:'Nordis Group',           initials:'NG',  location:'Sector 1, Bucharest',  founded:2018,
+    description:'Nordis Group is one of Romania\'s most active developers, specializing in premium residential projects and fully-serviced resort-style complexes.',
+    specialties:['Residential','Mixed'],              completed:6,  ongoing:3, units:2800,  phone:'+40 21 123 4567', email:'contact@nordis.ro' },
+  { id:2, name:'One United Properties',  initials:'ONE', location:'Sector 2, Bucharest',  founded:2012,
+    description:'One United Properties develops premium and luxury real estate in Bucharest, focused on residences, Class A offices, and mixed-use urban districts.',
+    specialties:['Residential','Offices','Mixed'],    completed:14, ongoing:4, units:5200,  phone:'+40 21 234 5678', email:'office@one.ro' },
+  { id:3, name:'Vastint Romania',        initials:'VR',  location:'Floreasca, Bucharest', founded:2006,
+    description:'Vastint Romania is part of Ingka Group and develops high-quality mixed-use projects in major European city centres, with a focus on sustainability.',
+    specialties:['Mixed','Offices','Commercial'],     completed:8,  ongoing:1, units:1200,  phone:'+40 21 345 6789', email:'office@vastint.ro' },
+  { id:4, name:'Impact Developer',       initials:'ID',  location:'Voluntari, Ilfov',     founded:1992,
+    description:'Impact Developer & Contractor is one of Romania\'s real estate pioneers with over 30 years of experience building large-scale residential communities.',
+    specialties:['Residential'],                      completed:28, ongoing:2, units:8500,  phone:'+40 21 456 7890', email:'contact@impact.ro' },
+  { id:5, name:'Prime Kapital',          initials:'PK',  location:'Sector 1, Bucharest',  founded:2015,
+    description:'Prime Kapital is a pan-European developer and investor with a diversified portfolio of retail, residential, and mixed-use projects in Romania and Central Europe.',
+    specialties:['Commercial','Residential','Mixed'], completed:10, ongoing:5, units:3100,  phone:'+40 21 567 8901', email:'info@primekapital.ro' },
+  { id:6, name:'River Development',      initials:'RD',  location:'Sector 6, Bucharest',  founded:2012,
+    description:'River Development builds modern residential communities with full amenities, oriented around quality of life and European construction standards.',
+    specialties:['Residential','Mixed'],              completed:9,  ongoing:3, units:2600,  phone:'+40 21 678 9012', email:'contact@riverdevelopment.ro' },
+  { id:7, name:'Cordia Romania',         initials:'CR',  location:'Sector 3, Bucharest',  founded:2016,
+    description:'Cordia Romania is part of the Futureal Group and specializes in accessible residential projects with high-quality standards in Romania\'s major cities.',
+    specialties:['Residential'],                      completed:5,  ongoing:4, units:1800,  phone:'+40 21 789 0123', email:'office@cordia.ro' },
+  { id:8, name:'Speedwell',              initials:'SW',  location:'Sector 2, Bucharest',  founded:2014,
+    description:'Speedwell is an international developer active in Romania with industrial logistics, residential, and office projects distributed across key economic hubs.',
+    specialties:['Industrial','Residential','Offices'], completed:12, ongoing:6, units:3200, phone:'+40 21 890 1234', email:'contact@speedwell.ro' }
+];
+
+var currentSpec = 'all';
+
+function renderDevCard(dev, colorIdx) {
+  var color = AVATAR_COLORS[colorIdx % AVATAR_COLORS.length];
+  var yearsActive = 2026 - dev.founded;
+  var totalProjects = dev.completed + dev.ongoing;
+  var specPills = dev.specialties.map(function(s) {
+    return '<span class="dark-spec-pill" style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:9999px;font-size:10px;font-weight:500;border:1px solid #e5e7eb;background:#F3F4F6;color:#6b7280">' + s + '</span>';
+  }).join('');
+
+  return (
+    '<div class="dev-card bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden flex flex-col" onclick="window.location.href=\'developer_detail_v1.html?id=' + dev.id + '\'">' +
+      '<div class="p-5 pb-4 flex items-start gap-4">' +
+        '<div style="width:56px;height:56px;border-radius:12px;background:' + color.bg + ';color:' + color.text + ';display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-weight:800;font-size:15px;flex-shrink:0;letter-spacing:-0.5px">' + dev.initials + '</div>' +
+        '<div class="flex-1 min-w-0">' +
+          '<h3 class="text-[16px] font-bold text-gray-900 dark:text-white leading-snug truncate mb-1">' + dev.name + '</h3>' +
+          '<div class="flex items-center gap-1 text-[12px] text-gray-500 dark:text-gray-400 mb-1">' +
+            '<span class="material-symbols-outlined" style="font-size:13px">location_on</span>' +
+            '<span class="truncate">' + dev.location + '</span>' +
+          '</div>' +
+          '<div class="flex items-center gap-1 text-[12px] text-gray-500 dark:text-gray-400">' +
+            '<span class="material-symbols-outlined" style="font-size:13px">history</span>' +
+            '<span>' + yearsActive + ' yrs active · Est. ' + dev.founded + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="px-5 pb-4"><p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3">' + dev.description + '</p></div>' +
+      '<div class="px-5 pb-4 flex flex-wrap gap-1.5">' + specPills + '</div>' +
+      '<div class="mx-5 mb-4 grid grid-cols-3 border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+        '<div class="py-3 text-center border-r border-[#e5e7eb] dark:border-[#222]">' +
+          '<div class="text-[18px] font-extrabold text-primary leading-none mb-0.5">' + dev.completed + '</div>' +
+          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Completed</div>' +
+        '</div>' +
+        '<div class="py-3 text-center border-r border-[#e5e7eb] dark:border-[#222]">' +
+          '<div class="text-[18px] font-extrabold text-gray-900 dark:text-white leading-none mb-0.5">' + dev.ongoing + '</div>' +
+          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Ongoing</div>' +
+        '</div>' +
+        '<div class="py-3 text-center">' +
+          '<div class="text-[18px] font-extrabold text-gray-900 dark:text-white leading-none mb-0.5">' + dev.units.toLocaleString('en') + '</div>' +
+          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Units</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="px-5 pb-4 flex items-center gap-4 border-t border-[#f3f4f6] dark:border-[#1a1a1a] pt-3">' +
+        '<div class="flex items-center gap-1 text-[12px] text-gray-500 dark:text-gray-400">' +
+          '<span class="material-symbols-outlined" style="font-size:14px">call</span>' +
+          '<a href="tel:' + dev.phone + '" onclick="event.stopPropagation()" class="hover:text-primary transition">' + dev.phone + '</a>' +
+        '</div>' +
+        '<div class="flex items-center gap-1 text-[12px] text-gray-500 dark:text-gray-400 min-w-0">' +
+          '<span class="material-symbols-outlined" style="font-size:14px">mail</span>' +
+          '<a href="mailto:' + dev.email + '" onclick="event.stopPropagation()" class="hover:text-primary transition truncate">' + dev.email + '</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="px-5 pb-5 mt-auto flex gap-2">' +
+        '<a href="developer_detail_v1.html?id=' + dev.id + '" class="flex-1 bg-primary hover:bg-primary-dark text-white text-[13px] font-bold py-2 rounded-lg text-center transition flex items-center justify-center gap-1.5">' +
+          '<span class="material-symbols-outlined" style="font-size:15px">person</span>View Profile' +
+        '</a>' +
+        '<a href="developer_detail_v1.html?id=' + dev.id + '&tab=projects" class="flex items-center gap-1 px-3 py-2 border border-[#e5e7eb] dark:border-[#374151] rounded-lg text-[12px] font-medium text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition whitespace-nowrap">' +
+          '<span class="material-symbols-outlined" style="font-size:14px">apartment</span>' + totalProjects + ' projects' +
+        '</a>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function applyDarkSpecPills() {
+  var isDark = document.documentElement.classList.contains('dark');
+  document.querySelectorAll('.dark-spec-pill').forEach(function(el) {
+    el.style.borderColor = isDark ? '#1a1a1a' : '#e5e7eb';
+    el.style.background  = isDark ? '#000000'  : '#F3F4F6';
+    el.style.color       = isDark ? '#9ca3af'  : '#6b7280';
+  });
+}
+
+function filterDevs() {
+  var search = (document.getElementById('dev-search').value || '').toLowerCase().trim();
+  var sort   = document.getElementById('dev-sort').value;
+
+  var filtered = DEVELOPERS.filter(function(dev) {
+    if (search) {
+      var hit = dev.name.toLowerCase().includes(search) ||
+                dev.description.toLowerCase().includes(search) ||
+                dev.location.toLowerCase().includes(search) ||
+                dev.specialties.some(function(s) { return s.toLowerCase().includes(search); });
+      if (!hit) return false;
+    }
+    if (currentSpec !== 'all' && !dev.specialties.includes(currentSpec)) return false;
+    return true;
+  });
+
+  filtered.sort(function(a, b) {
+    switch (document.getElementById('dev-sort').value) {
+      case 'name-asc':      return a.name.localeCompare(b.name);
+      case 'name-desc':     return b.name.localeCompare(a.name);
+      case 'projects-desc': return (b.completed + b.ongoing) - (a.completed + a.ongoing);
+      case 'units-desc':    return b.units - a.units;
+      case 'founded-asc':   return a.founded - b.founded;
+      case 'founded-desc':  return b.founded - a.founded;
+      default: return 0;
+    }
+  });
+
+  var grid = document.getElementById('dev-grid');
+  var empty = document.getElementById('dev-empty');
+  document.getElementById('results-count').textContent = filtered.length;
+  document.getElementById('stat-devs').textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = ''; grid.classList.add('hidden'); empty.classList.remove('hidden');
+  } else {
+    grid.innerHTML = filtered.map(function(dev, i) { return renderDevCard(dev, i); }).join('');
+    grid.classList.remove('hidden'); empty.classList.add('hidden');
+    applyDarkSpecPills();
+  }
+}
+
+function setSpec(btn) {
+  currentSpec = btn.getAttribute('data-spec');
+  document.querySelectorAll('.spec-pill').forEach(function(p) { p.classList.remove('active'); });
+  btn.classList.add('active');
+  filterDevs();
+}
+
+function resetFilters() {
+  document.getElementById('dev-search').value = '';
+  document.getElementById('dev-sort').value = 'name-asc';
+  currentSpec = 'all';
+  document.querySelectorAll('.spec-pill').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelector('[data-spec="all"]').classList.add('active');
+  filterDevs();
+}
+
+filterDevs();
+</script>
+</body>
+</html>

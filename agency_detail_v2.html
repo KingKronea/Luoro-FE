@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Agency Profile | Imobiro.ro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#2563EB",
+        "primary-dark": "#1d4ed8",
+        "background-light": "#F3F4F6",
+        "background-dark": "#000000",
+        "surface-dark": "#111111",
+        "surface-light": "#FFFFFF"
+      },
+      fontFamily: { display:["Inter","sans-serif"], body:["Inter","sans-serif"] }
+    }
+  }
+};
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24 }
+  ::-webkit-scrollbar { width:8px }
+  ::-webkit-scrollbar-track { background:#f3f4f6 }
+  .dark ::-webkit-scrollbar-track { background:#111 }
+  ::-webkit-scrollbar-thumb { background:#d1d5db; border-radius:4px }
+  .dark ::-webkit-scrollbar-thumb { background:#333 }
+  ::-webkit-scrollbar-thumb:hover { background:#2563EB }
+
+  .tab-btn { transition: all 0.15s; cursor: pointer; }
+  .tab-btn.active { color: #2563EB !important; border-bottom-color: #2563EB !important; }
+  html.dark .tab-btn.active { color: #60a5fa !important; border-bottom-color: #3b82f6 !important; }
+  .tab-btn:not(.active) { color: #6b7280 !important; border-bottom-color: transparent !important; }
+  html.dark .tab-btn:not(.active) { color: #9ca3af !important; }
+
+  .rating-bar-fill { background: #d97706; border-radius: 9999px; }
+  .rating-bar-bg   { background: #f3f4f6; border-radius: 9999px; }
+  html.dark .rating-bar-bg { background: #1a1a1a; }
+  .star-filled { color: #d97706; font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24 }
+  .star-empty  { color: #d1d5db; }
+  html.dark .star-empty { color: #374151; }
+
+  .save-btn, .contact-agent-btn {
+    display:inline-flex; align-items:center; justify-content:center;
+    height:30px; box-sizing:border-box; cursor:pointer;
+    transition:background 0.15s, color 0.15s, border-color 0.15s; border:1.5px solid;
+  }
+  .save-btn { color:#6b7280; border-color:#d1d5db; background:transparent; }
+  html.dark .save-btn { color:#6b7280; border-color:#374151; background:transparent; }
+  .save-btn:hover { color:#2563EB; border-color:#2563EB; background:rgba(37,99,235,0.06); }
+  html.dark .save-btn:hover { color:#60a5fa; border-color:#3b82f6; background:rgba(59,130,246,0.12); }
+  .contact-agent-btn { background:#2563EB; color:white; border-color:#2563EB; }
+  .contact-agent-btn:hover { background:#1d4ed8; border-color:#1d4ed8; }
+  html.dark .contact-agent-btn { background:transparent; color:#2563EB; border-color:#2563EB; }
+  html.dark .contact-agent-btn:hover { background:#2563EB; color:white; }
+
+  .agent-card { transition: border-color 0.15s; cursor: pointer; }
+  .agent-card:hover { border-color: #2563EB !important; }
+
+  .filter-pill { transition: all 0.15s; cursor: pointer; border: 1px solid; }
+  .filter-pill.active { border-color: #2563EB; background: rgba(37,99,235,0.1); color: #2563EB; }
+  .filter-pill:not(.active) { border-color: #d1d5db; color: #6b7280; background: transparent; }
+  html.dark .filter-pill:not(.active) { border-color: #374151; color: #9ca3af; }
+
+  .page-btn { transition: all 0.15s; cursor: pointer; }
+  .page-btn.active { background: #2563EB; color: white; border-color: #2563EB; }
+  .page-btn:not(.active) { background: transparent; border-color: #e5e7eb; color: #6b7280; }
+  html.dark .page-btn:not(.active) { border-color: #374151; color: #9ca3af; }
+  .page-btn:not(.active):hover { border-color: #2563EB; color: #2563EB; }
+</style>
+</head>
+
+<body class="font-body bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 antialiased">
+<script>
+(function(){
+  var d = document.documentElement;
+  if (localStorage.theme==='dark'||(!('theme' in localStorage)&&window.matchMedia('(prefers-color-scheme:dark)').matches))
+    d.classList.add('dark');
+  else d.classList.remove('dark');
+})();
+</script>
+
+<!-- ─── NAV ──────────────────────────────────────────────────────────────── -->
+<nav class="fixed w-full z-[100] top-0 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 h-16 shrink-0 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+    <div class="flex justify-between h-full items-center gap-4">
+      <div class="flex items-center gap-8 shrink-0">
+        <a href="HOMEPAGE_v14.html" class="flex-shrink-0 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-3xl">home</span>
+          <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+        </a>
+        <div class="hidden xl:flex items-center space-x-6">
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="search_page_v100.html">Buy</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="search_page_v100.html">Rent</a>
+          <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="agencies_v1.html">Agencies</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="developers_v1.html">Developers</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition" href="list_property_v72.html">
+          <span class="material-symbols-outlined" style="font-size:20px">add_circle</span>List Property
+        </a>
+        <div class="relative z-50">
+          <details class="group relative">
+            <summary class="list-none cursor-pointer flex items-center gap-1 bg-gray-100 dark:bg-surface-dark px-2 py-1 rounded border border-gray-200 dark:border-gray-700 text-xs font-bold text-gray-700 dark:text-gray-300 hover:border-primary transition select-none">
+              EUR <span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="absolute top-full right-0 mt-2 w-24 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden flex flex-col py-1 z-50">
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium dark:text-gray-300 flex items-center justify-between text-primary">EUR <span class="material-symbols-outlined text-[14px]">check</span></button>
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">RON</button>
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">USD</button>
+            </div>
+          </details>
+        </div>
+        <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition" onclick="toggleTheme()">
+          <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+          <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+        </button>
+        <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition flex items-center gap-1.5" href="#">
+          <span class="material-symbols-outlined text-sm">login</span>Sign In
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── CONTENT (rendered by JS) ─────────────────────────────────────────── -->
+<div id="page-root" class="pt-16"></div>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer class="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 pt-12 pb-8 mt-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary" style="font-size:22px">home</span>
+          <span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span>
+        </div>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+        <div class="flex gap-3">
+          <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">public</span></a>
+          <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">email</span></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li><a class="hover:text-primary" href="HOMEPAGE_v14.html">Home</a></li>
+          <li><a class="hover:text-primary" href="search_page_v100.html">Properties</a></li>
+          <li><a class="hover:text-primary" href="agencies_v1.html">Agencies</a></li>
+          <li><a class="hover:text-primary" href="developers_v1.html">Developers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Property Types</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li><a class="hover:text-primary" href="#">Apartments</a></li>
+          <li><a class="hover:text-primary" href="#">Houses</a></li>
+          <li><a class="hover:text-primary" href="#">Commercial</a></li>
+          <li><a class="hover:text-primary" href="#">Land</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li>Str. Proprietarilor 1</li>
+          <li>Bucharest, Romania</li>
+          <li>info@imobiro.ro</li>
+          <li>+40 123 456 789</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="text-xs text-gray-400">&copy; 2026 Imobiro.ro. All rights reserved.</span>
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-gray-400" style="font-size:16px">language</span>
+        <select class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
+          style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em">
+          <option value="ro">Română</option>
+          <option value="en" selected>English</option>
+          <option value="hu">Magyar</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── JAVASCRIPT ─────────────────────────────────────────────────────────── -->
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  if (d.classList.contains('dark')) { d.classList.remove('dark'); localStorage.theme='light'; }
+  else { d.classList.add('dark'); localStorage.theme='dark'; }
+}
+
+var AVATAR_COLORS = [
+  { bg:'#2563EB', text:'#ffffff' }, { bg:'#111827', text:'#ffffff' },
+  { bg:'#1d4ed8', text:'#ffffff' }, { bg:'#059669', text:'#ffffff' },
+  { bg:'#374151', text:'#ffffff' }, { bg:'#0ea5e9', text:'#ffffff' },
+  { bg:'#7c3aed', text:'#ffffff' }, { bg:'#d97706', text:'#ffffff' },
+  { bg:'#dc2626', text:'#ffffff' }, { bg:'#0f766e', text:'#ffffff' }
+];
+
+// ── Agency data ─────────────────────────────────────────────────────────────
+var AGENCIES = [
+  { id:1, name:'RE/MAX România', initials:'RE', colorIdx:0, location:'Sector 1, Bucharest', founded:2003,
+    description:'RE/MAX România is part of the world\'s largest real estate network, with a nationwide presence and hundreds of licensed agents serving buyers, sellers, and investors across all major Romanian cities.',
+    about:'RE/MAX România operates as part of the globally recognised RE/MAX franchise, bringing world-class training standards, marketing technology, and a referral network spanning 110+ countries to the Romanian market. Founded in 2003, the agency has grown to become one of Romania\'s largest real estate networks with offices in Bucharest, Cluj-Napoca, Timișoara, Iași, Constanța, and Brașov. Their agents undergo continuous professional development and are among the most certified in the industry. RE/MAX România specialises in residential sales, long-term and short-term rentals, and commercial transactions — supported by a proprietary CRM platform and dedicated marketing teams in each city.',
+    specialties:['Residential','Commercial','Rentals'], agents:82, listings:1240, rating:4.8, reviews:312,
+    phone:'+40 21 123 4500', email:'office@remax.ro', website:'remax.ro',
+    languages:['Romanian','English','French','German'],
+    certifications:['RE/MAX International Franchise Member','ANAI Licensed Agency','ISO 9001:2015 Quality Management','Romanian Real Estate Brokers Association'] },
+  { id:2, name:'Coldwell Banker România', initials:'CB', colorIdx:1, location:'Sector 2, Bucharest', founded:2008,
+    description:'Coldwell Banker România brings global expertise and local market knowledge to residential and luxury property transactions, supported by an international referral network.',
+    about:'Coldwell Banker România is the local franchise of one of the world\'s most prestigious real estate brands, established in Bucharest in 2008. The agency focuses on premium residential transactions and luxury properties, leveraging an international network of qualified buyers and investors. Their team of 54 agents includes specialists in high-end apartments, villas, investment properties, and commercial real estate. Coldwell Banker România has closed some of the highest-value transactions in the Bucharest market and has been consistently recognised for client satisfaction and professionalism.',
+    specialties:['Residential','Luxury','Commercial'], agents:54, listings:870, rating:4.7, reviews:198,
+    phone:'+40 21 234 5600', email:'contact@coldwellbanker.ro', website:'coldwellbanker.ro',
+    languages:['Romanian','English','Italian','Spanish'],
+    certifications:['Coldwell Banker International Franchise','ANAI Licensed Agency','Luxury Real Estate Network Member'] },
+  { id:3, name:'Imobiliare Pro', initials:'IP', colorIdx:2, location:'Cluj-Napoca, Cluj', founded:2011,
+    description:'Imobiliare Pro is one of Cluj-Napoca\'s leading independent agencies, specialising in residential sales and long-term rentals.',
+    about:'Imobiliare Pro has built a strong reputation in Cluj-Napoca since 2011 by focusing exclusively on the local market. Their deep knowledge of the city\'s neighbourhoods, combined with transparent pricing and efficient processes, has made them the preferred agency for both locals and expats relocating to Cluj. They specialise in residential apartments and houses, covering every price segment from student studio rentals to premium family homes. Their rental management service handles over 200 properties on behalf of investor clients.',
+    specialties:['Residential','Rentals'], agents:28, listings:540, rating:4.6, reviews:145,
+    phone:'+40 264 123 456', email:'info@imobiliare-pro.ro', website:'imobiliare-pro.ro',
+    languages:['Romanian','English','Hungarian'],
+    certifications:['ANAI Licensed Agency','Cluj Real Estate Association Member'] },
+  { id:4, name:'Rin Grand Imobiliare', initials:'RG', colorIdx:3, location:'Sector 4, Bucharest', founded:1997,
+    description:'One of Bucharest\'s oldest and most experienced agencies, Rin Grand Imobiliare has a track record spanning nearly 30 years.',
+    about:'Founded in 1997, Rin Grand Imobiliare is one of the pioneer agencies of the Romanian real estate market. Through three decades of activity they have participated in the transformation of Bucharest\'s real estate landscape, from the post-communist transition period through the boom years and multiple market cycles. Their experience across residential, commercial, and industrial properties makes them uniquely positioned to advise clients on complex transactions and portfolio strategies. The agency has a strong network of developer and institutional client relationships built over many years.',
+    specialties:['Residential','Commercial','Industrial'], agents:46, listings:920, rating:4.5, reviews:267,
+    phone:'+40 21 345 6700', email:'office@ringrand.ro', website:'ringrand.ro',
+    languages:['Romanian','English','French'],
+    certifications:['ANAI Licensed Agency','Romanian Real Estate Brokers Association Founding Member','ISO 9001:2015'] },
+  { id:5, name:'Esop Consulting', initials:'ES', colorIdx:4, location:'Sector 1, Bucharest', founded:2004,
+    description:'Esop Consulting is a boutique firm specialising in commercial real estate: office leasing, retail spaces, and industrial warehouses.',
+    about:'Esop Consulting has been a specialist in commercial real estate advisory since 2004, establishing itself as one of Bucharest\'s most trusted boutique firms for office and industrial transactions. Their team advises multinational companies on office relocation and expansion, landlords on leasing strategies, and investors on acquisitions. They have completed transactions in virtually every major business district in Bucharest and have a detailed database of the city\'s commercial inventory. Notable clients include subsidiaries of European and global corporations in the technology, finance, and logistics sectors.',
+    specialties:['Commercial','Industrial'], agents:19, listings:310, rating:4.9, reviews:88,
+    phone:'+40 21 456 7800', email:'contact@esop.ro', website:'esop.ro',
+    languages:['Romanian','English','German'],
+    certifications:['RICS Regulated Firm','ANAI Licensed Agency','CBRE Partner Network'] },
+  { id:6, name:'Premium Estate', initials:'PE', colorIdx:5, location:'Floreasca, Bucharest', founded:2015,
+    description:'Premium Estate focuses exclusively on luxury properties in Bucharest\'s most prestigious neighbourhoods.',
+    about:'Premium Estate was founded in 2015 with a singular focus: the luxury residential segment in Bucharest. The agency operates from Floreasca and covers high-end properties in Herăstrău, Aviatorilor, Primăverii, Dorobanți, and the northern suburbs. Every agent at Premium Estate is a dedicated luxury specialist with deep market knowledge, fluent in multiple languages, and experienced in handling high-net-worth clients with discretion. Their portfolio includes some of the most exclusive penthouses, villas, and new-build premium apartments in the country.',
+    specialties:['Luxury','Residential'], agents:14, listings:185, rating:5.0, reviews:64,
+    phone:'+40 21 567 8900', email:'hello@premiumestate.ro', website:'premiumestate.ro',
+    languages:['Romanian','English','French','Arabic'],
+    certifications:['Luxury Portfolio International Member','ANAI Licensed Agency','Sotheby\'s International Realty Affiliate'] },
+  { id:7, name:'TerenRural.ro', initials:'TR', colorIdx:6, location:'Iași, Iași', founded:2013,
+    description:'TerenRural.ro is Romania\'s dedicated land brokerage, covering agricultural parcels, forests, building plots, and vineyard estates.',
+    about:'TerenRural.ro was created to address a significant gap in the Romanian market: a dedicated platform and brokerage for land transactions. Operating from Iași with a national coverage network, they handle agricultural land, forest parcels, vineyard estates, building plots, and rural properties. Their specialists include agronomists, topographers, and legal consultants who can guide clients through the often complex process of land acquisition in Romania, including due diligence, cadastral documentation, and regulatory compliance.',
+    specialties:['Land'], agents:22, listings:680, rating:4.4, reviews:103,
+    phone:'+40 232 123 456', email:'vanzari@teren-rural.ro', website:'teren-rural.ro',
+    languages:['Romanian','English'],
+    certifications:['ANAI Licensed Agency','Romanian Land Registry Association Member','Legal Due Diligence Certified Team'] },
+  { id:8, name:'Activ Imobiliare', initials:'AI', colorIdx:7, location:'Timișoara, Timiș', founded:2009,
+    description:'Activ Imobiliare is the top independent agency in western Romania, with deep knowledge of the Timișoara market.',
+    about:'Activ Imobiliare has been the market leader in Timișoara\'s real estate sector since 2009. Their knowledge of the western Romanian market is unmatched, and they have strong cross-border connections with buyers and investors from Hungary, Austria, and Germany — a significant competitive advantage in a city that has historically attracted Central European interest. Beyond Timișoara, they cover the entire Timiș county and have a growing presence in Arad. Services include residential sales, commercial leasing, property management, and investment advisory.',
+    specialties:['Residential','Commercial','Rentals'], agents:35, listings:720, rating:4.6, reviews:189,
+    phone:'+40 256 123 456', email:'contact@activ-imobiliare.ro', website:'activ-imobiliare.ro',
+    languages:['Romanian','English','Hungarian','German'],
+    certifications:['ANAI Licensed Agency','Timiș County Real Estate Association','ISO 9001:2015'] },
+  { id:9, name:'Invest Imobil', initials:'II', colorIdx:8, location:'Sector 3, Bucharest', founded:2017,
+    description:'Invest Imobil specialises in new-build residential projects and off-plan investments, working closely with major Bucharest developers.',
+    about:'Invest Imobil was founded by a team of former property investment fund managers who identified a clear market need for a developer-focused sales agency. Since 2017 they have become one of the go-to agencies for new-build and off-plan property in Bucharest, with exclusive or preferred sales agreements with several major developers. Their team of 21 agents are all trained in investment analysis and can advise clients on expected rental yields, capital growth, and optimal financing structures — making them equally useful to owner-occupiers and investors.',
+    specialties:['Residential','Luxury'], agents:21, listings:430, rating:4.7, reviews:112,
+    phone:'+40 21 678 9000', email:'info@investimobil.ro', website:'investimobil.ro',
+    languages:['Romanian','English','Italian'],
+    certifications:['ANAI Licensed Agency','Romanian Real Estate Investment Association','CFA Institute Partner'] },
+  { id:10, name:'GreenSpace Properties', initials:'GS', colorIdx:9, location:'Brașov, Brașov', founded:2012,
+    description:'GreenSpace Properties covers Brașov and the surrounding mountain region for holiday homes, chalets, and ski-adjacent apartments.',
+    about:'GreenSpace Properties was established in 2012 to serve one of Romania\'s most distinctive real estate markets: the mountain and recreational property segment centred on Brașov. The agency helps buyers find holiday homes, ski chalets, rural retreats, and investment properties in Brașov, Poiana Brașov, Sinaia, Azuga, and the broader Carpathian region. They also manage a portfolio of short-term rental properties on behalf of investor clients, providing a complete end-to-end service from acquisition to Airbnb management.',
+    specialties:['Residential','Rentals','Land'], agents:18, listings:395, rating:4.5, reviews:97,
+    phone:'+40 268 123 456', email:'hello@greenspace.ro', website:'greenspace.ro',
+    languages:['Romanian','English','German'],
+    certifications:['ANAI Licensed Agency','Brașov Tourism & Property Association','Airbnb Superhost Management Partner'] }
+];
+
+// ── Agents per agency ───────────────────────────────────────────────────────
+var AGENTS = {
+  1: [
+    { id:1,  name:'Andrei Popescu',   initials:'AP', title:'Senior Sales Agent',      listings:87,  phone:'+40 721 100 001', email:'a.popescu@remax.ro',    colorIdx:0 },
+    { id:2,  name:'Maria Ionescu',    initials:'MI', title:'Residential Specialist',   listings:74,  phone:'+40 721 100 002', email:'m.ionescu@remax.ro',    colorIdx:3 },
+    { id:3,  name:'Bogdan Radu',      initials:'BR', title:'Commercial Agent',         listings:62,  phone:'+40 721 100 003', email:'b.radu@remax.ro',       colorIdx:1 },
+    { id:4,  name:'Elena Constantin', initials:'EC', title:'Rentals Manager',          listings:58,  phone:'+40 721 100 004', email:'e.constantin@remax.ro', colorIdx:6 },
+    { id:5,  name:'Vlad Dumitrescu',  initials:'VD', title:'Investment Advisor',       listings:49,  phone:'+40 721 100 005', email:'v.dumitrescu@remax.ro', colorIdx:4 },
+    { id:6,  name:'Ioana Stanescu',   initials:'IS', title:'Luxury Residential Agent', listings:41,  phone:'+40 721 100 006', email:'i.stanescu@remax.ro',   colorIdx:7 }
+  ],
+  2: [
+    { id:7,  name:'Cristian Marin',   initials:'CM', title:'Luxury Property Advisor',  listings:68,  phone:'+40 722 200 001', email:'c.marin@coldwellbanker.ro',     colorIdx:1 },
+    { id:8,  name:'Ana Popa',         initials:'AP', title:'Residential Sales Agent',  listings:55,  phone:'+40 722 200 002', email:'a.popa@coldwellbanker.ro',      colorIdx:5 },
+    { id:9,  name:'Mihai Georgescu',  initials:'MG', title:'Commercial Specialist',    listings:47,  phone:'+40 722 200 003', email:'m.georgescu@coldwellbanker.ro', colorIdx:2 },
+    { id:10, name:'Laura Petrescu',   initials:'LP', title:'Buyer\'s Agent',           listings:38,  phone:'+40 722 200 004', email:'l.petrescu@coldwellbanker.ro',  colorIdx:8 }
+  ],
+  3: [
+    { id:11, name:'Dan Moldovan',     initials:'DM', title:'Residential Sales Lead',   listings:64,  phone:'+40 730 300 001', email:'d.moldovan@imobiliare-pro.ro', colorIdx:2 },
+    { id:12, name:'Raluca Bîrsan',    initials:'RB', title:'Rentals Specialist',       listings:58,  phone:'+40 730 300 002', email:'r.birsan@imobiliare-pro.ro',  colorIdx:7 },
+    { id:13, name:'Sorin Avram',      initials:'SA', title:'Residential Agent',        listings:44,  phone:'+40 730 300 003', email:'s.avram@imobiliare-pro.ro',   colorIdx:0 }
+  ],
+  4: [
+    { id:14, name:'Gheorghe Neagu',   initials:'GN', title:'Commercial Director',      listings:95,  phone:'+40 723 400 001', email:'g.neagu@ringrand.ro',  colorIdx:3 },
+    { id:15, name:'Teodora Luca',     initials:'TL', title:'Residential Manager',      listings:82,  phone:'+40 723 400 002', email:'t.luca@ringrand.ro',   colorIdx:5 },
+    { id:16, name:'Alexandru Dima',   initials:'AD', title:'Industrial Specialist',    listings:61,  phone:'+40 723 400 003', email:'a.dima@ringrand.ro',   colorIdx:1 },
+    { id:17, name:'Simona Voicu',     initials:'SV', title:'Residential Agent',        listings:53,  phone:'+40 723 400 004', email:'s.voicu@ringrand.ro',  colorIdx:9 }
+  ],
+  5: [
+    { id:18, name:'Radu Chiriac',     initials:'RC', title:'Office Leasing Director',  listings:72,  phone:'+40 724 500 001', email:'r.chiriac@esop.ro',    colorIdx:4 },
+    { id:19, name:'Isabela Florea',   initials:'IF', title:'Industrial Specialist',    listings:55,  phone:'+40 724 500 002', email:'i.florea@esop.ro',     colorIdx:6 },
+    { id:20, name:'Paul Enache',      initials:'PE', title:'Retail Leasing Agent',     listings:43,  phone:'+40 724 500 003', email:'p.enache@esop.ro',     colorIdx:0 }
+  ],
+  6: [
+    { id:21, name:'Sebastian Crăciun',initials:'SC', title:'Luxury Sales Director',    listings:58,  phone:'+40 725 600 001', email:'s.craciun@premiumestate.ro', colorIdx:5 },
+    { id:22, name:'Andreea Florescu', initials:'AF', title:'Luxury Residential Agent', listings:46,  phone:'+40 725 600 002', email:'a.florescu@premiumestate.ro',colorIdx:8 },
+    { id:23, name:'Octavian Nistor',  initials:'ON', title:'Investment Advisor',       listings:38,  phone:'+40 725 600 003', email:'o.nistor@premiumestate.ro',  colorIdx:2 }
+  ],
+  7: [
+    { id:24, name:'Ion Cojocaru',     initials:'IC', title:'Land Sales Specialist',    listings:88,  phone:'+40 726 700 001', email:'i.cojocaru@teren-rural.ro',  colorIdx:6 },
+    { id:25, name:'Vasile Rotaru',    initials:'VR', title:'Agricultural Land Expert', listings:74,  phone:'+40 726 700 002', email:'v.rotaru@teren-rural.ro',    colorIdx:3 },
+    { id:26, name:'Carmen Iacob',     initials:'CI', title:'Forest & Rural Parcels',   listings:62,  phone:'+40 726 700 003', email:'c.iacob@teren-rural.ro',     colorIdx:7 }
+  ],
+  8: [
+    { id:27, name:'Liviu Petrea',     initials:'LP', title:'Residential Sales Lead',   listings:91,  phone:'+40 727 800 001', email:'l.petrea@activ-imobiliare.ro', colorIdx:7 },
+    { id:28, name:'Mirela Costea',    initials:'MC', title:'Commercial Specialist',    listings:68,  phone:'+40 727 800 002', email:'m.costea@activ-imobiliare.ro', colorIdx:0 },
+    { id:29, name:'Flaviu Sabău',     initials:'FS', title:'Residential Agent',        listings:55,  phone:'+40 727 800 003', email:'f.sabau@activ-imobiliare.ro',  colorIdx:4 },
+    { id:30, name:'Oana Mureșan',     initials:'OM', title:'Rentals Manager',          listings:47,  phone:'+40 727 800 004', email:'o.muresan@activ-imobiliare.ro',colorIdx:9 }
+  ],
+  9: [
+    { id:31, name:'Ciprian Manea',    initials:'CM', title:'New-Build Specialist',     listings:78,  phone:'+40 728 900 001', email:'c.manea@investimobil.ro',  colorIdx:8 },
+    { id:32, name:'Diana Oprea',      initials:'DO', title:'Investment Advisor',       listings:64,  phone:'+40 728 900 002', email:'d.oprea@investimobil.ro',  colorIdx:5 },
+    { id:33, name:'Florin Stoica',    initials:'FS', title:'Luxury New-Build Agent',   listings:52,  phone:'+40 728 900 003', email:'f.stoica@investimobil.ro', colorIdx:1 }
+  ],
+  10: [
+    { id:34, name:'Cristina Bran',    initials:'CB', title:'Mountain Property Expert', listings:69,  phone:'+40 729 000 001', email:'c.bran@greenspace.ro',  colorIdx:9 },
+    { id:35, name:'Mihai Câmpean',    initials:'MC', title:'Holiday Home Specialist',  listings:57,  phone:'+40 729 000 002', email:'m.campean@greenspace.ro',colorIdx:0 },
+    { id:36, name:'Teodora Voinea',   initials:'TV', title:'Rental Management',        listings:44,  phone:'+40 729 000 003', email:'t.voinea@greenspace.ro', colorIdx:3 }
+  ]
+};
+
+// ── All Listings per agency (expanded dataset for Listings tab) ─────────────
+var PHOTOS = [
+  'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80',
+  'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80',
+  'https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600&q=80',
+  'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80',
+  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80',
+  'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80',
+  'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80',
+  'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80',
+  'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80',
+  'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80',
+  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80',
+  'https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=600&q=80',
+  'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80',
+  'https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=80'
+];
+
+var ALL_LISTINGS = {
+  1: [
+    { title:'Modern 3-Room Apartment',       type:'apartment', mode:'sale', price:145000, surface:'82 m²',  rooms:3, address:'Sector 2, Bucharest',     photo:0, posted:'2026-05-28' },
+    { title:'Cozy Studio near Park',          type:'apartment', mode:'rent', price:550,    surface:'38 m²',  rooms:1, address:'Floreasca, Bucharest',    photo:1, posted:'2026-05-25' },
+    { title:'Family House with Garden',       type:'house',     mode:'sale', price:320000, surface:'210 m²', rooms:5, address:'Băneasa, Bucharest',      photo:2, posted:'2026-05-22' },
+    { title:'Renovated 2-Room Dristor',       type:'apartment', mode:'sale', price:98000,  surface:'56 m²',  rooms:2, address:'Dristor, Bucharest',      photo:6, posted:'2026-05-20' },
+    { title:'Penthouse Aviatorilor',          type:'apartment', mode:'sale', price:480000, surface:'165 m²', rooms:4, address:'Aviatorilor, Bucharest',   photo:3, posted:'2026-05-18' },
+    { title:'Studio Rental Militari',         type:'apartment', mode:'rent', price:380,    surface:'32 m²',  rooms:1, address:'Militari, Bucharest',     photo:1, posted:'2026-05-15' },
+    { title:'Commercial Space Calea Victoriei',type:'commercial',mode:'rent',price:2800,   surface:'120 m²', rooms:0, address:'Calea Victoriei, Bucharest',photo:9, posted:'2026-05-12' },
+    { title:'3-Room Apartment Titan',         type:'apartment', mode:'sale', price:115000, surface:'72 m²',  rooms:3, address:'Titan, Bucharest',        photo:0, posted:'2026-05-10' },
+    { title:'Villa Corbeanca',                type:'house',     mode:'sale', price:265000, surface:'180 m²', rooms:4, address:'Corbeanca, Ilfov',        photo:4, posted:'2026-05-08' },
+    { title:'2-Room Rental Drumul Taberei',   type:'apartment', mode:'rent', price:480,    surface:'52 m²',  rooms:2, address:'Drumul Taberei, Bucharest',photo:5, posted:'2026-05-05' },
+    { title:'Office Space Pipera',            type:'commercial',mode:'rent', price:3200,   surface:'200 m²', rooms:0, address:'Pipera, Ilfov',           photo:7, posted:'2026-05-02' },
+    { title:'New-Build 2-Room Sector 3',      type:'apartment', mode:'sale', price:108000, surface:'60 m²',  rooms:2, address:'Sector 3, Bucharest',     photo:6, posted:'2026-04-28' },
+    { title:'Bright Studio Tineretului',      type:'apartment', mode:'rent', price:420,    surface:'34 m²',  rooms:1, address:'Tineretului, Bucharest',  photo:1, posted:'2026-04-25' },
+    { title:'4-Room Apartment Dorobanți',     type:'apartment', mode:'sale', price:285000, surface:'120 m²', rooms:4, address:'Dorobanți, Bucharest',    photo:3, posted:'2026-04-20' },
+    { title:'Warehouse Chitila',              type:'commercial',mode:'rent', price:4500,   surface:'800 m²', rooms:0, address:'Chitila, Ilfov',          photo:8, posted:'2026-04-15' }
+  ],
+  2: [
+    { title:'Luxury Penthouse Herăstrău',     type:'apartment', mode:'sale', price:890000, surface:'180 m²', rooms:4, address:'Herăstrău, Bucharest',    photo:3, posted:'2026-05-28' },
+    { title:'Premium Villa Primăverii',       type:'house',     mode:'sale', price:1400000,surface:'450 m²', rooms:6, address:'Primăverii, Bucharest',   photo:4, posted:'2026-05-25' },
+    { title:'High-end 2-Room Apartment',      type:'apartment', mode:'rent', price:2200,   surface:'95 m²',  rooms:2, address:'Piața Victoriei, Bucharest',photo:5, posted:'2026-05-22' },
+    { title:'Exclusive 3-Room Floreasca',     type:'apartment', mode:'sale', price:520000, surface:'140 m²', rooms:3, address:'Floreasca, Bucharest',    photo:0, posted:'2026-05-18' },
+    { title:'Modern Villa Băneasa',           type:'house',     mode:'sale', price:780000, surface:'320 m²', rooms:5, address:'Băneasa, Bucharest',      photo:10, posted:'2026-05-15' },
+    { title:'Luxury Studio Rental Herăstrău', type:'apartment', mode:'rent', price:1500,   surface:'55 m²',  rooms:1, address:'Herăstrău, Bucharest',    photo:1, posted:'2026-05-12' },
+    { title:'Penthouse Nordului',             type:'apartment', mode:'sale', price:1100000,surface:'220 m²', rooms:5, address:'Nordului, Bucharest',     photo:3, posted:'2026-05-08' },
+    { title:'Office Space Floreasca',         type:'commercial',mode:'rent', price:5500,   surface:'300 m²', rooms:0, address:'Floreasca, Bucharest',    photo:7, posted:'2026-05-05' },
+    { title:'3-Room Kiseleff Rental',         type:'apartment', mode:'rent', price:2800,   surface:'110 m²', rooms:3, address:'Kiseleff, Bucharest',     photo:5, posted:'2026-05-02' },
+    { title:'Duplex Aviatorilor',             type:'apartment', mode:'sale', price:650000, surface:'170 m²', rooms:4, address:'Aviatorilor, Bucharest',   photo:0, posted:'2026-04-28' },
+    { title:'Garden Villa Pipera',            type:'house',     mode:'sale', price:920000, surface:'380 m²', rooms:6, address:'Pipera, Ilfov',           photo:4, posted:'2026-04-22' },
+    { title:'2-Room Luxury Rental Dorobanți', type:'apartment', mode:'rent', price:1800,   surface:'78 m²',  rooms:2, address:'Dorobanți, Bucharest',    photo:6, posted:'2026-04-18' }
+  ],
+  3: [
+    { title:'Bright 2-Room in Mărăști',       type:'apartment', mode:'sale', price:98000,  surface:'58 m²',  rooms:2, address:'Mărăști, Cluj-Napoca',    photo:6, posted:'2026-05-28' },
+    { title:'Student Studio Zorilor',          type:'apartment', mode:'rent', price:380,    surface:'28 m²',  rooms:1, address:'Zorilor, Cluj-Napoca',    photo:1, posted:'2026-05-25' },
+    { title:'3-Room Apartment Grigorescu',     type:'apartment', mode:'sale', price:125000, surface:'75 m²',  rooms:3, address:'Grigorescu, Cluj-Napoca', photo:0, posted:'2026-05-22' },
+    { title:'2-Room Rental Gheorgheni',        type:'apartment', mode:'rent', price:450,    surface:'50 m²',  rooms:2, address:'Gheorgheni, Cluj-Napoca', photo:5, posted:'2026-05-18' },
+    { title:'Modern 3-Room Buna Ziua',         type:'apartment', mode:'sale', price:142000, surface:'80 m²',  rooms:3, address:'Buna Ziua, Cluj-Napoca',  photo:0, posted:'2026-05-15' },
+    { title:'Studio in Europa',                type:'apartment', mode:'rent', price:350,    surface:'30 m²',  rooms:1, address:'Europa, Cluj-Napoca',     photo:1, posted:'2026-05-12' },
+    { title:'Family House Andrei Mureșanu',    type:'house',     mode:'sale', price:280000, surface:'160 m²', rooms:4, address:'A. Mureșanu, Cluj-Napoca',photo:2, posted:'2026-05-08' },
+    { title:'Renovated 2-Room Centru',         type:'apartment', mode:'sale', price:115000, surface:'52 m²',  rooms:2, address:'Centru, Cluj-Napoca',     photo:6, posted:'2026-05-05' },
+    { title:'1-Room Rental Mănăștur',          type:'apartment', mode:'rent', price:320,    surface:'35 m²',  rooms:1, address:'Mănăștur, Cluj-Napoca',   photo:1, posted:'2026-04-28' },
+    { title:'4-Room Apartment Iris',           type:'apartment', mode:'sale', price:165000, surface:'95 m²',  rooms:4, address:'Iris, Cluj-Napoca',       photo:3, posted:'2026-04-22' }
+  ],
+  4: [
+    { title:'Office Space Sector 4',           type:'commercial',mode:'rent', price:5000,   surface:'420 m²', rooms:0, address:'Sector 4, Bucharest',     photo:7, posted:'2026-05-28' },
+    { title:'4-Room Apartment Berceni',        type:'apartment', mode:'sale', price:110000, surface:'90 m²',  rooms:4, address:'Berceni, Bucharest',      photo:5, posted:'2026-05-25' },
+    { title:'Warehouse Chitila',               type:'commercial',mode:'rent', price:4500,   surface:'2000 m²',rooms:0, address:'Chitila, Ilfov',          photo:8, posted:'2026-05-22' },
+    { title:'2-Room Apartment Tineretului',    type:'apartment', mode:'sale', price:95000,  surface:'54 m²',  rooms:2, address:'Tineretului, Bucharest',  photo:0, posted:'2026-05-18' },
+    { title:'Industrial Hall Popești-Leordeni',type:'commercial',mode:'sale', price:380000, surface:'1500 m²',rooms:0, address:'Popești-Leordeni, Ilfov', photo:8, posted:'2026-05-15' },
+    { title:'3-Room Apartment Rahova',         type:'apartment', mode:'rent', price:520,    surface:'68 m²',  rooms:3, address:'Rahova, Bucharest',       photo:6, posted:'2026-05-12' },
+    { title:'Commercial Space Unirii',         type:'commercial',mode:'rent', price:6500,   surface:'180 m²', rooms:0, address:'Unirii, Bucharest',       photo:9, posted:'2026-05-08' },
+    { title:'House Sector 5',                  type:'house',     mode:'sale', price:175000, surface:'140 m²', rooms:4, address:'Sector 5, Bucharest',     photo:2, posted:'2026-05-05' },
+    { title:'Studio Rental Sector 4',          type:'apartment', mode:'rent', price:350,    surface:'30 m²',  rooms:1, address:'Sector 4, Bucharest',     photo:1, posted:'2026-04-28' },
+    { title:'Office Building Calea Văcărești', type:'commercial',mode:'sale', price:720000, surface:'600 m²', rooms:0, address:'Calea Văcărești, Bucharest',photo:7, posted:'2026-04-22' },
+    { title:'2-Room Rental Brâncoveanu',       type:'apartment', mode:'rent', price:430,    surface:'48 m²',  rooms:2, address:'Brâncoveanu, Bucharest',  photo:5, posted:'2026-04-18' },
+    { title:'3-Room Apartment Oltenitei',      type:'apartment', mode:'sale', price:105000, surface:'70 m²',  rooms:3, address:'Oltenitei, Bucharest',    photo:0, posted:'2026-04-12' }
+  ],
+  5: [
+    { title:'Grade A Office Floor',            type:'commercial',mode:'rent', price:14400,  surface:'800 m²', rooms:0, address:'Floreasca Business Park',  photo:7, posted:'2026-05-28' },
+    { title:'Retail Space Ground Floor',       type:'commercial',mode:'rent', price:7700,   surface:'350 m²', rooms:0, address:'Calea Victoriei, Bucharest',photo:9, posted:'2026-05-25' },
+    { title:'Logistics Warehouse A',           type:'commercial',mode:'rent', price:25000,  surface:'5000 m²',rooms:0, address:'Dragomirești, Ilfov',      photo:8, posted:'2026-05-22' },
+    { title:'Office Suite Barbu Văcărescu',    type:'commercial',mode:'rent', price:4800,   surface:'280 m²', rooms:0, address:'Barbu Văcărescu, Bucharest',photo:7, posted:'2026-05-18' },
+    { title:'Retail Space Băneasa Shopping',   type:'commercial',mode:'rent', price:9200,   surface:'200 m²', rooms:0, address:'Băneasa, Bucharest',       photo:9, posted:'2026-05-15' },
+    { title:'Industrial Park Unit',            type:'commercial',mode:'rent', price:18000,  surface:'3000 m²',rooms:0, address:'Chiajna, Ilfov',           photo:8, posted:'2026-05-12' },
+    { title:'Grade B+ Office Piața Victoriei', type:'commercial',mode:'rent', price:6500,   surface:'450 m²', rooms:0, address:'Piața Victoriei, Bucharest',photo:7, posted:'2026-05-08' },
+    { title:'Ground Floor Commercial Unirii',  type:'commercial',mode:'sale', price:520000, surface:'160 m²', rooms:0, address:'Unirii, Bucharest',        photo:9, posted:'2026-05-02' },
+    { title:'Warehouse Complex Otopeni',       type:'commercial',mode:'rent', price:32000,  surface:'8000 m²',rooms:0, address:'Otopeni, Ilfov',           photo:8, posted:'2026-04-25' },
+    { title:'Small Office Calea Dorobanți',    type:'commercial',mode:'rent', price:2200,   surface:'120 m²', rooms:0, address:'Calea Dorobanți, Bucharest',photo:7, posted:'2026-04-18' }
+  ],
+  6: [
+    { title:'Exclusive Penthouse Aviatorilor', type:'apartment', mode:'sale', price:1200000,surface:'240 m²', rooms:5, address:'Aviatorilor, Bucharest',   photo:10, posted:'2026-05-28' },
+    { title:'Villa with Pool Dorobanți',       type:'house',     mode:'sale', price:2100000,surface:'600 m²', rooms:7, address:'Dorobanți, Bucharest',     photo:4, posted:'2026-05-25' },
+    { title:'Luxury 3-Room Rental Herăstrău',  type:'apartment', mode:'rent', price:3500,   surface:'140 m²', rooms:3, address:'Herăstrău, Bucharest',     photo:3, posted:'2026-05-22' },
+    { title:'Duplex Penthouse Primăverii',     type:'apartment', mode:'sale', price:1650000,surface:'310 m²', rooms:6, address:'Primăverii, Bucharest',    photo:10, posted:'2026-05-18' },
+    { title:'Designer Apartment Floreasca',    type:'apartment', mode:'rent', price:2800,   surface:'110 m²', rooms:2, address:'Floreasca, Bucharest',     photo:5, posted:'2026-05-15' },
+    { title:'Modern Villa Pipera Parc',        type:'house',     mode:'sale', price:980000, surface:'350 m²', rooms:5, address:'Pipera, Ilfov',            photo:4, posted:'2026-05-12' },
+    { title:'Luxury Studio Kiseleff',          type:'apartment', mode:'rent', price:1800,   surface:'58 m²',  rooms:1, address:'Kiseleff, Bucharest',      photo:1, posted:'2026-05-08' },
+    { title:'Art Deco Villa Cotroceni',        type:'house',     mode:'sale', price:1850000,surface:'420 m²', rooms:6, address:'Cotroceni, Bucharest',     photo:4, posted:'2026-05-02' }
+  ],
+  7: [
+    { title:'Agricultural Land 25ha',          type:'land', mode:'sale', price:62500,  surface:'25 ha',   rooms:0, address:'Iași County',           photo:12, posted:'2026-05-28' },
+    { title:'Building Plot 800 m²',            type:'land', mode:'sale', price:48000,  surface:'800 m²',  rooms:0, address:'Iași outskirts',        photo:12, posted:'2026-05-25' },
+    { title:'Forest Parcel 40ha',              type:'land', mode:'sale', price:80000,  surface:'40 ha',   rooms:0, address:'Neamț County',          photo:13, posted:'2026-05-22' },
+    { title:'Vineyard Estate 15ha',            type:'land', mode:'sale', price:120000, surface:'15 ha',   rooms:0, address:'Copou, Iași',            photo:12, posted:'2026-05-18' },
+    { title:'Residential Plot 1200 m²',        type:'land', mode:'sale', price:35000,  surface:'1200 m²', rooms:0, address:'Bucium, Iași',           photo:12, posted:'2026-05-15' },
+    { title:'Agricultural Land 50ha',          type:'land', mode:'sale', price:100000, surface:'50 ha',   rooms:0, address:'Vaslui County',          photo:12, posted:'2026-05-12' },
+    { title:'Building Plot Village',           type:'land', mode:'sale', price:18000,  surface:'600 m²',  rooms:0, address:'Miroslava, Iași',        photo:12, posted:'2026-05-08' },
+    { title:'Forest & Pasture Mix 30ha',       type:'land', mode:'sale', price:72000,  surface:'30 ha',   rooms:0, address:'Suceava County',         photo:13, posted:'2026-05-02' },
+    { title:'Premium Building Plot',           type:'land', mode:'sale', price:65000,  surface:'500 m²',  rooms:0, address:'Galata, Iași',            photo:12, posted:'2026-04-25' },
+    { title:'Agricultural Land 100ha',         type:'land', mode:'sale', price:200000, surface:'100 ha',  rooms:0, address:'Botoșani County',        photo:12, posted:'2026-04-18' }
+  ],
+  8: [
+    { title:'2-Room Apartment Fabric',         type:'apartment', mode:'sale', price:88000,  surface:'55 m²',  rooms:2, address:'Fabric, Timișoara',        photo:6, posted:'2026-05-28' },
+    { title:'Office Space Calea Șagului',       type:'commercial',mode:'rent', price:2800,   surface:'280 m²', rooms:0, address:'Calea Șagului, Timișoara', photo:7, posted:'2026-05-25' },
+    { title:'3-Room Rental Circumvalațiunii',   type:'apartment', mode:'rent', price:500,    surface:'70 m²',  rooms:3, address:'Circumvalațiunii, Timișoara',photo:5, posted:'2026-05-22' },
+    { title:'Modern Studio Iosefin',            type:'apartment', mode:'rent', price:350,    surface:'32 m²',  rooms:1, address:'Iosefin, Timișoara',      photo:1, posted:'2026-05-18' },
+    { title:'3-Room Apartment Lipovei',         type:'apartment', mode:'sale', price:105000, surface:'72 m²',  rooms:3, address:'Lipovei, Timișoara',      photo:0, posted:'2026-05-15' },
+    { title:'Family House Giroc',               type:'house',     mode:'sale', price:165000, surface:'140 m²', rooms:4, address:'Giroc, Timiș',            photo:2, posted:'2026-05-12' },
+    { title:'Commercial Space Centru',          type:'commercial',mode:'rent', price:3500,   surface:'150 m²', rooms:0, address:'Centru, Timișoara',       photo:9, posted:'2026-05-08' },
+    { title:'2-Room Rental Aradului',           type:'apartment', mode:'rent', price:420,    surface:'48 m²',  rooms:2, address:'Aradului, Timișoara',     photo:5, posted:'2026-05-02' },
+    { title:'Penthouse Take Ionescu',           type:'apartment', mode:'sale', price:195000, surface:'110 m²', rooms:3, address:'Take Ionescu, Timișoara', photo:3, posted:'2026-04-25' },
+    { title:'Villa Dumbrăvița',                 type:'house',     mode:'sale', price:210000, surface:'180 m²', rooms:5, address:'Dumbrăvița, Timiș',       photo:4, posted:'2026-04-18' },
+    { title:'Studio Rental Complexul Studențesc',type:'apartment',mode:'rent', price:280,    surface:'25 m²',  rooms:1, address:'C. Studențesc, Timișoara',photo:1, posted:'2026-04-12' }
+  ],
+  9: [
+    { title:'New-Build 2-Room Pipera',         type:'apartment', mode:'sale', price:118000, surface:'62 m²',  rooms:2, address:'Pipera, Ilfov',            photo:0, posted:'2026-05-28' },
+    { title:'Off-Plan Penthouse Floreasca',    type:'apartment', mode:'sale', price:380000, surface:'145 m²', rooms:4, address:'Floreasca, Bucharest',     photo:10, posted:'2026-05-25' },
+    { title:'New Studio Investment Unit',      type:'apartment', mode:'sale', price:72000,  surface:'35 m²',  rooms:1, address:'Sector 3, Bucharest',      photo:1, posted:'2026-05-22' },
+    { title:'2-Room Off-Plan Titan',           type:'apartment', mode:'sale', price:95000,  surface:'55 m²',  rooms:2, address:'Titan, Bucharest',         photo:0, posted:'2026-05-18' },
+    { title:'3-Room New-Build Pallady',        type:'apartment', mode:'sale', price:135000, surface:'78 m²',  rooms:3, address:'Pallady, Bucharest',       photo:6, posted:'2026-05-15' },
+    { title:'Premium 4-Room Barbu Văcărescu',  type:'apartment', mode:'sale', price:285000, surface:'120 m²', rooms:4, address:'Barbu Văcărescu, Bucharest',photo:3, posted:'2026-05-12' },
+    { title:'Investment Studio Militari',      type:'apartment', mode:'sale', price:68000,  surface:'32 m²',  rooms:1, address:'Militari, Bucharest',      photo:1, posted:'2026-05-08' },
+    { title:'Duplex Apartment Pipera',         type:'apartment', mode:'sale', price:210000, surface:'105 m²', rooms:3, address:'Pipera, Ilfov',            photo:0, posted:'2026-05-02' },
+    { title:'2-Room Rental New-Build Sector 3',type:'apartment', mode:'rent', price:650,    surface:'58 m²',  rooms:2, address:'Sector 3, Bucharest',      photo:5, posted:'2026-04-25' },
+    { title:'Off-Plan 3-Room Herăstrău',       type:'apartment', mode:'sale', price:320000, surface:'95 m²',  rooms:3, address:'Herăstrău, Bucharest',     photo:3, posted:'2026-04-18' }
+  ],
+  10: [
+    { title:'Ski Chalet Poiana Brașov',        type:'house',     mode:'sale', price:210000, surface:'90 m²',  rooms:3, address:'Poiana Brașov, Brașov',    photo:11, posted:'2026-05-28' },
+    { title:'Mountain Apartment Sinaia',       type:'apartment', mode:'sale', price:85000,  surface:'52 m²',  rooms:2, address:'Sinaia, Prahova',          photo:6, posted:'2026-05-25' },
+    { title:'Holiday Apartment Azuga',         type:'apartment', mode:'rent', price:900,    surface:'48 m²',  rooms:2, address:'Azuga, Prahova',           photo:1, posted:'2026-05-22' },
+    { title:'Rustic House Bran',               type:'house',     mode:'sale', price:145000, surface:'110 m²', rooms:3, address:'Bran, Brașov',             photo:11, posted:'2026-05-18' },
+    { title:'2-Room Apartment Brașov Centru',  type:'apartment', mode:'sale', price:92000,  surface:'55 m²',  rooms:2, address:'Centru, Brașov',           photo:6, posted:'2026-05-15' },
+    { title:'Holiday Rental Poiana',           type:'apartment', mode:'rent', price:1200,   surface:'65 m²',  rooms:2, address:'Poiana Brașov, Brașov',    photo:1, posted:'2026-05-12' },
+    { title:'Building Plot Râșnov',            type:'land',      mode:'sale', price:35000,  surface:'700 m²', rooms:0, address:'Râșnov, Brașov',           photo:12, posted:'2026-05-08' },
+    { title:'Modern Chalet Predeal',           type:'house',     mode:'sale', price:280000, surface:'130 m²', rooms:4, address:'Predeal, Brașov',          photo:11, posted:'2026-05-02' },
+    { title:'Studio Rental Brașov',            type:'apartment', mode:'rent', price:450,    surface:'30 m²',  rooms:1, address:'Tractorul, Brașov',        photo:1, posted:'2026-04-25' },
+    { title:'3-Room Apartment Astra',          type:'apartment', mode:'sale', price:110000, surface:'72 m²',  rooms:3, address:'Astra, Brașov',            photo:0, posted:'2026-04-18' },
+    { title:'Land Parcel Codlea',              type:'land',      mode:'sale', price:22000,  surface:'500 m²', rooms:0, address:'Codlea, Brașov',           photo:12, posted:'2026-04-12' }
+  ]
+};
+
+// ── Reviews per agency (expanded) ───────────────────────────────────────────
+var REVIEWS = {
+  1: [
+    { author:'Cătălin M.',  rating:5, date:'2026-05-28', verified:true,  text:'Excellent service from start to finish. Our agent Andrei guided us through the entire purchase process with professionalism and patience. RE/MAX has a very strong network and we found our apartment in under 2 weeks.' },
+    { author:'Simona D.',   rating:5, date:'2026-04-15', verified:true,  text:'We used RE/MAX to sell our house in Floreasca. Priced correctly from day one, multiple serious viewings within the first week, and closed above asking. Highly recommended.' },
+    { author:'Robert T.',   rating:4, date:'2026-03-20', verified:false, text:'Good agency overall. The agents are well-trained and responsive. My only minor complaint is response time on weekends, but deals always got done on time.' },
+    { author:'Oana P.',     rating:5, date:'2026-02-10', verified:true,  text:'Best real estate experience I\'ve had in Romania. Very professional, honest about market conditions, and no pressure tactics. Found us exactly what we were looking for.' },
+    { author:'Mihai R.',    rating:4, date:'2026-01-08', verified:true,  text:'Rented a 2-room apartment through them. Elena was very professional and helped us find the right place within our budget. The process was smooth.' },
+    { author:'Ana B.',      rating:5, date:'2025-12-05', verified:true,  text:'Third time using RE/MAX and consistently great every time. Vlad handled our investment property purchase and provided excellent financial analysis.' },
+    { author:'Daniel S.',   rating:3, date:'2025-11-18', verified:false, text:'Decent service but the agent assigned to us initially wasn\'t familiar with the area we were looking in. They reassigned us and it went better after that.' },
+    { author:'Ioana L.',    rating:5, date:'2025-10-22', verified:true,  text:'Sold our apartment in Titan in 10 days! Bogdan was fantastic — great market knowledge, professional photos, and a strong buyer network.' }
+  ],
+  2: [
+    { author:'Radu I.',     rating:5, date:'2026-05-20', verified:true,  text:'Bought a penthouse through Coldwell Banker and the experience was flawless. The agent knew every building in Herăstrău and gave us honest advice throughout.' },
+    { author:'Ana M.',      rating:5, date:'2026-04-12', verified:true,  text:'Premium service that justifies the fee. Discreet, knowledgeable agents and access to properties not listed publicly. Found our villa in under a month.' },
+    { author:'Dan P.',      rating:4, date:'2026-03-08', verified:false, text:'Very good agency for luxury property. They know the top end of the market extremely well. Response times could be faster during busy periods.' },
+    { author:'Elena S.',    rating:5, date:'2026-02-15', verified:true,  text:'Incredible professionalism. Laura helped us navigate a complex international purchase with multiple legal requirements. Everything was handled perfectly.' },
+    { author:'Cristian V.', rating:5, date:'2026-01-20', verified:true,  text:'The best agency for high-end properties in Bucharest. Cristian found us an off-market villa that was exactly what we wanted.' },
+    { author:'Maria T.',    rating:4, date:'2025-12-10', verified:false, text:'Good overall experience. They specialise in luxury which meant our mid-range budget wasn\'t their primary focus, but they still delivered.' }
+  ],
+  3: [
+    { author:'Ioana B.',    rating:5, date:'2026-05-15', verified:true,  text:'Fantastic experience renting through Imobiliare Pro. Dan was responsive, honest and made the whole process smooth. Best agency in Cluj by far.' },
+    { author:'Marius C.',   rating:4, date:'2026-04-08', verified:true,  text:'Sold my apartment in Mărăști in 3 weeks. Good market knowledge and fair pricing advice. Small team but very attentive.' },
+    { author:'Adriana F.',  rating:5, date:'2026-03-02', verified:false, text:'Used them twice — once to rent and once to buy. Consistent quality every time. They really know the Cluj market inside out.' },
+    { author:'Sergiu M.',   rating:5, date:'2026-01-28', verified:true,  text:'Relocated to Cluj from Bucharest and Imobiliare Pro made the transition seamless. Raluca found us a great apartment in our preferred area within a week.' },
+    { author:'Claudia N.',  rating:4, date:'2025-12-15', verified:true,  text:'Honest pricing advice that saved us from overpaying. They told us to wait and we got a much better deal 2 months later.' },
+    { author:'Andrei P.',   rating:5, date:'2025-11-20', verified:true,  text:'Bought a 3-room apartment in Buna Ziua. Sorin handled everything from viewing to notary with zero stress on our side.' },
+    { author:'Raluca D.',   rating:3, date:'2025-10-10', verified:false, text:'Decent agency. Had a minor communication delay at one point but it was resolved quickly. The end result was good.' }
+  ],
+  4: [
+    { author:'Victor N.',   rating:5, date:'2026-05-22', verified:true,  text:'Rin Grand has been around forever and it shows. Gheorghe helped us navigate a complex commercial transaction with expertise I haven\'t seen elsewhere.' },
+    { author:'Liana M.',    rating:4, date:'2026-04-10', verified:true,  text:'Solid and reliable. They may not be the flashiest agency but they get results and communicate honestly. Used them for both buying and renting.' },
+    { author:'Stefan O.',   rating:5, date:'2026-03-05', verified:true,  text:'Excellent handling of an industrial property sale that involved multiple stakeholders. Very experienced team, highly recommended for complex deals.' },
+    { author:'Adriana C.',  rating:4, date:'2026-02-08', verified:false, text:'Teodora helped us sell our 4-room apartment. Market valuation was accurate and the sale completed in under 6 weeks. Professional throughout.' },
+    { author:'Bogdan L.',   rating:5, date:'2026-01-12', verified:true,  text:'One of the most experienced agencies in Bucharest. Their network of contacts is unmatched, especially for commercial and industrial properties.' },
+    { author:'Carmen R.',   rating:3, date:'2025-12-20', verified:false, text:'Good agency for large transactions but their systems feel a bit dated compared to newer agencies. Still, the knowledge and experience are there.' },
+    { author:'Florin A.',   rating:5, date:'2025-11-15', verified:true,  text:'Bought a house in Sector 5 through them. Alexandru handled the entire process efficiently. Great value for a family property.' },
+    { author:'Daniela V.',  rating:4, date:'2025-10-28', verified:true,  text:'Simona was our agent for a rental search. Very patient and showed us many options until we found the right one. Recommended.' }
+  ],
+  5: [
+    { author:'Mihai A.',    rating:5, date:'2026-05-18', verified:true,  text:'Esop handled our office relocation for 200 people. Radu found us the perfect space in Floreasca in less than 6 weeks, negotiated great terms, and managed all the technical due diligence. Outstanding.' },
+    { author:'Elena G.',    rating:5, date:'2026-04-05', verified:true,  text:'Best commercial real estate advisors in Bucharest. They know every building and every landlord. Worth every penny of the advisory fee.' },
+    { author:'Bogdan V.',   rating:5, date:'2026-03-12', verified:false, text:'Used Esop for two consecutive office transactions. Professional, well-connected, and always honest about what\'s available. Wouldn\'t use anyone else for commercial.' },
+    { author:'Alexandru T.',rating:5, date:'2026-02-08', verified:true,  text:'Isabela helped us secure a warehouse in record time. Her knowledge of the industrial market is incredible.' },
+    { author:'Cristina M.', rating:4, date:'2026-01-15', verified:true,  text:'Very thorough and professional. They took time to understand our specific requirements before showing us any options. Quality over quantity approach.' },
+    { author:'Dan R.',      rating:5, date:'2025-12-22', verified:true,  text:'Top-tier commercial advisory. Paul negotiated lease terms that saved us significantly over 5 years. Highly recommended for retail spaces.' }
+  ],
+  6: [
+    { author:'Florina A.',  rating:5, date:'2026-05-25', verified:true,  text:'Premium Estate found us our dream villa in Primăverii. Sebastian was discreet, professional, and knew every property before it hit the open market.' },
+    { author:'Andrei S.',   rating:5, date:'2026-04-18', verified:true,  text:'Perfect 5 stars. They showed us properties no other agency had access to. Worth every euro of their fee for the level of service and market knowledge.' },
+    { author:'Maria N.',    rating:5, date:'2026-03-10', verified:true,  text:'Bought my penthouse off-market through Premium Estate. The process was seamless, confidential, and handled with complete professionalism throughout.' },
+    { author:'Ion C.',      rating:5, date:'2026-02-05', verified:true,  text:'Andreea was exceptional. She understood exactly what we wanted — a modern villa with garden — and found it within 3 weeks. The negotiation was handled masterfully.' },
+    { author:'Sorina L.',   rating:5, date:'2026-01-10', verified:false, text:'Rented a luxury apartment through them. The service level is in a completely different league. Everything from viewing to move-in was coordinated perfectly.' },
+    { author:'Cristian D.', rating:5, date:'2025-12-08', verified:true,  text:'Octavian provided investment advice that was spot-on. Bought a premium apartment that\'s already appreciated significantly. True experts in the luxury segment.' }
+  ],
+  7: [
+    { author:'Vasile C.',   rating:4, date:'2026-05-15', verified:true,  text:'TerenRural handled the sale of 40 hectares of agricultural land for our family. Ion knew exactly how to price it and found a serious buyer within 5 weeks.' },
+    { author:'Dumitru F.',  rating:5, date:'2026-04-08', verified:true,  text:'Bought a forest parcel through them. Very thorough due diligence, helped with all the cadastral documentation. Specialists in a field where most agencies have no clue.' },
+    { author:'Gheorghe P.', rating:4, date:'2026-03-02', verified:false, text:'Decent agency for land. They know the regulations well which is crucial for rural transactions. Communication is slower than city agencies but results are good.' },
+    { author:'Mihaela S.',  rating:5, date:'2026-02-10', verified:true,  text:'Vasile helped us buy a vineyard estate near Copou. His knowledge of agricultural land transactions and regulations was invaluable.' },
+    { author:'Ion B.',      rating:3, date:'2026-01-05', verified:false, text:'The service was okay. Took longer than expected to find a buyer for our building plot, but the final price was fair.' },
+    { author:'Carmen V.',   rating:5, date:'2025-12-18', verified:true,  text:'Carmen handled a complex forest parcel transaction involving multiple co-owners. Her legal knowledge made the difference between a successful deal and a failed one.' }
+  ],
+  8: [
+    { author:'Liviu B.',    rating:5, date:'2026-05-20', verified:true,  text:'Best agency in Timișoara, no competition. Liviu found us our apartment in Fabric in 2 weeks and handled all the paperwork perfectly. Highly recommend.' },
+    { author:'Alina D.',    rating:4, date:'2026-04-12', verified:true,  text:'Very professional team. They know Timișoara\'s market in detail and were honest about property values. Good communication throughout.' },
+    { author:'Ștefan M.',   rating:5, date:'2026-03-08', verified:true,  text:'Used Activ for both buying and renting over the years. Consistently excellent. Their cross-border network is a real asset for international buyers.' },
+    { author:'Gabriela R.', rating:5, date:'2026-02-15', verified:true,  text:'Oana managed our rental property for 2 years. Tenants were always vetted, maintenance handled promptly, and reporting was clear. Excellent service.' },
+    { author:'Flaviu T.',   rating:4, date:'2026-01-10', verified:false, text:'Bought a house in Giroc through Activ. Flaviu was knowledgeable and patient. The only small issue was some initial paperwork delays.' },
+    { author:'Mirela A.',   rating:5, date:'2025-12-05', verified:true,  text:'Mirela helped us find office space on Calea Șagului. She understood our requirements perfectly and the negotiation was excellent.' },
+    { author:'Adrian C.',   rating:4, date:'2025-11-18', verified:true,  text:'Solid agency. Not the cheapest but the quality of service justifies it. Their market knowledge in Timișoara is unbeatable.' }
+  ],
+  9: [
+    { author:'Ionuț P.',    rating:5, date:'2026-05-22', verified:true,  text:'Bought off-plan through Invest Imobil and the entire experience was transparent and professional. Ciprian gave us detailed financial projections and delivery was on schedule.' },
+    { author:'Roxana M.',   rating:5, date:'2026-04-15', verified:true,  text:'Fantastic investment advice. Diana explained yield calculations clearly and helped us choose the best unit for rental income. Couldn\'t be happier with the purchase.' },
+    { author:'Catalin E.',  rating:4, date:'2026-03-10', verified:false, text:'Good agency for new-build. They have exclusive access to several projects which gives them an edge. Communication was very good throughout the process.' },
+    { author:'Mihaela C.',  rating:5, date:'2026-02-08', verified:true,  text:'Florin handled our penthouse purchase in Floreasca. His knowledge of the developer\'s project timeline and finishing quality was very reassuring.' },
+    { author:'Stefan G.',   rating:5, date:'2026-01-12', verified:true,  text:'Bought a studio as an investment. The ROI analysis Ciprian prepared was detailed and accurate — exactly what an investor needs.' },
+    { author:'Ana V.',      rating:4, date:'2025-12-20', verified:false, text:'Good experience overall. They specialise in new builds which limits their portfolio to certain areas, but the quality of advice is excellent.' },
+    { author:'Bogdan M.',   rating:5, date:'2025-11-15', verified:true,  text:'Invested in 2 units through them. Both delivered on time, both generating rental income as projected. Will use them again for my next investment.' }
+  ],
+  10: [
+    { author:'Mihaela C.',  rating:5, date:'2026-05-18', verified:true,  text:'Found our perfect ski chalet through GreenSpace. Cristina knew every property in Poiana Brașov and her advice on rental potential was spot-on.' },
+    { author:'Adrian V.',   rating:5, date:'2026-04-10', verified:true,  text:'Excellent service for mountain properties. Very knowledgeable about the specific regulations for building in protected areas. Highly recommended.' },
+    { author:'Ioana F.',    rating:4, date:'2026-03-05', verified:false, text:'Bought a holiday apartment near the ski slopes. Good agency, honest about the market. Their rental management service is a bonus.' },
+    { author:'Claudiu M.',  rating:5, date:'2026-02-12', verified:true,  text:'Mihai helped us find a wonderful traditional house in Bran. His knowledge of the mountain property market is exceptional.' },
+    { author:'Elena B.',    rating:4, date:'2026-01-08', verified:true,  text:'Teodora manages our Airbnb property in Poiana. Consistent 5-star reviews from guests and our income has been above projections.' },
+    { author:'Razvan P.',   rating:5, date:'2025-12-15', verified:true,  text:'Bought a building plot in Râșnov for our future chalet. Cristina handled the due diligence thoroughly and the price was fair.' },
+    { author:'Diana S.',    rating:3, date:'2025-11-20', verified:false, text:'Took a while to find the right property but they were persistent. Mountain properties require patience and they were upfront about that.' }
+  ]
+};
+
+// ── State ───────────────────────────────────────────────────────────────────
+var currentAgency = null;
+var currentTab    = 'overview';
+var listingsPage  = 1;
+var listingsMode  = 'all';
+var listingsSort  = 'newest';
+var LISTINGS_PER_PAGE = 6;
+var reviewsPage   = 1;
+var reviewsSort   = 'newest';
+var reviewsFilter = 'all';
+var REVIEWS_PER_PAGE = 5;
+
+// ── Utils ───────────────────────────────────────────────────────────────────
+function getQueryParam(name) {
+  return new URLSearchParams(window.location.search).get(name);
+}
+
+function renderStars(rating, size) {
+  size = size || 14;
+  var full = Math.floor(rating);
+  var html = '';
+  for (var i = 1; i <= 5; i++) {
+    var filled = i <= full;
+    html += '<span class="material-symbols-outlined ' + (filled ? 'star-filled' : 'star-empty') + '" style="font-size:' + size + 'px;font-variation-settings:\'FILL\' ' + (filled ? 1 : 0) + ',\'wght\' 400,\'GRAD\' 0,\'opsz\' 24">star</span>';
+  }
+  return html;
+}
+
+function formatPrice(listing) {
+  if (listing.mode === 'rent') return '€' + listing.price.toLocaleString('en') + '/mo';
+  return '€' + listing.price.toLocaleString('en');
+}
+
+function parseNumericPrice(listing) {
+  return listing.price;
+}
+
+function daysSince(dateStr) {
+  var d = new Date(dateStr);
+  var now = new Date('2026-06-01');
+  return Math.floor((now - d) / 86400000);
+}
+
+function formatPostedDate(dateStr) {
+  var days = daysSince(dateStr);
+  if (days === 0) return 'Today';
+  if (days === 1) return 'Yesterday';
+  if (days < 7) return days + ' days ago';
+  if (days < 30) return Math.floor(days / 7) + (Math.floor(days / 7) === 1 ? ' week' : ' weeks') + ' ago';
+  return Math.floor(days / 30) + (Math.floor(days / 30) === 1 ? ' month' : ' months') + ' ago';
+}
+
+// ── Listing card ────────────────────────────────────────────────────────────
+function renderListingCard(listing) {
+  var modeLabel = listing.mode === 'rent' ? 'For Rent' : 'For Sale';
+  var badgeBg   = listing.mode === 'rent' ? '#059669' : '#2563EB';
+  var photo     = PHOTOS[listing.photo % PHOTOS.length];
+  var pills = [];
+  if (listing.rooms > 0) pills.push({ icon:'bed', text: listing.rooms + ' rooms' });
+  pills.push({ icon:'square_foot', text: listing.surface });
+  var pillsHtml = pills.map(function(p) {
+    return '<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800">' +
+      '<span class="material-symbols-outlined text-gray-400 text-sm">' + p.icon + '</span> ' + p.text + '</div>';
+  }).join('');
+
+  return (
+    '<div class="group bg-white dark:bg-[#111111] rounded-xl border border-[#e5e7eb] dark:border-[#222] overflow-hidden hover:border-primary transition-all duration-200 flex flex-col sm:flex-row">' +
+      '<div class="relative sm:w-48 h-36 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">' +
+        '<div style="position:absolute;top:8px;left:8px;z-index:10;background:' + badgeBg + ';color:white;font-size:9px;font-weight:700;padding:2px 8px;border-radius:4px;letter-spacing:0.05em;text-transform:uppercase">' + modeLabel + '</div>' +
+        '<img src="' + photo + '" alt="Property" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>' +
+      '</div>' +
+      '<div class="p-4 flex flex-col justify-between w-full">' +
+        '<div>' +
+          '<div class="flex items-center justify-between gap-2 mb-0.5">' +
+            '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white truncate group-hover:text-primary transition-colors">' + listing.title + '</h3>' +
+            '<span class="text-[11px] text-gray-400 dark:text-gray-500 shrink-0">' + formatPostedDate(listing.posted) + '</span>' +
+          '</div>' +
+          '<span class="text-primary font-extrabold text-[16px]">' + formatPrice(listing) + '</span>' +
+          '<p class="text-gray-500 dark:text-gray-400 text-[12px] flex items-center gap-1 mt-1 mb-2">' +
+            '<span class="material-symbols-outlined" style="font-size:12px">location_on</span>' + listing.address +
+          '</p>' +
+          '<div class="flex flex-wrap items-center gap-1.5">' + pillsHtml + '</div>' +
+        '</div>' +
+        '<div class="flex items-center gap-2 mt-3 pt-3 border-t border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+          '<button class="save-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1">' +
+            '<span class="material-symbols-outlined text-sm">bookmark_border</span>' +
+          '</button>' +
+          '<a href="#" class="ml-auto contact-agent-btn text-[12px] font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+// ── Agent card ──────────────────────────────────────────────────────────────
+function renderAgentCard(agent) {
+  var color = AVATAR_COLORS[agent.colorIdx % AVATAR_COLORS.length];
+  return (
+    '<div class="agent-card bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5 flex flex-col gap-4">' +
+      '<div class="flex items-center gap-4">' +
+        '<div style="width:52px;height:52px;border-radius:50%;background:' + color.bg + ';color:' + color.text + ';display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px;flex-shrink:0">' + agent.initials + '</div>' +
+        '<div class="flex-1 min-w-0">' +
+          '<div class="text-[14px] font-bold text-gray-900 dark:text-white leading-snug">' + agent.name + '</div>' +
+          '<div class="text-[12px] text-gray-500 dark:text-gray-400">' + agent.title + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="flex items-center gap-2 text-[12px] text-gray-500 dark:text-gray-400 border-t border-[#f3f4f6] dark:border-[#1a1a1a] pt-3">' +
+        '<span class="material-symbols-outlined text-primary" style="font-size:14px">apartment</span>' +
+        '<span class="font-semibold text-gray-900 dark:text-white">' + agent.listings + '</span> active listings' +
+      '</div>' +
+      '<div class="space-y-2">' +
+        '<a href="tel:' + agent.phone + '" class="flex items-center gap-2 text-[12px] text-gray-600 dark:text-gray-400 hover:text-primary transition">' +
+          '<span class="material-symbols-outlined" style="font-size:14px">call</span>' + agent.phone +
+        '</a>' +
+        '<a href="mailto:' + agent.email + '" class="flex items-center gap-2 text-[12px] text-gray-600 dark:text-gray-400 hover:text-primary transition truncate">' +
+          '<span class="material-symbols-outlined" style="font-size:14px">mail</span>' + agent.email +
+        '</a>' +
+      '</div>' +
+      '<button class="mt-auto flex items-center justify-center gap-1.5 w-full bg-primary hover:bg-primary-dark text-white text-[12px] font-bold py-2 rounded-lg transition">' +
+        '<span class="material-symbols-outlined" style="font-size:14px">person</span>View Profile' +
+      '</button>' +
+    '</div>'
+  );
+}
+
+// ── Review card ─────────────────────────────────────────────────────────────
+function renderReviewCard(review) {
+  var displayDate = formatPostedDate(review.date);
+  return (
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5">' +
+      '<div class="flex items-center justify-between mb-3">' +
+        '<div class="flex items-center gap-3">' +
+          '<div style="width:36px;height:36px;border-radius:50%;background:#F3F4F6;display:flex;align-items:center;justify-content:center;flex-shrink:0" class="dark:bg-[#1a1a1a]">' +
+            '<span class="material-symbols-outlined text-gray-400 dark:text-gray-600" style="font-size:20px">person</span>' +
+          '</div>' +
+          '<div>' +
+            '<div class="text-[13px] font-bold text-gray-900 dark:text-white flex items-center gap-1.5">' +
+              review.author +
+              (review.verified ? '<span style="display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:9999px;font-size:9px;font-weight:600;background:rgba(37,99,235,0.1);color:#2563EB"><span class="material-symbols-outlined" style="font-size:10px;font-variation-settings:\'FILL\' 1">verified</span>Verified</span>' : '') +
+            '</div>' +
+            '<div class="text-[11px] text-gray-400 dark:text-gray-500">' + displayDate + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flex items-center gap-0.5">' + renderStars(review.rating, 13) + '</div>' +
+      '</div>' +
+      '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">' + review.text + '</p>' +
+    '</div>'
+  );
+}
+
+// ── Pagination helper ───────────────────────────────────────────────────────
+function renderPagination(currentPage, totalPages, onClickFn) {
+  if (totalPages <= 1) return '';
+  var html = '<div class="flex items-center justify-center gap-2 mt-6">';
+  html += '<button class="page-btn flex items-center justify-center w-8 h-8 rounded-lg border text-[12px] font-bold' + (currentPage <= 1 ? ' opacity-40 pointer-events-none' : '') + '" onclick="' + onClickFn + '(' + (currentPage - 1) + ')">' +
+    '<span class="material-symbols-outlined" style="font-size:16px">chevron_left</span></button>';
+  var start = Math.max(1, currentPage - 2);
+  var end   = Math.min(totalPages, start + 4);
+  if (end - start < 4) start = Math.max(1, end - 4);
+  for (var i = start; i <= end; i++) {
+    html += '<button class="page-btn flex items-center justify-center w-8 h-8 rounded-lg border text-[12px] font-bold' + (i === currentPage ? ' active' : '') + '" onclick="' + onClickFn + '(' + i + ')">' + i + '</button>';
+  }
+  html += '<button class="page-btn flex items-center justify-center w-8 h-8 rounded-lg border text-[12px] font-bold' + (currentPage >= totalPages ? ' opacity-40 pointer-events-none' : '') + '" onclick="' + onClickFn + '(' + (currentPage + 1) + ')">' +
+    '<span class="material-symbols-outlined" style="font-size:16px">chevron_right</span></button>';
+  html += '</div>';
+  return html;
+}
+
+// ── Tab: Overview ───────────────────────────────────────────────────────────
+function renderOverview(agency) {
+  var listings = (ALL_LISTINGS[agency.id] || []).slice(0, 3);
+  var agents   = (AGENTS[agency.id] || []);
+
+  var specPills = agency.specialties.map(function(s) {
+    return '<span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#1a1a1a] bg-[#F3F4F6] dark:bg-black text-gray-600 dark:text-gray-400">' + s + '</span>';
+  }).join('');
+
+  var langPills = agency.languages.map(function(l) {
+    return '<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#222] bg-white dark:bg-[#111] text-gray-600 dark:text-gray-400">' +
+      '<span class="material-symbols-outlined" style="font-size:12px">translate</span>' + l + '</span>';
+  }).join('');
+
+  var certHtml = agency.certifications.map(function(c) {
+    return '<div class="flex items-start gap-2 text-[12px] text-gray-600 dark:text-gray-400">' +
+      '<span class="material-symbols-outlined text-primary shrink-0" style="font-size:14px;font-variation-settings:\'FILL\' 1">verified</span>' + c + '</div>';
+  }).join('');
+
+  return (
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Agency Statistics</h3>' +
+      '</div>' +
+      '<div class="grid grid-cols-2 sm:grid-cols-4">' +
+        statBlock(agency.listings.toLocaleString('en'), 'Listings', 'text-primary', true) +
+        statBlock(agency.agents, 'Agents', 'text-gray-900 dark:text-white', true) +
+        statBlock(agency.rating.toFixed(1), 'Rating', 'text-gray-900 dark:text-white', true) +
+        statBlock((2026 - agency.founded) + ' yrs', 'Experience', 'text-gray-900 dark:text-white', false) +
+      '</div>' +
+    '</div>' +
+
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">About the Agency</h3>' +
+      '</div>' +
+      '<div class="p-5 space-y-4">' +
+        '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">' + agency.about + '</p>' +
+        '<div>' +
+          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Specialties</div>' +
+          '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Languages</div>' +
+          '<div class="flex flex-wrap gap-2">' + langPills + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Certifications</div>' +
+          '<div class="space-y-2">' + certHtml + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a] flex items-center justify-between">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Featured Listings</h3>' +
+        '<button onclick="switchTab(\'listings\')" class="text-[12px] font-medium text-primary hover:text-primary-dark transition">View all ' + (ALL_LISTINGS[agency.id] || []).length + ' →</button>' +
+      '</div>' +
+      '<div class="p-4 space-y-3">' +
+        (listings.length > 0
+          ? listings.map(function(l) { return renderListingCard(l); }).join('')
+          : '<p class="text-[13px] text-gray-500 text-center py-6">No listings available.</p>') +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function statBlock(val, label, cls, hasBorder) {
+  return '<div class="py-5 text-center' + (hasBorder ? ' border-r border-[#f3f4f6] dark:border-[#1a1a1a]' : '') + '">' +
+    '<div class="text-[22px] font-extrabold ' + cls + ' leading-none mb-1">' + val + '</div>' +
+    '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">' + label + '</div>' +
+  '</div>';
+}
+
+// ── Tab: Listings (NEW — paginated) ─────────────────────────────────────────
+function getFilteredListings(agency) {
+  var all = (ALL_LISTINGS[agency.id] || []).slice();
+  if (listingsMode === 'sale') all = all.filter(function(l) { return l.mode === 'sale'; });
+  if (listingsMode === 'rent') all = all.filter(function(l) { return l.mode === 'rent'; });
+  if (listingsSort === 'newest')     all.sort(function(a, b) { return new Date(b.posted) - new Date(a.posted); });
+  if (listingsSort === 'price-asc')  all.sort(function(a, b) { return a.price - b.price; });
+  if (listingsSort === 'price-desc') all.sort(function(a, b) { return b.price - a.price; });
+  return all;
+}
+
+function renderListings(agency) {
+  var all        = getFilteredListings(agency);
+  var totalPages = Math.ceil(all.length / LISTINGS_PER_PAGE);
+  if (listingsPage > totalPages) listingsPage = totalPages || 1;
+  var start      = (listingsPage - 1) * LISTINGS_PER_PAGE;
+  var page       = all.slice(start, start + LISTINGS_PER_PAGE);
+
+  var saleCount = (ALL_LISTINGS[agency.id] || []).filter(function(l) { return l.mode === 'sale'; }).length;
+  var rentCount = (ALL_LISTINGS[agency.id] || []).filter(function(l) { return l.mode === 'rent'; }).length;
+  var allCount  = (ALL_LISTINGS[agency.id] || []).length;
+
+  var filterHtml =
+    '<div class="flex flex-wrap items-center gap-2">' +
+      '<button class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-semibold' + (listingsMode === 'all' ? ' active' : '') + '" onclick="setListingsMode(\'all\')">All (' + allCount + ')</button>' +
+      '<button class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-semibold' + (listingsMode === 'sale' ? ' active' : '') + '" onclick="setListingsMode(\'sale\')">For Sale (' + saleCount + ')</button>' +
+      '<button class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-semibold' + (listingsMode === 'rent' ? ' active' : '') + '" onclick="setListingsMode(\'rent\')">For Rent (' + rentCount + ')</button>' +
+    '</div>';
+
+  var sortHtml =
+    '<select onchange="setListingsSort(this.value)" class="text-[12px] font-medium bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-lg px-3 py-1.5 text-gray-700 dark:text-gray-300 focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none cursor-pointer">' +
+      '<option value="newest"' + (listingsSort === 'newest' ? ' selected' : '') + '>Newest first</option>' +
+      '<option value="price-asc"' + (listingsSort === 'price-asc' ? ' selected' : '') + '>Price: Low → High</option>' +
+      '<option value="price-desc"' + (listingsSort === 'price-desc' ? ' selected' : '') + '>Price: High → Low</option>' +
+    '</select>';
+
+  var resultsText = '<span class="text-[12px] text-gray-500 dark:text-gray-400">' + all.length + ' listing' + (all.length !== 1 ? 's' : '') + '</span>';
+
+  return (
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white mb-3">All Listings</h3>' +
+        '<div class="flex flex-wrap items-center justify-between gap-3">' +
+          filterHtml +
+          '<div class="flex items-center gap-3">' + resultsText + sortHtml + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="p-4 space-y-3">' +
+        (page.length > 0
+          ? page.map(function(l) { return renderListingCard(l); }).join('')
+          : '<p class="text-[13px] text-gray-500 text-center py-8">No listings match your filter.</p>') +
+      '</div>' +
+      (totalPages > 1 ? '<div class="px-4 pb-5">' + renderPagination(listingsPage, totalPages, 'goToListingsPage') + '</div>' : '') +
+    '</div>'
+  );
+}
+
+function setListingsMode(mode) {
+  listingsMode = mode;
+  listingsPage = 1;
+  document.getElementById('tab-content').innerHTML = renderTabContent(currentAgency);
+}
+
+function setListingsSort(sort) {
+  listingsSort = sort;
+  listingsPage = 1;
+  document.getElementById('tab-content').innerHTML = renderTabContent(currentAgency);
+}
+
+function goToListingsPage(page) {
+  listingsPage = page;
+  document.getElementById('tab-content').innerHTML = renderTabContent(currentAgency);
+  document.getElementById('tab-content').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ── Tab: Agents ─────────────────────────────────────────────────────────────
+function renderAgents(agency) {
+  var agents = AGENTS[agency.id] || [];
+  return (
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Our Agents <span class="font-normal text-gray-500 dark:text-gray-400">(' + agents.length + ')</span></h3>' +
+      '</div>' +
+      '<div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+        (agents.length > 0
+          ? agents.map(function(a) { return renderAgentCard(a); }).join('')
+          : '<p class="text-[13px] text-gray-500 col-span-2 text-center py-8">No agents listed.</p>') +
+      '</div>' +
+    '</div>'
+  );
+}
+
+// ── Tab: Reviews (enhanced) ─────────────────────────────────────────────────
+function getFilteredReviews(agency) {
+  var all = (REVIEWS[agency.id] || []).slice();
+  if (reviewsFilter === 'verified') all = all.filter(function(r) { return r.verified; });
+  if (reviewsSort === 'newest')  all.sort(function(a, b) { return new Date(b.date) - new Date(a.date); });
+  if (reviewsSort === 'highest') all.sort(function(a, b) { return b.rating - a.rating || new Date(b.date) - new Date(a.date); });
+  if (reviewsSort === 'lowest')  all.sort(function(a, b) { return a.rating - b.rating || new Date(b.date) - new Date(a.date); });
+  return all;
+}
+
+function renderReviews(agency) {
+  var allReviews = REVIEWS[agency.id] || [];
+  var filtered   = getFilteredReviews(agency);
+  var totalPages = Math.ceil(filtered.length / REVIEWS_PER_PAGE);
+  if (reviewsPage > totalPages) reviewsPage = totalPages || 1;
+  var start      = (reviewsPage - 1) * REVIEWS_PER_PAGE;
+  var page       = filtered.slice(start, start + REVIEWS_PER_PAGE);
+  var avg        = agency.rating;
+
+  var counts = [0, 0, 0, 0, 0];
+  allReviews.forEach(function(r) { if (r.rating >= 1 && r.rating <= 5) counts[r.rating - 1]++; });
+  var verifiedCount = allReviews.filter(function(r) { return r.verified; }).length;
+
+  var barsHtml = '';
+  for (var s = 5; s >= 1; s--) {
+    var cnt = counts[s - 1];
+    var pct = allReviews.length > 0 ? Math.round(cnt / allReviews.length * 100) : 0;
+    barsHtml +=
+      '<div class="flex items-center gap-2">' +
+        '<span class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 w-3 text-right shrink-0">' + s + '</span>' +
+        '<span class="material-symbols-outlined star-filled" style="font-size:11px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24">star</span>' +
+        '<div class="flex-1 h-2 rating-bar-bg overflow-hidden">' +
+          '<div class="h-full rating-bar-fill" style="width:' + pct + '%"></div>' +
+        '</div>' +
+        '<span class="text-[11px] text-gray-400 dark:text-gray-500 w-6 text-right shrink-0">' + cnt + '</span>' +
+      '</div>';
+  }
+
+  var summaryHtml =
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a] flex items-center justify-between">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Rating Summary</h3>' +
+        '<button onclick="toggleReviewForm()" class="flex items-center gap-1.5 bg-primary hover:bg-primary-dark text-white text-[12px] font-bold px-3 py-1.5 rounded-lg transition">' +
+          '<span class="material-symbols-outlined" style="font-size:14px">rate_review</span>Write a Review' +
+        '</button>' +
+      '</div>' +
+      '<div class="p-5 flex flex-col sm:flex-row gap-8 items-center sm:items-start">' +
+        '<div class="text-center shrink-0">' +
+          '<div class="text-[52px] font-extrabold text-gray-900 dark:text-white leading-none mb-1">' + avg.toFixed(1) + '</div>' +
+          '<div class="flex items-center justify-center gap-0.5 mb-1">' + renderStars(avg, 18) + '</div>' +
+          '<div class="text-[12px] text-gray-500 dark:text-gray-400">' + allReviews.length + ' reviews</div>' +
+        '</div>' +
+        '<div class="flex-1 w-full space-y-1.5">' + barsHtml + '</div>' +
+      '</div>' +
+    '</div>';
+
+  var reviewFormHtml =
+    '<div id="review-form" class="hidden bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Write a Review</h3>' +
+      '</div>' +
+      '<div class="p-5 space-y-4">' +
+        '<div>' +
+          '<label class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2 block">Your Rating</label>' +
+          '<div class="flex items-center gap-1" id="rating-stars">' +
+            renderInteractiveStars() +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<label class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2 block">Your Name</label>' +
+          '<input type="text" id="review-name" placeholder="e.g. Ion M." class="w-full h-[42px] border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md px-3 text-[13px] text-gray-900 dark:text-gray-100 focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none"/>' +
+        '</div>' +
+        '<div>' +
+          '<label class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2 block">Your Review</label>' +
+          '<textarea id="review-text" rows="4" placeholder="Share your experience with this agency..." class="w-full border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md px-3 py-2 text-[13px] text-gray-900 dark:text-gray-100 focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none resize-none"></textarea>' +
+        '</div>' +
+        '<div class="flex items-center gap-3">' +
+          '<button onclick="submitReview()" class="bg-primary hover:bg-primary-dark text-white text-[12px] font-bold px-4 py-2 rounded-lg transition">Submit Review</button>' +
+          '<button onclick="toggleReviewForm()" class="border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 text-[12px] font-bold px-4 py-2 rounded-lg transition hover:border-primary hover:text-primary">Cancel</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  var filterSortHtml =
+    '<div class="flex flex-wrap items-center justify-between gap-3 mb-4">' +
+      '<div class="flex items-center gap-2">' +
+        '<button class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-semibold' + (reviewsFilter === 'all' ? ' active' : '') + '" onclick="setReviewsFilter(\'all\')">All (' + allReviews.length + ')</button>' +
+        '<button class="filter-pill px-3 py-1.5 rounded-full text-[11px] font-semibold' + (reviewsFilter === 'verified' ? ' active' : '') + '" onclick="setReviewsFilter(\'verified\')">Verified (' + verifiedCount + ')</button>' +
+      '</div>' +
+      '<select onchange="setReviewsSort(this.value)" class="text-[12px] font-medium bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-lg px-3 py-1.5 text-gray-700 dark:text-gray-300 focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none cursor-pointer">' +
+        '<option value="newest"' + (reviewsSort === 'newest' ? ' selected' : '') + '>Newest first</option>' +
+        '<option value="highest"' + (reviewsSort === 'highest' ? ' selected' : '') + '>Highest rated</option>' +
+        '<option value="lowest"' + (reviewsSort === 'lowest' ? ' selected' : '') + '>Lowest rated</option>' +
+      '</select>' +
+    '</div>';
+
+  var reviewsHtml =
+    '<div class="space-y-4">' +
+      (page.length > 0
+        ? page.map(function(r) { return renderReviewCard(r); }).join('')
+        : '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-8 text-center text-[13px] text-gray-500">No reviews match your filter.</div>') +
+    '</div>' +
+    (totalPages > 1 ? renderPagination(reviewsPage, totalPages, 'goToReviewsPage') : '');
+
+  return summaryHtml + reviewFormHtml + filterSortHtml + reviewsHtml;
+}
+
+function renderInteractiveStars() {
+  var html = '';
+  for (var i = 1; i <= 5; i++) {
+    html += '<span class="material-symbols-outlined star-empty cursor-pointer" style="font-size:24px" data-star="' + i + '" onclick="setReviewRating(' + i + ')" onmouseover="hoverStar(' + i + ')" onmouseout="unhoverStars()">star</span>';
+  }
+  return html;
+}
+
+var selectedRating = 0;
+
+function setReviewRating(n) {
+  selectedRating = n;
+  updateStarDisplay(n);
+}
+
+function hoverStar(n) {
+  updateStarDisplay(n);
+}
+
+function unhoverStars() {
+  updateStarDisplay(selectedRating);
+}
+
+function updateStarDisplay(n) {
+  var stars = document.querySelectorAll('#rating-stars .material-symbols-outlined');
+  stars.forEach(function(s, i) {
+    if (i < n) {
+      s.className = 'material-symbols-outlined star-filled cursor-pointer';
+      s.style.fontVariationSettings = "'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24";
+    } else {
+      s.className = 'material-symbols-outlined star-empty cursor-pointer';
+      s.style.fontVariationSettings = "'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24";
+    }
+  });
+}
+
+function toggleReviewForm() {
+  var form = document.getElementById('review-form');
+  if (form) form.classList.toggle('hidden');
+}
+
+function submitReview() {
+  var name   = document.getElementById('review-name').value.trim();
+  var text   = document.getElementById('review-text').value.trim();
+  if (!name || !text || selectedRating === 0) {
+    alert('Please fill in your name, select a rating, and write a review.');
+    return;
+  }
+  var reviews = REVIEWS[currentAgency.id] || [];
+  reviews.unshift({ author: name, rating: selectedRating, date: '2026-06-01', verified: false, text: text });
+  REVIEWS[currentAgency.id] = reviews;
+  selectedRating = 0;
+  reviewsPage = 1;
+  reviewsSort = 'newest';
+  reviewsFilter = 'all';
+  document.getElementById('tab-content').innerHTML = renderTabContent(currentAgency);
+}
+
+function setReviewsFilter(f) {
+  reviewsFilter = f;
+  reviewsPage = 1;
+  document.getElementById('tab-content').innerHTML = renderTabContent(currentAgency);
+}
+
+function setReviewsSort(s) {
+  reviewsSort = s;
+  reviewsPage = 1;
+  document.getElementById('tab-content').innerHTML = renderTabContent(currentAgency);
+}
+
+function goToReviewsPage(page) {
+  reviewsPage = page;
+  document.getElementById('tab-content').innerHTML = renderTabContent(currentAgency);
+  document.getElementById('tab-content').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ── Tab content router ──────────────────────────────────────────────────────
+function renderTabContent(agency) {
+  if (currentTab === 'overview') return renderOverview(agency);
+  if (currentTab === 'listings') return renderListings(agency);
+  if (currentTab === 'agents')   return renderAgents(agency);
+  if (currentTab === 'reviews')  return renderReviews(agency);
+  return '';
+}
+
+// ── Sidebar ─────────────────────────────────────────────────────────────────
+function renderSidebar(agency) {
+  var quickStats = [
+    ['Founded',    agency.founded],
+    ['Experience', (2026 - agency.founded) + ' yrs'],
+    ['Agents',     agency.agents],
+    ['Listings',   agency.listings.toLocaleString('en')],
+    ['Rating',     agency.rating.toFixed(1) + ' / 5'],
+  ];
+
+  return (
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Contact</h3>' +
+      '</div>' +
+      '<div class="p-5 space-y-4">' +
+        contactRow('call',     'Phone',   agency.phone, 'tel:' + agency.phone, false) +
+        contactRow('mail',     'Email',   agency.email, 'mailto:' + agency.email, false) +
+        (agency.website ? contactRow('language', 'Website', agency.website, 'https://' + agency.website, true) : '') +
+        '<a href="mailto:' + agency.email + '" class="mt-2 flex items-center justify-center gap-2 w-full bg-primary hover:bg-primary-dark text-white font-bold text-[13px] py-2.5 rounded-lg transition">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">mail</span>Contact Agency' +
+        '</a>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Quick Stats</h3>' +
+      '</div>' +
+      '<div class="px-5 py-1">' +
+        quickStats.map(function(r, i) {
+          return '<div class="flex items-center justify-between py-2.5' + (i < quickStats.length - 1 ? ' border-b border-[#f3f4f6] dark:border-[#1a1a1a]' : '') + '">' +
+            '<span class="text-[12px] text-gray-500 dark:text-gray-400">' + r[0] + '</span>' +
+            '<span class="text-[13px] font-semibold text-gray-900 dark:text-white">' + r[1] + '</span>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Browse More</h3>' +
+      '</div>' +
+      '<div class="p-4 space-y-2">' +
+        '<a href="agencies_v1.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">corporate_fare</span>All Agencies' +
+        '</a>' +
+        '<a href="search_page_v100.html?agency=' + agency.id + '" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">search</span>Browse Listings' +
+        '</a>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function contactRow(icon, label, value, href, external) {
+  return '<div class="flex items-start gap-3">' +
+    '<span class="material-symbols-outlined text-primary mt-0.5" style="font-size:18px">' + icon + '</span>' +
+    '<div class="min-w-0">' +
+      '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-0.5">' + label + '</div>' +
+      '<a href="' + href + '" ' + (external ? 'target="_blank" rel="noopener noreferrer"' : '') +
+        ' class="text-[13px] font-medium text-gray-900 dark:text-white hover:text-primary transition truncate block">' + value + '</a>' +
+    '</div>' +
+  '</div>';
+}
+
+// ── Full page render ────────────────────────────────────────────────────────
+function renderPage(agency) {
+  var color       = AVATAR_COLORS[agency.colorIdx % AVATAR_COLORS.length];
+  var yearsActive = 2026 - agency.founded;
+  var agentsList  = AGENTS[agency.id] || [];
+  var allListings = ALL_LISTINGS[agency.id] || [];
+  var allReviews  = REVIEWS[agency.id] || [];
+
+  var specPills = agency.specialties.map(function(s) {
+    return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#1a1a1a] bg-[#F3F4F6] dark:bg-black text-gray-600 dark:text-gray-400">' + s + '</span>';
+  }).join('');
+
+  var tabHtml = function(id, label) {
+    return '<button id="tab-' + id + '" class="tab-btn' + (currentTab === id ? ' active' : '') + ' px-1 pb-3 text-[14px] font-semibold border-b-2 -mb-px whitespace-nowrap" onclick="switchTab(\'' + id + '\')">' + label + '</button>';
+  };
+
+  document.getElementById('page-root').innerHTML =
+
+    '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">' +
+      '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">' +
+        '<a href="HOMEPAGE_v14.html" class="hover:text-primary transition">Home</a>' +
+        '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
+        '<a href="agencies_v1.html" class="hover:text-primary transition">Agencies</a>' +
+        '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
+        '<span class="text-gray-900 dark:text-white font-medium">' + agency.name + '</span>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">' +
+      '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">' +
+        '<a href="agencies_v1.html" class="inline-flex items-center gap-1 text-[13px] font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition mb-6">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>Back to Agencies' +
+        '</a>' +
+        '<div class="flex flex-col lg:flex-row lg:items-start gap-6">' +
+
+          '<div class="flex items-start gap-5 flex-1 min-w-0">' +
+            '<div style="width:80px;height:80px;border-radius:16px;background:' + color.bg + ';color:' + color.text + ';display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-weight:800;font-size:20px;flex-shrink:0;letter-spacing:-0.5px">' + agency.initials + '</div>' +
+            '<div class="flex-1 min-w-0">' +
+              '<h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white leading-tight mb-1">' + agency.name + '</h1>' +
+              '<div class="flex flex-wrap items-center gap-3 mb-2 text-[13px] text-gray-500 dark:text-gray-400">' +
+                '<span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:14px">location_on</span>' + agency.location + '</span>' +
+                '<span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:14px">history</span>Est. ' + agency.founded + ' · ' + yearsActive + ' yrs</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-1.5 mb-3">' +
+                renderStars(agency.rating, 15) +
+                '<span class="text-[13px] font-bold text-gray-800 dark:text-gray-200 ml-0.5">' + agency.rating.toFixed(1) + '</span>' +
+                '<span class="text-[12px] text-gray-400 dark:text-gray-500">(' + allReviews.length + ' reviews)</span>' +
+              '</div>' +
+              '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed mb-4 max-w-2xl">' + agency.description + '</p>' +
+              '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="flex lg:flex-col gap-4 lg:gap-2 shrink-0">' +
+            heroStat(allListings.length.toString(), 'Listings') +
+            heroStat(agency.agents.toString(), 'Agents') +
+            heroStat(agency.rating.toFixed(1), 'Rating') +
+          '</div>' +
+
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 sticky top-16 z-40">' +
+      '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">' +
+        '<div class="flex items-center gap-6 overflow-x-auto">' +
+          tabHtml('overview', 'Overview') +
+          tabHtml('listings', 'Listings (' + allListings.length + ')') +
+          tabHtml('agents',   'Agents (' + agentsList.length + ')') +
+          tabHtml('reviews',  'Reviews (' + allReviews.length + ')') +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">' +
+      '<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">' +
+        '<div class="lg:col-span-2" id="tab-content">' + renderTabContent(agency) + '</div>' +
+        '<div id="sidebar-content">' + renderSidebar(agency) + '</div>' +
+      '</div>' +
+    '</div>';
+
+  document.title = agency.name + ' | Imobiro.ro';
+}
+
+function heroStat(val, label) {
+  return '<div class="text-center bg-[#F3F4F6] dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl px-5 py-3 min-w-[90px]">' +
+    '<div class="text-[20px] font-extrabold text-primary leading-none mb-0.5">' + val + '</div>' +
+    '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">' + label + '</div>' +
+  '</div>';
+}
+
+// ── Tab switching ───────────────────────────────────────────────────────────
+function switchTab(tab) {
+  currentTab = tab;
+  if (tab === 'listings') { listingsPage = 1; }
+  if (tab === 'reviews')  { reviewsPage = 1; }
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  var btn = document.getElementById('tab-' + tab);
+  if (btn) btn.classList.add('active');
+  document.getElementById('tab-content').innerHTML = renderTabContent(currentAgency);
+}
+
+// ── Deep-link support ───────────────────────────────────────────────────────
+function checkTabFromUrl() {
+  var tab = getQueryParam('tab');
+  if (tab && ['overview','listings','agents','reviews'].indexOf(tab) !== -1) {
+    currentTab = tab;
+  }
+}
+
+// ── Init ────────────────────────────────────────────────────────────────────
+(function init() {
+  var idParam   = getQueryParam('id');
+  var agencyId  = idParam ? parseInt(idParam, 10) : null;
+  currentAgency = AGENCIES.find(function(a) { return a.id === agencyId; }) || AGENCIES[0];
+  checkTabFromUrl();
+  renderPage(currentAgency);
+})();
+</script>
+</body>
+</html>

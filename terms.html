@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Terms of Service — Imobiro.ro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={darkMode:"class",theme:{extend:{colors:{
+  primary:"#2563EB","primary-dark":"#1d4ed8",
+  "background-light":"#F3F4F6","background-dark":"#000000",
+  "surface-dark":"#111111"
+},fontFamily:{display:["Inter","sans-serif"],body:["Inter","sans-serif"]}}}};
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#f3f4f6}
+.dark ::-webkit-scrollbar-track{background:#111}::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:4px}
+.dark ::-webkit-scrollbar-thumb{background:#333}::-webkit-scrollbar-thumb:hover{background:#2563EB}
+.prose h2{font-size:18px;font-weight:700;color:#111827;margin:32px 0 12px;}
+.dark .prose h2{color:#f3f4f6;}
+.prose h3{font-size:15px;font-weight:600;color:#111827;margin:24px 0 8px;}
+.dark .prose h3{color:#e5e7eb;}
+.prose p,.prose li{font-size:14px;color:#374151;line-height:1.75;margin-bottom:12px;}
+.dark .prose p,.dark .prose li{color:#9ca3af;}
+.prose ul{list-style:disc;padding-left:20px;margin-bottom:12px;}
+.prose a{color:#2563EB;text-decoration:underline;}
+.prose strong{color:#111827;font-weight:600;}
+.dark .prose strong{color:#e5e5e5;}
+.toc-link{display:block;font-size:13px;color:#6b7280;padding:4px 0;transition:color 0.15s;}
+.toc-link:hover,.toc-link.active{color:#2563EB;}
+.dark .toc-link{color:#9ca3af;}
+</style>
+</head>
+<body class="font-body bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 transition-colors duration-300 antialiased">
+<script>
+(function(){
+  var d=document.documentElement;
+  if(localStorage.theme==='dark'||(!('theme'in localStorage)&&window.matchMedia('(prefers-color-scheme:dark)').matches))
+    d.classList.add('dark');else d.classList.remove('dark');
+})();
+</script>
+
+<!-- NAVBAR -->
+<nav class="fixed w-full z-[100] top-0 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 h-16 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
+    <a href="HOMEPAGE_v14.html" class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-3xl">home</span>
+      <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+    </a>
+    <div class="flex items-center gap-3">
+      <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition">
+        <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+        <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+      </button>
+      <a href="login.html" class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition">Sign In</a>
+    </div>
+  </div>
+</nav>
+
+<main class="pt-16">
+  <!-- Header -->
+  <div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+        <a href="HOMEPAGE_v14.html" class="hover:text-primary transition">Home</a>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <span>Terms of Service</span>
+      </div>
+      <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2">Terms of Service</h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400">Last updated: May 28, 2026 · Effective: June 1, 2026</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <!-- TOC sidebar -->
+      <aside class="lg:col-span-3 hidden lg:block">
+        <div class="sticky top-24 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">On this page</p>
+          <nav id="toc">
+            <a class="toc-link" href="#acceptance">1. Acceptance of Terms</a>
+            <a class="toc-link" href="#services">2. Description of Services</a>
+            <a class="toc-link" href="#account">3. User Accounts</a>
+            <a class="toc-link" href="#listings">4. Property Listings</a>
+            <a class="toc-link" href="#prohibited">5. Prohibited Conduct</a>
+            <a class="toc-link" href="#ip">6. Intellectual Property</a>
+            <a class="toc-link" href="#disclaimer">7. Disclaimer of Warranties</a>
+            <a class="toc-link" href="#liability">8. Limitation of Liability</a>
+            <a class="toc-link" href="#termination">9. Termination</a>
+            <a class="toc-link" href="#governing">10. Governing Law</a>
+            <a class="toc-link" href="#contact">11. Contact</a>
+          </nav>
+          <div class="border-t border-gray-200 dark:border-gray-800 mt-4 pt-4 space-y-1">
+            <a href="privacy.html" class="toc-link">Privacy Policy →</a>
+            <a href="gdpr.html" class="toc-link">GDPR Rights →</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <div class="lg:col-span-9">
+        <div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-8 prose">
+
+          <p>Welcome to <strong>Imobiro.ro</strong>, a real estate portal operated by Imobiro SRL, a company registered in Romania. By accessing or using our website and services, you agree to be bound by these Terms of Service. Please read them carefully.</p>
+
+          <h2 id="acceptance">1. Acceptance of Terms</h2>
+          <p>By creating an account, posting a listing, or otherwise using Imobiro.ro, you confirm that you are at least 18 years old, have the legal capacity to enter into contracts, and agree to these Terms. If you are using the platform on behalf of a company or legal entity, you represent that you have authority to bind that entity.</p>
+
+          <h2 id="services">2. Description of Services</h2>
+          <p>Imobiro.ro provides an online marketplace where property owners, real estate agents, and developers can advertise properties for sale or rent, and where users can search, compare, and contact advertisers. We do not act as a real estate agent and are not a party to any transaction between users.</p>
+          <p>We reserve the right to modify, suspend, or discontinue any part of our services at any time without prior notice.</p>
+
+          <h2 id="account">3. User Accounts</h2>
+          <p>You must provide accurate and complete information when creating an account. You are responsible for maintaining the confidentiality of your login credentials and for all activities under your account. Notify us immediately at <a href="mailto:contact@imobiro.ro">contact@imobiro.ro</a> if you suspect unauthorized use.</p>
+          <p>We reserve the right to suspend or terminate accounts that violate these Terms, contain false information, or engage in fraudulent activity.</p>
+
+          <h2 id="listings">4. Property Listings</h2>
+          <p>When you post a listing, you represent and warrant that:</p>
+          <ul>
+            <li>You are the property owner or an authorized representative</li>
+            <li>All information provided is accurate and not misleading</li>
+            <li>The property is legally available for sale or rent</li>
+            <li>You hold all necessary permits, licenses, or authorizations</li>
+            <li>The listing does not infringe any third-party rights</li>
+          </ul>
+          <p>Imobiro.ro reserves the right to remove any listing that violates these Terms, applicable law, or our content policies, without prior notice or refund.</p>
+
+          <h2 id="prohibited">5. Prohibited Conduct</h2>
+          <p>You agree not to:</p>
+          <ul>
+            <li>Post false, misleading, or fraudulent listings</li>
+            <li>Use the platform for any illegal purpose</li>
+            <li>Scrape, harvest, or collect user data without consent</li>
+            <li>Attempt to circumvent security measures</li>
+            <li>Harass, threaten, or harm other users</li>
+            <li>Use automated tools to interact with the platform without our written permission</li>
+            <li>Impersonate any person or entity</li>
+          </ul>
+
+          <h2 id="ip">6. Intellectual Property</h2>
+          <p>All content on Imobiro.ro — including logos, designs, text, and software — is owned by Imobiro SRL or its licensors. You may not reproduce, distribute, or create derivative works without our express written permission.</p>
+          <p>By posting content (photos, descriptions, etc.) on the platform, you grant Imobiro.ro a non-exclusive, royalty-free, worldwide license to display, reproduce, and distribute that content in connection with the service.</p>
+
+          <h2 id="disclaimer">7. Disclaimer of Warranties</h2>
+          <p>The platform is provided <strong>"as is"</strong> and <strong>"as available"</strong> without warranties of any kind, either express or implied. We do not warrant that the service will be uninterrupted, error-free, or free of viruses. We make no representations about the accuracy or completeness of any listing.</p>
+
+          <h2 id="liability">8. Limitation of Liability</h2>
+          <p>To the maximum extent permitted by Romanian law, Imobiro SRL shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the platform, including but not limited to loss of profits, data, or goodwill.</p>
+          <p>Our total liability to you for any claim shall not exceed the amount paid by you to us in the twelve months preceding the claim.</p>
+
+          <h2 id="termination">9. Termination</h2>
+          <p>You may delete your account at any time from your account settings. Upon termination, your right to use the service ceases immediately. We may retain certain data as required by law or for legitimate business purposes, in accordance with our Privacy Policy.</p>
+
+          <h2 id="governing">10. Governing Law</h2>
+          <p>These Terms are governed by the laws of Romania. Any disputes shall be subject to the exclusive jurisdiction of the courts of Bucharest, Romania. If any provision is found invalid, the remaining provisions shall continue in full force.</p>
+
+          <h2 id="contact">11. Contact</h2>
+          <p>Questions about these Terms? Contact us at:</p>
+          <ul>
+            <li><strong>Email:</strong> <a href="mailto:legal@imobiro.ro">legal@imobiro.ro</a></li>
+            <li><strong>Address:</strong> Str. Proprietarilor 1, Bucharest, Romania</li>
+            <li><strong>Phone:</strong> +40 123 456 789</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 py-8 mt-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <span class="text-xs text-gray-400">&copy; 2026 Imobiro.ro. All rights reserved.</span>
+    <div class="flex items-center gap-4 text-xs text-gray-400">
+      <a href="terms.html" class="hover:text-primary transition font-medium text-primary">Terms</a>
+      <a href="privacy.html" class="hover:text-primary transition">Privacy</a>
+      <a href="gdpr.html" class="hover:text-primary transition">GDPR</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  if (d.classList.contains('dark')) { d.classList.remove('dark'); localStorage.theme = 'light'; }
+  else { d.classList.add('dark'); localStorage.theme = 'dark'; }
+}
+
+// Highlight active TOC link on scroll
+var tocLinks = document.querySelectorAll('#toc .toc-link');
+var headings = Array.from(document.querySelectorAll('.prose h2[id]'));
+window.addEventListener('scroll', function() {
+  var scrollY = window.scrollY + 100;
+  var active = null;
+  headings.forEach(function(h) {
+    if (h.offsetTop <= scrollY) active = h.id;
+  });
+  tocLinks.forEach(function(a) {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + active);
+  });
+});
+</script>
+</body>
+</html>

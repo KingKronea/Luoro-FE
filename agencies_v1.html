@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Real Estate Agencies | Imobiro.ro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#2563EB",
+        "primary-dark": "#1d4ed8",
+        "background-light": "#F3F4F6",
+        "background-dark": "#000000",
+        "surface-dark": "#111111",
+        "surface-light": "#FFFFFF"
+      },
+      fontFamily: {
+        display: ["Inter","sans-serif"],
+        body: ["Inter","sans-serif"]
+      }
+    }
+  }
+};
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24 }
+  ::-webkit-scrollbar { width: 8px }
+  ::-webkit-scrollbar-track { background: #f3f4f6 }
+  .dark ::-webkit-scrollbar-track { background: #111 }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px }
+  .dark ::-webkit-scrollbar-thumb { background: #333 }
+  ::-webkit-scrollbar-thumb:hover { background: #2563EB }
+
+  .spec-pill { transition: all 0.15s; cursor: pointer; }
+  .spec-pill.active  { border-color: #2563EB !important; background: rgba(37,99,235,0.1) !important; color: #2563EB !important; }
+  html.dark .spec-pill.active { color: #60a5fa !important; border-color: #3b82f6 !important; background: rgba(59,130,246,0.15) !important; }
+  .spec-pill:not(.active) { border-color: #d1d5db !important; color: #6b7280 !important; }
+  html.dark .spec-pill:not(.active) { border-color: #374151 !important; color: #9ca3af !important; }
+
+  .agency-card { transition: border-color 0.15s; }
+  .agency-card:hover { border-color: #2563EB !important; }
+  .line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  #agency-sort { -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+
+  /* Star rating */
+  .star-filled { color: #d97706; }
+  .star-empty  { color: #d1d5db; }
+  html.dark .star-empty { color: #374151; }
+</style>
+</head>
+
+<body class="font-body bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 antialiased">
+<script>
+(function(){
+  var d = document.documentElement;
+  if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme:dark)').matches))
+    d.classList.add('dark');
+  else d.classList.remove('dark');
+})();
+</script>
+
+<!-- ─── NAV ──────────────────────────────────────────────────────────────── -->
+<nav class="fixed w-full z-[100] top-0 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 h-16 shrink-0 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+    <div class="flex justify-between h-full items-center gap-4">
+      <div class="flex items-center gap-8 shrink-0">
+        <a href="HOMEPAGE_v14.html" class="flex-shrink-0 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-3xl">home</span>
+          <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+        </a>
+        <div class="hidden xl:flex items-center space-x-6">
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="search_page_v100.html">Buy</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="search_page_v100.html">Rent</a>
+          <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="#">Agencies</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="developers_v1.html">Developers</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition" href="list_property_v72.html">
+          <span class="material-symbols-outlined" style="font-size:20px">add_circle</span>List Property
+        </a>
+        <div class="relative z-50">
+          <details class="group relative">
+            <summary class="list-none cursor-pointer flex items-center gap-1 bg-gray-100 dark:bg-surface-dark px-2 py-1 rounded border border-gray-200 dark:border-gray-700 text-xs font-bold text-gray-700 dark:text-gray-300 hover:border-primary transition select-none">
+              EUR <span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="absolute top-full right-0 mt-2 w-24 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden flex flex-col py-1 z-50">
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium dark:text-gray-300 flex items-center justify-between text-primary">EUR <span class="material-symbols-outlined text-[14px]">check</span></button>
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">RON</button>
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">USD</button>
+            </div>
+          </details>
+        </div>
+        <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition" onclick="toggleTheme()">
+          <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+          <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+        </button>
+        <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition flex items-center gap-1.5" href="#">
+          <span class="material-symbols-outlined text-sm">login</span>Sign In
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── PAGE HEADER ───────────────────────────────────────────────────────── -->
+<div class="pt-16">
+  <div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 mb-3">
+            <a href="HOMEPAGE_v14.html" class="hover:text-primary transition">Home</a>
+            <span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>
+            <span class="text-gray-900 dark:text-white font-medium">Agencies</span>
+          </div>
+          <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2 leading-tight">Real Estate Agencies</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400 max-w-xl">Find trusted real estate agencies across Romania. Browse by specialty, location, and size to find the right partner for your property goals.</p>
+        </div>
+        <div class="flex items-center gap-6 shrink-0">
+          <div class="text-center">
+            <div class="text-[22px] font-extrabold text-primary leading-none mb-1" id="stat-agencies">10</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Agencies</div>
+          </div>
+          <div class="w-px h-10 bg-gray-200 dark:bg-gray-800"></div>
+          <div class="text-center">
+            <div class="text-[22px] font-extrabold text-gray-900 dark:text-white leading-none mb-1">340+</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Agents</div>
+          </div>
+          <div class="w-px h-10 bg-gray-200 dark:bg-gray-800"></div>
+          <div class="text-center">
+            <div class="text-[22px] font-extrabold text-gray-900 dark:text-white leading-none mb-1">12,800+</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Active Listings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FILTERS BAR ───────────────────────────────────────────────────────── -->
+<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 sticky top-16 z-40">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <div class="flex flex-wrap gap-3 items-center">
+      <div class="relative" style="min-width:220px">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" style="font-size:18px">search</span>
+        <input type="text" id="agency-search" placeholder="Search agencies…" autocomplete="off"
+          oninput="filterAgencies()"
+          class="w-full pl-9 pr-3 bg-gray-100 dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-[#6b7280] dark:focus:border-[#737373] rounded-md text-sm transition"
+          style="height:42px"/>
+      </div>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <button class="spec-pill active px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="all"           onclick="setSpec(this)">All</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Residential"          onclick="setSpec(this)">Residential</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Commercial"           onclick="setSpec(this)">Commercial</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Luxury"               onclick="setSpec(this)">Luxury</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Rentals"              onclick="setSpec(this)">Rentals</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Land"                 onclick="setSpec(this)">Land</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Industrial"           onclick="setSpec(this)">Industrial</button>
+      </div>
+      <div class="flex items-center gap-2 ml-auto shrink-0">
+        <span class="text-xs text-gray-500 dark:text-gray-400 hidden sm:inline">Sort:</span>
+        <div class="relative">
+          <select id="agency-sort" onchange="filterAgencies()"
+            class="bg-gray-100 dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] text-gray-700 dark:text-gray-300 text-xs font-medium rounded-md pl-3 pr-8 focus:outline-none focus:border-[#6b7280] cursor-pointer transition"
+            style="height:36px; background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.5rem center; background-size:1em 1em;">
+            <option value="name-asc">Name A–Z</option>
+            <option value="name-desc">Name Z–A</option>
+            <option value="listings-desc">Most Listings</option>
+            <option value="agents-desc">Most Agents</option>
+            <option value="rating-desc">Best Rated</option>
+            <option value="founded-asc">Oldest First</option>
+            <option value="founded-desc">Newest First</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MAIN CONTENT ──────────────────────────────────────────────────────── -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="flex items-center justify-between mb-6">
+    <p class="text-sm text-gray-500 dark:text-gray-400">
+      <span id="results-count" class="font-bold text-gray-900 dark:text-white">10</span> agencies found
+    </p>
+  </div>
+
+  <div id="agency-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+  <div id="agency-empty" class="hidden py-20 flex flex-col items-center text-center">
+    <span class="material-symbols-outlined text-gray-300 dark:text-gray-700 mb-4" style="font-size:56px">domain_disabled</span>
+    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">No agencies found</h3>
+    <p class="text-sm text-gray-500 dark:text-gray-500 mb-5">Try different keywords or reset the filters.</p>
+    <button onclick="resetFilters()"
+      class="px-4 py-2 border border-[#d1d5db] dark:border-[#374151] rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition">
+      Reset Filters
+    </button>
+  </div>
+
+  <div class="mt-14 bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div>
+      <h3 class="text-[22px] font-bold text-gray-900 dark:text-white mb-1">Are you a real estate agency?</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400 max-w-lg">List your agency on Imobiro.ro and connect with thousands of active buyers, sellers, and renters across Romania.</p>
+    </div>
+    <a href="#" class="shrink-0 bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-lg font-bold text-sm transition flex items-center gap-2">
+      <span class="material-symbols-outlined" style="font-size:18px">add_business</span>Get Listed
+    </a>
+  </div>
+</div>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer class="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 pt-12 pb-8 mt-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary" style="font-size:22px">home</span>
+          <span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span>
+        </div>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+        <div class="flex gap-3">
+          <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">public</span></a>
+          <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">email</span></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li><a class="hover:text-primary" href="HOMEPAGE_v14.html">Home</a></li>
+          <li><a class="hover:text-primary" href="search_page_v100.html">Properties</a></li>
+          <li><a class="hover:text-primary" href="#">Agencies</a></li>
+          <li><a class="hover:text-primary" href="developers_v1.html">Developers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Property Types</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li><a class="hover:text-primary" href="#">Apartments</a></li>
+          <li><a class="hover:text-primary" href="#">Houses</a></li>
+          <li><a class="hover:text-primary" href="#">Commercial</a></li>
+          <li><a class="hover:text-primary" href="#">Land</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li>Str. Proprietarilor 1</li>
+          <li>Bucharest, Romania</li>
+          <li>info@imobiro.ro</li>
+          <li>+40 123 456 789</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="text-xs text-gray-400">&copy; 2026 Imobiro.ro. All rights reserved.</span>
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-gray-400" style="font-size:16px">language</span>
+        <select class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
+          style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em">
+          <option value="ro">Română</option>
+          <option value="en">English</option>
+          <option value="hu">Magyar</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── JAVASCRIPT ─────────────────────────────────────────────────────────── -->
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  if (d.classList.contains('dark')) { d.classList.remove('dark'); localStorage.theme = 'light'; }
+  else { d.classList.add('dark'); localStorage.theme = 'dark'; }
+  applyDarkSpecPills();
+}
+
+var AVATAR_COLORS = [
+  { bg:'#2563EB', text:'#ffffff' }, { bg:'#111827', text:'#ffffff' },
+  { bg:'#1d4ed8', text:'#ffffff' }, { bg:'#059669', text:'#ffffff' },
+  { bg:'#374151', text:'#ffffff' }, { bg:'#0ea5e9', text:'#ffffff' },
+  { bg:'#7c3aed', text:'#ffffff' }, { bg:'#d97706', text:'#ffffff' },
+  { bg:'#dc2626', text:'#ffffff' }, { bg:'#0f766e', text:'#ffffff' }
+];
+
+var AGENCIES = [
+  { id:1,  name:'RE/MAX România',         initials:'RE', location:'Sector 1, Bucharest',  founded:2003,
+    description:'RE/MAX România is part of the world\'s largest real estate network, with a nationwide presence and hundreds of licensed agents serving buyers, sellers, and investors across all major Romanian cities.',
+    specialties:['Residential','Commercial','Rentals'], agents:82, listings:1240, rating:4.8, reviews:312, phone:'+40 21 123 4500', email:'office@remax.ro' },
+  { id:2,  name:'Coldwell Banker România', initials:'CB', location:'Sector 2, Bucharest',  founded:2008,
+    description:'Coldwell Banker România brings global expertise and local market knowledge to residential and luxury property transactions, supported by an international referral network spanning 40+ countries.',
+    specialties:['Residential','Luxury','Commercial'],  agents:54, listings:870,  rating:4.7, reviews:198, phone:'+40 21 234 5600', email:'contact@coldwellbanker.ro' },
+  { id:3,  name:'Imobiliare Pro',         initials:'IP', location:'Cluj-Napoca, Cluj',    founded:2011,
+    description:'Imobiliare Pro is one of Cluj-Napoca\'s leading independent agencies, specializing in residential sales and long-term rentals. Trusted by thousands of clients since 2011.',
+    specialties:['Residential','Rentals'],              agents:28, listings:540,  rating:4.6, reviews:145, phone:'+40 264 123 456', email:'info@imobiliare-pro.ro' },
+  { id:4,  name:'Rin Grand Imobiliare',   initials:'RG', location:'Sector 4, Bucharest',  founded:1997,
+    description:'One of Bucharest\'s oldest and most experienced agencies, Rin Grand Imobiliare has a track record spanning nearly 30 years in residential, commercial, and industrial property.',
+    specialties:['Residential','Commercial','Industrial'], agents:46, listings:920, rating:4.5, reviews:267, phone:'+40 21 345 6700', email:'office@ringrand.ro' },
+  { id:5,  name:'Esop Consulting',        initials:'ES', location:'Sector 1, Bucharest',  founded:2004,
+    description:'Esop Consulting is a boutique firm specializing in commercial real estate: office leasing, retail spaces, and industrial warehouses. Preferred partner for multinational companies expanding in Romania.',
+    specialties:['Commercial','Industrial'],            agents:19, listings:310,  rating:4.9, reviews:88,  phone:'+40 21 456 7800', email:'contact@esop.ro' },
+  { id:6,  name:'Premium Estate',         initials:'PE', location:'Floreasca, Bucharest', founded:2015,
+    description:'Premium Estate focuses exclusively on luxury properties in Bucharest\'s most prestigious neighbourhoods. Their curated portfolio includes penthouses, villas, and high-end new developments.',
+    specialties:['Luxury','Residential'],               agents:14, listings:185,  rating:5.0, reviews:64,  phone:'+40 21 567 8900', email:'hello@premiumestate.ro' },
+  { id:7,  name:'TerenRural.ro',          initials:'TR', location:'Iași, Iași',           founded:2013,
+    description:'TerenRural.ro is Romania\'s dedicated land brokerage. From agricultural parcels and forests to building plots and vineyard estates, they offer the country\'s most comprehensive land portfolio outside Bucharest.',
+    specialties:['Land'],                               agents:22, listings:680,  rating:4.4, reviews:103, phone:'+40 232 123 456', email:'vanzari@teren-rural.ro' },
+  { id:8,  name:'Activ Imobiliare',       initials:'AI', location:'Timișoara, Timiș',     founded:2009,
+    description:'Activ Imobiliare is the top independent agency in western Romania, with deep knowledge of the Timișoara market and strong cross-border connections with buyers from Hungary, Germany, and Austria.',
+    specialties:['Residential','Commercial','Rentals'], agents:35, listings:720,  rating:4.6, reviews:189, phone:'+40 256 123 456', email:'contact@activ-imobiliare.ro' },
+  { id:9,  name:'Invest Imobil',          initials:'II', location:'Sector 3, Bucharest',  founded:2017,
+    description:'Invest Imobil is a fast-growing agency specializing in new-build residential projects and off-plan investments. They work closely with major Bucharest developers to offer exclusive pre-sale pricing.',
+    specialties:['Residential','Luxury'],               agents:21, listings:430,  rating:4.7, reviews:112, phone:'+40 21 678 9000', email:'info@investimobil.ro' },
+  { id:10, name:'GreenSpace Properties',  initials:'GS', location:'Brașov, Brașov',       founded:2012,
+    description:'GreenSpace Properties covers Brașov and the surrounding mountain region, helping buyers find holiday homes, chalets, ski-adjacent apartments, and rural retreats in one of Romania\'s most desirable areas.',
+    specialties:['Residential','Rentals','Land'],       agents:18, listings:395,  rating:4.5, reviews:97,  phone:'+40 268 123 456', email:'hello@greenspace.ro' }
+];
+
+var currentSpec = 'all';
+
+function renderStars(rating) {
+  var full  = Math.floor(rating);
+  var html  = '';
+  for (var i = 1; i <= 5; i++) {
+    html += '<span class="material-symbols-outlined ' + (i <= full ? 'star-filled' : 'star-empty') + '" style="font-size:13px;font-variation-settings:\'FILL\' ' + (i <= full ? '1' : '0') + ',\'wght\' 400,\'GRAD\' 0,\'opsz\' 24">star</span>';
+  }
+  return html;
+}
+
+function renderAgencyCard(agency, colorIdx) {
+  var color = AVATAR_COLORS[colorIdx % AVATAR_COLORS.length];
+  var yearsActive = 2026 - agency.founded;
+  var specPills = agency.specialties.map(function(s) {
+    return '<span class="dark-spec-pill" style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:9999px;font-size:10px;font-weight:500;border:1px solid #e5e7eb;background:#F3F4F6;color:#6b7280">' + s + '</span>';
+  }).join('');
+
+  return (
+    '<div class="agency-card bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden flex flex-col cursor-pointer" onclick="location.href=\'agency_detail_v1.html?id=' + agency.id + '\'">' +
+      '<div class="p-5 pb-4 flex items-start gap-4">' +
+        '<div style="width:56px;height:56px;border-radius:12px;background:' + color.bg + ';color:' + color.text + ';display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-weight:800;font-size:14px;flex-shrink:0;letter-spacing:-0.5px">' + agency.initials + '</div>' +
+        '<div class="flex-1 min-w-0">' +
+          '<h3 class="text-[16px] font-bold text-gray-900 dark:text-white leading-snug truncate mb-1">' + agency.name + '</h3>' +
+          '<div class="flex items-center gap-1 text-[12px] text-gray-500 dark:text-gray-400 mb-1">' +
+            '<span class="material-symbols-outlined" style="font-size:13px">location_on</span>' +
+            '<span class="truncate">' + agency.location + '</span>' +
+          '</div>' +
+          '<div class="flex items-center gap-1 text-[12px] text-gray-500 dark:text-gray-400">' +
+            '<span class="material-symbols-outlined" style="font-size:13px">history</span>' +
+            '<span>' + yearsActive + ' yrs active · Est. ' + agency.founded + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="px-5 pb-3"><p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed line-clamp-3">' + agency.description + '</p></div>' +
+      '<div class="px-5 pb-3 flex flex-wrap gap-1.5">' + specPills + '</div>' +
+      '<div class="px-5 pb-4 flex items-center gap-1.5">' +
+        renderStars(agency.rating) +
+        '<span class="text-[12px] font-bold text-gray-800 dark:text-gray-200 ml-0.5">' + agency.rating.toFixed(1) + '</span>' +
+        '<span class="text-[11px] text-gray-400 dark:text-gray-500">(' + agency.reviews + ' reviews)</span>' +
+      '</div>' +
+      '<div class="mx-5 mb-4 grid grid-cols-3 border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+        '<div class="py-3 text-center border-r border-[#e5e7eb] dark:border-[#222]">' +
+          '<div class="text-[18px] font-extrabold text-primary leading-none mb-0.5">' + agency.listings.toLocaleString('en') + '</div>' +
+          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Listings</div>' +
+        '</div>' +
+        '<div class="py-3 text-center border-r border-[#e5e7eb] dark:border-[#222]">' +
+          '<div class="text-[18px] font-extrabold text-gray-900 dark:text-white leading-none mb-0.5">' + agency.agents + '</div>' +
+          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Agents</div>' +
+        '</div>' +
+        '<div class="py-3 text-center">' +
+          '<div class="text-[18px] font-extrabold text-gray-900 dark:text-white leading-none mb-0.5">' + agency.rating.toFixed(1) + '</div>' +
+          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Rating</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="px-5 pb-4 flex items-center gap-4 border-t border-[#f3f4f6] dark:border-[#1a1a1a] pt-3">' +
+        '<div class="flex items-center gap-1 text-[12px] text-gray-500 dark:text-gray-400">' +
+          '<span class="material-symbols-outlined" style="font-size:14px">call</span>' +
+          '<a href="tel:' + agency.phone + '" onclick="event.stopPropagation()" class="hover:text-primary transition">' + agency.phone + '</a>' +
+        '</div>' +
+        '<div class="flex items-center gap-1 text-[12px] text-gray-500 dark:text-gray-400 min-w-0">' +
+          '<span class="material-symbols-outlined" style="font-size:14px">mail</span>' +
+          '<a href="mailto:' + agency.email + '" onclick="event.stopPropagation()" class="hover:text-primary transition truncate">' + agency.email + '</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="px-5 pb-5 mt-auto flex gap-2">' +
+        '<a href="agency_detail_v1.html?id=' + agency.id + '" onclick="event.stopPropagation()" class="flex-1 bg-primary hover:bg-primary-dark text-white text-[13px] font-bold py-2 rounded-lg text-center transition flex items-center justify-center gap-1.5">' +
+          '<span class="material-symbols-outlined" style="font-size:15px">corporate_fare</span>View Profile' +
+        '</a>' +
+        '<a href="search_page_v100.html?agency=' + agency.id + '" onclick="event.stopPropagation()" class="flex items-center gap-1 px-3 py-2 border border-[#e5e7eb] dark:border-[#374151] rounded-lg text-[12px] font-medium text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition whitespace-nowrap">' +
+          '<span class="material-symbols-outlined" style="font-size:14px">apartment</span>' + agency.listings.toLocaleString('en') + ' listings' +
+        '</a>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function applyDarkSpecPills() {
+  var isDark = document.documentElement.classList.contains('dark');
+  document.querySelectorAll('.dark-spec-pill').forEach(function(el) {
+    el.style.borderColor = isDark ? '#1a1a1a' : '#e5e7eb';
+    el.style.background  = isDark ? '#000000'  : '#F3F4F6';
+    el.style.color       = isDark ? '#9ca3af'  : '#6b7280';
+  });
+}
+
+function filterAgencies() {
+  var search = (document.getElementById('agency-search').value || '').toLowerCase().trim();
+  var sort   = document.getElementById('agency-sort').value;
+
+  var filtered = AGENCIES.filter(function(agency) {
+    if (search) {
+      var hit = agency.name.toLowerCase().includes(search) ||
+                agency.description.toLowerCase().includes(search) ||
+                agency.location.toLowerCase().includes(search) ||
+                agency.specialties.some(function(s) { return s.toLowerCase().includes(search); });
+      if (!hit) return false;
+    }
+    if (currentSpec !== 'all' && !agency.specialties.includes(currentSpec)) return false;
+    return true;
+  });
+
+  filtered.sort(function(a, b) {
+    switch (document.getElementById('agency-sort').value) {
+      case 'name-asc':      return a.name.localeCompare(b.name);
+      case 'name-desc':     return b.name.localeCompare(a.name);
+      case 'listings-desc': return b.listings - a.listings;
+      case 'agents-desc':   return b.agents - a.agents;
+      case 'rating-desc':   return b.rating - a.rating;
+      case 'founded-asc':   return a.founded - b.founded;
+      case 'founded-desc':  return b.founded - a.founded;
+      default: return 0;
+    }
+  });
+
+  var grid  = document.getElementById('agency-grid');
+  var empty = document.getElementById('agency-empty');
+  document.getElementById('results-count').textContent = filtered.length;
+  document.getElementById('stat-agencies').textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = ''; grid.classList.add('hidden'); empty.classList.remove('hidden');
+  } else {
+    grid.innerHTML = filtered.map(function(agency, i) { return renderAgencyCard(agency, i); }).join('');
+    grid.classList.remove('hidden'); empty.classList.add('hidden');
+    applyDarkSpecPills();
+  }
+}
+
+function setSpec(btn) {
+  currentSpec = btn.getAttribute('data-spec');
+  document.querySelectorAll('.spec-pill').forEach(function(p) { p.classList.remove('active'); });
+  btn.classList.add('active');
+  filterAgencies();
+}
+
+function resetFilters() {
+  document.getElementById('agency-search').value = '';
+  document.getElementById('agency-sort').value = 'name-asc';
+  currentSpec = 'all';
+  document.querySelectorAll('.spec-pill').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelector('[data-spec="all"]').classList.add('active');
+  filterAgencies();
+}
+
+filterAgencies();
+</script>
+</body>
+</html>

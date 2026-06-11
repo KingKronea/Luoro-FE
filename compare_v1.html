@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Compare Properties — Imobiro</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.css"/>
+<script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: { colors: { primary:"#2563EB","primary-dark":"#1d4ed8","background-dark":"#000000","surface-dark":"#111111" }, fontFamily:{ body:["Inter","sans-serif"] } } }
+};
+</script>
+<style>
+/* ── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width:8px; height:8px; }
+::-webkit-scrollbar-track { background:#f3f4f6; }
+.dark ::-webkit-scrollbar-track { background:#111; }
+::-webkit-scrollbar-thumb { background:#d1d5db; border-radius:4px; }
+.dark ::-webkit-scrollbar-thumb { background:#333; }
+::-webkit-scrollbar-thumb:hover { background:#2563EB; }
+.no-scrollbar::-webkit-scrollbar { display:none; }
+.no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+
+.material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+
+/* ── Sticky label column ──────────────────────────────────────────────── */
+.cmp-label-cell { position:sticky; left:0; z-index:15; }
+#cmp-header-row .cmp-label-cell { z-index:25; }
+
+/* ── Sticky mini bar ──────────────────────────────────────────────────── */
+#sticky-mini-bar { transition:transform .28s cubic-bezier(.4,0,.2,1), opacity .22s; }
+#sticky-mini-bar.bar-hidden { transform:translateY(-100%); opacity:0; pointer-events:none; }
+
+/* ── Map pins (same as search page) ──────────────────────────────────── */
+.mp-wrap { display:flex; flex-direction:column; align-items:center; width:max-content; cursor:pointer; }
+.mp-wrap.popup-open { visibility:hidden; pointer-events:none; }
+.mp-pill {
+  position:relative; font-family:Inter,sans-serif; font-size:12px; font-weight:700;
+  padding:5px 11px; border-radius:20px; white-space:nowrap; user-select:none;
+  border:2.5px solid; line-height:1.3; box-shadow:0 2px 8px rgba(0,0,0,0.18);
+  margin-bottom:11px; display:flex; align-items:center; gap:5px;
+  transition:background .15s, color .15s, border-color .15s, transform .15s;
+  transform-origin:bottom center;
+}
+.mp-pill::before,.mp-pill::after { content:''; position:absolute; left:50%; transform:translateX(-50%); width:0; height:0; border-left:solid transparent; border-right:solid transparent; border-top:solid; pointer-events:none; }
+.mp-pill::before { border-left-width:7px; border-right-width:7px; border-top-width:9px; bottom:-12px; z-index:0; }
+.mp-pill::after  { border-left-width:5px; border-right-width:5px; border-top-width:7px; bottom:-10px; z-index:1; }
+html:not(.dark) .mp-pill { background:white; color:#2563EB; border-color:#2563EB; }
+html:not(.dark) .mp-pill::before { border-top-color:#2563EB; }
+html:not(.dark) .mp-pill::after  { border-top-color:white; }
+html:not(.dark) .mp-wrap:hover .mp-pill { background:#2563EB; color:white; border-color:white; transform:scale(1.1); box-shadow:0 4px 14px rgba(37,99,235,0.35); }
+html:not(.dark) .mp-wrap:hover .mp-pill::before { border-top-color:white; }
+html:not(.dark) .mp-wrap:hover .mp-pill::after  { border-top-color:#2563EB; }
+html.dark .mp-pill { background:#2563EB; color:white; border-color:white; }
+html.dark .mp-pill::before { border-top-color:white; }
+html.dark .mp-pill::after  { border-top-color:#2563EB; }
+html.dark .mp-wrap:hover .mp-pill { background:white; color:#2563EB; border-color:#2563EB; transform:scale(1.1); box-shadow:0 4px 14px rgba(37,99,235,0.4); }
+html.dark .mp-wrap:hover .mp-pill::before { border-top-color:#2563EB; }
+html.dark .mp-wrap:hover .mp-pill::after  { border-top-color:white; }
+.mp-wrap { z-index:1; } .mp-wrap:hover { z-index:100 !important; }
+.pp-card { background:#fff; } .pp-title { color:#111; } .pp-sub { color:#666; }
+html.dark .pp-card { background:#111; } html.dark .pp-title { color:#f0f0f0; } html.dark .pp-sub { color:#9ca3af; }
+.property-popup.maplibregl-popup { z-index:999 !important; }
+.property-popup .maplibregl-popup-content { padding:12px 16px 15px !important; border-radius:10px !important; box-shadow:0 8px 32px rgba(0,0,0,0.18) !important; background:#fff !important; border:1px solid #e5e7eb !important; }
+html.dark .property-popup .maplibregl-popup-content { background:#111 !important; border-color:#374151 !important; }
+.property-popup .maplibregl-popup-tip { border-top-color:#fff !important; }
+html.dark .property-popup .maplibregl-popup-tip { border-top-color:#111 !important; }
+.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right,.maplibregl-ctrl-top-left,.maplibregl-ctrl-top-right { display:none; }
+
+/* ── Best/most badges ─────────────────────────────────────────────────── */
+.val-badge { display:inline-flex; align-items:center; gap:2px; padding:1px 5px; border-radius:9999px; font-size:9px; font-weight:700; margin-left:5px; vertical-align:middle; white-space:nowrap; }
+.val-badge.badge-best  { background:rgba(16,185,129,.12); color:#059669; }
+.dark .val-badge.badge-best  { background:rgba(16,185,129,.18); color:#34d399; }
+.val-badge.badge-most  { background:rgba(37,99,235,.10); color:#2563EB; }
+.dark .val-badge.badge-most  { background:rgba(37,99,235,.15); color:#60a5fa; }
+.val-badge.badge-new   { background:rgba(245,158,11,.12); color:#d97706; }
+.dark .val-badge.badge-new   { background:rgba(245,158,11,.18); color:#fbbf24; }
+.best-cell-hl { background:rgba(16,185,129,.06) !important; }
+html.dark .best-cell-hl { background:rgba(16,185,129,.09) !important; }
+
+/* ── Drag feedback ────────────────────────────────────────────────────── */
+.prop-col-header { cursor:grab; transition:opacity .15s, outline .1s; }
+.prop-col-header:active { cursor:grabbing; }
+.prop-col-header.dragging { opacity:.35; }
+.prop-col-header.drag-target { outline:2px solid #2563EB; outline-offset:-2px; }
+
+/* ── Photo gallery overlay ────────────────────────────────────────────── */
+#gallery-overlay { display:none; }
+.gallery-arrow {
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,.55);
+  display:flex; align-items:center; justify-content:center;
+  color:white; cursor:pointer; z-index:10; border:none; outline:none;
+  transition:background .15s;
+}
+.gallery-arrow:hover { background:rgba(0,0,0,.8); }
+
+/* ── Sort dropdown ────────────────────────────────────────────────────── */
+#sort-dropdown { display:none; }
+#sort-dropdown.open { display:block; }
+</style>
+</head>
+
+<body class="font-body bg-gray-50 dark:bg-black text-gray-900 dark:text-gray-100 antialiased">
+<script>
+(function(){
+  if(localStorage.theme==='dark'||(!('theme' in localStorage)&&window.matchMedia('(prefers-color-scheme:dark)').matches)){
+    document.documentElement.classList.add('dark');
+  }
+})();
+</script>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     FULLSCREEN GALLERY OVERLAY
+══════════════════════════════════════════════════════════════════════════ -->
+<div id="gallery-overlay" class="fixed inset-0 z-[300] flex flex-col bg-black">
+  <!-- Top bar -->
+  <div class="flex items-center gap-3 px-4 py-3 bg-black/80 border-b border-white/10 shrink-0">
+    <button onclick="closeGallery()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition shrink-0">
+      <span class="material-symbols-outlined text-lg">arrow_back</span>
+    </button>
+    <!-- Property switcher -->
+    <div id="gallery-prop-switcher" class="flex items-center gap-2 flex-1 overflow-x-auto no-scrollbar"></div>
+    <!-- Counter -->
+    <span id="gallery-counter" class="text-white/50 text-xs font-bold shrink-0">1 / 1</span>
+    <!-- Title -->
+    <span id="gallery-title" class="hidden lg:block text-white/70 text-xs font-semibold truncate max-w-[200px] shrink-0"></span>
+  </div>
+  <!-- Main image -->
+  <div class="flex-1 flex items-center justify-center relative overflow-hidden bg-black min-h-0">
+    <img id="gallery-main-img" src="" alt="" class="max-h-full max-w-full object-contain select-none" draggable="false"/>
+    <button id="gallery-prev" class="gallery-arrow" style="left:16px" onclick="galleryPrev()">
+      <span class="material-symbols-outlined text-2xl">chevron_left</span>
+    </button>
+    <button id="gallery-next" class="gallery-arrow" style="right:16px" onclick="galleryNext()">
+      <span class="material-symbols-outlined text-2xl">chevron_right</span>
+    </button>
+  </div>
+  <!-- Thumbnail strip -->
+  <div id="gallery-strip" class="flex gap-2 px-4 py-3 bg-black/70 overflow-x-auto no-scrollbar shrink-0"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════════════════════════════ -->
+<nav class="fixed top-0 left-0 right-0 h-16 z-50 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 flex items-center px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto w-full flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <button onclick="goBack()" class="flex items-center gap-1 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition shrink-0">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span class="hidden sm:inline">Back to Search</span>
+      </button>
+      <div class="w-px h-4 bg-gray-200 dark:bg-gray-800 shrink-0"></div>
+      <a href="HOMEPAGE_v14.html" class="flex items-center gap-2 min-w-0">
+        <div class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-white" style="font-size:15px">home_work</span>
+        </div>
+        <span class="font-black text-[17px] tracking-tight text-gray-900 dark:text-white hidden sm:inline">imobiro</span>
+      </a>
+    </div>
+    <div class="hidden md:flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-lg">compare_arrows</span>
+      <span class="text-sm font-bold text-gray-900 dark:text-white">Compare Properties</span>
+      <span id="nav-count" class="w-5 h-5 rounded-full bg-primary text-white text-[10px] font-black flex items-center justify-center">0</span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="nav-add-btn" onclick="goAddProperty()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-primary border border-primary rounded-lg hover:bg-primary/5 transition">
+        <span class="material-symbols-outlined text-sm">add</span>Add Property
+      </button>
+      <button onclick="clearAll()" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-red-400 hover:text-red-500 dark:hover:border-red-500 dark:hover:text-red-400 transition">
+        <span class="material-symbols-outlined text-sm">delete_sweep</span>
+        <span class="hidden sm:inline">Clear All</span>
+      </button>
+      <button onclick="toggleTheme()" class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-primary hover:text-primary transition">
+        <span class="material-symbols-outlined text-[18px]" id="theme-icon">dark_mode</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     STICKY MINI BAR — aligned with table columns
+══════════════════════════════════════════════════════════════════════════ -->
+<div id="sticky-mini-bar" class="bar-hidden fixed top-16 left-0 right-0 z-40 bg-white/95 dark:bg-black/95 border-b border-gray-200 dark:border-gray-800" style="backdrop-filter:blur(8px)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-stretch">
+    <!-- Label spacer — same width as table's label column -->
+    <div id="sbar-label" class="bg-white/95 dark:bg-black/95 flex items-center shrink-0 z-10" style="width:160px">
+      <span class="text-[9px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-600">Property</span>
+    </div>
+    <!-- Scrolling items — clips in sync with table -->
+    <div class="flex-1 overflow-hidden">
+      <div id="sticky-mini-inner" class="flex" style="will-change:transform"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════════════════════════════════════ -->
+<main class="pt-16 pb-20 min-h-screen">
+
+  <!-- Empty state -->
+  <div id="empty-state" style="display:none" class="flex flex-col items-center justify-center min-h-[70vh] text-center px-4">
+    <div class="w-20 h-20 rounded-2xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 flex items-center justify-center mb-6">
+      <span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-4xl">compare_arrows</span>
+    </div>
+    <h2 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2">No properties to compare</h2>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-8 max-w-xs">Add properties to compare from the search page.</p>
+    <button onclick="goAddProperty()" class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-xl text-sm font-bold hover:bg-primary-dark transition">
+      <span class="material-symbols-outlined text-base">search</span>Browse Properties
+    </button>
+  </div>
+
+  <!-- Main compare content -->
+  <div id="compare-content">
+
+    <!-- Page header -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+      <div class="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <h1 class="text-[22px] font-extrabold text-gray-900 dark:text-white leading-tight">Compare Properties</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+            <span id="compare-count" class="font-bold text-gray-700 dark:text-gray-300">4</span> properties &mdash;
+            <span class="text-xs">drag columns to reorder</span>
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- Sort dropdown -->
+          <div class="relative">
+            <button onclick="toggleSortDropdown()" id="sort-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-primary hover:text-primary transition bg-white dark:bg-surface-dark">
+              <span class="material-symbols-outlined text-sm">sort</span>
+              <span id="sort-label">Sort</span>
+              <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div id="sort-dropdown" class="absolute right-0 top-full mt-1.5 z-[60] w-52 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
+              <div class="py-1">
+                <button onclick="sortProps('price-asc')"   class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="text-gray-400 w-4">€↑</span>Price (Low → High)</button>
+                <button onclick="sortProps('price-desc')"  class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="text-gray-400 w-4">€↓</span>Price (High → Low)</button>
+                <button onclick="sortProps('area-desc')"   class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="material-symbols-outlined text-gray-400 text-sm w-4">square_foot</span>Largest Area First</button>
+                <button onclick="sortProps('year-desc')"   class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="material-symbols-outlined text-gray-400 text-sm w-4">calendar_today</span>Newest Build</button>
+                <button onclick="sortProps('name-asc')"    class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="text-gray-400 w-4">A↑</span>Name (A → Z)</button>
+                <div class="border-t border-gray-100 dark:border-gray-800 my-1"></div>
+                <button onclick="sortProps('default')"     class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="material-symbols-outlined text-gray-400 text-sm w-4">restart_alt</span>Default Order</button>
+              </div>
+            </div>
+          </div>
+          <button id="mobile-add-btn" onclick="goAddProperty()" class="sm:hidden flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-primary border border-primary rounded-lg hover:bg-primary/5 transition">
+            <span class="material-symbols-outlined text-sm">add</span>Add
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Single property hint banner -->
+    <div id="single-banner" style="display:none" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3">
+      <div class="flex items-center gap-3 bg-gray-50 dark:bg-gray-900/60 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3">
+        <span class="material-symbols-outlined text-primary text-xl shrink-0">info</span>
+        <p class="text-sm text-gray-600 dark:text-gray-400 flex-1">Only 1 property selected — <a id="single-view-link" href="#" class="text-primary font-bold hover:underline">View Full Listing</a> or add more properties to compare them side by side.</p>
+        <button onclick="goAddProperty()" class="shrink-0 flex items-center gap-1 text-xs font-bold text-primary border border-primary rounded-lg px-3 py-1.5 hover:bg-primary/5 transition">
+          <span class="material-symbols-outlined text-sm">add</span>Add Property
+        </button>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="cmp-scroll" class="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-surface-dark">
+        <div id="cmp-inner"></div>
+      </div>
+    </div>
+
+    <!-- Map section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+      <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-xl">map</span>
+          <h2 class="text-[17px] font-extrabold text-gray-900 dark:text-white">Location on Map</h2>
+        </div>
+        <div id="map-legend" class="flex items-center gap-4 flex-wrap"></div>
+      </div>
+      <div class="relative rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800" style="height:420px">
+        <div id="compare-map" style="position:absolute;top:0;left:0;right:0;bottom:0"></div>
+        <div class="absolute bottom-4 right-4 flex flex-col gap-2 z-10">
+          <button onclick="mapZoomIn()"  class="w-9 h-9 bg-white dark:bg-surface-dark rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-700 dark:text-gray-200 hover:text-primary transition"><span class="material-symbols-outlined text-base">add</span></button>
+          <button onclick="mapZoomOut()" class="w-9 h-9 bg-white dark:bg-surface-dark rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-700 dark:text-gray-200 hover:text-primary transition"><span class="material-symbols-outlined text-base">remove</span></button>
+          <button onclick="fitAll()"     class="w-9 h-9 bg-white dark:bg-surface-dark rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-700 dark:text-gray-200 hover:text-primary transition" title="Fit all"><span class="material-symbols-outlined text-base">fit_screen</span></button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /compare-content -->
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════════════════════ -->
+<script>
+// ─── THEME ──────────────────────────────────────────────────────────────────
+function toggleTheme() {
+  var isDark = document.documentElement.classList.contains('dark');
+  document.documentElement.classList.toggle('dark', !isDark);
+  localStorage.theme = isDark ? 'light' : 'dark';
+  document.getElementById('theme-icon').textContent = isDark ? 'dark_mode' : 'light_mode';
+  if (_properties.length) safeRerender();
+  if (window._cmpMap) {
+    window._cmpMap.setStyle(isDark ? maptilersdk.MapStyle.STREETS : maptilersdk.MapStyle.STREETS.DARK);
+    window._cmpMap.once('styledata', rebuildMarkers);
+  }
+}
+document.getElementById('theme-icon').textContent =
+  document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+
+// ─── ALL PROPERTY DATA ───────────────────────────────────────────────────────
+var ALL_PROPERTIES = {
+  1:{ id:1, title:'Modern Loft in Downtown', address:'Sector 1, Bucharest', price:450000, pricePerSqm:3750, status:'New', mode:'Sale', type:'Apartment', subtype:'Loft', area:120, rooms:2, bathrooms:2, floor:4, totalFloors:10, lotSize:null, furnished:'Yes', parking:'1 underground spot', balcony:'Balcony', garden:false, pool:false, elevator:true, storage:false, ac:true, yearBuilt:2021, energyClass:'A', construction:'Reinforced Concrete', heating:'Central (building)', orientation:'South-East', agency:'Imobiro Pro', agent:'Dan Ionescu', listedDate:'2025-05-10', lng:26.0975, lat:44.4378, photos:['https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80','https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80'] },
+  2:{ id:2, title:'Luxury Penthouse with View', address:'Piața Victoriei, Bucharest', price:620000, pricePerSqm:4000, status:'Price Drop', mode:'Sale', type:'Apartment', subtype:'Penthouse', area:155, rooms:4, bathrooms:3, floor:12, totalFloors:12, lotSize:null, furnished:'Yes', parking:'2 underground spots', balcony:'Terrace (40 m²)', garden:false, pool:false, elevator:true, storage:true, ac:true, yearBuilt:2019, energyClass:'A+', construction:'Reinforced Concrete', heating:'Central (building)', orientation:'North-West', agency:'Luxury Estates RO', agent:'Maria Pop', listedDate:'2025-04-22', lng:26.0762, lat:44.4525, photos:['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80'] },
+  3:{ id:3, title:'Cozy Family House', address:'Floreasca, Bucharest', price:310000, pricePerSqm:1550, status:null, mode:'Sale', type:'House', subtype:'Detached', area:200, rooms:4, bathrooms:3, floor:null, totalFloors:2, lotSize:400, furnished:'No', parking:'Garage (1 car)', balcony:'Terrace', garden:true, pool:false, elevator:false, storage:true, ac:false, yearBuilt:2005, energyClass:'B', construction:'Brick', heating:'Own boiler (gas)', orientation:'South', agency:'Imobiro Pro', agent:'Dan Ionescu', listedDate:'2025-03-15', lng:26.1021, lat:44.4601, photos:['https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=800&q=80','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80'] },
+  4:{ id:4, title:'Studio near University', address:'Sector 2, Bucharest', price:89000, pricePerSqm:2342, status:null, mode:'Sale', type:'Apartment', subtype:'Studio', area:38, rooms:1, bathrooms:1, floor:3, totalFloors:8, lotSize:null, furnished:'Yes', parking:'—', balcony:'—', garden:false, pool:false, elevator:false, storage:false, ac:false, yearBuilt:1990, energyClass:'C', construction:'Prefabricated Panel', heating:'Central (district)', orientation:'North', agency:'City Realty', agent:'Andrei Marin', listedDate:'2025-05-02', lng:26.1019, lat:44.4368, photos:['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80'] },
+  5:{ id:5, title:'Bright 3-Room Apartment', address:'Militari, Bucharest', price:175000, pricePerSqm:2058, status:null, mode:'Sale', type:'Apartment', subtype:'Standard', area:85, rooms:3, bathrooms:2, floor:2, totalFloors:4, lotSize:null, furnished:'No', parking:'1 outdoor spot', balcony:'Balcony', garden:false, pool:false, elevator:false, storage:true, ac:false, yearBuilt:2000, energyClass:'B', construction:'Brick', heating:'Central (district)', orientation:'East', agency:'Vest Imobiliare', agent:'Cristina Dumitrescu', listedDate:'2025-04-05', lng:25.9998, lat:44.4310, photos:['https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80'] },
+  6:{ id:6, title:'Penthouse Pipera', address:'Pipera, Bucharest', price:520000, pricePerSqm:2476, status:'New', mode:'Sale', type:'Apartment', subtype:'Penthouse', area:210, rooms:5, bathrooms:3, floor:8, totalFloors:8, lotSize:null, furnished:'Yes', parking:'2 underground spots', balcony:'Terrace (60 m²)', garden:false, pool:true, elevator:true, storage:true, ac:true, yearBuilt:2023, energyClass:'A+', construction:'Reinforced Concrete', heating:'Central (building)', orientation:'South', agency:'Pipera Luxury', agent:'Victor Stanescu', listedDate:'2025-05-18', lng:26.1089, lat:44.4897, photos:['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80'] }
+};
+
+// ─── SECTION / ROW DEFINITIONS ───────────────────────────────────────────────
+var SECTIONS = [
+  { title:'Overview', icon:'info', rows:[
+    { key:'price',        label:'Price',             fmt:'currency',  best:'min',    icon:'euro'          },
+    { key:'pricePerSqm',  label:'Price / m²',        fmt:'priceSqm',  best:'min',    icon:'analytics'     },
+    { key:'status',       label:'Listing Status',    fmt:'status',                   icon:'label'         },
+    { key:'mode',         label:'Transaction',       fmt:'mode',                     icon:'swap_horiz'    },
+    { key:'type',         label:'Property Type',     fmt:'text',                     icon:'home'          },
+    { key:'subtype',      label:'Subtype',           fmt:'text',                     icon:'category'      }
+  ]},
+  { title:'Dimensions & Space', icon:'square_foot', rows:[
+    { key:'area',         label:'Usable Area',       fmt:'sqm',       best:'max',    icon:'square_foot'   },
+    { key:'rooms',        label:'Rooms',             fmt:'integer',   best:'max',    icon:'bed'           },
+    { key:'bathrooms',    label:'Bathrooms',         fmt:'integer',   best:'max',    icon:'bathtub'       },
+    { key:'floor',        label:'Floor / Level',     fmt:'floor',                    icon:'layers'        },
+    { key:'totalFloors',  label:'Total Floors',      fmt:'integer',                  icon:'apartment'     },
+    { key:'lotSize',      label:'Lot Size',          fmt:'sqm',       best:'max',    icon:'landscape'     }
+  ]},
+  { title:'Features & Amenities', icon:'star', rows:[
+    { key:'furnished',    label:'Furnished',         fmt:'furnished',                icon:'chair'         },
+    { key:'parking',      label:'Parking',           fmt:'text',                     icon:'local_parking' },
+    { key:'balcony',      label:'Balcony / Terrace', fmt:'text',                     icon:'balcony'       },
+    { key:'garden',       label:'Garden',            fmt:'bool',                     icon:'yard'          },
+    { key:'pool',         label:'Pool',              fmt:'bool',                     icon:'pool'          },
+    { key:'elevator',     label:'Elevator',          fmt:'bool',                     icon:'elevator'      },
+    { key:'storage',      label:'Storage Room',      fmt:'bool',                     icon:'inventory_2'   },
+    { key:'ac',           label:'Air Conditioning',  fmt:'bool',                     icon:'ac_unit'       }
+  ]},
+  { title:'Construction & Energy', icon:'construction', rows:[
+    { key:'yearBuilt',    label:'Year Built',        fmt:'integer',   best:'max',    icon:'calendar_today'},
+    { key:'energyClass',  label:'Energy Class',      fmt:'energy',    best:'energy', icon:'bolt'          },
+    { key:'construction', label:'Construction',      fmt:'text',                     icon:'foundation'    },
+    { key:'heating',      label:'Heating',           fmt:'text',                     icon:'thermostat'    },
+    { key:'orientation',  label:'Orientation',       fmt:'text',                     icon:'explore'       }
+  ]},
+  { title:'Listing Details', icon:'list_alt', rows:[
+    { key:'agency',       label:'Agency',            fmt:'text',                     icon:'corporate_fare'},
+    { key:'agent',        label:'Agent',             fmt:'text',                     icon:'person'        },
+    { key:'listedDate',   label:'Listed Date',       fmt:'date',                     icon:'event'         }
+  ]}
+];
+
+// ─── COLUMN COLORS ───────────────────────────────────────────────────────────
+var COL_COLORS = ['#2563EB','#059669','#d97706','#7c3aed'];
+var COL_BG_L   = ['rgba(37,99,235,.025)','rgba(5,150,105,.025)','rgba(217,119,6,.025)','rgba(124,58,237,.025)'];
+var COL_BG_D   = ['rgba(37,99,235,.06)','rgba(5,150,105,.06)','rgba(217,119,6,.06)','rgba(124,58,237,.06)'];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+var _properties   = [];
+var _photoIdx     = {};
+var _origOrder    = [];   // for "default" sort reset
+var LABEL_W       = 160;  // px, sticky label column
+var COL_W         = 240;  // px per property, recalculated
+var _dragIdx      = -1;
+var _galleryPropId   = null;
+var _galleryPhotoIdx = 0;
+var _scrollYBeforeGallery = 0;
+var _currentSortLabel = 'Sort';
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+function init() {
+  // 1) URL ?ids=
+  var params = new URLSearchParams(window.location.search);
+  var idsStr = params.get('ids');
+  if (idsStr) {
+    var ids = idsStr.split(',').map(Number).filter(function(n){ return ALL_PROPERTIES[n]; });
+    _properties = ids.map(function(id){ return ALL_PROPERTIES[id]; });
+  }
+  // 2) localStorage
+  if (!_properties.length) {
+    try {
+      var stored = JSON.parse(localStorage.getItem('_compareItems')||'[]');
+      if (Array.isArray(stored)&&stored.length)
+        _properties = stored.map(function(it){ return ALL_PROPERTIES[it.id]; }).filter(Boolean);
+    } catch(e){}
+  }
+  // 3) Demo fallback
+  if (!_properties.length)
+    _properties = [ALL_PROPERTIES[1],ALL_PROPERTIES[2],ALL_PROPERTIES[3],ALL_PROPERTIES[4]];
+
+  _properties = _properties.slice(0,4);
+  _origOrder  = _properties.slice();
+  _properties.forEach(function(p){ _photoIdx[p.id]=0; });
+
+  checkState();
+  bindScrollSpy();
+  bindScrollSync();
+  bindResize();
+  bindKeyboard();
+  document.addEventListener('click', function(e){ if(!e.target.closest('#sort-btn')&&!e.target.closest('#sort-dropdown')) closeSortDropdown(); });
+}
+
+// ─── STATE ROUTING ───────────────────────────────────────────────────────────
+function checkState() {
+  var n = _properties.length;
+  document.getElementById('empty-state').style.display     = n===0 ? 'flex' : 'none';
+  document.getElementById('compare-content').style.display = n>=1 ? 'block' : 'none';
+  document.getElementById('nav-count').textContent = n;
+  if (document.getElementById('compare-count')) document.getElementById('compare-count').textContent = n;
+
+  // Single-property hint banner
+  var banner = document.getElementById('single-banner');
+  if (banner) banner.style.display = n===1 ? 'block' : 'none';
+  if (n===1) {
+    var link = document.getElementById('single-view-link');
+    if (link) link.href = 'property_detail_v4.html?id=' + _properties[0].id;
+  }
+
+  // Hide "Add Property" buttons when at maximum (4)
+  var atMax = n >= 4;
+  var navAdd = document.getElementById('nav-add-btn');
+  var mobileAdd = document.getElementById('mobile-add-btn');
+  if (navAdd)    navAdd.style.display    = atMax ? 'none' : '';
+  if (mobileAdd) mobileAdd.style.display = atMax ? 'none' : '';
+
+  if (n>=1) { safeRerender(); initMap(); }
+}
+
+function renderSingleState() {
+  var p = _properties[0];
+  document.getElementById('single-img').src = p.photos[0];
+  document.getElementById('single-title').textContent = p.title;
+  document.getElementById('single-price').textContent = '€' + Number(p.price).toLocaleString('ro-RO');
+  document.getElementById('single-addr-text').textContent = p.address;
+  document.getElementById('single-view-btn').href = 'property_detail_v4.html?id=' + p.id;
+  var statusEl = document.getElementById('single-status');
+  if (p.status) {
+    var sbMap={'New':'#d97706','Price Drop':'#dc2626','For Rent':'#059669'};
+    statusEl.innerHTML = '<span style="background:'+(sbMap[p.status]||'#6b7280')+'" class="text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide">'+escHtml(p.status)+'</span>';
+  } else { statusEl.innerHTML = ''; }
+  var specs = document.getElementById('single-specs');
+  specs.innerHTML = '';
+  var rows = [
+    { icon:'bed', v:p.rooms+' rooms' }, { icon:'bathtub', v:p.bathrooms+' bths' },
+    { icon:'square_foot', v:p.area+' m²' }, { icon:'bolt', v:p.energyClass }
+  ];
+  rows.forEach(function(r){
+    if (!r.v) return;
+    specs.innerHTML += '<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">'+r.icon+'</span>'+escHtml(r.v)+'</div>';
+  });
+}
+
+// ─── NAVIGATION ──────────────────────────────────────────────────────────────
+function goBack() {
+  var url = localStorage.getItem('_compareReturnUrl');
+  window.location.href = url || 'search_page_v100.html';
+}
+function goAddProperty() {
+  var url = localStorage.getItem('_compareReturnUrl');
+  window.location.href = url || 'search_page_v100.html';
+}
+function clearAll() {
+  if (_properties.length && !confirm('Remove all properties from comparison?')) return;
+  localStorage.removeItem('_compareItems');
+  goBack();
+}
+function removeProperty(propId) {
+  _properties = _properties.filter(function(p){ return p.id!==propId; });
+  _origOrder  = _origOrder.filter(function(p){ return p.id!==propId; });
+  // Keep localStorage in sync so search page shows correct active states
+  try { localStorage.setItem('_compareItems', JSON.stringify(_properties.map(function(p){ return {id:p.id,title:p.title,price:p.price}; }))); } catch(e){}
+  checkState();
+  if (window._cmpMap) rebuildMarkers();
+  buildMapLegend();
+}
+
+// ─── PHOTO CAROUSEL (in cards) ───────────────────────────────────────────────
+function prevPhoto(propId, e) { if(e){ e.stopPropagation(); } var p=getProp(propId); if(!p||p.photos.length<=1) return; _photoIdx[propId]=(_photoIdx[propId]-1+p.photos.length)%p.photos.length; updateCardPhoto(propId); }
+function nextPhoto(propId, e) { if(e){ e.stopPropagation(); } var p=getProp(propId); if(!p||p.photos.length<=1) return; _photoIdx[propId]=(_photoIdx[propId]+1)%p.photos.length; updateCardPhoto(propId); }
+function goCardPhoto(propId, idx, e) { if(e){ e.stopPropagation(); } _photoIdx[propId]=idx; updateCardPhoto(propId); }
+function updateCardPhoto(propId) {
+  var p=getProp(propId); if(!p) return;
+  var idx=_photoIdx[propId];
+  var img=document.getElementById('cimg-'+propId);
+  if(img) img.src=p.photos[idx];
+  p.photos.forEach(function(_,pi){
+    var dot=document.getElementById('cdot-'+propId+'-'+pi);
+    if(dot) { dot.className='photo-dot '+(pi===idx?'active bg-white':'bg-white/50'); }
+  });
+}
+function getProp(id) { return _properties.find(function(p){ return p.id===id; }); }
+
+// ─── FULLSCREEN GALLERY ───────────────────────────────────────────────────────
+function openGallery(propId, photoIdx) {
+  _scrollYBeforeGallery = window.scrollY;
+  _galleryPropId   = propId;
+  _galleryPhotoIdx = photoIdx||0;
+  document.getElementById('gallery-overlay').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  updateGallery();
+}
+function closeGallery() {
+  document.getElementById('gallery-overlay').style.display = 'none';
+  document.body.style.overflow = '';
+  setTimeout(function(){ window.scrollTo(0, _scrollYBeforeGallery); }, 10);
+}
+function galleryPrev() {
+  var p=getProp(_galleryPropId); if(!p) return;
+  _galleryPhotoIdx=(_galleryPhotoIdx-1+p.photos.length)%p.photos.length;
+  updateGallery();
+}
+function galleryNext() {
+  var p=getProp(_galleryPropId); if(!p) return;
+  _galleryPhotoIdx=(_galleryPhotoIdx+1)%p.photos.length;
+  updateGallery();
+}
+function galleryGoTo(idx) {
+  var p=getProp(_galleryPropId); if(!p) return;
+  _galleryPhotoIdx=idx;
+  updateGallery();
+}
+function gallerySwitchProp(propId) {
+  _galleryPropId=propId; _galleryPhotoIdx=0;
+  updateGallery();
+}
+function updateGallery() {
+  var p=getProp(_galleryPropId); if(!p) return;
+  var isDark=document.documentElement.classList.contains('dark');
+  // Main image
+  var img=document.getElementById('gallery-main-img');
+  img.src=p.photos[_galleryPhotoIdx];
+  img.alt=p.title;
+  // Counter
+  document.getElementById('gallery-counter').textContent=(_galleryPhotoIdx+1)+' / '+p.photos.length;
+  // Title
+  document.getElementById('gallery-title').textContent=p.title;
+  // Arrows visibility
+  var multi=p.photos.length>1;
+  document.getElementById('gallery-prev').style.display=multi?'':'none';
+  document.getElementById('gallery-next').style.display=multi?'':'none';
+  // Thumbnail strip
+  var strip=document.getElementById('gallery-strip');
+  strip.innerHTML='';
+  p.photos.forEach(function(url,i){
+    var btn=document.createElement('button');
+    btn.className='w-16 h-12 rounded-lg overflow-hidden shrink-0 transition border-2 '+(i===_galleryPhotoIdx?'border-white opacity-100':'border-transparent opacity-55 hover:opacity-90');
+    btn.onclick=function(){ galleryGoTo(i); };
+    var im=document.createElement('img'); im.src=url; im.className='w-full h-full object-cover'; im.draggable=false;
+    btn.appendChild(im); strip.appendChild(btn);
+  });
+  // Property switcher
+  var sw=document.getElementById('gallery-prop-switcher');
+  sw.innerHTML='';
+  _properties.forEach(function(prop,i){
+    var isActive=prop.id===_galleryPropId;
+    var btn=document.createElement('button');
+    btn.className='flex items-center gap-2 px-2.5 py-1.5 rounded-xl transition shrink-0 '+(isActive?'bg-white/20 ring-1 ring-white/30':'hover:bg-white/10');
+    btn.onclick=function(){ gallerySwitchProp(prop.id); };
+    var dot='<span style="width:8px;height:8px;border-radius:50%;background:'+COL_COLORS[i]+';flex-shrink:0" class="inline-block"></span>';
+    btn.innerHTML=
+      '<img src="'+prop.photos[0]+'" class="w-8 h-8 rounded-lg object-cover shrink-0" alt=""/>'+
+      '<div class="min-w-0 text-left">'+
+        '<p class="text-white text-[11px] font-bold truncate max-w-[110px]">'+escHtml(prop.title)+'</p>'+
+        '<p class="text-[10px] font-bold" style="color:'+COL_COLORS[i]+'">€'+Number(prop.price).toLocaleString('ro-RO')+'</p>'+
+      '</div>'+
+      (isActive?'<span class="material-symbols-outlined text-white/60 text-sm ml-1 shrink-0">photo_library</span>':'');
+    sw.appendChild(btn);
+  });
+}
+
+// ─── FORMAT HELPERS ──────────────────────────────────────────────────────────
+var ENERGY_RANK = ['A+','A','B','C','D','E','F'];
+var ENERGY_STYLE = {
+  'A+':{ l:'#dcfce7 #16a34a', d:'rgba(22,163,74,.18) #4ade80' },
+  'A': { l:'#dcfce7 #16a34a', d:'rgba(22,163,74,.18) #4ade80' },
+  'B': { l:'#d1fae5 #059669', d:'rgba(5,150,105,.18) #34d399' },
+  'C': { l:'#fef9c3 #ca8a04', d:'rgba(202,138,4,.18) #facc15' },
+  'D': { l:'#ffedd5 #ea580c', d:'rgba(234,88,12,.18) #fb923c' },
+  'E': { l:'#fee2e2 #dc2626', d:'rgba(220,38,38,.18) #f87171' },
+  'F': { l:'#fee2e2 #dc2626', d:'rgba(220,38,38,.18) #f87171' }
+};
+function fmt(row, val) {
+  if (val===null||val===undefined||val==='—'||val==='') return '<span class="text-gray-300 dark:text-gray-700">—</span>';
+  var dark=document.documentElement.classList.contains('dark');
+  switch(row.fmt){
+    case 'currency':    return '<span class="text-primary font-extrabold text-[15px]">€'+Number(val).toLocaleString('ro-RO')+'</span>';
+    case 'priceSqm':    return '<span class="font-bold text-gray-900 dark:text-white">€'+Number(val).toLocaleString('ro-RO')+'</span><span class="text-gray-400 text-[11px]"> /m²</span>';
+    case 'sqm':         return '<span class="font-semibold text-gray-800 dark:text-gray-200">'+Number(val).toLocaleString('ro-RO')+'</span><span class="text-gray-400 text-[11px]"> m²</span>';
+    case 'integer':     return '<span class="font-semibold text-gray-800 dark:text-gray-200">'+val+'</span>';
+    case 'floor':       return val!==null?'<span class="font-medium text-gray-700 dark:text-gray-300">'+val+'<sup class="text-[10px] text-gray-400 ml-px">th</sup> floor</span>':'<span class="text-gray-300 dark:text-gray-700">—</span>';
+    case 'text':        return '<span class="text-gray-700 dark:text-gray-300 text-[13px]">'+escHtml(String(val))+'</span>';
+    case 'bool':        return val?'<span class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-[13px] font-semibold"><span class="material-symbols-outlined text-[17px]">check_circle</span>Yes</span>':'<span class="flex items-center gap-1.5 text-gray-300 dark:text-gray-600 text-[13px]"><span class="material-symbols-outlined text-[17px]">remove_circle</span>No</span>';
+    case 'status': {
+      var sMap={'New':{l:'rgba(245,158,11,.12) #d97706',d:'rgba(245,158,11,.18) #fbbf24'},'Price Drop':{l:'rgba(239,68,68,.10) #dc2626',d:'rgba(239,68,68,.16) #f87171'},'For Rent':{l:'rgba(16,185,129,.10) #059669',d:'rgba(16,185,129,.16) #34d399'},'For Sale':{l:'rgba(37,99,235,.10) #2563EB',d:'rgba(37,99,235,.16) #60a5fa'}};
+      var s=sMap[val]||{l:'rgba(107,114,128,.10) #6b7280',d:'rgba(107,114,128,.14) #9ca3af'};
+      var p=(dark?s.d:s.l).split(' ');
+      return '<span style="background:'+p[0]+';color:'+p[1]+'" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full">'+escHtml(val)+'</span>';
+    }
+    case 'mode': {
+      var mMap={'Sale':{l:'rgba(37,99,235,.10) #2563EB',d:'rgba(37,99,235,.16) #60a5fa',ic:'sell'},'Rent':{l:'rgba(16,185,129,.10) #059669',d:'rgba(16,185,129,.16) #34d399',ic:'key'}};
+      var m=mMap[val]||{l:'rgba(107,114,128,.10) #6b7280',d:'rgba(107,114,128,.14) #9ca3af',ic:'help'};
+      var pm=(dark?m.d:m.l).split(' ');
+      return '<span style="background:'+pm[0]+';color:'+pm[1]+'" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:11px">'+m.ic+'</span>'+escHtml(val)+'</span>';
+    }
+    case 'furnished': {
+      var fMap={'Yes':{ic:'check_circle',cls:'text-emerald-600 dark:text-emerald-400',lb:'Furnished'},'No':{ic:'cancel',cls:'text-gray-400 dark:text-gray-600',lb:'Unfurnished'},'Partial':{ic:'indeterminate_check_box',cls:'text-amber-500 dark:text-amber-400',lb:'Semi-furnished'}};
+      var f=fMap[val]||{ic:'help',cls:'text-gray-400',lb:escHtml(val)};
+      return '<span class="flex items-center gap-1.5 text-[13px] font-medium '+f.cls+'"><span class="material-symbols-outlined text-base">'+f.ic+'</span>'+f.lb+'</span>';
+    }
+    case 'energy': {
+      var ec=ENERGY_STYLE[val]; if(!ec) return '<span>'+val+'</span>';
+      var ep=(dark?ec.d:ec.l).split(' ');
+      return '<span style="background:'+ep[0]+';color:'+ep[1]+'" class="inline-flex items-center gap-1 text-[13px] font-extrabold px-2.5 py-0.5 rounded-full"><span class="material-symbols-outlined" style="font-size:13px">bolt</span>'+val+'</span>';
+    }
+    case 'date': {
+      try{ var d=new Date(val+'T12:00:00'); return '<span class="text-[13px] text-gray-700 dark:text-gray-300">'+d.toLocaleDateString('ro-RO',{day:'2-digit',month:'short',year:'numeric'})+'</span>'; }
+      catch(e){ return '<span class="text-[13px] text-gray-700 dark:text-gray-300">'+escHtml(val)+'</span>'; }
+    }
+    default: return '<span class="text-gray-700 dark:text-gray-300 text-[13px]">'+escHtml(String(val))+'</span>';
+  }
+}
+
+// ─── COLUMN WIDTH ────────────────────────────────────────────────────────────
+function computeColWidth() {
+  var el=document.getElementById('cmp-scroll');
+  if(!el) return 240;
+  var available=el.clientWidth - LABEL_W;
+  var n=_properties.length||1;
+  return Math.max(200, Math.floor(available/n));
+}
+
+// ─── SAFE RE-RENDER (preserves scroll) ───────────────────────────────────────
+function safeRerender() {
+  var sl=(document.getElementById('cmp-scroll')||{}).scrollLeft||0;
+  COL_W = computeColWidth();
+  renderTable();
+  computeBest();
+  buildStickyBar();
+  buildMapLegend();
+  requestAnimationFrame(function(){
+    var cs=document.getElementById('cmp-scroll');
+    if(cs) cs.scrollLeft=sl;
+    syncStickyBar();
+    updateSbarLabelWidth();
+  });
+}
+
+// ─── RENDER TABLE ────────────────────────────────────────────────────────────
+function renderTable() {
+  var inner=document.getElementById('cmp-inner');
+  if(!inner) return;
+  var n=_properties.length;
+  var totalW=LABEL_W+n*COL_W;
+  inner.style.minWidth=totalW+'px';
+  inner.innerHTML='';
+  renderHeaderRow(inner);
+  renderBody(inner);
+}
+
+function renderHeaderRow(container) {
+  var isDark=document.documentElement.classList.contains('dark');
+  var row=document.createElement('div');
+  row.id='cmp-header-row';
+  row.className='flex border-b border-gray-200 dark:border-gray-800';
+  row.style.background=isDark?'#111111':'#ffffff';
+
+  // Label cell
+  var lc=document.createElement('div');
+  lc.className='cmp-label-cell flex items-end border-r border-gray-200 dark:border-gray-800 p-4 pb-3 shrink-0';
+  lc.style.cssText='width:'+LABEL_W+'px;background:'+(isDark?'#111111':'#ffffff');
+  lc.innerHTML='<span class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-600">Property</span>';
+  row.appendChild(lc);
+
+  var colsWrap=document.createElement('div');
+  colsWrap.className='flex';
+
+  _properties.forEach(function(p,i){
+    var colColor=COL_COLORS[i];
+    var bg=isDark?COL_BG_D[i]:COL_BG_L[i];
+    var idx=_photoIdx[p.id]||0;
+    var multi=p.photos.length>1;
+
+    // Status badge
+    var sbMap={'New':'#d97706','Price Drop':'#dc2626','For Rent':'#059669','For Sale':'#2563EB'};
+    var statusBadge=p.status?'<div class="absolute top-2 left-2 z-10 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wide" style="background:'+(sbMap[p.status]||'#6b7280')+'">'+escHtml(p.status)+'</div>':'';
+
+    // Photo dots
+    var dots='';
+    if(multi) p.photos.forEach(function(_,pi){
+      dots+='<button id="cdot-'+p.id+'-'+pi+'" onclick="goCardPhoto('+p.id+','+pi+',event)" class="photo-dot '+(pi===idx?'active bg-white':'bg-white/50')+'" style="width:6px;height:6px;border-radius:50%;border:none;outline:none;cursor:pointer"></button>';
+    });
+
+    var col=document.createElement('div');
+    col.className='prop-col-header border-l border-gray-200 dark:border-gray-800 flex flex-col';
+    col.setAttribute('data-col-idx', i);
+    col.setAttribute('draggable','true');
+    col.style.cssText='width:'+COL_W+'px;flex-shrink:0;background:'+bg;
+    col.ondragstart  = (function(ii){ return function(e){ onColDragStart(ii,e); }; })(i);
+    col.ondragover   = (function(ii){ return function(e){ onColDragOver(ii,e); }; })(i);
+    col.ondragleave  = (function(ii){ return function(e){ onColDragLeave(ii,e); }; })(i);
+    col.ondrop       = (function(ii){ return function(e){ onColDrop(ii,e); }; })(i);
+    col.ondragend    = function(e){ onColDragEnd(e); };
+
+    col.innerHTML=
+      '<div style="height:3px;background:'+colColor+'" class="shrink-0"></div>'+
+      // Photo
+      '<div class="relative shrink-0 overflow-hidden" style="height:200px;cursor:pointer" onclick="openGallery('+p.id+','+idx+')">'+
+        statusBadge+
+        '<img id="cimg-'+p.id+'" src="'+p.photos[idx]+'" alt="'+escHtml(p.title)+'" class="w-full h-full object-cover pointer-events-none" draggable="false"/>'+
+        (multi?'<button onclick="prevPhoto('+p.id+',event)" class="photo-nav-btn absolute top-1/2 -translate-y-1/2 left-2 z-10" style="width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.45);border:none;outline:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white"><span class="material-symbols-outlined" style="font-size:14px">chevron_left</span></button>':'')+
+        (multi?'<button onclick="nextPhoto('+p.id+',event)" class="photo-nav-btn absolute top-1/2 -translate-y-1/2 right-2 z-10" style="width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.45);border:none;outline:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white"><span class="material-symbols-outlined" style="font-size:14px">chevron_right</span></button>':'')+
+        (multi?'<div class="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5 z-10 pointer-events-none" style="pointer-events:all">'+dots+'</div>':'')+
+        '<button onclick="openGallery('+p.id+',0);event.stopPropagation();" title="View all photos" class="absolute bottom-2 right-2 z-10 flex items-center gap-1 bg-black/50 hover:bg-black/75 text-white text-[9px] font-bold px-1.5 py-1 rounded transition" style="pointer-events:all"><span class="material-symbols-outlined" style="font-size:11px">photo_library</span>'+(p.photos.length>1?p.photos.length+' photos':'Photo')+'</button>'+
+        // Remove button
+        '<button onclick="removeProperty('+p.id+');event.stopPropagation();" title="Remove" class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-black/50 hover:bg-red-500/80 flex items-center justify-center text-white transition" style="pointer-events:all"><span class="material-symbols-outlined" style="font-size:15px">close</span></button>'+
+      '</div>'+
+      // Info
+      '<div class="p-3.5 flex flex-col gap-1.5 flex-1" style="background:'+bg+'">'+
+        '<div class="flex items-start justify-between gap-1">'+
+          '<span class="text-primary font-extrabold text-[17px] leading-tight">€'+Number(p.price).toLocaleString('ro-RO')+'</span>'+
+          '<span class="text-[9px] font-black w-5 h-5 rounded-full flex items-center justify-center text-white shrink-0 mt-0.5" style="background:'+colColor+'">'+(i+1)+'</span>'+
+        '</div>'+
+        '<h3 class="font-bold text-[13px] text-gray-900 dark:text-white leading-snug">'+escHtml(p.title)+'</h3>'+
+        '<p class="text-[11px] text-gray-400 dark:text-gray-500 flex items-center gap-0.5"><span class="material-symbols-outlined" style="font-size:11px">location_on</span>'+escHtml(p.address)+'</p>'+
+        (p.pricePerSqm?'<p class="text-[11px] text-gray-500 dark:text-gray-400 font-medium">€'+Number(p.pricePerSqm).toLocaleString('ro-RO')+'/m²</p>':'')+
+        '<div class="flex gap-1.5 mt-1">'+
+          '<a href="property_detail_v4.html?id='+p.id+'" onclick="event.stopPropagation()" class="flex-1 text-center py-1.5 text-[11px] font-bold text-primary border border-primary rounded-lg hover:bg-primary/5 transition">View Listing</a>'+
+          '<button title="Save" class="flex items-center justify-center px-2 py-1.5 text-gray-400 dark:text-gray-600 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-primary hover:text-primary transition"><span class="material-symbols-outlined" style="font-size:14px">bookmark_border</span></button>'+
+        '</div>'+
+      '</div>';
+
+    colsWrap.appendChild(col);
+  });
+
+  row.appendChild(colsWrap);
+  container.appendChild(row);
+}
+
+function renderBody(container) {
+  var isDark=document.documentElement.classList.contains('dark');
+  var rowIndex=0;
+  SECTIONS.forEach(function(section){
+    // Section header
+    var sh=document.createElement('div');
+    sh.className='flex border-b border-gray-200 dark:border-gray-800';
+    sh.style.background=isDark?'rgba(0,0,0,0.5)':'#f9fafb';
+    sh.innerHTML=
+      '<div class="cmp-label-cell border-r border-gray-200 dark:border-gray-800 px-4 py-2 flex items-center gap-1.5 shrink-0" style="width:'+LABEL_W+'px;background:'+(isDark?'rgba(0,0,0,0.5)':'#f9fafb')+'">'+
+        '<span class="material-symbols-outlined text-primary" style="font-size:14px">'+section.icon+'</span>'+
+        '<span class="text-[10px] font-black uppercase tracking-widest text-gray-600 dark:text-gray-400">'+section.title+'</span>'+
+      '</div>'+
+      '<div class="flex flex-1">'+_properties.map(function(_,i){
+        return '<div style="width:'+COL_W+'px;flex-shrink:0;background:'+(isDark?COL_BG_D[i]:COL_BG_L[i])+'" class="border-l border-gray-200 dark:border-gray-800"></div>';
+      }).join('')+'</div>';
+    container.appendChild(sh);
+
+    section.rows.forEach(function(row){
+      var alt=(rowIndex%2===1);
+      var rowBg=alt?(isDark?'rgba(0,0,0,0.3)':'#fafafa'):(isDark?'#111111':'#ffffff');
+      rowIndex++;
+
+      var rowEl=document.createElement('div');
+      rowEl.id='drow-'+row.key;
+      rowEl.className='flex border-b border-gray-100 dark:border-gray-800/50';
+      rowEl.style.background=rowBg;
+
+      var labelHtml=
+        '<div class="cmp-label-cell border-r border-gray-100 dark:border-gray-800 px-3.5 py-3 flex items-center gap-2 shrink-0" style="width:'+LABEL_W+'px;background:'+rowBg+'">'+
+          '<span class="material-symbols-outlined text-gray-300 dark:text-gray-700 shrink-0" style="font-size:14px">'+row.icon+'</span>'+
+          '<span class="text-[11px] font-semibold text-gray-500 dark:text-gray-500 leading-tight">'+row.label+'</span>'+
+        '</div>';
+
+      var dataCols='<div class="flex flex-1">';
+      _properties.forEach(function(p,i){
+        var colBg=alt?'':(isDark?COL_BG_D[i]:COL_BG_L[i]);
+        dataCols+=
+          '<div id="dcell-'+row.key+'-'+i+'" '+
+            'style="width:'+COL_W+'px;flex-shrink:0'+(colBg?';background:'+colBg:'')+'" '+
+            'class="px-4 py-3 flex items-center border-l border-gray-100 dark:border-gray-800">'+
+            fmt(row, p[row.key])+
+          '</div>';
+      });
+      dataCols+='</div>';
+      rowEl.innerHTML=labelHtml+dataCols;
+      container.appendChild(rowEl);
+    });
+  });
+}
+
+// ─── BEST VALUE BADGES ───────────────────────────────────────────────────────
+function computeBest() {
+  if (_properties.length<2) return;
+  SECTIONS.forEach(function(section){
+    section.rows.forEach(function(row){
+      if (!row.best) return;
+      if (row.best==='min'||row.best==='max') {
+        var nums=_properties.map(function(p){ var v=Number(p[row.key]); return isNaN(v)?null:v; });
+        var valid=nums.filter(function(v){ return v!==null; });
+        if (valid.length<2) return;
+        var target=row.best==='min'?Math.min.apply(null,valid):Math.max.apply(null,valid);
+        var bc=row.best==='min'?'badge-best':'badge-most';
+        var bl=row.best==='min'?'★ Best':'↑ Most';
+        if (row.key==='yearBuilt'){bc='badge-new';bl='★ Newest';}
+        nums.forEach(function(v,i){
+          if (v===target){
+            var cell=document.getElementById('dcell-'+row.key+'-'+i);
+            if(cell){
+              cell.innerHTML+=('<span class="val-badge '+bc+'">'+bl+'</span>');
+              if(row.key==='price'||row.key==='pricePerSqm') cell.classList.add('best-cell-hl');
+            }
+          }
+        });
+      }
+      if (row.best==='energy') {
+        var eVals=_properties.map(function(p){ return p[row.key]; });
+        var br=999,bi=-1;
+        eVals.forEach(function(v,i){ var r=ENERGY_RANK.indexOf(v); if(r!==-1&&r<br){br=r;bi=i;} });
+        if (bi!==-1&&eVals.filter(Boolean).length>1){
+          var c=document.getElementById('dcell-energyClass-'+bi);
+          if(c) c.innerHTML+=('<span class="val-badge badge-best">★ Best</span>');
+        }
+      }
+    });
+  });
+}
+
+// ─── STICKY MINI BAR ─────────────────────────────────────────────────────────
+function buildStickyBar() {
+  var inner=document.getElementById('sticky-mini-inner'); if(!inner) return;
+  var isDark=document.documentElement.classList.contains('dark');
+  inner.innerHTML='';
+  // Update label div width to match LABEL_W
+  updateSbarLabelWidth();
+  _properties.forEach(function(p,i){
+    var colColor=COL_COLORS[i];
+    var item=document.createElement('div');
+    item.className='flex items-center gap-2 py-1.5 border-l border-gray-100 dark:border-gray-800 relative';
+    item.style.cssText='width:'+COL_W+'px;flex-shrink:0;padding-left:12px;padding-right:12px;';
+    // Colored top accent
+    item.innerHTML=
+      '<div style="position:absolute;top:0;left:0;right:0;height:2px;background:'+colColor+'"></div>'+
+      // Thumbnail (opens gallery)
+      '<button onclick="openGallery('+p.id+',0)" class="w-8 h-8 rounded-lg overflow-hidden shrink-0 border border-gray-200 dark:border-gray-700 hover:ring-2 transition" style="ring-color:'+colColor+'" title="View photos">'+
+        '<img src="'+p.photos[0]+'" class="w-full h-full object-cover" alt="" draggable="false"/>'+
+      '</button>'+
+      '<div class="min-w-0 flex-1">'+
+        '<p class="text-[11px] font-bold text-gray-900 dark:text-white truncate">'+escHtml(p.title)+'</p>'+
+        '<p class="text-[10px] font-extrabold" style="color:'+colColor+'">€'+Number(p.price).toLocaleString('ro-RO')+'</p>'+
+      '</div>'+
+      // Remove button
+      '<button onclick="removeProperty('+p.id+')" title="Remove" class="w-5 h-5 rounded-full flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition shrink-0">'+
+        '<span class="material-symbols-outlined" style="font-size:13px">close</span>'+
+      '</button>';
+    inner.appendChild(item);
+  });
+}
+function updateSbarLabelWidth() {
+  var sbarLabel=document.getElementById('sbar-label');
+  if(sbarLabel) sbarLabel.style.width=LABEL_W+'px';
+}
+
+// ─── SCROLL SPY + SYNC ───────────────────────────────────────────────────────
+function bindScrollSpy() {
+  window.addEventListener('scroll', function(){
+    var bar=document.getElementById('sticky-mini-bar'); if(!bar) return;
+    bar.classList.toggle('bar-hidden', window.scrollY<=330);
+  }, {passive:true});
+}
+function bindScrollSync() {
+  var cs=document.getElementById('cmp-scroll');
+  if(!cs) return;
+  cs.addEventListener('scroll', syncStickyBar, {passive:true});
+}
+function syncStickyBar() {
+  var inner=document.getElementById('sticky-mini-inner');
+  var cs=document.getElementById('cmp-scroll');
+  if(inner&&cs) inner.style.transform='translateX(-'+cs.scrollLeft+'px)';
+}
+
+// ─── DRAG AND DROP ───────────────────────────────────────────────────────────
+function onColDragStart(idx, e) {
+  _dragIdx=idx;
+  e.dataTransfer.effectAllowed='move';
+  var el=e.currentTarget; el.classList.add('dragging');
+}
+function onColDragOver(idx, e) {
+  e.preventDefault(); e.dataTransfer.dropEffect='move';
+  document.querySelectorAll('.prop-col-header').forEach(function(el){ el.classList.remove('drag-target'); });
+  if(idx!==_dragIdx) e.currentTarget.classList.add('drag-target');
+}
+function onColDragLeave(idx, e) {
+  e.currentTarget.classList.remove('drag-target');
+}
+function onColDrop(idx, e) {
+  e.preventDefault();
+  document.querySelectorAll('.prop-col-header').forEach(function(el){ el.classList.remove('drag-target','dragging'); });
+  if(_dragIdx===-1||_dragIdx===idx){ _dragIdx=-1; return; }
+  var tmp=_properties[_dragIdx]; _properties[_dragIdx]=_properties[idx]; _properties[idx]=tmp;
+  _dragIdx=-1;
+  safeRerender();
+}
+function onColDragEnd(e) {
+  document.querySelectorAll('.prop-col-header').forEach(function(el){ el.classList.remove('drag-target','dragging'); });
+  _dragIdx=-1;
+}
+
+// ─── SORT ────────────────────────────────────────────────────────────────────
+function toggleSortDropdown() {
+  document.getElementById('sort-dropdown').classList.toggle('open');
+}
+function closeSortDropdown() {
+  document.getElementById('sort-dropdown').classList.remove('open');
+}
+function sortProps(key) {
+  closeSortDropdown();
+  var labels={'price-asc':'Price ↑','price-desc':'Price ↓','area-desc':'Largest Area','year-desc':'Newest Built','name-asc':'Name A→Z','default':'Default'};
+  document.getElementById('sort-label').textContent=labels[key]||'Sort';
+  if (key==='default') { _properties=_origOrder.slice(); }
+  else {
+    _properties.sort(function(a,b){
+      switch(key){
+        case 'price-asc':  return (a.price||0)-(b.price||0);
+        case 'price-desc': return (b.price||0)-(a.price||0);
+        case 'area-desc':  return (b.area||0)-(a.area||0);
+        case 'year-desc':  return (b.yearBuilt||0)-(a.yearBuilt||0);
+        case 'name-asc':   return a.title.localeCompare(b.title);
+        default: return 0;
+      }
+    });
+  }
+  safeRerender();
+}
+
+// ─── KEYBOARD ────────────────────────────────────────────────────────────────
+function bindKeyboard() {
+  document.addEventListener('keydown', function(e){
+    var gal=document.getElementById('gallery-overlay');
+    if(gal&&gal.style.display!=='none'){
+      if(e.key==='ArrowLeft')  galleryPrev();
+      else if(e.key==='ArrowRight') galleryNext();
+      else if(e.key==='Escape') closeGallery();
+    } else {
+      if(e.key==='Escape') closeSortDropdown();
+    }
+  });
+}
+
+// ─── RESIZE ──────────────────────────────────────────────────────────────────
+function bindResize() {
+  var t;
+  window.addEventListener('resize', function(){
+    clearTimeout(t);
+    t=setTimeout(function(){
+      if(_properties.length>=2) safeRerender();
+    }, 200);
+  });
+}
+
+// ─── MAP ─────────────────────────────────────────────────────────────────────
+var _mapInited=false;
+function initMap() {
+  if(_mapInited) { if(window._cmpMap){ rebuildMarkers(); fitAll(); } return; }
+  if(typeof maptilersdk==='undefined'){
+    var s=document.querySelector('script[src*="maptiler"]');
+    if(s) s.addEventListener('load',initMap);
+    return;
+  }
+  _mapInited=true;
+  var isDark=document.documentElement.classList.contains('dark');
+  maptilersdk.config.apiKey='NpX3aDT6ZEUeVVf0C448';
+  window._cmpMap=new maptilersdk.Map({
+    container:'compare-map',
+    style:isDark?maptilersdk.MapStyle.STREETS.DARK:maptilersdk.MapStyle.STREETS,
+    center:[26.0942,44.4273], zoom:11, minZoom:5,
+    maxBounds:[[19.0,42.8],[31.5,49.0]]
+  });
+  window._cmpMap.on('load',function(){ rebuildMarkers(); fitAll(); });
+}
+function rebuildMarkers() {
+  if(!window._cmpMap) return;
+  if(window._cmpMarkers) window._cmpMarkers.forEach(function(m){ m.remove(); });
+  window._cmpMarkers=[];
+  _properties.forEach(function(p,i){
+    var cc=COL_COLORS[i];
+    var wrap=document.createElement('div'); wrap.className='mp-wrap';
+    var pill=document.createElement('div'); pill.className='mp-pill';
+    var dot=document.createElement('span');
+    dot.style.cssText='width:7px;height:7px;border-radius:50%;background:'+cc+';display:inline-block;flex-shrink:0;';
+    pill.appendChild(dot);
+    pill.appendChild(document.createTextNode('€'+(p.price/1000).toFixed(0)+'k'));
+    wrap.appendChild(pill);
+    var popupHTML='<div class="pp-card" style="font-family:Inter,sans-serif;width:210px;margin:-12px -16px -15px;overflow:hidden;border-radius:8px">'+
+      '<div style="height:4px;background:'+cc+'"></div>'+
+      '<div style="height:100px;overflow:hidden"><img src="'+p.photos[0]+'" style="width:100%;height:100%;object-fit:cover" alt=""/></div>'+
+      '<div style="padding:10px 12px 12px">'+
+        '<div style="font-size:16px;font-weight:800;color:#2563EB;margin-bottom:2px">€'+Number(p.price).toLocaleString('ro-RO')+'</div>'+
+        '<div class="pp-title" style="font-weight:600;font-size:12px;margin-bottom:3px">'+escHtml(p.title)+'</div>'+
+        '<div class="pp-sub" style="font-size:10px;display:flex;align-items:center;gap:3px"><span class="material-symbols-outlined" style="font-size:10px">location_on</span>'+escHtml(p.address)+'</div>'+
+        '<div style="display:flex;gap:8px;font-size:10px;margin:7px 0 10px;color:#6b7280">'+
+          '<span style="display:flex;align-items:center;gap:2px"><span class="material-symbols-outlined" style="font-size:10px">bed</span>'+p.rooms+' rooms</span>'+
+          '<span style="display:flex;align-items:center;gap:2px"><span class="material-symbols-outlined" style="font-size:10px">square_foot</span>'+p.area+' m²</span>'+
+        '</div>'+
+        '<a href="property_detail_v4.html?id='+p.id+'" style="display:block;background:#2563EB;color:white;text-align:center;padding:6px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none">View Listing →</a>'+
+      '</div>'+
+    '</div>';
+    var popup=new maptilersdk.Popup({offset:0,closeButton:true,maxWidth:'242px',className:'property-popup'}).setHTML(popupHTML);
+    popup.on('open',function(){ wrap.classList.add('popup-open'); });
+    popup.on('close',function(){ wrap.classList.remove('popup-open'); });
+    var marker=new maptilersdk.Marker({element:wrap,anchor:'bottom'}).setLngLat([p.lng,p.lat]).setPopup(popup).addTo(window._cmpMap);
+    window._cmpMarkers.push(marker);
+  });
+}
+function buildMapLegend() {
+  var legend=document.getElementById('map-legend'); if(!legend) return;
+  legend.innerHTML='';
+  _properties.forEach(function(p,i){
+    var it=document.createElement('div'); it.className='flex items-center gap-1.5';
+    it.innerHTML='<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:'+COL_COLORS[i]+'"></span>'+
+      '<span class="text-[11px] font-semibold text-gray-600 dark:text-gray-400 truncate max-w-[110px]">'+escHtml(p.title.split(' ').slice(0,3).join(' '))+'</span>';
+    legend.appendChild(it);
+  });
+}
+function fitAll() {
+  if(!window._cmpMap||!_properties.length) return;
+  if(_properties.length===1){ window._cmpMap.flyTo({center:[_properties[0].lng,_properties[0].lat],zoom:14}); return; }
+  var lngs=_properties.map(function(p){ return p.lng; });
+  var lats=_properties.map(function(p){ return p.lat; });
+  window._cmpMap.fitBounds([[Math.min.apply(null,lngs),Math.min.apply(null,lats)],[Math.max.apply(null,lngs),Math.max.apply(null,lats)]],{padding:80,maxZoom:14,duration:600});
+}
+function mapZoomIn()  { if(window._cmpMap) window._cmpMap.zoomIn(); }
+function mapZoomOut() { if(window._cmpMap) window._cmpMap.zoomOut(); }
+
+// ─── UTIL ────────────────────────────────────────────────────────────────────
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─── BOOT ────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function(){
+  init();
+  // Re-bind scroll sync after table renders
+  requestAnimationFrame(function(){
+    bindScrollSync();
+    syncStickyBar();
+  });
+});
+</script>
+</body>
+</html>

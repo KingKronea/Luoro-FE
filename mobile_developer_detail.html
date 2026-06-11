@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Developer Profile | Imobiro.ro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        primary: "#2563EB",
+        "primary-dark": "#1d4ed8",
+        "background-light": "#F3F4F6",
+        "background-dark": "#000000",
+        "surface-dark": "#111111",
+        "surface-light": "#FFFFFF"
+      },
+      fontFamily: { display:["Inter","sans-serif"], body:["Inter","sans-serif"] }
+    }
+  }
+};
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24 }
+  ::-webkit-scrollbar { width:8px }
+  ::-webkit-scrollbar-track { background:#f3f4f6 }
+  .dark ::-webkit-scrollbar-track { background:#111 }
+  ::-webkit-scrollbar-thumb { background:#d1d5db; border-radius:4px }
+  .dark ::-webkit-scrollbar-thumb { background:#333 }
+  ::-webkit-scrollbar-thumb:hover { background:#2563EB }
+
+  /* Tabs */
+  .tab-btn { transition: all 0.15s; cursor: pointer; }
+  .tab-btn.active { color: #2563EB !important; border-bottom-color: #2563EB !important; }
+  html.dark .tab-btn.active { color: #60a5fa !important; border-bottom-color: #3b82f6 !important; }
+  .tab-btn:not(.active) { color: #6b7280 !important; border-bottom-color: transparent !important; }
+  html.dark .tab-btn:not(.active) { color: #9ca3af !important; }
+
+  /* Project status filter pills */
+  .status-pill { transition: all 0.15s; cursor: pointer; }
+  .status-pill.active  { border-color: #2563EB !important; background: rgba(37,99,235,0.1) !important; color: #2563EB !important; }
+  html.dark .status-pill.active { color: #60a5fa !important; border-color: #3b82f6 !important; background: rgba(59,130,246,0.15) !important; }
+  .status-pill:not(.active) { border-color: #d1d5db !important; color: #6b7280 !important; }
+  html.dark .status-pill:not(.active) { border-color: #374151 !important; color: #9ca3af !important; }
+
+  .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+  /* Project card dark mode overrides for inline-styled elements */
+  html.dark .proj-card-body       { background:#111111; }
+  html.dark .proj-unit-pill       { border-color:#333!important; background:#1a1a1a!important; }
+  html.dark .proj-unit-pill .unit-name  { color:#e5e5e5!important; }
+  html.dark .proj-unit-pill .unit-surf  { color:#9ca3af!important; }
+  html.dark .proj-amenity-chip    { background:#1a1a1a!important; border-color:#333!important; color:#9ca3af!important; }
+  html.dark .proj-specs-row       { color:#9ca3af!important; }
+  html.dark .proj-progress-label  { color:#9ca3af!important; }
+  html.dark .proj-progress-track  { background:#333!important; }
+  html.dark .proj-cta-row         { border-top-color:#1a1a1a!important; }
+  html.dark .proj-img-placeholder { background:#1a1a1a!important; }
+  html.dark .proj-card-title      { color:#e5e5e5!important; }
+
+  /* Unit quick-view panel */
+  .unit-qv-panel { background:#f9fafb; border:1px solid #e5e7eb; border-radius:8px; padding:12px; margin-top:8px; }
+  html.dark .unit-qv-panel { background:#1a1a1a!important; border-color:#333!important; }
+  .unit-qv-label { font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#6b7280; }
+  html.dark .unit-qv-label { color:#9ca3af!important; }
+  .unit-qv-value { font-size:13px;font-weight:700;color:#111827;margin-top:2px; }
+  html.dark .unit-qv-value { color:#e5e5e5!important; }
+  .unit-qv-footer { padding-top:10px;border-top:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between; }
+  html.dark .unit-qv-footer { border-top-color:#333!important; }
+</style>
+</head>
+
+<body class="font-body bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 antialiased">
+<script>
+(function(){
+  var d = document.documentElement;
+  if (localStorage.theme==='dark'||(!('theme' in localStorage)&&window.matchMedia('(prefers-color-scheme:dark)').matches))
+    d.classList.add('dark');
+  else d.classList.remove('dark');
+})();
+</script>
+
+<!-- ─── NAV ──────────────────────────────────────────────────────────────── -->
+<nav class="fixed w-full z-[100] top-0 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 h-16 shrink-0 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+    <div class="flex justify-between h-full items-center gap-4">
+      <div class="flex items-center gap-8 shrink-0">
+        <a href="mobile_homepage_v2.html" class="flex-shrink-0 flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-3xl">home</span>
+          <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+        </a>
+        <div class="hidden xl:flex items-center space-x-6">
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Rent</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Agencies</a>
+          <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="mobile_developers.html">Developers</a>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition" href="#">
+          <span class="material-symbols-outlined" style="font-size:20px">add_circle</span>List Property
+        </a>
+        <div class="relative z-50 hidden sm:block">
+          <details class="group relative">
+            <summary class="list-none cursor-pointer flex items-center gap-1 bg-gray-100 dark:bg-surface-dark px-2 py-1 rounded border border-gray-200 dark:border-gray-700 text-xs font-bold text-gray-700 dark:text-gray-300 hover:border-primary transition select-none">
+              EUR <span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+            </summary>
+            <div class="absolute top-full right-0 mt-2 w-24 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden flex flex-col py-1 z-50">
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium dark:text-gray-300 flex items-center justify-between text-primary">EUR <span class="material-symbols-outlined text-[14px]">check</span></button>
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">RON</button>
+              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">USD</button>
+            </div>
+          </details>
+        </div>
+        <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition" onclick="toggleTheme()">
+          <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+          <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+        </button>
+        <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition flex items-center gap-1.5" href="#">
+          <span class="material-symbols-outlined text-sm">login</span>Sign In
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── CONTENT (rendered by JS) ─────────────────────────────────────────── -->
+<div id="page-root" class="pt-16"></div>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────────────── -->
+<footer class="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 pt-12 pb-8 mt-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+      <div class="col-span-2 md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary" style="font-size:22px">home</span>
+          <span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span>
+        </div>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+        <div class="flex gap-3">
+          <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">public</span></a>
+          <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">email</span></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li><a class="hover:text-primary" href="#">Home</a></li>
+          <li><a class="hover:text-primary" href="#">Properties</a></li>
+          <li><a class="hover:text-primary" href="#">Agencies</a></li>
+          <li><a class="hover:text-primary" href="mobile_developers.html">Developers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Property Types</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li><a class="hover:text-primary" href="#">Apartments</a></li>
+          <li><a class="hover:text-primary" href="#">Houses</a></li>
+          <li><a class="hover:text-primary" href="#">Commercial</a></li>
+          <li><a class="hover:text-primary" href="#">Land</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4>
+        <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+          <li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li>
+          <li>info@imobiro.ro</li><li>+40 123 456 789</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="text-xs text-gray-400">&copy; 2025 Imobiro.ro. All rights reserved.</span>
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-gray-400" style="font-size:16px">language</span>
+        <select class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
+          style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em">
+          <option value="ro">Română</option><option value="en" selected>English</option>
+          <option value="hu">Magyar</option><option value="de">Deutsch</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── JAVASCRIPT ─────────────────────────────────────────────────────────── -->
+<script>
+function toggleTheme() {
+  var d = document.documentElement;
+  if (d.classList.contains('dark')) { d.classList.remove('dark'); localStorage.theme='light'; }
+  else { d.classList.add('dark'); localStorage.theme='dark'; }
+  applyDarkThemePills();
+}
+
+// ── Shared data (same as listing page) ───────────────────────────────────────
+var AVATAR_COLORS = [
+  { bg:'#2563EB',text:'#ffffff' }, { bg:'#111827',text:'#ffffff' },
+  { bg:'#1d4ed8',text:'#ffffff' }, { bg:'#059669',text:'#ffffff' },
+  { bg:'#374151',text:'#ffffff' }, { bg:'#0ea5e9',text:'#ffffff' },
+  { bg:'#7c3aed',text:'#ffffff' }, { bg:'#d97706',text:'#ffffff' }
+];
+
+var DEVELOPERS = [
+  { id:1, name:'Nordis Group',           initials:'NG',  location:'Sector 1, Bucharest',  founded:2018, colorIdx:0,
+    description:'Nordis Group is one of Romania\'s most active developers, specializing in premium residential projects and fully-serviced resort-style complexes across the country\'s top tourist destinations and urban centres.',
+    experience:'15+ years of combined leadership experience in luxury real estate development, hospitality-integrated residential, and resort communities.',
+    specialties:['Residential','Mixed'], completed:6, ongoing:3, units:2800, phone:'+40 21 123 4567', email:'contact@nordis.ro', website:'nordis.ro',
+    certifications:['ISO 9001:2015 Quality Management','Green Building Certified','Romanian Developer Association Member'] },
+  { id:2, name:'One United Properties',  initials:'ONE', location:'Sector 2, Bucharest',  founded:2012, colorIdx:1,
+    description:'One United Properties develops premium and luxury real estate in Bucharest, focused on residences, Class A offices, and mixed-use urban districts. Listed on Bucharest Stock Exchange.',
+    experience:'Over a decade of premium urban development, consistently delivering award-winning architecture and high-ROI investments in central Bucharest locations.',
+    specialties:['Residential','Offices','Mixed'], completed:14, ongoing:4, units:5200, phone:'+40 21 234 5678', email:'office@one.ro', website:'one.ro',
+    certifications:['BSE Listed Company','BREEAM Certified Buildings','ISO 14001 Environmental','LEED Gold Standard'] },
+  { id:3, name:'Vastint Romania',        initials:'VR',  location:'Floreasca, Bucharest', founded:2006, colorIdx:2,
+    description:'Vastint Romania is part of Ingka Group (IKEA) and develops high-quality mixed-use projects in major European city centres, with a focus on sustainability, community and long-term value.',
+    experience:'Part of the global Ingka Group real estate arm, with deep expertise in large-scale urban mixed developments and sustainable construction practices.',
+    specialties:['Mixed','Offices','Commercial'], completed:8, ongoing:1, units:1200, phone:'+40 21 345 6789', email:'office@vastint.ro', website:'vastint.eu',
+    certifications:['BREEAM Excellent','ISO 50001 Energy Management','Ingka Group Sustainability Standards'] },
+  { id:4, name:'Impact Developer',       initials:'ID',  location:'Voluntari, Ilfov',     founded:1992, colorIdx:3,
+    description:'Impact Developer & Contractor is one of Romania\'s real estate pioneers with over 30 years of experience building large-scale residential communities and green urban neighbourhoods.',
+    experience:'Three decades of continuous development in Romania, building some of the country\'s first modern gated communities and suburban master-planned neighbourhoods.',
+    specialties:['Residential'], completed:28, ongoing:2, units:8500, phone:'+40 21 456 7890', email:'contact@impact.ro', website:'impact.ro',
+    certifications:['ISO 9001:2015','Romanian Developer Association Founding Member','Green Community Award 2022'] },
+  { id:5, name:'Prime Kapital',          initials:'PK',  location:'Sector 1, Bucharest',  founded:2015, colorIdx:4,
+    description:'Prime Kapital is a pan-European developer and investor with a diversified portfolio of retail, residential, and mixed-use projects across Romania and Central Europe.',
+    experience:'Senior team with 20+ years of pan-European real estate experience, managing assets from acquisition through development and operational management.',
+    specialties:['Commercial','Residential','Mixed'], completed:10, ongoing:5, units:3100, phone:'+40 21 567 8901', email:'info@primekapital.ro', website:'primekapital.eu',
+    certifications:['RICS Member Organisation','ISO 9001:2015','EU Green Deal Aligned Portfolio'] },
+  { id:6, name:'River Development',      initials:'RD',  location:'Sector 6, Bucharest',  founded:2012, colorIdx:5,
+    description:'River Development builds modern residential communities with full amenities, oriented around quality of life, connectivity and European construction standards.',
+    experience:'Over 10 years creating integrated communities that combine housing, green spaces, schools, retail and leisure within a single master-planned environment.',
+    specialties:['Residential','Mixed'], completed:9, ongoing:3, units:2600, phone:'+40 21 678 9012', email:'contact@riverdevelopment.ro', website:'riverdevelopment.ro',
+    certifications:['ISO 9001:2015 Quality Management','Romanian Green Building Council Member'] },
+  { id:7, name:'Cordia Romania',         initials:'CR',  location:'Sector 3, Bucharest',  founded:2016, colorIdx:6,
+    description:'Cordia Romania is part of the Futureal Group and specializes in accessible yet high-quality residential projects in Romania\'s major cities.',
+    experience:'Backed by the Hungarian Futureal Group, Cordia brings Central European best practices in affordable premium housing to the Romanian market.',
+    specialties:['Residential'], completed:5, ongoing:4, units:1800, phone:'+40 21 789 0123', email:'office@cordia.ro', website:'cordia.ro',
+    certifications:['Futureal Group Quality Standard','ISO 9001:2015','Energy Efficiency Class A'] },
+  { id:8, name:'Speedwell',              initials:'SW',  location:'Sector 2, Bucharest',  founded:2014, colorIdx:7,
+    description:'Speedwell is an international developer active in Romania with industrial logistics, residential, and office projects distributed across key economic hubs.',
+    experience:'International team with expertise across logistics, residential and commercial development, operating in Romania, Czech Republic and Hungary.',
+    specialties:['Industrial','Residential','Offices'], completed:12, ongoing:6, units:3200, phone:'+40 21 890 1234', email:'contact@speedwell.ro', website:'speedwell.ro',
+    certifications:['BREEAM Very Good','ISO 14001 Environmental','Logistics Developer Award 2023'] }
+];
+
+// ── Mock projects per developer ───────────────────────────────────────────────
+// Fields: id, name, location, status, type, units, available, priceMin, priceMax,
+//         deliveryDate, floors, surfaceMin, surfaceMax, progress (0-100),
+//         amenities[], unitTypes[{label,count,priceFrom,surfaceRange}], photo
+var PROJECTS = {
+  1: [
+    { id:'n1', name:'Nordis Mamaia', location:'Mamaia, Constanța', status:'completed', type:'Residential',
+      units:800, available:0, priceMin:85000, priceMax:250000, deliveryDate:'Q4 2022', floors:12,
+      surfaceMin:38, surfaceMax:120, progress:100,
+      amenities:['pool','spa','parking','concierge','beach_access','gym'],
+      unitTypes:[{label:'Studio',count:200,priceFrom:85000,surfaceRange:'38–45 m²'},{label:'2 Rooms',count:320,priceFrom:130000,surfaceRange:'55–72 m²'},{label:'3 Rooms',count:200,priceFrom:180000,surfaceRange:'78–95 m²'},{label:'4 Rooms',count:80,priceFrom:220000,surfaceRange:'102–120 m²'}],
+      photo:'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80' },
+    { id:'n2', name:'Nordis Sinaia', location:'Sinaia, Prahova', status:'in-construction', type:'Mixed',
+      units:400, available:280, priceMin:120000, priceMax:350000, deliveryDate:'Q3 2025', floors:8,
+      surfaceMin:42, surfaceMax:140, progress:68,
+      amenities:['pool','ski_in_out','parking','spa','gym','playground'],
+      unitTypes:[{label:'Studio',count:80,priceFrom:120000,surfaceRange:'42–50 m²'},{label:'2 Rooms',count:160,priceFrom:165000,surfaceRange:'60–78 m²'},{label:'3 Rooms',count:100,priceFrom:240000,surfaceRange:'85–110 m²'},{label:'4 Rooms',count:60,priceFrom:310000,surfaceRange:'120–140 m²'}],
+      photo:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80' },
+    { id:'n3', name:'Nordis Poiana Brașov', location:'Poiana Brașov, Brașov', status:'planned', type:'Residential',
+      units:600, available:600, priceMin:95000, priceMax:300000, deliveryDate:'Q2 2026', floors:10,
+      surfaceMin:35, surfaceMax:130, progress:0,
+      amenities:['pool','parking','gym','playground','green_spaces'],
+      unitTypes:[{label:'Studio',count:120,priceFrom:95000,surfaceRange:'35–48 m²'},{label:'2 Rooms',count:240,priceFrom:145000,surfaceRange:'58–74 m²'},{label:'3 Rooms',count:160,priceFrom:210000,surfaceRange:'80–100 m²'},{label:'4 Rooms',count:80,priceFrom:265000,surfaceRange:'110–130 m²'}],
+      photo:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80' }
+  ],
+  2: [
+    { id:'o1', name:'One Floreasca City', location:'Floreasca, Bucharest', status:'completed', type:'Mixed',
+      units:830, available:0, priceMin:180000, priceMax:900000, deliveryDate:'Q2 2021', floors:18,
+      surfaceMin:50, surfaceMax:250, progress:100,
+      amenities:['concierge','parking','pool','gym','retail','rooftop'],
+      unitTypes:[{label:'1 Room',count:200,priceFrom:180000,surfaceRange:'50–65 m²'},{label:'2 Rooms',count:350,priceFrom:280000,surfaceRange:'72–95 m²'},{label:'3 Rooms',count:200,priceFrom:420000,surfaceRange:'100–140 m²'},{label:'4+ Rooms',count:80,priceFrom:650000,surfaceRange:'160–250 m²'}],
+      photo:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80' },
+    { id:'o2', name:'One Herăstrău Park', location:'Herăstrău, Bucharest', status:'completed', type:'Residential',
+      units:500, available:0, priceMin:220000, priceMax:1200000, deliveryDate:'Q1 2020', floors:22,
+      surfaceMin:60, surfaceMax:300, progress:100,
+      amenities:['concierge','parking','pool','gym','spa','lake_view'],
+      unitTypes:[{label:'2 Rooms',count:120,priceFrom:220000,surfaceRange:'60–80 m²'},{label:'3 Rooms',count:200,priceFrom:380000,surfaceRange:'90–130 m²'},{label:'4 Rooms',count:120,priceFrom:650000,surfaceRange:'140–200 m²'},{label:'Penthouse',count:60,priceFrom:950000,surfaceRange:'220–300 m²'}],
+      photo:'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80' },
+    { id:'o3', name:'One United Tower', location:'Sector 1, Bucharest', status:'in-construction', type:'Offices',
+      units:320, available:180, priceMin:450000, priceMax:2000000, deliveryDate:'Q4 2025', floors:36,
+      surfaceMin:80, surfaceMax:500, progress:55,
+      amenities:['concierge','parking','rooftop','gym','smart_building'],
+      unitTypes:[{label:'Office Suite',count:180,priceFrom:450000,surfaceRange:'80–150 m²'},{label:'Large Office',count:100,priceFrom:850000,surfaceRange:'180–300 m²'},{label:'Full Floor',count:40,priceFrom:1500000,surfaceRange:'350–500 m²'}],
+      photo:'https://images.unsplash.com/photo-1555636222-cae831e670b3?w=600&q=80' },
+    { id:'o4', name:'One Mircea Eliade', location:'Sector 1, Bucharest', status:'planned', type:'Residential',
+      units:260, available:260, priceMin:280000, priceMax:800000, deliveryDate:'Q1 2026', floors:14,
+      surfaceMin:58, surfaceMax:200, progress:0,
+      amenities:['concierge','parking','pool','gym','rooftop'],
+      unitTypes:[{label:'2 Rooms',count:80,priceFrom:280000,surfaceRange:'58–78 m²'},{label:'3 Rooms',count:100,priceFrom:420000,surfaceRange:'90–130 m²'},{label:'4 Rooms',count:60,priceFrom:620000,surfaceRange:'140–200 m²'},{label:'Penthouse',count:20,priceFrom:760000,surfaceRange:'180–200 m²'}],
+      photo:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80' }
+  ],
+  3: [
+    { id:'v1', name:'Business Garden Bucharest', location:'Floreasca, Bucharest', status:'completed', type:'Offices',
+      units:3, available:0, priceMin:0, priceMax:0, deliveryDate:'Q2 2019', floors:9,
+      surfaceMin:800, surfaceMax:18000, progress:100,
+      amenities:['parking','gym','retail','bike_storage','smart_building'],
+      unitTypes:[{label:'Building A',count:1,priceFrom:0,surfaceRange:'6,000 m²'},{label:'Building B',count:1,priceFrom:0,surfaceRange:'8,500 m²'},{label:'Building C',count:1,priceFrom:0,surfaceRange:'18,000 m²'}],
+      photo:'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80' },
+    { id:'v2', name:'Timpuri Noi Square', location:'Timpuri Noi, Bucharest', status:'in-construction', type:'Mixed',
+      units:450, available:200, priceMin:140000, priceMax:500000, deliveryDate:'Q2 2025', floors:15,
+      surfaceMin:48, surfaceMax:180, progress:72,
+      amenities:['parking','pool','retail','playground','green_spaces','gym'],
+      unitTypes:[{label:'Studio',count:90,priceFrom:140000,surfaceRange:'48–58 m²'},{label:'2 Rooms',count:180,priceFrom:200000,surfaceRange:'65–82 m²'},{label:'3 Rooms',count:120,priceFrom:310000,surfaceRange:'92–130 m²'},{label:'4 Rooms',count:60,priceFrom:420000,surfaceRange:'148–180 m²'}],
+      photo:'https://images.unsplash.com/photo-1460317442991-0ec209397118?w=600&q=80' }
+  ],
+  4: [
+    { id:'i1', name:'Greenfield Băneasa', location:'Băneasa, Bucharest', status:'completed', type:'Residential',
+      units:2200, available:0, priceMin:95000, priceMax:320000, deliveryDate:'Q4 2018', floors:10,
+      surfaceMin:40, surfaceMax:140, progress:100,
+      amenities:['pool','parking','playground','green_spaces','school','retail'],
+      unitTypes:[{label:'2 Rooms',count:600,priceFrom:95000,surfaceRange:'40–60 m²'},{label:'3 Rooms',count:900,priceFrom:145000,surfaceRange:'68–90 m²'},{label:'4 Rooms',count:500,priceFrom:210000,surfaceRange:'100–140 m²'},{label:'Townhouse',count:200,priceFrom:260000,surfaceRange:'130–140 m²'}],
+      photo:'https://images.unsplash.com/photo-1449844908441-8829872d2607?w=600&q=80' },
+    { id:'i2', name:'Greenfield Phase 4', location:'Băneasa, Bucharest', status:'in-construction', type:'Residential',
+      units:600, available:420, priceMin:110000, priceMax:280000, deliveryDate:'Q3 2025', floors:8,
+      surfaceMin:42, surfaceMax:120, progress:61,
+      amenities:['pool','parking','playground','green_spaces','gym'],
+      unitTypes:[{label:'Studio',count:60,priceFrom:110000,surfaceRange:'42–50 m²'},{label:'2 Rooms',count:240,priceFrom:148000,surfaceRange:'58–72 m²'},{label:'3 Rooms',count:200,priceFrom:195000,surfaceRange:'80–100 m²'},{label:'4 Rooms',count:100,priceFrom:248000,surfaceRange:'108–120 m²'}],
+      photo:'https://images.unsplash.com/photo-1602941525421-8f8b81d3edbb?w=600&q=80' },
+    { id:'i3', name:'Greenfield Phase 5', location:'Băneasa, Bucharest', status:'planned', type:'Residential',
+      units:800, available:800, priceMin:115000, priceMax:290000, deliveryDate:'Q1 2027', floors:9,
+      surfaceMin:42, surfaceMax:125, progress:0,
+      amenities:['pool','parking','playground','green_spaces','gym','school'],
+      unitTypes:[{label:'Studio',count:80,priceFrom:115000,surfaceRange:'42–52 m²'},{label:'2 Rooms',count:320,priceFrom:155000,surfaceRange:'60–75 m²'},{label:'3 Rooms',count:260,priceFrom:205000,surfaceRange:'82–105 m²'},{label:'4 Rooms',count:140,priceFrom:258000,surfaceRange:'112–125 m²'}],
+      photo:'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80' }
+  ],
+  5: [
+    { id:'p1', name:'EXPO Market Militari', location:'Militari, Bucharest', status:'completed', type:'Commercial',
+      units:1, available:0, priceMin:0, priceMax:0, deliveryDate:'Q2 2020', floors:2,
+      surfaceMin:35000, surfaceMax:35000, progress:100,
+      amenities:['parking','retail','food_court'],
+      unitTypes:[{label:'Retail Space',count:1,priceFrom:0,surfaceRange:'35,000 m² GLA'}],
+      photo:'https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=600&q=80' },
+    { id:'p2', name:'Arată Pipera', location:'Pipera, Ilfov', status:'in-construction', type:'Mixed',
+      units:520, available:380, priceMin:90000, priceMax:220000, deliveryDate:'Q4 2025', floors:11,
+      surfaceMin:40, surfaceMax:110, progress:44,
+      amenities:['parking','playground','green_spaces','gym','retail'],
+      unitTypes:[{label:'Studio',count:100,priceFrom:90000,surfaceRange:'40–48 m²'},{label:'2 Rooms',count:220,priceFrom:128000,surfaceRange:'56–70 m²'},{label:'3 Rooms',count:150,priceFrom:165000,surfaceRange:'78–95 m²'},{label:'4 Rooms',count:50,priceFrom:198000,surfaceRange:'100–110 m²'}],
+      photo:'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&q=80' },
+    { id:'p3', name:'Brașov Retail Park', location:'Brașov', status:'planned', type:'Commercial',
+      units:1, available:1, priceMin:0, priceMax:0, deliveryDate:'Q3 2026', floors:1,
+      surfaceMin:12000, surfaceMax:12000, progress:0,
+      amenities:['parking','retail'],
+      unitTypes:[{label:'Retail Space',count:1,priceFrom:0,surfaceRange:'12,000 m² GLA'}],
+      photo:'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=600&q=80' }
+  ],
+  6: [
+    { id:'r1', name:'Greenfield Bragadiru', location:'Bragadiru, Ilfov', status:'completed', type:'Residential',
+      units:700, available:0, priceMin:75000, priceMax:180000, deliveryDate:'Q2 2020', floors:7,
+      surfaceMin:38, surfaceMax:100, progress:100,
+      amenities:['parking','playground','green_spaces'],
+      unitTypes:[{label:'2 Rooms',count:280,priceFrom:75000,surfaceRange:'38–55 m²'},{label:'3 Rooms',count:280,priceFrom:110000,surfaceRange:'62–78 m²'},{label:'4 Rooms',count:140,priceFrom:148000,surfaceRange:'85–100 m²'}],
+      photo:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80' },
+    { id:'r2', name:'River Garden', location:'Sector 6, Bucharest', status:'in-construction', type:'Residential',
+      units:480, available:320, priceMin:95000, priceMax:240000, deliveryDate:'Q3 2025', floors:9,
+      surfaceMin:42, surfaceMax:115, progress:58,
+      amenities:['parking','pool','gym','playground','green_spaces'],
+      unitTypes:[{label:'Studio',count:80,priceFrom:95000,surfaceRange:'42–50 m²'},{label:'2 Rooms',count:200,priceFrom:130000,surfaceRange:'58–72 m²'},{label:'3 Rooms',count:140,priceFrom:180000,surfaceRange:'80–100 m²'},{label:'4 Rooms',count:60,priceFrom:215000,surfaceRange:'105–115 m²'}],
+      photo:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80' },
+    { id:'r3', name:'River Terraces', location:'Sector 6, Bucharest', status:'planned', type:'Mixed',
+      units:380, available:380, priceMin:105000, priceMax:260000, deliveryDate:'Q2 2026', floors:11,
+      surfaceMin:45, surfaceMax:120, progress:0,
+      amenities:['parking','pool','gym','playground','retail','rooftop'],
+      unitTypes:[{label:'Studio',count:60,priceFrom:105000,surfaceRange:'45–52 m²'},{label:'2 Rooms',count:160,priceFrom:145000,surfaceRange:'60–76 m²'},{label:'3 Rooms',count:110,priceFrom:195000,surfaceRange:'84–105 m²'},{label:'4 Rooms',count:50,priceFrom:228000,surfaceRange:'110–120 m²'}],
+      photo:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80' }
+  ],
+  7: [
+    { id:'c1', name:'Cordia Ambiance', location:'Sector 3, Bucharest', status:'completed', type:'Residential',
+      units:450, available:0, priceMin:82000, priceMax:160000, deliveryDate:'Q1 2022', floors:8,
+      surfaceMin:38, surfaceMax:95, progress:100,
+      amenities:['parking','playground','green_spaces','elevator'],
+      unitTypes:[{label:'2 Rooms',count:180,priceFrom:82000,surfaceRange:'38–54 m²'},{label:'3 Rooms',count:180,priceFrom:112000,surfaceRange:'62–76 m²'},{label:'4 Rooms',count:90,priceFrom:140000,surfaceRange:'82–95 m²'}],
+      photo:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80' },
+    { id:'c2', name:'Cordia Verde', location:'Sector 4, Bucharest', status:'in-construction', type:'Residential',
+      units:360, available:280, priceMin:88000, priceMax:175000, deliveryDate:'Q4 2025', floors:7,
+      surfaceMin:40, surfaceMax:100, progress:38,
+      amenities:['parking','playground','green_spaces','elevator','gym'],
+      unitTypes:[{label:'2 Rooms',count:120,priceFrom:88000,surfaceRange:'40–56 m²'},{label:'3 Rooms',count:160,priceFrom:120000,surfaceRange:'65–80 m²'},{label:'4 Rooms',count:80,priceFrom:152000,surfaceRange:'88–100 m²'}],
+      photo:'https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?w=600&q=80' },
+    { id:'c3', name:'Cordia Boulevard', location:'Sector 1, Bucharest', status:'planned', type:'Residential',
+      units:280, available:280, priceMin:120000, priceMax:250000, deliveryDate:'Q1 2026', floors:10,
+      surfaceMin:48, surfaceMax:120, progress:0,
+      amenities:['parking','pool','gym','concierge','rooftop'],
+      unitTypes:[{label:'2 Rooms',count:80,priceFrom:120000,surfaceRange:'48–62 m²'},{label:'3 Rooms',count:120,priceFrom:165000,surfaceRange:'72–92 m²'},{label:'4 Rooms',count:60,priceFrom:215000,surfaceRange:'100–120 m²'},{label:'Penthouse',count:20,priceFrom:230000,surfaceRange:'115–120 m²'}],
+      photo:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80' }
+  ],
+  8: [
+    { id:'s1', name:'Speedwell Logistics Cluj', location:'Jucu, Cluj', status:'completed', type:'Industrial',
+      units:1, available:0, priceMin:0, priceMax:0, deliveryDate:'Q3 2019', floors:1,
+      surfaceMin:42000, surfaceMax:42000, progress:100,
+      amenities:['loading_bays','parking','smart_building'],
+      unitTypes:[{label:'Warehouse',count:1,priceFrom:0,surfaceRange:'42,000 m² GLA'}],
+      photo:'https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&q=80' },
+    { id:'s2', name:'Speedwell Logistics Chitila', location:'Chitila, Ilfov', status:'completed', type:'Industrial',
+      units:1, available:0, priceMin:0, priceMax:0, deliveryDate:'Q2 2021', floors:1,
+      surfaceMin:55000, surfaceMax:55000, progress:100,
+      amenities:['loading_bays','parking','rail_access','smart_building'],
+      unitTypes:[{label:'Warehouse',count:1,priceFrom:0,surfaceRange:'55,000 m² GLA'}],
+      photo:'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=600&q=80' },
+    { id:'s3', name:'Forward Bucharest', location:'Sector 2, Bucharest', status:'in-construction', type:'Offices',
+      units:1, available:1, priceMin:0, priceMax:0, deliveryDate:'Q4 2025', floors:14,
+      surfaceMin:22000, surfaceMax:22000, progress:65,
+      amenities:['parking','gym','retail','bike_storage','smart_building','rooftop'],
+      unitTypes:[{label:'Office Space',count:1,priceFrom:0,surfaceRange:'22,000 m² GLA'}],
+      photo:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80' },
+    { id:'s4', name:'Mplateau Pipera', location:'Pipera, Ilfov', status:'in-construction', type:'Residential',
+      units:560, available:420, priceMin:95000, priceMax:230000, deliveryDate:'Q3 2025', floors:10,
+      surfaceMin:42, surfaceMax:108, progress:50,
+      amenities:['parking','pool','gym','playground','green_spaces'],
+      unitTypes:[{label:'Studio',count:100,priceFrom:95000,surfaceRange:'42–50 m²'},{label:'2 Rooms',count:240,priceFrom:130000,surfaceRange:'58–72 m²'},{label:'3 Rooms',count:160,priceFrom:180000,surfaceRange:'80–98 m²'},{label:'4 Rooms',count:60,priceFrom:210000,surfaceRange:'100–108 m²'}],
+      photo:'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80' },
+    { id:'s5', name:'Greenpark Iași', location:'Iași', status:'planned', type:'Mixed',
+      units:700, available:700, priceMin:80000, priceMax:200000, deliveryDate:'Q2 2026', floors:9,
+      surfaceMin:38, surfaceMax:110, progress:0,
+      amenities:['parking','pool','playground','green_spaces','retail','gym'],
+      unitTypes:[{label:'Studio',count:140,priceFrom:80000,surfaceRange:'38–48 m²'},{label:'2 Rooms',count:280,priceFrom:110000,surfaceRange:'55–70 m²'},{label:'3 Rooms',count:200,priceFrom:152000,surfaceRange:'76–92 m²'},{label:'4 Rooms',count:80,priceFrom:180000,surfaceRange:'98–110 m²'}],
+      photo:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80' }
+  ]
+};
+
+// ── State ─────────────────────────────────────────────────────────────────────
+var currentDev  = null;
+var currentTab  = 'overview';
+var currentStatus = 'all';
+
+// ── Utils ─────────────────────────────────────────────────────────────────────
+function getQueryParam(name) {
+  var url = new URLSearchParams(window.location.search);
+  return url.get(name);
+}
+
+function statusLabel(s) {
+  if (s === 'completed')       return 'Completed';
+  if (s === 'in-construction') return 'In Construction';
+  return 'Planned';
+}
+function statusColor(s) {
+  if (s === 'completed')       return 'rgba(37,99,235,0.1)::#2563EB';
+  if (s === 'in-construction') return 'rgba(16,185,129,0.1)::#059669';
+  return 'rgba(245,158,11,0.1)::#d97706';
+}
+
+function fmtPrice(n) {
+  if (!n) return null;
+  if (n >= 1000000) return '€' + (n/1000000).toFixed(1).replace(/\.0$/,'') + 'M';
+  if (n >= 1000)    return '€' + Math.round(n/1000) + 'K';
+  return '€' + n;
+}
+
+// ── Amenity icon map ──────────────────────────────────────────────────────────
+var AMENITY_ICONS = {
+  pool:'pool', spa:'hot_tub', gym:'fitness_center', parking:'local_parking',
+  concierge:'room_service', playground:'sports_basketball', green_spaces:'park',
+  rooftop:'deck', retail:'storefront', school:'school', elevator:'elevator',
+  smart_building:'smart_home', ski_in_out:'downhill_skiing', beach_access:'beach_access',
+  bike_storage:'directions_bike', food_court:'restaurant', loading_bays:'local_shipping',
+  rail_access:'train', lake_view:'water'
+};
+
+// ── Unit quick-view helpers ───────────────────────────────────────────────────
+var _projMap = {};
+
+function getUnitSpecs(label) {
+  var l = (label || '').toLowerCase();
+  if (l.includes('studio'))                         return {baths:1, terraces:1, parking:'optional'};
+  if (l.includes('1 room') || l.includes('1 cam'))  return {baths:1, terraces:1, parking:'optional'};
+  if (l.includes('2 room') || l.includes('2 cam'))  return {baths:1, terraces:1, parking:'included'};
+  if (l.includes('3 room') || l.includes('3 cam'))  return {baths:2, terraces:1, parking:'included'};
+  if (l.includes('4 room') || l.includes('4+'))     return {baths:2, terraces:2, parking:'included'};
+  if (l.includes('penthouse'))                      return {baths:3, terraces:2, parking:'included'};
+  return null; // commercial / non-residential
+}
+
+function renderUnitQV(ut) {
+  var specs = getUnitSpecs(ut.label);
+  var cols = specs ? 4 : 2;
+
+  var statsHtml = '<div style="display:grid;grid-template-columns:repeat(' + cols + ',1fr);gap:10px;margin-bottom:10px;">';
+  statsHtml += '<div><div class="unit-qv-label">Surface</div><div class="unit-qv-value">' + ut.surfaceRange + '</div></div>';
+  if (specs) {
+    statsHtml +=
+      '<div><div class="unit-qv-label">Baths</div>' +
+        '<div class="unit-qv-value" style="display:flex;align-items:center;gap:3px;">' +
+          '<span class="material-symbols-outlined" style="font-size:14px;color:#6b7280">bathtub</span>' + specs.baths +
+        '</div></div>' +
+      '<div><div class="unit-qv-label">Terraces</div>' +
+        '<div class="unit-qv-value" style="display:flex;align-items:center;gap:3px;">' +
+          '<span class="material-symbols-outlined" style="font-size:14px;color:#6b7280">balcony</span>' + specs.terraces +
+        '</div></div>' +
+      '<div><div class="unit-qv-label">Parking</div>' +
+        '<div class="unit-qv-value">' +
+          (specs.parking === 'included'
+            ? '<span style="color:#059669;">Included</span>'
+            : '<span style="color:#d97706;">Optional</span>') +
+        '</div></div>';
+  } else {
+    statsHtml += '<div><div class="unit-qv-label">Units</div><div class="unit-qv-value">' + ut.count + '</div></div>';
+  }
+  statsHtml += '</div>';
+
+  return (
+    '<div class="unit-qv-panel">' +
+      statsHtml +
+      '<div class="unit-qv-footer">' +
+        (ut.priceFrom > 0
+          ? '<div><div class="unit-qv-label">Starting from</div>' +
+            '<div style="font-size:15px;font-weight:800;color:#2563EB;">' + fmtPrice(ut.priceFrom) + '</div></div>'
+          : '<div></div>') +
+        '<div style="text-align:right;">' +
+          '<div class="unit-qv-label">Available</div>' +
+          '<div style="font-size:13px;font-weight:700;color:#059669;">' + ut.count + ' units</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function selectUnit(projId, idx) {
+  var proj = _projMap[projId];
+  if (!proj || !proj.unitTypes || !proj.unitTypes[idx]) return;
+  var isDark = document.documentElement.classList.contains('dark');
+  document.querySelectorAll('[data-proj="' + projId + '"]').forEach(function(pill) {
+    var i = parseInt(pill.getAttribute('data-idx'), 10);
+    if (i === idx) {
+      pill.style.borderColor = '#2563EB';
+      pill.style.background  = 'rgba(37,99,235,0.08)';
+    } else {
+      pill.style.borderColor = isDark ? '#333' : '#e5e7eb';
+      pill.style.background  = isDark ? '#111' : '#f9fafb';
+    }
+  });
+  var panel = document.getElementById('unit-qv-' + projId);
+  if (panel) panel.innerHTML = renderUnitQV(proj.unitTypes[idx]);
+}
+
+// ── Project card ─────────────────────────────────────────────────────────────
+function renderProjectCard(proj, devColorIdx) {
+  var sc   = statusColor(proj.status).split('::');
+  var bgc  = sc[0], txtc = sc[1];
+  var isResidential = (proj.type === 'Residential' || proj.type === 'Mixed');
+
+  // Price label
+  var priceLabel = (proj.priceMin && proj.priceMin > 0)
+    ? 'From ' + fmtPrice(proj.priceMin)
+    : 'Price on request';
+
+  // Available label
+  var availLabel = '';
+  if (proj.available > 0)          availLabel = proj.available + ' units available';
+  else if (proj.status==='completed') availLabel = 'Sold out';
+
+  // Delivery + progress
+  var deliveryHtml = proj.deliveryDate
+    ? '<span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:13px">calendar_month</span>' + proj.deliveryDate + '</span>'
+    : '';
+
+  var progressHtml = '';
+  if (proj.status === 'in-construction' && proj.progress > 0) {
+    progressHtml = (
+      '<div style="margin-top:10px;">' +
+        '<div style="display:flex;justify-content:space-between;font-size:11px;color:#6b7280;margin-bottom:4px;">' +
+          '<span>Construction progress</span><span style="font-weight:700;color:#2563EB">' + proj.progress + '%</span>' +
+        '</div>' +
+        '<div class="proj-progress-track" style="height:5px;border-radius:3px;background:#e5e7eb;overflow:hidden;">' +
+          '<div style="height:100%;width:' + proj.progress + '%;background:#2563EB;border-radius:3px;transition:width 0.6s;"></div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  // Unit type pills + quick view (for residential/mixed)
+  var unitTypesHtml = '';
+  if (isResidential && proj.unitTypes && proj.unitTypes.length) {
+    _projMap[proj.id] = proj;
+    unitTypesHtml = (
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">' +
+        proj.unitTypes.map(function(ut, i) {
+          var active = i === 0;
+          return (
+            '<div class="proj-unit-pill" data-proj="' + proj.id + '" data-idx="' + i + '" ' +
+            'onclick="selectUnit(\'' + proj.id + '\',' + i + ')" ' +
+            'style="border:1.5px solid ' + (active ? '#2563EB' : '#e5e7eb') + ';border-radius:8px;' +
+            'padding:6px 10px;background:' + (active ? 'rgba(37,99,235,0.08)' : '#f9fafb') + ';cursor:pointer;transition:all 0.15s;">' +
+              '<div class="unit-name" style="font-size:11px;font-weight:700;color:#111827;">' + ut.label + '</div>' +
+              '<div class="unit-surf" style="font-size:10px;color:#6b7280;margin-top:1px;">' + ut.surfaceRange + '</div>' +
+              (ut.priceFrom > 0
+                ? '<div style="font-size:11px;font-weight:700;color:#2563EB;margin-top:2px;">' + fmtPrice(ut.priceFrom) + '</div>'
+                : '') +
+            '</div>'
+          );
+        }).join('') +
+      '</div>' +
+      '<div id="unit-qv-' + proj.id + '">' + renderUnitQV(proj.unitTypes[0]) + '</div>'
+    );
+  }
+
+  // Amenity icons (up to 6)
+  var amenitiesHtml = '';
+  if (proj.amenities && proj.amenities.length) {
+    amenitiesHtml = (
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">' +
+        proj.amenities.slice(0,7).map(function(a) {
+          var icon = AMENITY_ICONS[a] || 'check_circle';
+          var label = a.replace(/_/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
+          return (
+            '<span class="proj-amenity-chip" style="display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#6b7280;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:6px;padding:3px 8px;">' +
+              '<span class="material-symbols-outlined" style="font-size:13px">' + icon + '</span>' + label +
+            '</span>'
+          );
+        }).join('') +
+      '</div>'
+    );
+  }
+
+  // Specs row
+  var specs = [
+    proj.floors ? proj.floors + ' floors' : null,
+    (proj.surfaceMin && proj.surfaceMax && proj.type==='Residential')
+      ? proj.surfaceMin + '–' + proj.surfaceMax + ' m²' : null,
+    proj.units > 1 ? proj.units.toLocaleString('en') + ' units total' : null
+  ].filter(Boolean);
+
+  var specsHtml = specs.length
+    ? '<div class="proj-specs-row" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:#6b7280;">' +
+        specs.map(function(s){
+          return '<span style="display:flex;align-items:center;gap:3px;">' +
+            '<span class="material-symbols-outlined" style="font-size:13px">info</span>' + s + '</span>';
+        }).join('') +
+      '</div>'
+    : '';
+
+  return (
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" style="transition:border-color 0.15s;" onmouseover="this.style.borderColor=\'#2563EB\'" onmouseout="this.style.borderColor=\'\'">' +
+
+      // Image
+      '<div class="proj-img-placeholder" style="height:180px;overflow:hidden;position:relative;background:#f3f4f6;">' +
+        (proj.photo
+          ? '<img src="' + proj.photo + '" alt="' + proj.name + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>'
+          : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><span class="material-symbols-outlined" style="font-size:48px;color:#d1d5db;">apartment</span></div>') +
+        // Status badge over image
+        '<div style="position:absolute;top:10px;left:10px;">' +
+          '<span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:9999px;font-size:10px;font-weight:700;background:' + bgc + ';color:' + txtc + ';backdrop-filter:blur(4px);">' + statusLabel(proj.status) + '</span>' +
+        '</div>' +
+        // Type badge
+        '<div style="position:absolute;top:10px;right:10px;">' +
+          '<span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:9999px;font-size:10px;font-weight:600;background:rgba(0,0,0,0.55);color:white;">' + proj.type + '</span>' +
+        '</div>' +
+        // Delivery date in corner
+        (proj.deliveryDate
+          ? '<div style="position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:3px;font-size:11px;font-weight:600;background:rgba(0,0,0,0.6);color:white;padding:3px 8px;border-radius:6px;">' +
+              '<span class="material-symbols-outlined" style="font-size:12px">calendar_month</span>' + proj.deliveryDate +
+            '</div>'
+          : '') +
+      '</div>' +
+
+      // Card body
+      '<div style="padding:16px;">' +
+
+        // Name + location
+        '<div style="margin-bottom:8px;">' +
+          '<h4 class="proj-card-title" style="font-size:15px;font-weight:800;color:#111827;margin:0 0 3px;">' + proj.name + '</h4>' +
+          '<div style="display:flex;align-items:center;gap:3px;font-size:12px;color:#6b7280;">' +
+            '<span class="material-symbols-outlined" style="font-size:13px">location_on</span>' + proj.location +
+          '</div>' +
+        '</div>' +
+
+        // Price + available
+        '<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;">' +
+          '<span style="font-size:16px;font-weight:800;color:#2563EB;">' + priceLabel + '</span>' +
+          (availLabel
+            ? '<span style="font-size:11px;font-weight:600;color:' + (proj.available>0?'#059669':'#9ca3af') + ';">' + availLabel + '</span>'
+            : '') +
+        '</div>' +
+
+        // Specs row
+        specsHtml +
+
+        // Unit types (residential)
+        unitTypesHtml +
+
+        // Progress bar
+        progressHtml +
+
+        // Amenities
+        amenitiesHtml +
+
+        // CTA row
+        '<div class="proj-cta-row" style="display:flex;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid #f3f4f6;">' +
+          '<a href="mobile_complex_detail.html?id=' + proj.id + '" ' +
+            'style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#2563EB;text-decoration:none;' +
+            'padding:6px 14px;border:1.5px solid #2563EB;border-radius:8px;transition:all 0.15s;" ' +
+            'onmouseover="this.style.background=\'#2563EB\';this.style.color=\'white\';" ' +
+            'onmouseout="this.style.background=\'\';this.style.color=\'#2563EB\';">' +
+            'View Complex <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span>' +
+          '</a>' +
+        '</div>' +
+
+      '</div>' + // end card body
+    '</div>'
+  );
+}
+
+// ── Render tab content ────────────────────────────────────────────────────────
+function renderTabContent(dev, projects) {
+  if (currentTab === 'overview') return renderOverview(dev, projects);
+  if (currentTab === 'projects') return renderProjects(dev, projects);
+  if (currentTab === 'about')    return renderAbout(dev);
+  return '';
+}
+
+function renderOverview(dev, projects) {
+  var recent = projects.slice(0, 3);
+  var specPills = dev.specialties.map(function(s) {
+    return '<span class="theme-spec-pill inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#1a1a1a] bg-[#F3F4F6] dark:bg-black text-gray-600 dark:text-gray-400">' + s + '</span>';
+  }).join('');
+
+  var statsHtml =
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-6">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Company Statistics</h3>' +
+      '</div>' +
+      '<div class="grid grid-cols-2 sm:grid-cols-4">' +
+        statBlock(dev.completed, 'Completed', 'text-primary', true) +
+        statBlock(dev.ongoing, 'Ongoing', 'text-gray-900 dark:text-white', true) +
+        statBlock(dev.units.toLocaleString('en'), 'Total Units', 'text-gray-900 dark:text-white', true) +
+        statBlock((2026 - dev.founded) + ' yrs', 'Experience', 'text-gray-900 dark:text-white', false) +
+      '</div>' +
+    '</div>';
+
+  var expertHtml =
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-6">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Experience & Expertise</h3>' +
+      '</div>' +
+      '<div class="p-5 space-y-4">' +
+        '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">' + dev.experience + '</p>' +
+        '<div>' +
+          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Specialties</div>' +
+          '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+  var recentHtml =
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a] flex items-center justify-between">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Recent Projects</h3>' +
+        (projects.length > 3 ? '<button onclick="switchTab(\'projects\')" class="text-[12px] font-medium text-primary hover:text-primary-dark transition">View all ' + projects.length + ' →</button>' : '') +
+      '</div>' +
+      '<div class="p-4 space-y-3">' +
+        (recent.length > 0
+          ? recent.map(function(p) { return renderProjectCard(p, dev.colorIdx); }).join('')
+          : '<p class="text-[13px] text-gray-500 dark:text-gray-500 text-center py-6">No projects listed yet.</p>') +
+      '</div>' +
+    '</div>';
+
+  return statsHtml + expertHtml + recentHtml;
+}
+
+function statBlock(val, label, cls, hasBorder) {
+  return '<div class="py-5 text-center' + (hasBorder ? ' border-r border-[#f3f4f6] dark:border-[#1a1a1a]' : '') + '">' +
+    '<div class="text-[22px] font-extrabold ' + cls + ' leading-none mb-1">' + val + '</div>' +
+    '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">' + label + '</div>' +
+  '</div>';
+}
+
+function renderProjects(dev, projects) {
+  var filtered = currentStatus === 'all'
+    ? projects
+    : projects.filter(function(p) { return p.status === currentStatus; });
+
+  var completedCount      = projects.filter(function(p){ return p.status==='completed'; }).length;
+  var inConstructionCount = projects.filter(function(p){ return p.status==='in-construction'; }).length;
+  var plannedCount        = projects.filter(function(p){ return p.status==='planned'; }).length;
+
+  function pill(val, label, count) {
+    var active = currentStatus === val;
+    return '<button class="status-pill' + (active?' active':'') + ' px-3 py-1.5 rounded-full text-xs font-medium border" onclick="setStatus(\'' + val + '\')">' +
+      label + (count > 0 ? ' <span class="opacity-70">(' + count + ')</span>' : '') +
+    '</button>';
+  }
+
+  return (
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a] flex flex-wrap gap-3 items-center justify-between">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">All Projects <span class="font-normal text-gray-500 dark:text-gray-400">(' + projects.length + ')</span></h3>' +
+        '<div class="flex flex-wrap gap-1.5">' +
+          pill('all', 'All', projects.length) +
+          pill('completed', 'Completed', completedCount) +
+          pill('in-construction', 'In Construction', inConstructionCount) +
+          pill('planned', 'Planned', plannedCount) +
+        '</div>' +
+      '</div>' +
+      '<div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">' +
+        (filtered.length > 0
+          ? filtered.map(function(p) { return renderProjectCard(p, dev.colorIdx); }).join('')
+          : '<div class="col-span-2 py-12 text-center">' +
+              '<span class="material-symbols-outlined text-gray-300 dark:text-gray-700 mb-3" style="font-size:40px">domain_disabled</span>' +
+              '<p class="text-[13px] text-gray-500 dark:text-gray-500">No projects in this category.</p>' +
+            '</div>') +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function renderAbout(dev) {
+  var infoRows = [
+    ['Founded', dev.founded],
+    ['Years in Business', (2026 - dev.founded) + ' years'],
+    ['Headquarters', dev.location],
+    ['Completed Projects', dev.completed],
+    ['Ongoing Projects', dev.ongoing],
+    ['Total Units Delivered', dev.units.toLocaleString('en')],
+    ['Email', '<a href="mailto:' + dev.email + '" class="text-primary hover:underline">' + dev.email + '</a>'],
+    ['Phone', '<a href="tel:' + dev.phone + '" class="text-primary hover:underline">' + dev.phone + '</a>'],
+    ['Website', dev.website ? '<a href="https://' + dev.website + '" target="_blank" class="text-primary hover:underline">' + dev.website + '</a>' : '—'],
+  ];
+
+  var infoHtml = infoRows.map(function(r, i) {
+    return '<div class="flex items-start justify-between gap-4 py-3' + (i < infoRows.length - 1 ? ' border-b border-[#f3f4f6] dark:border-[#1a1a1a]' : '') + '">' +
+      '<span class="text-[12px] font-semibold text-gray-500 dark:text-gray-400 shrink-0">' + r[0] + '</span>' +
+      '<span class="text-[13px] font-medium text-gray-900 dark:text-white text-right">' + r[1] + '</span>' +
+    '</div>';
+  }).join('');
+
+  var certHtml = dev.certifications.map(function(c) {
+    return '<div class="flex items-center gap-3 p-3 bg-[#F3F4F6] dark:bg-black border border-[#e5e7eb] dark:border-[#222] rounded-lg">' +
+      '<span class="material-symbols-outlined text-primary" style="font-size:18px">verified</span>' +
+      '<span class="text-[13px] font-medium text-gray-900 dark:text-white">' + c + '</span>' +
+    '</div>';
+  }).join('');
+
+  return (
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-6">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Company Information</h3>' +
+      '</div>' +
+      '<div class="px-5">' + infoHtml + '</div>' +
+    '</div>' +
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a] flex items-center gap-2">' +
+        '<span class="material-symbols-outlined text-primary" style="font-size:18px">verified</span>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Certifications & Awards</h3>' +
+      '</div>' +
+      '<div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">' + certHtml + '</div>' +
+    '</div>'
+  );
+}
+
+// ── Sidebar ───────────────────────────────────────────────────────────────────
+function renderSidebar(dev, projects) {
+  var quickStats = [
+    ['Founded', dev.founded],
+    ['Experience', (2026 - dev.founded) + ' yrs'],
+    ['Completed', dev.completed + ' projects'],
+    ['Ongoing', dev.ongoing + ' projects'],
+    ['Total Units', dev.units.toLocaleString('en')],
+  ];
+
+  return (
+    /* Contact card */
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Contact</h3>' +
+      '</div>' +
+      '<div class="p-5 space-y-4">' +
+        contactRow('call',  'Phone',   dev.phone,   'tel:' + dev.phone) +
+        contactRow('mail',  'Email',   dev.email,   'mailto:' + dev.email) +
+        (dev.website ? contactRow('language', 'Website', dev.website, 'https://' + dev.website, true) : '') +
+        '<a href="mailto:' + dev.email + '" class="mt-2 flex items-center justify-center gap-2 w-full bg-primary hover:bg-primary-dark text-white font-bold text-[13px] py-2.5 rounded-lg transition">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">mail</span>Contact Developer' +
+        '</a>' +
+      '</div>' +
+    '</div>' +
+
+    /* Quick stats */
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Quick Stats</h3>' +
+      '</div>' +
+      '<div class="px-5 py-1">' +
+        quickStats.map(function(r, i) {
+          return '<div class="flex items-center justify-between py-2.5' + (i < quickStats.length-1 ? ' border-b border-[#f3f4f6] dark:border-[#1a1a1a]' : '') + '">' +
+            '<span class="text-[12px] text-gray-500 dark:text-gray-400">' + r[0] + '</span>' +
+            '<span class="text-[13px] font-semibold text-gray-900 dark:text-white">' + r[1] + '</span>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+
+    /* Browse more */
+    '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Browse More</h3>' +
+      '</div>' +
+      '<div class="p-4 space-y-2">' +
+        '<a href="mobile_developers.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">group</span>All Developers' +
+        '</a>' +
+        '<a href="ImobiroSearchMobile_v4.1.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">search</span>Search Properties' +
+        '</a>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+function contactRow(icon, label, value, href, external) {
+  return '<div class="flex items-start gap-3">' +
+    '<span class="material-symbols-outlined text-primary mt-0.5" style="font-size:18px">' + icon + '</span>' +
+    '<div class="min-w-0">' +
+      '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-0.5">' + label + '</div>' +
+      '<a href="' + href + '" ' + (external ? 'target="_blank" rel="noopener noreferrer"' : '') +
+        ' class="text-[13px] font-medium text-gray-900 dark:text-white hover:text-primary transition truncate block">' + value + '</a>' +
+    '</div>' +
+  '</div>';
+}
+
+// ── Full page render ──────────────────────────────────────────────────────────
+function renderPage(dev) {
+  var projects = PROJECTS[dev.id] || [];
+  var color    = AVATAR_COLORS[dev.colorIdx % AVATAR_COLORS.length];
+  var yearsActive = 2026 - dev.founded;
+  var specPills = dev.specialties.map(function(s) {
+    return '<span class="theme-spec-pill inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#1a1a1a] bg-[#F3F4F6] dark:bg-black text-gray-600 dark:text-gray-400">' + s + '</span>';
+  }).join('');
+
+  var tabHtml = function(id, label) {
+    return '<button id="tab-' + id + '" class="tab-btn' + (currentTab===id?' active':'') + ' px-1 pb-3 text-[14px] font-semibold border-b-2 -mb-px" onclick="switchTab(\'' + id + '\')">' + label + '</button>';
+  };
+
+  document.getElementById('page-root').innerHTML =
+
+    /* Breadcrumb */
+    '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">' +
+      '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">' +
+        '<a href="mobile_homepage_v2.html" class="hover:text-primary transition">Home</a>' +
+        '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
+        '<a href="mobile_developers.html" class="hover:text-primary transition">Developers</a>' +
+        '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
+        '<span class="text-gray-900 dark:text-white font-medium">' + dev.name + '</span>' +
+      '</div>' +
+    '</div>' +
+
+    /* Developer hero card */
+    '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">' +
+      '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">' +
+        '<a href="mobile_developers.html" class="inline-flex items-center gap-1 text-[13px] font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition mb-6">' +
+          '<span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>Back to Developers' +
+        '</a>' +
+        '<div class="flex flex-col lg:flex-row lg:items-start gap-6">' +
+
+          /* Left: avatar + info */
+          '<div class="flex items-start gap-5 flex-1 min-w-0">' +
+            '<div style="width:80px;height:80px;border-radius:16px;background:' + color.bg + ';color:' + color.text + ';display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-weight:800;font-size:22px;flex-shrink:0;letter-spacing:-1px">' + dev.initials + '</div>' +
+            '<div class="flex-1 min-w-0">' +
+              '<h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white leading-tight mb-1">' + dev.name + '</h1>' +
+              '<div class="flex flex-wrap items-center gap-3 mb-3 text-[13px] text-gray-500 dark:text-gray-400">' +
+                '<span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:14px">location_on</span>' + dev.location + '</span>' +
+                '<span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:14px">history</span>Est. ' + dev.founded + ' · ' + yearsActive + ' yrs</span>' +
+              '</div>' +
+              '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed mb-4 max-w-2xl">' + dev.description + '</p>' +
+              '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          /* Right: stats strip */
+          '<div class="flex lg:flex-col gap-4 lg:gap-2 shrink-0">' +
+            heroStat(dev.completed, 'Completed') +
+            heroStat(dev.ongoing, 'Ongoing') +
+            heroStat(dev.units.toLocaleString('en'), 'Units') +
+          '</div>' +
+
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    /* Tabs bar */
+    '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 sticky top-16 z-40">' +
+      '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">' +
+        '<div class="flex items-center gap-6">' +
+          tabHtml('overview', 'Overview') +
+          tabHtml('projects', 'Projects (' + projects.length + ')') +
+          tabHtml('about', 'About') +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    /* Main grid */
+    '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">' +
+      '<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">' +
+        '<div class="lg:col-span-2" id="tab-content">' + renderTabContent(dev, projects) + '</div>' +
+        '<div id="sidebar-content">' + renderSidebar(dev, projects) + '</div>' +
+      '</div>' +
+    '</div>';
+
+  applyDarkThemePills();
+  document.title = dev.name + ' | Imobiro.ro';
+}
+
+function heroStat(val, label) {
+  return '<div class="text-center bg-[#F3F4F6] dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl px-5 py-3 min-w-[90px]">' +
+    '<div class="text-[20px] font-extrabold text-primary leading-none mb-0.5">' + val + '</div>' +
+    '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">' + label + '</div>' +
+  '</div>';
+}
+
+// ── Tab switching ─────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  var btn = document.getElementById('tab-' + tab);
+  if (btn) btn.classList.add('active');
+  var projects = PROJECTS[currentDev.id] || [];
+  document.getElementById('tab-content').innerHTML = renderTabContent(currentDev, projects);
+  applyDarkThemePills();
+}
+
+// ── Status filter for projects tab ────────────────────────────────────────────
+function setStatus(s) {
+  currentStatus = s;
+  var projects = PROJECTS[currentDev.id] || [];
+  document.getElementById('tab-content').innerHTML = renderProjects(currentDev, projects);
+  applyDarkThemePills();
+}
+
+// ── Dark mode pill theming ─────────────────────────────────────────────────────
+function applyDarkThemePills() {
+  var isDark = document.documentElement.classList.contains('dark');
+  document.querySelectorAll('.theme-spec-pill').forEach(function(el) {
+    el.style.borderColor = isDark ? '#1a1a1a' : '#e5e7eb';
+    el.style.background  = isDark ? '#000000' : '#F3F4F6';
+    el.style.color       = isDark ? '#9ca3af' : '#6b7280';
+  });
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+(function init() {
+  var idParam  = getQueryParam('id');
+  var tabParam = getQueryParam('tab');
+  var devId    = idParam ? parseInt(idParam, 10) : null;
+  currentDev   = DEVELOPERS.find(function(d) { return d.id === devId; }) || DEVELOPERS[0];
+
+  if (tabParam === 'projects' || tabParam === 'about') currentTab = tabParam;
+
+  renderPage(currentDev);
+})();
+</script>
+</body>
+</html>

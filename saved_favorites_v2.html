@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Refined Favorites Dashboard V4</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "primary-dark": "#0b5cb5",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#050505",
+                        "surface-dark": "#121212",
+                        "surface-dark-lighter": "#1e1e1e",
+                        "accent-blue": "#137fec",
+                        "glass-bg": "rgba(255, 255, 255, 0.03)",
+                        "glass-border": "rgba(255, 255, 255, 0.08)"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "sharp": "0.125rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "editorial": "14px",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444; 
+        }
+        .glass-card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        .map-marker {
+            width: 14px;
+            height: 14px;
+            background-color: #137fec;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 12px rgba(19, 127, 236, 0.6);
+            position: absolute;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .map-marker:hover {
+            transform: translate(-50%, -50%) scale(1.3);
+            box-shadow: 0 0 25px rgba(19, 127, 236, 1);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-background-dark font-display text-gray-100 antialiased min-h-screen flex flex-col">
+<nav class="sticky top-0 z-50 border-b border-glass-border bg-background-dark/90 backdrop-blur-md">
+<div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between h-20 items-center">
+<div class="flex items-center gap-2">
+<div class="h-8 w-8 bg-primary rounded-editorial flex items-center justify-center">
+<span class="material-icons text-white text-xl">home</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-white">imobiro.ro</span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-gray-400 hover:text-white transition-colors text-sm font-medium" href="#">Buy</a>
+<a class="text-gray-400 hover:text-white transition-colors text-sm font-medium" href="#">Rent</a>
+<a class="text-gray-400 hover:text-white transition-colors text-sm font-medium" href="#">Sell</a>
+<a class="text-gray-400 hover:text-white transition-colors text-sm font-medium" href="#">News</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-gray-400 hover:text-white transition-colors p-2">
+<span class="material-icons">notifications_none</span>
+</button>
+<div class="h-9 w-9 rounded-full bg-gradient-to-tr from-gray-700 to-gray-600 overflow-hidden border border-gray-700">
+<img alt="User Avatar" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEqrXNmTNyqvJMgcNAy-SX_yia5SF7fXA7QEja3kYQajag2Qcf1yfkg1vQZ4krnO17469NE73CyUl_nTQUT0zYcFy4FYNgZG7H9OZXTZ0j7JI16YuuDKUs_woNfAyO_aq3MUio5QIaphOacAw_Bv3nFVy8B6qDGoCDt1Nrg3aT3RzO42XC8XbvJsy8Ni9ueVL9viQ9928Bgq2hNA_3-YPH9Of_EBk2ef9DBzN0C2fPmql5AFKupnehz-NROMM0JBIEaM1oadvLYDI"/>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<div class="flex-grow max-w-[1400px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+<div class="flex flex-col lg:flex-row gap-8">
+<aside class="w-full lg:w-60 flex-shrink-0 hidden lg:block">
+<div class="sticky top-28 space-y-1">
+<div class="px-3 py-2 mb-2">
+<p class="text-xs text-gray-500 uppercase tracking-wider font-bold">Workspace</p>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-editorial transition-all group" href="#">
+<span class="material-icons text-gray-500 group-hover:text-white text-xl transition-colors">person</span>
+<span class="font-medium text-sm">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-editorial transition-all group" href="#">
+<span class="material-icons text-gray-500 group-hover:text-white text-xl transition-colors">search</span>
+<span class="font-medium text-sm">Saved Searches</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 bg-primary/10 text-primary rounded-editorial transition-all border border-primary/20 shadow-[0_0_15px_rgba(19,127,236,0.1)]" href="#">
+<span class="material-icons text-xl">favorite</span>
+<span class="font-bold text-sm">Favorites</span>
+<span class="ml-auto bg-primary text-[10px] font-bold py-0.5 px-1.5 rounded text-white">4</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-editorial transition-all group" href="#">
+<span class="material-icons text-gray-500 group-hover:text-white text-xl transition-colors">chat_bubble_outline</span>
+<span class="font-medium text-sm">Messages</span>
+<span class="ml-auto bg-gray-800 text-[10px] font-bold py-0.5 px-1.5 rounded text-gray-400">2</span>
+</a>
+<div class="h-px bg-white/10 my-4 mx-3"></div>
+<a class="flex items-center gap-3 px-3 py-2.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-editorial transition-all group" href="#">
+<span class="material-icons text-gray-500 group-hover:text-white text-xl transition-colors">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</div>
+</aside>
+<main class="flex-grow">
+<div class="mb-8">
+<h1 class="text-2xl font-bold text-white mb-6">Collections</h1>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<div class="glass-card p-4 rounded-editorial flex flex-col justify-between h-32 group cursor-pointer border-primary/40 bg-gradient-to-br from-primary/10 to-transparent transition-colors">
+<div class="flex justify-between items-start">
+<div class="bg-primary/20 p-2 rounded-full h-10 w-10 flex items-center justify-center">
+<span class="material-icons text-primary">layers</span>
+</div>
+<span class="text-xs text-white bg-primary/20 px-2 py-1 rounded-full">24 total</span>
+</div>
+<div>
+<h3 class="text-white font-bold">All Properties</h3>
+<p class="text-xs text-primary/80">View complete list</p>
+</div>
+</div>
+<div class="glass-card p-4 rounded-editorial flex flex-col justify-between h-32 group cursor-pointer hover:border-primary/40 transition-colors">
+<div class="flex justify-between items-start">
+<div class="bg-blue-500/20 p-2 rounded-full h-10 w-10 flex items-center justify-center">
+<span class="material-icons text-blue-400">home_work</span>
+</div>
+<span class="text-xs text-gray-400 bg-white/5 px-2 py-1 rounded-full">12 items</span>
+</div>
+<div>
+<h3 class="text-white font-semibold">Dream Homes</h3>
+<p class="text-xs text-gray-500">Updated 2h ago</p>
+</div>
+</div>
+<div class="glass-card p-4 rounded-editorial flex flex-col justify-between h-32 group cursor-pointer hover:border-primary/40 transition-colors">
+<div class="flex justify-between items-start">
+<div class="bg-purple-500/20 p-2 rounded-full h-10 w-10 flex items-center justify-center">
+<span class="material-icons text-purple-400">apartment</span>
+</div>
+<span class="text-xs text-gray-400 bg-white/5 px-2 py-1 rounded-full">5 items</span>
+</div>
+<div>
+<h3 class="text-white font-semibold">Investment</h3>
+<p class="text-xs text-gray-500">Updated 1d ago</p>
+</div>
+</div>
+<div class="glass-card p-4 rounded-editorial flex flex-col justify-between h-32 group cursor-pointer hover:border-primary/40 transition-colors">
+<div class="flex justify-between items-start">
+<div class="bg-green-500/20 p-2 rounded-full h-10 w-10 flex items-center justify-center">
+<span class="material-icons text-green-400">weekend</span>
+</div>
+<span class="text-xs text-gray-400 bg-white/5 px-2 py-1 rounded-full">3 items</span>
+</div>
+<div>
+<h3 class="text-white font-semibold">Weekend Spots</h3>
+<p class="text-xs text-gray-500">Updated 3d ago</p>
+</div>
+</div>
+<div class="glass-card p-4 rounded-editorial flex flex-col justify-between h-32 group cursor-pointer border-dashed border-gray-600 hover:border-primary/50 hover:bg-white/5 transition-colors items-center justify-center text-center">
+<div class="flex flex-col items-center justify-center gap-2 h-full">
+<div class="bg-surface-dark border border-gray-700 group-hover:border-primary/50 group-hover:bg-primary/20 p-2 rounded-full h-10 w-10 flex items-center justify-center transition-all">
+<span class="material-icons text-gray-400 group-hover:text-primary">add</span>
+</div>
+<h3 class="text-gray-400 group-hover:text-white font-semibold text-sm">New Collection</h3>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
+<div class="flex flex-wrap gap-2 items-start">
+<div class="flex flex-col items-center gap-1">
+<button class="bg-primary text-white h-10 w-10 rounded-full flex items-center justify-center border border-transparent shadow-[0_0_10px_rgba(19,127,236,0.3)] hover:scale-105 transition-transform" title="All">
+<span class="material-icons text-sm">grid_view</span>
+</button>
+<span class="text-[10px] text-gray-400 font-medium">All</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<button class="bg-surface-dark hover:bg-white/10 text-gray-300 hover:text-white h-10 w-10 rounded-full flex items-center justify-center border border-glass-border transition-all hover:scale-105 hover:border-primary/50" title="Apartments">
+<span class="material-symbols-outlined text-sm">apartment</span>
+</button>
+<span class="text-[10px] text-gray-500">Apts</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<button class="bg-surface-dark hover:bg-white/10 text-gray-300 hover:text-white h-10 w-10 rounded-full flex items-center justify-center border border-glass-border transition-all hover:scale-105 hover:border-primary/50" title="Houses">
+<span class="material-symbols-outlined text-sm">home</span>
+</button>
+<span class="text-[10px] text-gray-500">Houses</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<button class="bg-surface-dark hover:bg-white/10 text-gray-300 hover:text-white h-10 w-10 rounded-full flex items-center justify-center border border-glass-border transition-all hover:scale-105 hover:border-primary/50" title="Land">
+<span class="material-symbols-outlined text-sm">landscape</span>
+</button>
+<span class="text-[10px] text-gray-500">Land</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<button class="bg-surface-dark hover:bg-white/10 text-gray-300 hover:text-white h-10 w-10 rounded-full flex items-center justify-center border border-glass-border transition-all hover:scale-105 hover:border-primary/50" title="Price Decrease">
+<span class="material-icons text-sm text-green-400">trending_down</span>
+</button>
+<span class="text-[10px] text-gray-500">Deals</span>
+</div>
+<div class="h-10 w-px bg-glass-border mx-1"></div>
+<button class="bg-surface-dark hover:bg-white/10 text-gray-300 hover:text-white h-10 px-4 rounded-full flex items-center gap-2 border border-glass-border transition-all hover:border-primary/50 mt-[1px]">
+<span class="material-icons text-sm">tune</span>
+<span class="text-sm font-medium">Filters</span>
+</button>
+</div>
+<div class="flex gap-2">
+<button class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-editorial text-sm font-bold flex items-center gap-2 transition-all shadow-lg shadow-primary/20 hover:shadow-primary/40">
+<span class="material-icons text-base">compare_arrows</span>
+<span class="hidden sm:inline">Compare</span> (4)
+                    </button>
+</div>
+</div>
+<div class="flex flex-col-reverse lg:flex-row gap-6 h-[800px] lg:h-[calc(100vh-340px)] min-h-[600px]">
+<div class="w-full lg:w-3/5 overflow-y-auto pr-2 space-y-3 custom-scrollbar">
+<div class="group bg-surface-dark border border-glass-border hover:border-primary/50 rounded-editorial overflow-hidden transition-all duration-300 flex flex-row h-40">
+<div class="w-48 relative overflow-hidden flex-shrink-0">
+<img alt="Apartment" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNcm5i0FVv40W-ypvAraHhND4eq5DwvDukF-HAvUdPpy9EGXfCn_gI0_2cRNCY7F1QBC1PiycBE87gfDC1RjTWthzN2tKJQOI1zEeoI-4c1pasnvOBO8N1tAtnqu7IzyF7ezoGDwboWnv7iyoGFIpiGDqomX4mmXfcYN_YE0RoQYzIK9bgnqS_jOdWor237Q1t_mjGD__ncQvmqU8L8pNuSugQP2kmiKbklN1RO6JfnEK3UNHDvqQi-Zzjc-fxzCbrVJ9eqCuMuCM"/>
+<div class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 shadow-md">
+<span class="material-icons text-[10px]">trending_down</span>
+                                -5%
+                            </div>
+</div>
+<div class="flex-grow p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1 w-full">
+<div class="flex justify-between w-full">
+<h3 class="text-lg font-bold text-white truncate pr-2 leading-tight">Luxury Villa Pipera</h3>
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-icons text-xl">bookmark</span>
+</button>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="text-xl font-bold text-white">€450,000</span>
+<span class="text-sm text-red-400 line-through">€475,000</span>
+</div>
+<p class="text-sm text-gray-500 truncate">Strada Erou Iancu Nicolae, Voluntari</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-end border-t border-white/5 pt-3 mt-1">
+<div class="flex gap-4 text-xs text-gray-400 font-medium">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">bed</span> 5</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">shower</span> 4</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">square_foot</span> 320m²</span>
+</div>
+<button class="text-xs font-bold text-primary hover:text-white bg-primary/10 hover:bg-primary/20 px-4 py-1.5 rounded-full transition-all">
+                                    Compare
+                                </button>
+</div>
+</div>
+</div>
+<div class="group bg-surface-dark border border-glass-border hover:border-primary/50 rounded-editorial overflow-hidden transition-all duration-300 flex flex-row h-40">
+<div class="w-48 relative overflow-hidden flex-shrink-0">
+<img alt="Penthouse" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcAPzgxa0ABtXLgFGdETaq_X1KfqObIJ--6dg9eLZdg6xEIXDjbsTIWPu8U7LnCUUPlYvgTpBS5QWcB7cz5eOIaDmFdkxpbhuP0xRCMlV0SZpnn1gcxQUfdPnJMTKZ2jjh_Y-w3OZD7oEBqVGgI1KhpFiSnckS1YKhYnS3n2vPS5MCJSAhrLlGboBw3sNNoTFICOu5Az9_bl7kVlHfW1Pd58uzX1NyRvuQQ900ehZK623CRSxMSAZjNpPh5TkMuYEnrMWpJpt8yPA"/>
+</div>
+<div class="flex-grow p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1 w-full">
+<div class="flex justify-between w-full">
+<h3 class="text-lg font-bold text-white truncate pr-2 leading-tight">Modern Penthouse Aviatiei</h3>
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-icons text-xl">bookmark</span>
+</button>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="text-xl font-bold text-white">€320,000</span>
+</div>
+<p class="text-sm text-gray-500 truncate">Soseaua Pipera, Bucharest</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-end border-t border-white/5 pt-3 mt-1">
+<div class="flex gap-4 text-xs text-gray-400 font-medium">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">bed</span> 3</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">shower</span> 2</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">square_foot</span> 110m²</span>
+</div>
+<button class="text-xs font-bold text-primary hover:text-white bg-primary/10 hover:bg-primary/20 px-4 py-1.5 rounded-full transition-all">
+                                    Compare
+                                </button>
+</div>
+</div>
+</div>
+<div class="group bg-surface-dark border border-glass-border hover:border-primary/50 rounded-editorial overflow-hidden transition-all duration-300 flex flex-row h-40">
+<div class="w-48 relative overflow-hidden flex-shrink-0">
+<img alt="House" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOdsUF_swWMtZR_zKHx-3NjCc5O2I2CnAHNBYo2bJTLSKjUq8jL3SyfkVDgsTxL0jeX5wNIli9yzsosqlTJ3rvLrQuA-_qfxfImQ0d0IsN0pWoHNiuyfc8X61HHSJ0KKc7iaq_JZZktkwNfep0BxGlx9EAh7GhqSXSJhsM4mb7Zt7Gp9HJo0q1DuknJogZNBglEU_U1NhDYlo_G0JCivospxG1UAnTJC5xDzr_e5SJ4aM58xne9vVIVN3veUiOkstUMJc6jFWyDKI"/>
+<div class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 shadow-md">
+<span class="material-icons text-[10px]">trending_down</span>
+                                -12%
+                            </div>
+</div>
+<div class="flex-grow p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1 w-full">
+<div class="flex justify-between w-full">
+<h3 class="text-lg font-bold text-white truncate pr-2 leading-tight">Cozy Family Home Cluj</h3>
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-icons text-xl">bookmark</span>
+</button>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="text-xl font-bold text-white">€285,000</span>
+<span class="text-sm text-red-400 line-through">€325,000</span>
+</div>
+<p class="text-sm text-gray-500 truncate">Strada Observatorului, Cluj-Napoca</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-end border-t border-white/5 pt-3 mt-1">
+<div class="flex gap-4 text-xs text-gray-400 font-medium">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">bed</span> 4</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">shower</span> 3</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">square_foot</span> 210m²</span>
+</div>
+<button class="text-xs font-bold text-primary hover:text-white bg-primary/10 hover:bg-primary/20 px-4 py-1.5 rounded-full transition-all">
+                                    Compare
+                                </button>
+</div>
+</div>
+</div>
+<div class="group bg-surface-dark border border-glass-border hover:border-primary/50 rounded-editorial overflow-hidden transition-all duration-300 flex flex-row h-40">
+<div class="w-48 relative overflow-hidden flex-shrink-0">
+<img alt="Apartment" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3fg59WgWXIJPU2e2cfs3wvOu2SC1aO6LR9fnGIlzzefku-W4OReK3CJbB2Eda4V2bvphjhzX9bsc4k11rV-vy0pQX1BgqUFMtSDm02M6nqlqWrRzFF_f63lH3Gt9_eC4ajGUOJGVRvF0DotETD5WSSE9BJ0f5mEQfsu_DqgLQdvDQCsR0H31uB0t48bTEnRnM7q6aqp-p8RWjbN5J_IKk36LabOTRPDS1NNLsCtOGqyEDy2rcUteCAiz1U0yhVm4Eaq-zDwAsUjw"/>
+</div>
+<div class="flex-grow p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="flex flex-col gap-1 w-full">
+<div class="flex justify-between w-full">
+<h3 class="text-lg font-bold text-white truncate pr-2 leading-tight">Studio Downtown Brasov</h3>
+<button class="text-primary hover:text-white transition-colors">
+<span class="material-icons text-xl">bookmark</span>
+</button>
+</div>
+<div class="flex flex-col">
+<div class="flex items-baseline gap-2">
+<span class="text-xl font-bold text-white">€115,000</span>
+</div>
+<p class="text-sm text-gray-500 truncate">Strada Republicii, Brasov</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-end border-t border-white/5 pt-3 mt-1">
+<div class="flex gap-4 text-xs text-gray-400 font-medium">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">bed</span> 1</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">shower</span> 1</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">square_foot</span> 45m²</span>
+</div>
+<button class="text-xs font-bold text-primary hover:text-white bg-primary/10 hover:bg-primary/20 px-4 py-1.5 rounded-full transition-all">
+                                    Compare
+                                </button>
+</div>
+</div>
+</div>
+<div class="h-20 rounded-editorial border border-dashed border-gray-800 flex items-center justify-center text-gray-600 bg-surface-dark/50">
+<span class="text-sm font-medium">You've reached the end of your favorites</span>
+</div>
+</div>
+<div class="w-full lg:w-2/5 h-64 lg:h-auto bg-surface-dark-lighter border border-glass-border rounded-editorial relative overflow-hidden group shadow-2xl">
+<div class="absolute inset-0 bg-[#0a0a0a]" style="background-image: radial-gradient(#222 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
+<svg class="absolute inset-0 w-full h-full text-gray-800 opacity-30 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0,0 H1000 V1000 H0 Z" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+<path d="M100,200 Q300,300 500,200 T900,100" fill="none" stroke="currentColor" stroke-width="2"></path>
+<path d="M200,800 Q400,600 500,500 T800,400" fill="none" stroke="currentColor" stroke-width="2"></path>
+<path d="M400,100 Q450,400 500,800" fill="none" stroke="currentColor" stroke-width="2"></path>
+</svg>
+<div class="map-marker" style="top: 45%; left: 55%;" title="Bucharest Area"></div>
+<div class="map-marker" style="top: 42%; left: 58%;" title="Bucharest North"></div>
+<div class="map-marker" style="top: 35%; left: 40%;" title="Cluj-Napoca"></div>
+<div class="map-marker" style="top: 40%; left: 48%;" title="Brasov"></div>
+<div class="absolute bottom-4 right-4 flex flex-col gap-2">
+<button class="w-10 h-10 bg-surface-dark border border-gray-700 rounded-full text-white flex items-center justify-center hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl">
+<span class="material-icons text-base">add</span>
+</button>
+<button class="w-10 h-10 bg-surface-dark border border-gray-700 rounded-full text-white flex items-center justify-center hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl">
+<span class="material-icons text-base">remove</span>
+</button>
+</div>
+<div class="absolute top-4 right-4 bg-surface-dark/90 backdrop-blur border border-glass-border px-4 py-2 rounded-full flex items-center gap-2 shadow-lg">
+<span class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-xs font-bold text-white tracking-wide uppercase">Romania Map</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

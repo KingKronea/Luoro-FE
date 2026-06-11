@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ro" class="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Herăstrău, București — Cartier | Imobiro.ro</title>
+<meta name="description" content="Explorează cartierul Herăstrău din București pe Imobiro.ro — statistici de preț, anunțuri active, facilități din zonă și hartă interactivă."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.css"/>
+<script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#2563EB',
+        'primary-dark': '#1d4ed8',
+        'surface-dark': '#111111',
+        'elevated-dark': '#1a1a1a',
+      },
+      fontFamily: { sans: ['Inter', 'sans-serif'] }
+    }
+  }
+}
+</script>
+<style>
+* { font-family: Inter, sans-serif; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+html.dark ::-webkit-scrollbar-thumb { background: #333; }
+::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+#hood-map { width: 100%; height: 100%; }
+.maplibregl-ctrl-bottom-left,
+.maplibregl-ctrl-bottom-right,
+.maplibregl-ctrl-top-left,
+.maplibregl-ctrl-top-right { display: none; }
+</style>
+</head>
+
+<body class="bg-[#F3F4F6] dark:bg-black text-[#111827] dark:text-[#e5e5e5] min-h-screen flex flex-col">
+
+<!-- NAV -->
+<nav class="fixed w-full z-[100] top-0 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 h-16 shrink-0">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+<div class="flex justify-between h-full items-center">
+  <div class="flex items-center gap-8">
+    <a href="mobile_homepage_v2.html" class="flex items-center gap-2 cursor-pointer">
+      <span class="material-symbols-outlined text-primary text-3xl">home</span>
+      <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+    </a>
+    <div class="hidden md:flex items-center space-x-6">
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Rent</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Agencies</a>
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary" href="ImobiroListPropertyMobile_v1.0.html">
+      <span class="material-symbols-outlined">add_circle</span>List Property</a>
+    <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition" onclick="document.documentElement.classList.toggle('dark')">
+      <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+      <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+    </button>
+    <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded font-medium text-sm transition flex items-center gap-1.5" href="#">
+      <span class="material-symbols-outlined text-sm">login</span>Sign In</a>
+  </div>
+</div>
+</div>
+</nav>
+
+<!-- CONTENT -->
+<main class="flex-1 pt-16">
+
+  <!-- Breadcrumbs -->
+  <div class="bg-white dark:bg-[#111] border-b border-[#e5e7eb] dark:border-[#222]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <nav class="flex items-center gap-1.5 text-xs text-[#6b7280] dark:text-[#9ca3af] flex-wrap">
+        <a href="mobile_homepage_v2.html" class="hover:text-primary transition">Acasă</a>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <a href="#" class="hover:text-primary transition">București</a>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <span class="text-gray-900 dark:text-white font-medium">Herăstrău</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="bg-white dark:bg-[#111] border-b border-[#e5e7eb] dark:border-[#222]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="material-symbols-outlined text-primary text-3xl">location_on</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary">Cartier</span>
+          </div>
+          <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2">Herăstrău, București</h1>
+          <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] max-w-2xl leading-relaxed">Unul dintre cele mai căutate cartiere din București — cunoscut pentru parcul Herăstrău, lacul cu același nume și proximitatea față de zonele de afaceri.</p>
+        </div>
+        <a href="ImobiroSearchMobile_v4.1.html?q=Herăstrău,%20București" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-lg font-bold text-sm transition shrink-0">
+          <span class="material-symbols-outlined text-sm">search</span>
+          Caută proprietăți
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10 mb-10">
+    <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+        <div>
+          <p class="text-[28px] font-extrabold text-primary">312</p>
+          <p class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] mt-1">Anunțuri active</p>
+        </div>
+        <div>
+          <p class="text-[28px] font-extrabold text-primary">195.000 €</p>
+          <p class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] mt-1">Preț mediu apartament</p>
+        </div>
+        <div>
+          <p class="text-[28px] font-extrabold text-primary">2.350 €/m²</p>
+          <p class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] mt-1">Preț mediu / m²</p>
+        </div>
+        <div>
+          <p class="text-[28px] font-extrabold text-primary">9.2</p>
+          <p class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] mt-1">Scor locuibilitate</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map + Quick Search -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
+    <div class="grid lg:grid-cols-5 gap-4">
+
+      <!-- Map -->
+      <div class="lg:col-span-3 bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" style="min-height:360px">
+        <div id="hood-map" class="w-full h-full" style="min-height:360px"></div>
+      </div>
+
+      <!-- Quick Search Links -->
+      <div class="lg:col-span-2 space-y-3">
+        <h2 class="text-[22px] font-bold text-gray-900 dark:text-white mb-1">Caută în Herăstrău</h2>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mb-4">Accesează rapid proprietățile din zonă.</p>
+
+        <a href="ImobiroSearchMobile_v4.1.html?type=apartment&mode=buy&q=Herăstrău" class="flex items-center gap-3 bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4 hover:border-primary transition group">
+          <div class="w-10 h-10 rounded-lg bg-[rgba(37,99,235,0.1)] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-primary">apartment</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition">Apartamente de vânzare</p>
+            <p class="text-xs text-[#6b7280] dark:text-[#9ca3af]">187 anunțuri</p>
+          </div>
+          <span class="material-symbols-outlined text-[#9ca3af] text-sm">arrow_forward</span>
+        </a>
+
+        <a href="ImobiroSearchMobile_v4.1.html?type=apartment&mode=rent&q=Herăstrău" class="flex items-center gap-3 bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4 hover:border-primary transition group">
+          <div class="w-10 h-10 rounded-lg bg-[rgba(16,185,129,0.1)] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[#059669]">key</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition">Apartamente de închiriat</p>
+            <p class="text-xs text-[#6b7280] dark:text-[#9ca3af]">89 anunțuri</p>
+          </div>
+          <span class="material-symbols-outlined text-[#9ca3af] text-sm">arrow_forward</span>
+        </a>
+
+        <a href="ImobiroSearchMobile_v4.1.html?type=house&mode=buy&q=Herăstrău" class="flex items-center gap-3 bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4 hover:border-primary transition group">
+          <div class="w-10 h-10 rounded-lg bg-[rgba(37,99,235,0.1)] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-primary">house</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition">Case de vânzare</p>
+            <p class="text-xs text-[#6b7280] dark:text-[#9ca3af]">24 anunțuri</p>
+          </div>
+          <span class="material-symbols-outlined text-[#9ca3af] text-sm">arrow_forward</span>
+        </a>
+
+        <a href="ImobiroSearchMobile_v4.1.html?type=commercial&mode=rent&q=Herăstrău" class="flex items-center gap-3 bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4 hover:border-primary transition group">
+          <div class="w-10 h-10 rounded-lg bg-[rgba(16,185,129,0.1)] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[#059669]">storefront</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition">Spații comerciale de închiriat</p>
+            <p class="text-xs text-[#6b7280] dark:text-[#9ca3af]">12 anunțuri</p>
+          </div>
+          <span class="material-symbols-outlined text-[#9ca3af] text-sm">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nearby Amenities -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
+    <h2 class="text-[22px] font-bold text-gray-900 dark:text-white mb-2">Facilități din zonă</h2>
+    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mb-6">Ce găsești în apropierea cartierului Herăstrău.</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-8 h-8 rounded-lg bg-[rgba(37,99,235,0.1)] flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-lg">train</span>
+          </div>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white">Transport</h3>
+        </div>
+        <ul class="space-y-1.5 text-xs text-[#6b7280] dark:text-[#9ca3af]">
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">directions_bus</span> Autobuz 131, 331 — 2 min</li>
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">subway</span> Metrou Aviatorilor — 8 min</li>
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">subway</span> Metrou Herăstrău — 5 min</li>
+        </ul>
+      </div>
+
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-8 h-8 rounded-lg bg-[rgba(37,99,235,0.1)] flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-lg">school</span>
+          </div>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white">Educație</h3>
+        </div>
+        <ul class="space-y-1.5 text-xs text-[#6b7280] dark:text-[#9ca3af]">
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">child_care</span> Grădinița Floarea Soarelui — 3 min</li>
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">school</span> Școala nr. 162 — 6 min</li>
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">account_balance</span> Universitatea ASE — 15 min</li>
+        </ul>
+      </div>
+
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-8 h-8 rounded-lg bg-[rgba(37,99,235,0.1)] flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-lg">shopping_cart</span>
+          </div>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white">Comerț</h3>
+        </div>
+        <ul class="space-y-1.5 text-xs text-[#6b7280] dark:text-[#9ca3af]">
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">store</span> Mega Image — 2 min</li>
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">local_mall</span> Promenada Mall — 10 min</li>
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">restaurant</span> Restaurante — 30+ în zonă</li>
+        </ul>
+      </div>
+
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-8 h-8 rounded-lg bg-[rgba(37,99,235,0.1)] flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-lg">park</span>
+          </div>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white">Recreere</h3>
+        </div>
+        <ul class="space-y-1.5 text-xs text-[#6b7280] dark:text-[#9ca3af]">
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">forest</span> Parcul Herăstrău — 1 min</li>
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">pool</span> Club Nautic — 5 min</li>
+          <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[12px]">fitness_center</span> World Class Fitness — 7 min</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Price Trends -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
+    <h2 class="text-[22px] font-bold text-gray-900 dark:text-white mb-2">Tendințe de preț</h2>
+    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mb-6">Evoluția prețurilor în Herăstrău în ultimele 12 luni.</p>
+    <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6">
+      <div class="grid sm:grid-cols-3 gap-6 mb-6">
+        <div class="text-center">
+          <p class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] mb-1">Preț mediu acum</p>
+          <p class="text-xl font-extrabold text-primary">2.350 €/m²</p>
+        </div>
+        <div class="text-center">
+          <p class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] mb-1">Acum 6 luni</p>
+          <p class="text-xl font-extrabold text-gray-900 dark:text-white">2.180 €/m²</p>
+        </div>
+        <div class="text-center">
+          <p class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] mb-1">Variație anuală</p>
+          <p class="text-xl font-extrabold text-[#059669]">+7.8%</p>
+        </div>
+      </div>
+      <!-- Simple bar chart -->
+      <div class="flex items-end gap-1.5 h-32" id="price-chart"></div>
+      <div class="flex justify-between mt-2 text-[10px] text-[#9ca3af]">
+        <span>Ian</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mai</span><span>Iun</span><span>Iul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Neighbourhood -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
+    <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6 lg:p-8">
+      <h2 class="text-[22px] font-bold text-gray-900 dark:text-white mb-4">Despre Herăstrău</h2>
+      <div class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed space-y-3">
+        <p>Herăstrău este unul dintre cele mai exclusiviste cartiere din București, situat în nordul capitalei, în jurul celebrului Parc Herăstrău (Parcul Regele Mihai I). Zona este apreciată atât de familii, cât și de profesioniști, datorită combinației unice de spații verzi, acces facil la transport și infrastructură modernă.</p>
+        <p>Prețurile imobilelor din Herăstrău sunt printre cele mai ridicate din București, reflectând cererea constantă și oferta limitată de proprietăți premium. Cartierul atrage atât cumpărători care caută reședințe de lux, cât și investitori interesați de randamentul chiriilor.</p>
+        <p>Zona dispune de acces rapid la metrou (stațiile Aviatorilor și Herăstrău), autobuze și artere principale precum Șoseaua Nordului și Bulevardul Aviatorilor. În apropiere se află centre comerciale, restaurante de top, școli internaționale și facilități sportive.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nearby Neighbourhoods -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
+    <h2 class="text-[22px] font-bold text-gray-900 dark:text-white mb-2">Cartiere învecinate</h2>
+    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mb-6">Explorează și zonele din apropiere.</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+
+      <a href="#" class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4 text-center hover:border-primary transition group">
+        <span class="material-symbols-outlined text-primary text-2xl mb-1">location_on</span>
+        <p class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition">Floreasca</p>
+        <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-0.5">287 anunțuri</p>
+      </a>
+
+      <a href="#" class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4 text-center hover:border-primary transition group">
+        <span class="material-symbols-outlined text-primary text-2xl mb-1">location_on</span>
+        <p class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition">Aviației</p>
+        <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-0.5">198 anunțuri</p>
+      </a>
+
+      <a href="#" class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4 text-center hover:border-primary transition group">
+        <span class="material-symbols-outlined text-primary text-2xl mb-1">location_on</span>
+        <p class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition">Băneasa</p>
+        <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-0.5">176 anunțuri</p>
+      </a>
+
+      <a href="#" class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4 text-center hover:border-primary transition group">
+        <span class="material-symbols-outlined text-primary text-2xl mb-1">location_on</span>
+        <p class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition">Dorobanți</p>
+        <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-0.5">245 anunțuri</p>
+      </a>
+
+      <a href="#" class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4 text-center hover:border-primary transition group">
+        <span class="material-symbols-outlined text-primary text-2xl mb-1">location_on</span>
+        <p class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition">Pipera</p>
+        <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-0.5">421 anunțuri</p>
+      </a>
+
+      <a href="#" class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4 text-center hover:border-primary transition group">
+        <span class="material-symbols-outlined text-primary text-2xl mb-1">location_on</span>
+        <p class="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-primary transition">Primăverii</p>
+        <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-0.5">156 anunțuri</p>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 pt-12 pb-8">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+<div class="col-span-2 md:col-span-1">
+<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary" style="font-size:22px">home</span><span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span></div>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+</div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="mobile_homepage_v2.html">Home</a></li><li><a class="hover:text-primary" href="#">Properties</a></li><li><a class="hover:text-primary" href="#">Agents</a></li><li><a class="hover:text-primary" href="mobile_about.html">About</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Resources</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="mobile_pricing.html">Pricing</a></li><li><a class="hover:text-primary" href="mobile_faq.html">FAQ</a></li><li><a class="hover:text-primary" href="mobile_contact.html">Contact</a></li><li><a class="hover:text-primary" href="mobile_mortgage_calculator.html">Mortgage Calculator</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li><li>info@imobiro.ro</li><li>+40 123 456 789</li></ul></div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+<span class="text-xs text-gray-400">&copy; 2025 Imobiro.ro. All rights reserved.</span>
+<div class="flex gap-4 text-xs text-gray-400">
+<a href="mobile_terms.html" class="hover:text-primary">Terms</a>
+<a href="mobile_privacy.html" class="hover:text-primary">Privacy</a>
+<a href="mobile_gdpr.html" class="hover:text-primary">GDPR</a>
+</div>
+</div>
+</div></footer>
+
+<script>
+// ─── MAP ──────────────────────────────────────────────────────────────
+(function() {
+  maptilersdk.config.apiKey = 'MfdjYgGJGAb8mKFcFE4a';
+  var isDark = document.documentElement.classList.contains('dark');
+
+  var map = new maptilersdk.Map({
+    container: 'hood-map',
+    style: isDark
+      ? 'https://api.maptiler.com/maps/08847b31-fc27-462a-b012-597b12843450/style.json?key=MfdjYgGJGAb8mKFcFE4a'
+      : maptilersdk.MapStyle.STREETS,
+    center: [26.0776, 44.4768],
+    zoom: 14,
+    attributionControl: false,
+  });
+
+  map.addControl(new maptilersdk.NavigationControl(), 'top-right');
+})();
+
+// ─── PRICE CHART ──────────────────────────────────────────────────────
+(function() {
+  var data = [2050, 2080, 2120, 2150, 2180, 2200, 2220, 2260, 2280, 2310, 2340, 2350];
+  var max = Math.max.apply(null, data);
+  var min = Math.min.apply(null, data);
+  var range = max - min || 1;
+  var chart = document.getElementById('price-chart');
+
+  data.forEach(function(v, i) {
+    var pct = 30 + ((v - min) / range) * 70;
+    var bar = document.createElement('div');
+    bar.className = 'flex-1 rounded-t-md transition-all duration-300 cursor-pointer relative group';
+    bar.style.height = pct + '%';
+    bar.style.background = i === data.length - 1 ? '#2563EB' : (document.documentElement.classList.contains('dark') ? '#222' : '#e5e7eb');
+    bar.title = v + ' €/m²';
+
+    var tooltip = document.createElement('div');
+    tooltip.className = 'absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-[10px] font-bold px-2 py-0.5 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition pointer-events-none';
+    tooltip.textContent = v.toLocaleString('ro-RO') + ' €/m²';
+    bar.appendChild(tooltip);
+
+    chart.appendChild(bar);
+  });
+})();
+</script>
+
+<script src="currency.js"></script>
+<script src="cookie-banner.js"></script>
+</body>
+</html>
