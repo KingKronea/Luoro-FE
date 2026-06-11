@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.css"/>
 <script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<!-- Shared mock database + dashboard card hydrator -->
+<script src="data/mock-data.js"></script>
+<script src="data/dash-hydrate.js"></script>
 <!-- Charts are pure SVG — no library needed -->
 <script>
 tailwind.config = {
@@ -482,7 +485,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
         <div class="flex-1 overflow-y-auto p-4 space-y-3" id="listings-cards">
 
           <!-- Listing card: Active apartment -->
-          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all" data-type="apartment" data-pool="active" data-agent="agent-1" data-views="342" data-price="450000" data-expires="2026-07-15" data-posted="2026-05-15">
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all" data-prop-id="8" data-type="apartment" data-pool="active" data-agent="agent-1" data-views="342" data-price="450000" data-expires="2026-07-15" data-posted="2026-05-15">
             <div class="relative sm:w-52 h-36 sm:h-auto shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
               <div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-[#2563EB]/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Active</div>
               <div class="absolute top-2 right-2 z-10 flex items-center gap-1 bg-amber-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="material-symbols-outlined text-[10px]">trending_up</span> Boosted</div>
@@ -519,7 +522,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           </div>
 
           <!-- Listing card: Active house -->
-          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all" data-type="house" data-pool="active" data-agent="agent-2" data-views="521" data-price="890000" data-expires="2026-06-22" data-posted="2026-04-22">
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all" data-prop-id="9" data-type="house" data-pool="active" data-agent="agent-2" data-views="521" data-price="890000" data-expires="2026-06-22" data-posted="2026-04-22">
             <div class="relative sm:w-52 h-36 sm:h-auto shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
               <div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-[#2563EB]/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Active</div>
               <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -554,7 +557,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           </div>
 
           <!-- Listing card: Portfolio (not active) -->
-          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all opacity-60" data-type="apartment" data-pool="portfolio" data-agent="agent-3" data-views="0" data-price="125000" data-expires="" data-posted="2026-03-10" style="display:none;">
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all opacity-60" data-prop-id="10" data-type="apartment" data-pool="portfolio" data-agent="agent-3" data-views="0" data-price="125000" data-expires="" data-posted="2026-03-10" style="display:none;">
             <div class="relative sm:w-52 h-36 sm:h-auto shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
               <div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-[#6b7280]/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="material-symbols-outlined text-[10px]">inventory_2</span> Portfolio</div>
               <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
