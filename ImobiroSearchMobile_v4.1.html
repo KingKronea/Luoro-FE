@@ -13,6 +13,8 @@
 <script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<!-- Shared mock database -->
+<script src="data/mock-data.js"></script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -1523,72 +1525,7 @@ function toggleFilters() { openSheet('filters'); }
 /* ═══════════════════════════════════════════════════════════════════
    PROPERTY DATA
 ════════════════════════════════════════════════════════════════════ */
-const properties = [
-  {
-    id: 1, title: 'Modern Loft in Downtown', price: 450000, type: 'apartment',
-    rooms: 2, baths: 2, area: 120, floor: '4/10',
-    location: 'Sector 1, Bucharest', badge: { type: 'new', label: 'New' },
-    extras: ['Balcony', '1 spot'],
-    img: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80',
-    coords: [26.0959, 44.4448]
-  },
-  {
-    id: 2, title: 'Luxury Penthouse with View', price: 780000, type: 'apartment',
-    rooms: 4, baths: 3, area: 180, floor: '12/12',
-    location: 'Victory Square', badge: { type: 'drop', label: 'Price Drop' },
-    extras: ['Terrace', '2 spots'],
-    img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80',
-    coords: [26.0853, 44.4521]
-  },
-  {
-    id: 3, title: 'Spacious Family Apartment', price: 295000, type: 'apartment',
-    rooms: 3, baths: 2, area: 95, floor: '3/8',
-    location: 'Sector 3, Bucharest', badge: null,
-    extras: ['Balcony', 'Storage'],
-    img: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80',
-    coords: [26.1283, 44.4287]
-  },
-  {
-    id: 4, title: 'Charming Studio Near Park', price: 155000, type: 'apartment',
-    rooms: 1, baths: 1, area: 45, floor: '5/10',
-    location: 'Tineretului, Sector 4', badge: { type: 'hot', label: 'Hot' },
-    extras: ['Renovated', 'Park view'],
-    img: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80',
-    coords: [26.1042, 44.4119]
-  },
-  {
-    id: 5, title: 'Elegant Villa with Garden', price: 1250000, type: 'house',
-    rooms: 5, baths: 4, area: 320, lot: 720, floor: 'P+1',
-    location: 'Pipera, Bucharest', badge: { type: 'new', label: 'New' },
-    extras: ['Pool', 'Garden', 'Garage'],
-    img: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80',
-    coords: [26.1167, 44.4781]
-  },
-  {
-    id: 6, title: 'Townhouse near Herastrau', price: 520000, type: 'house',
-    rooms: 4, baths: 3, area: 210, lot: 240, floor: 'P+2',
-    location: 'Sector 1, Bucharest', badge: null,
-    extras: ['Terrace', 'Garage'],
-    img: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80',
-    coords: [26.0773, 44.4709]
-  },
-  {
-    id: 7, title: 'Investment Apartment', price: 185000, type: 'apartment',
-    rooms: 2, baths: 1, area: 65, floor: '7/10',
-    location: 'Drumul Taberei, Sector 6', badge: { type: 'drop', label: 'Price Drop' },
-    extras: ['Renovated'],
-    img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80',
-    coords: [26.0312, 44.4255]
-  },
-  {
-    id: 8, title: 'Premium Office Space', price: 890000, type: 'commercial',
-    rooms: 0, baths: 2, area: 250,
-    location: 'Sector 1, Bucharest', badge: null,
-    extras: ['Parking', 'High-floor'],
-    img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80',
-    coords: [26.0996, 44.4385]
-  },
-];
+const properties = (window.IMOBIRO && IMOBIRO.mobileSearchView) ? IMOBIRO.mobileSearchView : [];
 
 /* ═══════════════════════════════════════════════════════════════════
    THEME

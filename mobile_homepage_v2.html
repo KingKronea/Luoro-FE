@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<!-- Shared mock database -->
+<script src="data/mock-data.js"></script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -738,93 +740,7 @@ html.dark .ftype-sub:not(.active-sub) { border-color: #374151 !important; color:
     <a class="text-primary text-xs font-semibold flex items-center gap-0.5" href="ImobiroSearchMobile_v4.1.html">View All <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span></a>
   </div>
 
-  <div class="flex gap-3 overflow-x-auto no-scrollbar snap-x" style="padding-left: calc((100vw - 280px) / 2); padding-right: calc((100vw - 280px) / 2);">
-
-    <!-- Card 1 -->
-    <a href="property_detail.html" class="card shrink-0 w-[280px] bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden snap-start">
-      <div class="relative h-40 overflow-hidden">
-        <div class="absolute top-2 left-2 z-10 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">New</div>
-        <img alt="Modern Loft" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDttgHDRqDmFoUEsg0lzfbUoHisY1Z9zPKdhH4Nm-9PCgB2Mb8RPPJnClXInor7UEb0X5GEE2xX7o2I4j1CWEHJ-uJlGL_XzrgdG2kzNmXRftV3chxYmBWIxEh_yDNz6xkESHO1It-oKhvdiBgYt0eKWN4ahq364LeoK9IPbgL6xdKn7ZH6S2RCw8T7zbSu2e6fbksWGV2e0fhI6JwDWhuWnR5mQhpdyn9uokaIwmTVw1wVO9rhGMC6DaE3BO87Gr1YFJWpSIKC7I4"/>
-      </div>
-      <div class="p-3">
-        <h3 class="text-sm font-bold text-gray-900 dark:text-white truncate leading-tight">Modern Loft in Downtown</h3>
-        <span class="text-primary font-extrabold text-base mt-0.5 block">&euro; 450,000</span>
-        <p class="text-gray-500 dark:text-gray-400 text-[11px] flex items-center gap-1 mt-1.5 mb-2">
-          <span class="material-symbols-outlined" style="font-size:12px">location_on</span>Sector 1, București
-        </p>
-        <div class="flex flex-wrap gap-1">
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">bed</span>2 Rms</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">bathtub</span>2</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">square_foot</span>120 m²</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">layers</span>4/10</span>
-        </div>
-      </div>
-    </a>
-
-    <!-- Card 2 -->
-    <a href="property_detail.html" class="card shrink-0 w-[280px] bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden snap-start">
-      <div class="relative h-40 overflow-hidden">
-        <div class="absolute top-2 left-2 z-10 bg-green-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Featured</div>
-        <img alt="Villa" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt6NC_f663rGVljxceBrxY9Bmq9KeZp3nhLoY1yHzm2XZlVc9dL8PrOinUexYCWyhjDxDcTWPGNuwQVknFWxJJ3Z3ykX9FnwIWfFTqclKoRSPu9s4CtPdukFy971uiBp7AJsAb9BFibdI6TEEebDbNktK57Hd8ICJnqc2Tonmb8NKvsZyXOLJXAC8UixzMkWEt3PDqbIVrlSJAKXzZH4eMDbk0SeSTp0aVhQ2jwOQ9A6C7dBuiIsSf4iaXgBgFmJwQMVeTMIQIxR8"/>
-      </div>
-      <div class="p-3">
-        <h3 class="text-sm font-bold text-gray-900 dark:text-white truncate leading-tight">Luxury Villa with Pool</h3>
-        <span class="text-primary font-extrabold text-base mt-0.5 block">&euro; 820,000</span>
-        <p class="text-gray-500 dark:text-gray-400 text-[11px] flex items-center gap-1 mt-1.5 mb-2">
-          <span class="material-symbols-outlined" style="font-size:12px">location_on</span>Floreasca, București
-        </p>
-        <div class="flex flex-wrap gap-1">
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">bed</span>5 Rms</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">bathtub</span>4</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">square_foot</span>320 m²</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">pool</span>Pool</span>
-        </div>
-      </div>
-    </a>
-
-    <!-- Card 3 -->
-    <a href="property_detail.html" class="card shrink-0 w-[280px] bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden snap-start">
-      <div class="relative h-40 overflow-hidden">
-        <div class="absolute top-2 left-2 z-10 bg-gray-700 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">For Rent</div>
-        <img alt="Suite" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPqkfGIGp6xqHK3UHcF4hg7zDTpoGtcUCsLREuseIKnqc0FWUyCtK6v9meNnhXAyA2ETNZewhCvwLaKA9Z09zLopU7kdvoud2gTK71RqjeOg7siK39nMNo06ZhUeIcdmyzZ9uMNbjL8aHofUvXTx019_CeCH3lf-0cEEn58nftYhz_ckepGAGnA5NM0obp5CgqU-9-QtpOmXT6iYulbLXM2BEK5wePYPG4tyXXZh6IUGOoYL_1yP0w4mKu0gmPb0rW0wullduIKvQ"/>
-      </div>
-      <div class="p-3">
-        <h3 class="text-sm font-bold text-gray-900 dark:text-white truncate leading-tight">Executive Suite</h3>
-        <span class="text-primary font-extrabold text-base mt-0.5 block">&euro; 2,400<span class="text-[10px] font-normal text-gray-500">/mo</span></span>
-        <p class="text-gray-500 dark:text-gray-400 text-[11px] flex items-center gap-1 mt-1.5 mb-2">
-          <span class="material-symbols-outlined" style="font-size:12px">location_on</span>Piața Victoriei, București
-        </p>
-        <div class="flex flex-wrap gap-1">
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">bed</span>1 Rm</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">bathtub</span>1</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">square_foot</span>85 m²</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">chair</span>Furnished</span>
-        </div>
-      </div>
-    </a>
-
-    <!-- Card 4 -->
-    <a href="property_detail.html" class="card shrink-0 w-[280px] bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden snap-start">
-      <div class="relative h-40 overflow-hidden">
-        <div class="absolute top-2 left-2 z-10 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">New</div>
-        <img alt="Penthouse" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9-cTLDmA7X6CEE0ONzgcfz-ohHbvLaQ9x-6BIOrWct_ddnD4J3xLVcoZcgXoYjqnxx0rABO_y2IYmsHtEoU6KmVUX6G5vlMHhRkWDGRWwyutP0POIHpfecm1h930kfrVM0wlWRv4Ro71QLqlnlIMwrqLDNw6yusnJRcgl2qzejSWeYr-NktnIoLCIJZ1_E7yKATKsjxW7HdO1FUfg0T6QDvN2tNxZMt3uPiMPr2Isd0vesZsUK5bhpD2lGv-qcxhsoMKwQIS2nWk"/>
-      </div>
-      <div class="p-3">
-        <h3 class="text-sm font-bold text-gray-900 dark:text-white truncate leading-tight">Penthouse Herăstrău</h3>
-        <span class="text-primary font-extrabold text-base mt-0.5 block">&euro; 680,000</span>
-        <p class="text-gray-500 dark:text-gray-400 text-[11px] flex items-center gap-1 mt-1.5 mb-2">
-          <span class="material-symbols-outlined" style="font-size:12px">location_on</span>Herăstrău, București
-        </p>
-        <div class="flex flex-wrap gap-1">
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">bed</span>3 Rms</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">bathtub</span>2</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">square_foot</span>185 m²</span>
-          <span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">roofing</span>Terrace</span>
-        </div>
-      </div>
-    </a>
-
-  </div>
+  <div id="mhome-newly" class="flex gap-3 overflow-x-auto no-scrollbar snap-x" style="padding-left: calc((100vw - 280px) / 2); padding-right: calc((100vw - 280px) / 2);"><!-- rendered from shared DB --></div>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════════
@@ -1911,6 +1827,30 @@ Reset All Filters
 })();
 </script>
 
+<script>
+/* Newly Listed — rendered from shared mock database */
+(function(){
+  function buildCard(p){
+    var b = p.status==='New'?['bg-primary','New']:p.mode==='rent'?['bg-gray-700','For Rent']:p.status==='Price Drop'?['bg-red-600','Price Drop']:['bg-green-600','Featured'];
+    var chip=function(ic,t){return '<span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black text-gray-700 dark:text-gray-300 px-1.5 py-0.5 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:12px">'+ic+'</span>'+t+'</span>';};
+    var chips=chip('bed',p.rooms+' Rms')+chip('bathtub',(p.bathrooms||1))+chip('square_foot',p.surface)+chip(p.type==='house'?'landscape':'layers',p.type==='house'?((p.lotSize||'-')+' m\u00b2'):((p.floor!=null?p.floor:'-')+'/'+(p.totalFloors||'-')));
+    return '<a href="mobile_property_detail.html?id='+p.id+'" class="card shrink-0 w-[280px] bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden snap-start">'
+      +'<div class="relative h-40 overflow-hidden"><div class="absolute top-2 left-2 z-10 '+b[0]+' text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">'+b[1]+'</div>'
+      +'<img alt="'+p.title+'" class="w-full h-full object-cover" src="'+p.photo+'"/></div>'
+      +'<div class="p-3"><h3 class="text-sm font-bold text-gray-900 dark:text-white truncate leading-tight">'+p.title+'</h3>'
+      +'<span class="text-primary font-extrabold text-base mt-0.5 block">'+p.price+'</span>'
+      +'<p class="text-gray-500 dark:text-gray-400 text-[11px] flex items-center gap-1 mt-1.5 mb-2"><span class="material-symbols-outlined" style="font-size:12px">location_on</span>'+p.address+'</p>'
+      +'<div class="flex flex-wrap gap-1">'+chips+'</div></div></a>';
+  }
+  function render(){
+    var el=document.getElementById('mhome-newly'); if(!el||!window.IMOBIRO)return;
+    var P=IMOBIRO.searchView, step=Math.max(1,Math.floor(P.length/8)), items=[];
+    for(var k=0;k<8;k++){ var it=P[k*step]; if(it)items.push(it); }
+    el.innerHTML=items.map(buildCard).join('');
+  }
+  if(document.readyState!=='loading')render(); else document.addEventListener('DOMContentLoaded',render);
+})();
+</script>
 <script src="cookie-banner.js"></script>
 
 <!-- ════════ IMPORTED SEARCH FILTER POPUP (identical to ImobiroSearchMobile) ════════ -->

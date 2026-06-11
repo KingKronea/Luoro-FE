@@ -4324,6 +4324,27 @@
       return o;
     })(),
 
+    /* View for ImobiroSearchMobile (its `properties` array shape: numeric price, coords:[lng,lat], badge, extras) */
+    mobileSearchView: DB.properties.map(function(p){
+      var badge = p.status==='New' ? {type:'new',label:'New'}
+                : p.status==='Price Drop' ? {type:'drop',label:'Price Drop'}
+                : p.mode==='rent' ? {type:'rent',label:'For Rent'} : null;
+      var extras=[];
+      if(p.balcony && p.balcony!=='—') extras.push(p.balcony.split(' ')[0]);
+      if(p.garden) extras.push('Garden');
+      if(p.parking && p.parking!=='—'){ var m=String(p.parking).match(/\d+/); extras.push(m? m[0]+' spot':'Parking'); }
+      if(!extras.length) extras.push(p.furnished?'Furnished':'Unfurnished');
+      return {
+        id:p.id, title:p.title, price:p.priceNum, type:p.type, rooms:p.rooms, baths:p.bathrooms,
+        area:p.area,
+        floor: p.type==='house' ? ('P+'+Math.max(1,(p.totalFloors||2)-1)) : ((p.floor!=null?p.floor:'-')+'/'+(p.totalFloors||'-')),
+        location:p.address, badge:badge, extras:extras, img:p.photo, coords:[p.lng,p.lat],
+        /* compatibility fields for filter/marker code paths */
+        priceNum:p.priceNum, surfaceNum:p.area, surface:p.surfaceStr, mode:p.mode,
+        subtype:p.subtype, furnished:p.furnished, address:p.address, photo:p.photo, lat:p.lat, lng:p.lng
+      };
+    }),
+
     /* Listing card shape (used by agency_detail ALL_LISTINGS + agent_detail AGENT_LISTINGS) */
     listingCard: function(p){
       return { id:p.id, title:p.title, mode:p.mode, price:p.priceStr, surface:p.surfaceStr,
