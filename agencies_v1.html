@@ -7,6 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<!-- Shared mock database (single source of truth) -->
+<script src="data/mock-data.js"></script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -291,38 +293,7 @@ var AVATAR_COLORS = [
   { bg:'#dc2626', text:'#ffffff' }, { bg:'#0f766e', text:'#ffffff' }
 ];
 
-var AGENCIES = [
-  { id:1,  name:'RE/MAX România',         initials:'RE', location:'Sector 1, Bucharest',  founded:2003,
-    description:'RE/MAX România is part of the world\'s largest real estate network, with a nationwide presence and hundreds of licensed agents serving buyers, sellers, and investors across all major Romanian cities.',
-    specialties:['Residential','Commercial','Rentals'], agents:82, listings:1240, rating:4.8, reviews:312, phone:'+40 21 123 4500', email:'office@remax.ro' },
-  { id:2,  name:'Coldwell Banker România', initials:'CB', location:'Sector 2, Bucharest',  founded:2008,
-    description:'Coldwell Banker România brings global expertise and local market knowledge to residential and luxury property transactions, supported by an international referral network spanning 40+ countries.',
-    specialties:['Residential','Luxury','Commercial'],  agents:54, listings:870,  rating:4.7, reviews:198, phone:'+40 21 234 5600', email:'contact@coldwellbanker.ro' },
-  { id:3,  name:'Imobiliare Pro',         initials:'IP', location:'Cluj-Napoca, Cluj',    founded:2011,
-    description:'Imobiliare Pro is one of Cluj-Napoca\'s leading independent agencies, specializing in residential sales and long-term rentals. Trusted by thousands of clients since 2011.',
-    specialties:['Residential','Rentals'],              agents:28, listings:540,  rating:4.6, reviews:145, phone:'+40 264 123 456', email:'info@imobiliare-pro.ro' },
-  { id:4,  name:'Rin Grand Imobiliare',   initials:'RG', location:'Sector 4, Bucharest',  founded:1997,
-    description:'One of Bucharest\'s oldest and most experienced agencies, Rin Grand Imobiliare has a track record spanning nearly 30 years in residential, commercial, and industrial property.',
-    specialties:['Residential','Commercial','Industrial'], agents:46, listings:920, rating:4.5, reviews:267, phone:'+40 21 345 6700', email:'office@ringrand.ro' },
-  { id:5,  name:'Esop Consulting',        initials:'ES', location:'Sector 1, Bucharest',  founded:2004,
-    description:'Esop Consulting is a boutique firm specializing in commercial real estate: office leasing, retail spaces, and industrial warehouses. Preferred partner for multinational companies expanding in Romania.',
-    specialties:['Commercial','Industrial'],            agents:19, listings:310,  rating:4.9, reviews:88,  phone:'+40 21 456 7800', email:'contact@esop.ro' },
-  { id:6,  name:'Premium Estate',         initials:'PE', location:'Floreasca, Bucharest', founded:2015,
-    description:'Premium Estate focuses exclusively on luxury properties in Bucharest\'s most prestigious neighbourhoods. Their curated portfolio includes penthouses, villas, and high-end new developments.',
-    specialties:['Luxury','Residential'],               agents:14, listings:185,  rating:5.0, reviews:64,  phone:'+40 21 567 8900', email:'hello@premiumestate.ro' },
-  { id:7,  name:'TerenRural.ro',          initials:'TR', location:'Iași, Iași',           founded:2013,
-    description:'TerenRural.ro is Romania\'s dedicated land brokerage. From agricultural parcels and forests to building plots and vineyard estates, they offer the country\'s most comprehensive land portfolio outside Bucharest.',
-    specialties:['Land'],                               agents:22, listings:680,  rating:4.4, reviews:103, phone:'+40 232 123 456', email:'vanzari@teren-rural.ro' },
-  { id:8,  name:'Activ Imobiliare',       initials:'AI', location:'Timișoara, Timiș',     founded:2009,
-    description:'Activ Imobiliare is the top independent agency in western Romania, with deep knowledge of the Timișoara market and strong cross-border connections with buyers from Hungary, Germany, and Austria.',
-    specialties:['Residential','Commercial','Rentals'], agents:35, listings:720,  rating:4.6, reviews:189, phone:'+40 256 123 456', email:'contact@activ-imobiliare.ro' },
-  { id:9,  name:'Invest Imobil',          initials:'II', location:'Sector 3, Bucharest',  founded:2017,
-    description:'Invest Imobil is a fast-growing agency specializing in new-build residential projects and off-plan investments. They work closely with major Bucharest developers to offer exclusive pre-sale pricing.',
-    specialties:['Residential','Luxury'],               agents:21, listings:430,  rating:4.7, reviews:112, phone:'+40 21 678 9000', email:'info@investimobil.ro' },
-  { id:10, name:'GreenSpace Properties',  initials:'GS', location:'Brașov, Brașov',       founded:2012,
-    description:'GreenSpace Properties covers Brașov and the surrounding mountain region, helping buyers find holiday homes, chalets, ski-adjacent apartments, and rural retreats in one of Romania\'s most desirable areas.',
-    specialties:['Residential','Rentals','Land'],       agents:18, listings:395,  rating:4.5, reviews:97,  phone:'+40 268 123 456', email:'hello@greenspace.ro' }
-];
+var AGENCIES = (window.IMOBIRO && IMOBIRO.agencies) ? IMOBIRO.agencies : [];
 
 var currentSpec = 'all';
 

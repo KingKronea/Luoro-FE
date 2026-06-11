@@ -178,35 +178,48 @@ agencies = []
 for i, ag in enumerate(AGENCIES):
     listings = [p for p in properties if p["agencyId"]==i+1]
     team = [a for a in agents if a["agencyId"]==i+1]
+    loc = f"{random.choice(CITIES[ag['city']]['hoods'])}, {ag['city']}"
+    founded = random.randint(2005,2020)
+    initials = "".join([w[0] for w in ag["name"].split()[:2]]).upper()
     agencies.append({
         "id": i+1, "name": ag["name"], "city": ag["city"],
+        "initials": initials, "location": loc, "founded": founded,
+        "description": f"{ag['name']} is a {ag['city']}-based agency with a strong local portfolio, helping buyers, sellers, and investors across the region.",
         "logo": f"https://ui-avatars.com/api/?name={ag['name'].replace(' ','+')}&background=2563EB&color=fff&size=128",
         "rating": round(sum(a["rating"] for a in team)/len(team),1) if team else 4.5,
         "reviews": sum(a["reviews"] for a in team),
-        "listingsCount": len(listings),
-        "agentsCount": len(team),
+        "listings": len(listings), "agents": len(team),
+        "listingsCount": len(listings), "agentsCount": len(team),
         "specialties": random.sample(SPECIALTIES, k=3),
         "phone": f"+40 21 {random.randint(200,399)} {random.randint(1000,9999)}",
         "email": f"office@{ag['name'].split()[0].lower()}.ro",
-        "address": f"{random.choice(CITIES[ag['city']]['hoods'])}, {ag['city']}",
+        "address": loc,
         "verified": random.random()<0.7,
-        "yearFounded": random.randint(2005,2020),
+        "yearFounded": founded,
     })
 
 # ---------------- Developers ----------------
 developers = []
 for i, dv in enumerate(DEVELOPERS):
+    completed = random.randint(3,12); ongoing = random.randint(1,5)
+    foundedd = random.randint(2000,2018)
     developers.append({
         "id": i+1, "name": dv["name"], "city": dv["city"],
+        "initials": "".join([w[0] for w in dv["name"].split()[:2]]).upper(),
+        "location": f"{random.choice(CITIES[dv['city']]['hoods'])}, {dv['city']}",
+        "founded": foundedd,
+        "description": f"{dv['name']} is a {dv['city']}-based developer specializing in residential and mixed-use projects across Romania.",
         "logo": f"https://ui-avatars.com/api/?name={dv['name'].replace(' ','+')}&background=2563EB&color=fff&size=128",
         "rating": round(random.uniform(4.0,5.0),1),
         "reviews": random.randint(20,200),
-        "projectsCount": random.randint(2,9),
+        "completed": completed, "ongoing": ongoing,
+        "units": random.randint(400,3000),
+        "projectsCount": completed+ongoing,
         "specialties": random.sample(["Residential","Mixed-Use","Luxury","Office","Eco / Green"], k=2),
         "phone": f"+40 21 {random.randint(200,399)} {random.randint(1000,9999)}",
         "email": f"contact@{dv['name'].split()[0].lower()}.ro",
         "verified": True,
-        "yearFounded": random.randint(2000,2018),
+        "yearFounded": foundedd,
     })
 
 # ---------------- Complexes ----------------
