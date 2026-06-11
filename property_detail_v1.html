@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.css"/>
 <script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<!-- Shared mock database + property-detail populator (fills [data-pd] hooks from ?id) -->
+<script src="data/mock-data.js"></script>
+<script src="data/pd-populate.js"></script>
 <script>
 tailwind.config = {
   darkMode: 'class',
@@ -1215,7 +1218,10 @@ document.addEventListener('click', function(e) {
   var _miniPropMarkers = [];
   var _goPropMarkers   = [];
 
-  var PROP_LNG = 26.1021, PROP_LAT = 44.4601;
+  // Coordinates come from the shared DB based on ?id (falls back to the original demo location).
+  var _pdId = parseInt(new URLSearchParams(location.search).get('id'), 10);
+  var _pdProp = (window.IMOBIRO && IMOBIRO.propertyById(_pdId)) || null;
+  var PROP_LNG = _pdProp ? _pdProp.lng : 26.1021, PROP_LAT = _pdProp ? _pdProp.lat : 44.4601;
   var CATS = ['transport','education','shopping','medical','restaurant','bank','park','parking'];
 
   var POIS = []; // populated from Overpass API on first gallery open
