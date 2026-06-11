@@ -73,18 +73,28 @@ for i, ag in enumerate(AGENCIES):
     n_agents = random.randint(2,3)
     for _ in range(n_agents):
         fn = random.choice(FIRST); ln = random.choice(LAST)
+        ascii_ln = ln.lower().replace('ă','a').replace('î','i').replace('â','a').replace('ș','s').replace('ț','t')
+        title = random.choice(["Senior Sales Agent","Residential Specialist","Property Consultant","Commercial Agent","Broker"])
+        specs = random.sample(["Residential","Luxury","Rentals","Commercial","New Builds","Investment"], k=2)
         agents.append({
             "id": aid,
             "name": f"{fn} {ln}",
+            "initials": (fn[0]+ln[0]).upper(),
+            "colorIdx": aid % 8,
             "agencyId": i+1,
+            "agencyName": ag["name"],
             "city": ag["city"],
             "phone": f"+40 7{random.randint(10,39)} {random.randint(100,999)} {random.randint(100,999)}",
-            "email": f"{fn.lower()}.{ln.lower().replace('ă','a').replace('î','i').replace('â','a').replace('ș','s').replace('ț','t')}@{ag['name'].split()[0].lower()}.ro",
+            "email": f"{fn.lower()}.{ascii_ln}@{ag['name'].split()[0].lower()}.ro",
             "photo": f"https://i.pravatar.cc/160?img={aid}",
             "rating": round(random.uniform(4.2,5.0),1),
             "reviews": random.randint(8,140),
-            "listingsCount": 0,  # filled later
-            "title": random.choice(["Senior Agent","Sales Agent","Property Consultant","Broker"]),
+            "listingsCount": 0, "listings": 0,  # filled later
+            "title": title,
+            "specialties": specs,
+            "yearsActive": random.randint(2,15),
+            "languages": ["Romanian"] + random.sample(["English","German","French","Hungarian","Italian"], k=random.randint(1,2)),
+            "bio": f"{fn} is a {title.lower()} at {ag['name']}, focused on the {ag['city']} market with a track record across {specs[0].lower()} and {specs[1].lower()} properties.",
         })
         aid += 1
 
@@ -156,7 +166,7 @@ for city, cfg in CITIES.items():
             "photo": photo_url(chosen[0],400,300),
             "photos": [photo_url(p,600,400) for p in chosen],
         })
-        agent["listingsCount"] += 1
+        agent["listingsCount"] += 1; agent["listings"] += 1
         pid += 1
 
 # ---- Titles ----
@@ -182,9 +192,10 @@ for i, ag in enumerate(AGENCIES):
     founded = random.randint(2005,2020)
     initials = "".join([w[0] for w in ag["name"].split()[:2]]).upper()
     agencies.append({
-        "id": i+1, "name": ag["name"], "city": ag["city"],
+        "id": i+1, "name": ag["name"], "city": ag["city"], "colorIdx": i % 8,
         "initials": initials, "location": loc, "founded": founded,
         "description": f"{ag['name']} is a {ag['city']}-based agency with a strong local portfolio, helping buyers, sellers, and investors across the region.",
+        "about": f"Founded in {founded}, {ag['name']} has grown into one of {ag['city']}'s trusted real estate agencies. The team handles residential and investment properties across the region, combining deep local market knowledge with a client-first approach to help buyers, sellers, landlords, and investors reach their goals.",
         "logo": f"https://ui-avatars.com/api/?name={ag['name'].replace(' ','+')}&background=2563EB&color=fff&size=128",
         "rating": round(sum(a["rating"] for a in team)/len(team),1) if team else 4.5,
         "reviews": sum(a["reviews"] for a in team),
@@ -194,6 +205,9 @@ for i, ag in enumerate(AGENCIES):
         "phone": f"+40 21 {random.randint(200,399)} {random.randint(1000,9999)}",
         "email": f"office@{ag['name'].split()[0].lower()}.ro",
         "address": loc,
+        "website": f"{ag['name'].split()[0].lower()}.ro",
+        "languages": ["Romanian"] + random.sample(["English","German","French","Hungarian"], k=random.randint(1,2)),
+        "certifications": random.sample(["ANAI Licensed Agency","Romanian Real Estate Association","ISO 9001 Certified","Energy Audit Partner"], k=2),
         "verified": random.random()<0.7,
         "yearFounded": founded,
     })
@@ -204,7 +218,7 @@ for i, dv in enumerate(DEVELOPERS):
     completed = random.randint(3,12); ongoing = random.randint(1,5)
     foundedd = random.randint(2000,2018)
     developers.append({
-        "id": i+1, "name": dv["name"], "city": dv["city"],
+        "id": i+1, "name": dv["name"], "city": dv["city"], "colorIdx": i % 8,
         "initials": "".join([w[0] for w in dv["name"].split()[:2]]).upper(),
         "location": f"{random.choice(CITIES[dv['city']]['hoods'])}, {dv['city']}",
         "founded": foundedd,
@@ -353,6 +367,20 @@ api = """;
       });
       return o;
     })(),
+
+    /* Listing card shape (used by agency_detail ALL_LISTINGS + agent_detail AGENT_LISTINGS) */
+    listingCard: function(p){
+      return { id:p.id, title:p.title, mode:p.mode, price:p.priceStr, surface:p.surfaceStr,
+               rooms:p.rooms, bathrooms:p.bathrooms, address:p.address, photo:p.photo, type:p.type };
+    },
+    /* Objects keyed by agency/agent id -> arrays (shapes the detail pages expect) */
+    listingCardsByAgency: (function(){ var o={}; DB.properties.forEach(function(p){ (o[p.agencyId]=o[p.agencyId]||[]).push(
+        { id:p.id, title:p.title, mode:p.mode, price:p.priceStr, surface:p.surfaceStr, rooms:p.rooms, bathrooms:p.bathrooms, address:p.address, photo:p.photo, type:p.type }); }); return o; })(),
+    listingCardsByAgent: (function(){ var o={}; DB.properties.forEach(function(p){ (o[p.agentId]=o[p.agentId]||[]).push(
+        { id:p.id, title:p.title, mode:p.mode, price:p.priceStr, surface:p.surfaceStr, rooms:p.rooms, bathrooms:p.bathrooms, address:p.address, photo:p.photo, type:p.type }); }); return o; })(),
+    agentCardsByAgency: (function(){ var o={}; DB.agents.forEach(function(a){ (o[a.agencyId]=o[a.agencyId]||[]).push(
+        { id:a.id, name:a.name, initials:a.initials, title:a.title, listings:a.listingsCount, phone:a.phone, email:a.email, colorIdx:a.colorIdx }); }); return o; })(),
+    reviewsMap: (function(){ var o={}; DB.reviews.forEach(function(r){ (o[r.agencyId]=o[r.agencyId]||[]).push(r); }); return o; })(),
 
     fmt: fmt
   };
