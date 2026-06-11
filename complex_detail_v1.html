@@ -9,6 +9,14 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
+<!-- Shared mock database (per-type files) + access layer -->
+<script src="data/properties.js"></script>
+<script src="data/agencies.js"></script>
+<script src="data/agents.js"></script>
+<script src="data/developers.js"></script>
+<script src="data/complexes.js"></script>
+<script src="data/reviews.js"></script>
+<script src="data/imobiro.js"></script>
 <script>
 tailwind.config={darkMode:"class",theme:{extend:{colors:{
   primary:"#2563EB","primary-dark":"#1d4ed8",
@@ -151,89 +159,10 @@ var AMENITY_META = {
   ev_charging:{icon:'ev_station',label:'EV Charging'}
 };
 
-var COMPLEXES = [
-  { id:'n1', devId:1, devName:'Nordis Group', devInitials:'NG', devColorIdx:0,
-    name:'Nordis Mamaia', location:'Mamaia, Constanța', status:'completed', type:'Residential',
-    units:800, available:0, priceMin:85000, priceMax:250000, deliveryDate:'Q4 2022', floors:12,
-    surfaceMin:38, surfaceMax:120, progress:100, lat:44.2795, lng:28.6419,
-    amenities:['pool','spa','parking','concierge','beach_access','gym','security'],
-    unitTypes:[{label:'Studio',count:200,priceFrom:85000,priceTo:110000,surfaceRange:'38–45 m²',available:0},{label:'2 Rooms',count:320,priceFrom:130000,priceTo:180000,surfaceRange:'55–72 m²',available:0},{label:'3 Rooms',count:200,priceFrom:180000,priceTo:220000,surfaceRange:'78–95 m²',available:0},{label:'4 Rooms',count:80,priceFrom:220000,priceTo:250000,surfaceRange:'102–120 m²',available:0}],
-    photos:['https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80','https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80','https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800&q=80','https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80','https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80'],
-    description:'Nordis Mamaia is a fully-serviced resort-style residential complex on the Black Sea coast. The development offers hotel-managed apartments with rental income potential, world-class amenities, and direct beach access. Each unit is delivered fully furnished to a 5-star standard, with owners benefitting from a professional rental management programme run by the Nordis Hotels brand.',
-    highlights:['5-star hotel-managed apartments','Guaranteed rental income programme','Direct Black Sea beach access','Year-round concierge and housekeeping'],
-    pois:[{type:'beach',icon:'beach_access',name:'Mamaia Beach',dist:'50m'},{type:'transport',icon:'directions_bus',name:'Bus Stop',dist:'150m'},{type:'restaurant',icon:'restaurant',name:'Casino Mamaia',dist:'400m'},{type:'medical',icon:'local_hospital',name:'Clinic Mamaia',dist:'800m'}] },
-
-  { id:'n2', devId:1, devName:'Nordis Group', devInitials:'NG', devColorIdx:0,
-    name:'Nordis Sinaia', location:'Sinaia, Prahova', status:'in-construction', type:'Mixed',
-    units:400, available:280, priceMin:120000, priceMax:350000, deliveryDate:'Q3 2025', floors:8,
-    surfaceMin:42, surfaceMax:140, progress:68, lat:45.3633, lng:25.5502,
-    amenities:['pool','ski_in_out','parking','spa','gym','playground','concierge','security'],
-    unitTypes:[{label:'Studio',count:80,priceFrom:120000,priceTo:145000,surfaceRange:'42–50 m²',available:60},{label:'2 Rooms',count:160,priceFrom:165000,priceTo:210000,surfaceRange:'60–78 m²',available:110},{label:'3 Rooms',count:100,priceFrom:240000,priceTo:295000,surfaceRange:'85–110 m²',available:70},{label:'4 Rooms',count:60,priceFrom:310000,priceTo:350000,surfaceRange:'120–140 m²',available:40}],
-    photos:['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=80','https://images.unsplash.com/photo-1548247416-ec66f4900b2e?w=800&q=80','https://images.unsplash.com/photo-1610569017721-0e994d4f7618?w=800&q=80','https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80','https://images.unsplash.com/photo-1606046604972-77cc76aee944?w=800&q=80'],
-    description:'Nordis Sinaia is a premium mountain resort complex nestled at the foot of the Bucegi Mountains, offering ski-in/ski-out access and panoramic valley views. Designed for year-round use, the development blends luxury residential living with resort-quality amenities. Units are available for personal use or through the Nordis rental management programme, making this an attractive investment in one of Romania\'s most sought-after mountain destinations.',
-    highlights:['Ski-in / ski-out direct slope access','Mountain panorama views from all units','All-season resort amenities','Hotel management programme with rental income'],
-    pois:[{type:'ski',icon:'downhill_skiing',name:'Telegondola Sinaia',dist:'200m'},{type:'transport',icon:'train',name:'Sinaia Train Station',dist:'1.2km'},{type:'restaurant',icon:'restaurant',name:'Casino Sinaia',dist:'600m'},{type:'medical',icon:'local_hospital',name:'Sinaia Hospital',dist:'1.5km'}] },
-
-  { id:'o1', devId:2, devName:'One United Properties', devInitials:'ONE', devColorIdx:1,
-    name:'One Floreasca City', location:'Floreasca, Bucharest', status:'completed', type:'Mixed',
-    units:830, available:0, priceMin:180000, priceMax:900000, deliveryDate:'Q2 2021', floors:18,
-    surfaceMin:50, surfaceMax:250, progress:100, lat:44.4631, lng:26.0969,
-    amenities:['concierge','parking','pool','gym','retail','rooftop','security','ev_charging'],
-    unitTypes:[{label:'1 Room',count:200,priceFrom:180000,priceTo:240000,surfaceRange:'50–65 m²',available:0},{label:'2 Rooms',count:350,priceFrom:280000,priceTo:420000,surfaceRange:'72–95 m²',available:0},{label:'3 Rooms',count:200,priceFrom:420000,priceTo:650000,surfaceRange:'100–140 m²',available:0},{label:'4+ Rooms',count:80,priceFrom:650000,priceTo:900000,surfaceRange:'160–250 m²',available:0}],
-    photos:['https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80','https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80','https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80','https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80'],
-    description:'One Floreasca City is a landmark mixed-use development in the heart of Bucharest\'s most prestigious neighbourhood. The complex features luxury apartments, Class A offices, and curated ground-floor retail across two iconic towers. All residences offer generous ceiling heights, premium finishes, and unobstructed city views, with a dedicated concierge team and the highest-specification common areas.',
-    highlights:['BREEAM certified construction','Iconic Floreasca district address','Combined residential + office + retail','Rooftop infinity pool with city panorama'],
-    pois:[{type:'transport',icon:'subway',name:'Ștefan cel Mare Metro',dist:'600m'},{type:'park',icon:'park',name:'Floreasca Park',dist:'300m'},{type:'retail',icon:'shopping_cart',name:'Promenada Mall',dist:'800m'},{type:'medical',icon:'local_hospital',name:'MedLife Floreasca',dist:'400m'}] },
-
-  { id:'i2', devId:4, devName:'Impact Developer', devInitials:'ID', devColorIdx:3,
-    name:'Greenfield Phase 4', location:'Băneasa, Bucharest', status:'in-construction', type:'Residential',
-    units:600, available:420, priceMin:110000, priceMax:280000, deliveryDate:'Q3 2025', floors:8,
-    surfaceMin:42, surfaceMax:120, progress:61, lat:44.5093, lng:26.0626,
-    amenities:['pool','parking','playground','green_spaces','gym','school','security','ev_charging'],
-    unitTypes:[{label:'Studio',count:60,priceFrom:110000,priceTo:138000,surfaceRange:'42–50 m²',available:40},{label:'2 Rooms',count:240,priceFrom:148000,priceTo:195000,surfaceRange:'58–72 m²',available:165},{label:'3 Rooms',count:200,priceFrom:195000,priceTo:250000,surfaceRange:'80–100 m²',available:140},{label:'4 Rooms',count:100,priceFrom:248000,priceTo:280000,surfaceRange:'108–120 m²',available:75}],
-    photos:['https://images.unsplash.com/photo-1602941525421-8f8b81d3edbb?w=1200&q=80','https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80','https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80'],
-    description:'Greenfield Phase 4 continues the award-winning Greenfield community in Băneasa — one of Bucharest\'s most established residential neighbourhoods. The phase introduces 600 new apartments across 8 buildings, benefiting from the fully operational community infrastructure including private school, commercial centre, parks and recreational facilities already built in previous phases. Buyers benefit from top-rated construction quality at accessible price points.',
-    highlights:['Part of Bucharest\'s largest residential community','Private school within the complex','Over 40,000 m² of green spaces','Strong price appreciation history'],
-    pois:[{type:'school',icon:'school',name:'Greenfield School',dist:'250m'},{type:'retail',icon:'storefront',name:'Greenfield Commercial',dist:'300m'},{type:'transport',icon:'directions_bus',name:'Bus Băneasa',dist:'500m'},{type:'park',icon:'park',name:'Băneasa Forest',dist:'1.2km'}] },
-
-  { id:'r2', devId:6, devName:'River Development', devInitials:'RD', devColorIdx:5,
-    name:'River Garden', location:'Sector 6, Bucharest', status:'in-construction', type:'Residential',
-    units:480, available:320, priceMin:95000, priceMax:240000, deliveryDate:'Q3 2025', floors:9,
-    surfaceMin:42, surfaceMax:115, progress:58, lat:44.4268, lng:26.0137,
-    amenities:['parking','pool','gym','playground','green_spaces','security','bike_storage','ev_charging'],
-    unitTypes:[{label:'Studio',count:80,priceFrom:95000,priceTo:118000,surfaceRange:'42–50 m²',available:55},{label:'2 Rooms',count:200,priceFrom:130000,priceTo:175000,surfaceRange:'58–72 m²',available:135},{label:'3 Rooms',count:140,priceFrom:180000,priceTo:220000,surfaceRange:'80–100 m²',available:95},{label:'4 Rooms',count:60,priceFrom:215000,priceTo:240000,surfaceRange:'105–115 m²',available:35}],
-    photos:['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&q=80','https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80','https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80','https://images.unsplash.com/photo-1613977257363-707ba9348227?w=800&q=80','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80'],
-    description:'River Garden is a thoughtfully designed residential complex in Sector 6, built around quality of life. The project offers spacious, light-filled apartments with generous balconies and large windows, surrounded by 8,000 m² of landscaped gardens and recreational areas. European construction standards, underground parking for all units, and a vibrant community atmosphere make River Garden one of Bucharest\'s best-value new developments.',
-    highlights:['8,000 m² of landscaped gardens','Underground parking for all units','Energy efficiency class A+','Close to Cotroceni Palace and parks'],
-    pois:[{type:'park',icon:'park',name:'Tineretului Park',dist:'400m'},{type:'transport',icon:'subway',name:'Eroilor Metro',dist:'900m'},{type:'medical',icon:'local_hospital',name:'Spitalul Elias',dist:'1.1km'},{type:'retail',icon:'shopping_cart',name:'Park Lake Mall',dist:'3.5km'}] },
-
-  { id:'c2', devId:7, devName:'Cordia Romania', devInitials:'CR', devColorIdx:6,
-    name:'Cordia Verde', location:'Sector 4, Bucharest', status:'in-construction', type:'Residential',
-    units:360, available:280, priceMin:88000, priceMax:175000, deliveryDate:'Q4 2025', floors:7,
-    surfaceMin:40, surfaceMax:100, progress:38, lat:44.3985, lng:26.1143,
-    amenities:['parking','playground','green_spaces','elevator','gym','security'],
-    unitTypes:[{label:'2 Rooms',count:120,priceFrom:88000,priceTo:118000,surfaceRange:'40–56 m²',available:95},{label:'3 Rooms',count:160,priceFrom:120000,priceTo:150000,surfaceRange:'65–80 m²',available:125},{label:'4 Rooms',count:80,priceFrom:152000,priceTo:175000,surfaceRange:'88–100 m²',available:60}],
-    photos:['https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?w=1200&q=80','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80','https://images.unsplash.com/photo-1449844908441-8829872d2607?w=800&q=80','https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&q=80','https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'],
-    description:'Cordia Verde is the latest project from Cordia Romania, part of the pan-European Futureal Group. Offering well-designed, affordable apartments in Sector 4, the complex combines Central European quality standards with Romania-market pricing. Each building features large windows, energy-efficient systems, underground parking, and access to shared green recreational spaces — all within 15 minutes of central Bucharest.',
-    highlights:['Futureal Group European quality standard','Energy class A — lower utility bills','Flexible payment plans available','Close to Tineretului and Văcărești parks'],
-    pois:[{type:'park',icon:'park',name:'Tineretului Park',dist:'700m'},{type:'transport',icon:'subway',name:'Timpuri Noi Metro',dist:'1.0km'},{type:'retail',icon:'shopping_cart',name:'Băneasa Shopping City',dist:'4.2km'},{type:'school',icon:'school',name:'Liceul Jean Monnet',dist:'600m'}] },
-
-  { id:'s4', devId:8, devName:'Speedwell', devInitials:'SW', devColorIdx:7,
-    name:'Mplateau Pipera', location:'Pipera, Ilfov', status:'in-construction', type:'Residential',
-    units:560, available:420, priceMin:95000, priceMax:230000, deliveryDate:'Q3 2025', floors:10,
-    surfaceMin:42, surfaceMax:108, progress:50, lat:44.5048, lng:26.1231,
-    amenities:['parking','pool','gym','playground','green_spaces','smart_building','ev_charging','security'],
-    unitTypes:[{label:'Studio',count:100,priceFrom:95000,priceTo:115000,surfaceRange:'42–50 m²',available:75},{label:'2 Rooms',count:240,priceFrom:130000,priceTo:165000,surfaceRange:'58–72 m²',available:180},{label:'3 Rooms',count:160,priceFrom:180000,priceTo:210000,surfaceRange:'80–98 m²',available:120},{label:'4 Rooms',count:60,priceFrom:210000,priceTo:230000,surfaceRange:'100–108 m²',available:45}],
-    photos:['https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1200&q=80','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80','https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80','https://images.unsplash.com/photo-1613977257363-707ba9348227?w=800&q=80'],
-    description:'Mplateau Pipera is Speedwell\'s flagship residential project, designed for modern urban living in Bucharest\'s northern tech corridor. The development features smart home automation in every unit, EV charging infrastructure, and a focus on sustainability and connectivity. The Pipera location puts residents steps from the major corporate campuses and within 20 minutes of central Bucharest.',
-    highlights:['Smart home automation in every apartment','BREEAM sustainability certification','Located in Bucharest\'s top tech corridor','EV charging stations throughout complex'],
-    pois:[{type:'transport',icon:'subway',name:'Pipera Metro',dist:'400m'},{type:'retail',icon:'shopping_cart',name:'Baneasa Shopping',dist:'3km'},{type:'park',icon:'park',name:'Pipera Lake',dist:'800m'},{type:'medical',icon:'local_hospital',name:'Medicover Pipera',dist:'600m'}] }
-];
+var COMPLEXES = (window.IMOBIRO ? IMOBIRO.complexes : []);
 
 // Add remaining complexes as stubs for routing
-var COMPLEX_STUBS = {
-  'n3':{id:'n3',devId:1,devName:'Nordis Group',devInitials:'NG',devColorIdx:0,name:'Nordis Poiana Brașov',location:'Poiana Brașov',status:'planned',type:'Residential',units:600,available:600,priceMin:95000,priceMax:300000,deliveryDate:'Q2 2026',floors:10,surfaceMin:35,surfaceMax:130,progress:0,lat:45.4016,lng:25.5548,amenities:['pool','parking','gym','playground','green_spaces'],unitTypes:[{label:'Studio',count:120,priceFrom:95000,priceTo:130000,surfaceRange:'35–48 m²',available:120},{label:'2 Rooms',count:240,priceFrom:145000,priceTo:190000,surfaceRange:'58–74 m²',available:240},{label:'3 Rooms',count:160,priceFrom:210000,priceTo:260000,surfaceRange:'80–100 m²',available:160},{label:'4 Rooms',count:80,priceFrom:265000,priceTo:300000,surfaceRange:'110–130 m²',available:80}],photos:['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80','https://images.unsplash.com/photo-1548247416-ec66f4900b2e?w=800&q=80','https://images.unsplash.com/photo-1610569017721-0e994d4f7618?w=800&q=80','https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80'],description:'Nordis Poiana Brașov brings resort-style living to Romania\'s most famous ski destination. Pre-sale now open.',highlights:['Ski resort living','Mountain views','Hotel management option','Pre-sale pricing'],pois:[{type:'ski',icon:'downhill_skiing',name:'Poiana Brașov Slopes',dist:'300m'},{type:'transport',icon:'directions_bus',name:'Bus to Brașov',dist:'200m'}]}
-};
+var COMPLEX_STUBS = {};
 
 function getComplex(id) {
   var c = COMPLEXES.find(function(x){ return x.id===id; });

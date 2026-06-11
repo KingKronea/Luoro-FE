@@ -212,52 +212,107 @@ for i, ag in enumerate(AGENCIES):
         "yearFounded": founded,
     })
 
-# ---------------- Developers ----------------
+# ---------------- Developers (base; stats back-filled after complexes) ----------------
+DEV_CERTS = ["ISO 9001:2015 Quality Management","Green Building Certified","Romanian Developer Association Member",
+             "BREEAM Certified","Nearly Zero-Energy Buildings (nZEB)"]
 developers = []
 for i, dv in enumerate(DEVELOPERS):
-    completed = random.randint(3,12); ongoing = random.randint(1,5)
     foundedd = random.randint(2000,2018)
+    loc = f"{random.choice(CITIES[dv['city']]['hoods'])}, {dv['city']}"
     developers.append({
         "id": i+1, "name": dv["name"], "city": dv["city"], "colorIdx": i % 8,
         "initials": "".join([w[0] for w in dv["name"].split()[:2]]).upper(),
-        "location": f"{random.choice(CITIES[dv['city']]['hoods'])}, {dv['city']}",
-        "founded": foundedd,
-        "description": f"{dv['name']} is a {dv['city']}-based developer specializing in residential and mixed-use projects across Romania.",
+        "location": loc, "founded": foundedd, "yearFounded": foundedd,
+        "description": f"{dv['name']} is a {dv['city']}-based developer specializing in premium residential and mixed-use projects across Romania.",
+        "experience": f"{2026-foundedd}+ years delivering residential and mixed-use developments, with a focus on quality construction and modern amenities.",
         "logo": f"https://ui-avatars.com/api/?name={dv['name'].replace(' ','+')}&background=2563EB&color=fff&size=128",
         "rating": round(random.uniform(4.0,5.0),1),
         "reviews": random.randint(20,200),
-        "completed": completed, "ongoing": ongoing,
-        "units": random.randint(400,3000),
-        "projectsCount": completed+ongoing,
         "specialties": random.sample(["Residential","Mixed-Use","Luxury","Office","Eco / Green"], k=2),
         "phone": f"+40 21 {random.randint(200,399)} {random.randint(1000,9999)}",
         "email": f"contact@{dv['name'].split()[0].lower()}.ro",
+        "website": f"{dv['name'].split()[0].lower()}.ro",
+        "certifications": random.sample(DEV_CERTS, k=3),
         "verified": True,
-        "yearFounded": foundedd,
+        "completed": 0, "ongoing": 0, "units": 0, "projectsCount": 0,  # filled below
     })
 
-# ---------------- Complexes ----------------
+# ---------------- Complexes (rich — these ARE the developers' projects) ----------------
+CX_AMENITIES = ["pool","parking","gym","playground","green_spaces","concierge","security","retail",
+                "rooftop","spa","ev_charging","bike_storage","sauna","coworking"]
+CX_HIGHLIGHTS = ["Premium finishes throughout","Generous green areas","Smart-home ready",
+                 "Underground parking included","Rooftop terrace with city views","24/7 concierge & security",
+                 "Energy-efficient construction","Walking distance to public transport","On-site retail & services",
+                 "Hotel-style rental management option"]
+CX_POI_POOL = [
+    {"type":"transport","icon":"directions_subway","name":"Metro Station"},
+    {"type":"transport","icon":"directions_bus","name":"Bus Stop"},
+    {"type":"shopping","icon":"shopping_cart","name":"Supermarket"},
+    {"type":"shopping","icon":"local_mall","name":"Shopping Mall"},
+    {"type":"education","icon":"school","name":"School"},
+    {"type":"park","icon":"park","name":"Park"},
+    {"type":"medical","icon":"local_hospital","name":"Medical Clinic"},
+    {"type":"restaurant","icon":"restaurant","name":"Restaurants"},
+]
+UNIT_DEFS = [("Studio",35,52,0.25),("2 Rooms",54,75,0.40),("3 Rooms",78,105,0.25),("4 Rooms",110,150,0.10)]
+
+N_CX = 10
 complexes = []
-for i, nm in enumerate(COMPLEX_NAMES):
-    city = list(CITIES.keys())[i % len(CITIES)]
-    cfg = CITIES[city]
-    dev = developers[i % len(developers)]
-    units = random.randint(40,400)
-    pf = random.randint(int(cfg["ppsqm"]*0.8), int(cfg["ppsqm"]*1.3))
+for i in range(N_CX):
+    dev  = developers[i % len(developers)]
+    city = dev["city"] if random.random() < 0.6 else random.choice(list(CITIES.keys()))
+    cfg  = CITIES[city]; hood = random.choice(cfg["hoods"])
+    status   = random.choice(["completed","in-construction","in-construction","planned"])
+    progress = 100 if status=="completed" else (0 if status=="planned" else random.randint(25,85))
+    units    = random.choice([120,200,300,400,600,800])
+    ppsqm    = int(cfg["ppsqm"] * random.uniform(0.9,1.4))
+    unitTypes=[]; total_avail=0
+    for label,smin,smax,frac in UNIT_DEFS:
+        count = max(1,int(units*frac))
+        pf = round_price(int(smin*ppsqm)); pt = round_price(int(smax*ppsqm))
+        avail = 0 if status=="completed" else (count if status=="planned" else int(count*random.uniform(0.3,0.8)))
+        total_avail += avail
+        unitTypes.append({"label":label,"count":count,"priceFrom":pf,"priceTo":pt,
+                          "surfaceRange":f"{smin}–{smax} m²","available":avail})
+    priceMin = min(u["priceFrom"] for u in unitTypes); priceMax = max(u["priceTo"] for u in unitTypes)
+    dq = random.randint(1,4); dy = random.randint(2022,2027)
+    ph = random.sample(APT_PHOTOS, k=5)
+    nm = COMPLEX_NAMES[i % len(COMPLEX_NAMES)]
+    if i >= len(COMPLEX_NAMES): nm = nm + " " + city
+    pois=[]
+    for poi in random.sample(CX_POI_POOL, k=random.randint(2,4)):
+        pois.append({"type":poi["type"],"icon":poi["icon"],"name":poi["name"],
+                     "dist":f"{random.choice([50,100,150,200,300,400,500,800])}m"})
+    cx_type = random.choice(["Residential","Residential","Mixed"])
     complexes.append({
-        "id": i+1, "name": nm, "city": city,
-        "developerId": dev["id"], "developer": dev["name"],
-        "address": f"{random.choice(cfg['hoods'])}, {city}",
+        "id": f"c{i+1}", "devId": dev["id"], "devName": dev["name"],
+        "devInitials": dev["initials"], "devColorIdx": dev["colorIdx"],
+        "name": nm, "location": f"{hood}, {city}", "city": city,
+        "status": status, "type": cx_type,
+        "units": units, "available": total_avail,
+        "priceMin": priceMin, "priceMax": priceMax, "pricePerSqm": ppsqm,
+        "deliveryDate": f"Q{dq} {dy}", "floors": random.randint(4,18),
+        "surfaceMin": UNIT_DEFS[0][1], "surfaceMax": UNIT_DEFS[-1][2], "progress": progress,
         "lat": round(cfg["lat"]+random.uniform(-0.03,0.03),4),
         "lng": round(cfg["lng"]+random.uniform(-0.03,0.03),4),
-        "units": units, "available": random.randint(5, units//2),
-        "priceFrom": round_price(38*pf), "pricePerSqm": pf,
-        "status": random.choice(["In Construction","Completed","Pre-Launch"]),
-        "completion": f"Q{random.randint(1,4)} {random.randint(2026,2028)}",
-        "photo": photo_url(random.choice(APT_PHOTOS),800,500),
-        "photos": [photo_url(p,800,500) for p in random.sample(APT_PHOTOS,4)],
-        "amenities": random.sample(["Parking","Gym","Pool","Playground","24/7 Security","Green Areas","Retail","Bike Storage"], k=5),
+        "amenities": random.sample(CX_AMENITIES, k=random.randint(5,8)),
+        "unitTypes": unitTypes,
+        "photos": [photo_url(p,1200,800) for p in ph],
+        "photo": photo_url(ph[0],800,500),
+        "description": f"{nm} is a {status.replace('-',' ')} {cx_type.lower()} development in {hood}, {city}, "
+                       f"offering {units} units across {random.randint(4,18)} floors with modern amenities and quality finishes. "
+                       f"Delivery: Q{dq} {dy}.",
+        "highlights": random.sample(CX_HIGHLIGHTS, k=4),
+        "pois": pois,
     })
+
+# back-fill developer headline stats from their actual complexes
+for dev in developers:
+    dcx = [c for c in complexes if c["devId"]==dev["id"]]
+    dev["completed"]    = sum(1 for c in dcx if c["status"]=="completed")
+    dev["ongoing"]      = sum(1 for c in dcx if c["status"]!="completed")
+    dev["units"]        = sum(c["units"] for c in dcx)
+    dev["projectsCount"]= len(dcx)
 
 # ---------------- Reviews (per agency) ----------------
 REVIEW_TEXTS = [
@@ -282,146 +337,39 @@ for ag in agencies:
         })
         rid += 1
 
-DB = {
-    "properties": properties,
-    "agencies": agencies,
-    "agents": agents,
-    "developers": developers,
-    "complexes": complexes,
-    "reviews": reviews,
-}
 
-# ---------------- Emit JS ----------------
-header = """/* ============================================================
- * imobiro — SHARED MOCK DATABASE  (single source of truth)
- * Auto-generated by data/_generate.py — DO NOT edit by hand;
- * edit the generator and re-run:  python3 data/_generate.py
- *
- * Exposes window.IMOBIRO with the raw data + per-page "views"
- * that return records pre-shaped for each page's existing code.
- * ============================================================ */
-(function (global) {
-  var DB = """
-api = """;
+# ---------------- Emit per-type data files ----------------
+from collections import Counter
 
-  function fmt(n){ return '€' + Number(n).toLocaleString('en-US'); }
-  function cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : s; }
+BANNER = ("/* ============================================================\n"
+          " * imobiro mock data \u2014 {title}\n"
+          " * Auto-generated by data/_generate.py \u2014 re-run to regenerate:\n"
+          " *   python3 data/_generate.py\n"
+          " * FAKE test data. Pages never read these directly \u2014 they go\n"
+          " * through the access layer data/imobiro.js (the swap point for a\n"
+          " * real backend later).\n"
+          " * ============================================================ */\n")
 
-  var byId = function(arr){ var m={}; arr.forEach(function(x){ m[x.id]=x; }); return m; };
-  var P = byId(DB.properties), AG = byId(DB.agencies), AGT = byId(DB.agents),
-      DV = byId(DB.developers), CX = byId(DB.complexes);
+def write_type(fname, key, arr):
+    with open("data/%s.js" % fname, "w", encoding="utf-8") as f:
+        f.write(BANNER.format(title=fname))
+        f.write("window.ImobiroData = window.ImobiroData || {};\n")
+        f.write("window.ImobiroData.%s = " % key)
+        f.write(json.dumps(arr, ensure_ascii=False, indent=2))
+        f.write(";\n")
 
-  var IMOBIRO = {
-    raw: DB,
-    properties: DB.properties,
-    agencies: DB.agencies,
-    agents: DB.agents,
-    developers: DB.developers,
-    complexes: DB.complexes,
-    reviews: DB.reviews,
+write_type("properties", "properties", properties)
+write_type("agencies",   "agencies",   agencies)
+write_type("agents",     "agents",     agents)
+write_type("developers", "developers", developers)
+write_type("complexes",  "complexes",  complexes)
+write_type("reviews",    "reviews",    reviews)
 
-    propertyById: function(id){ return P[id]; },
-    agencyById:   function(id){ return AG[id]; },
-    agentById:    function(id){ return AGT[id]; },
-    developerById:function(id){ return DV[id]; },
-    complexById:  function(id){ return CX[id]; },
-
-    listingsByAgency: function(id){ return DB.properties.filter(function(p){ return p.agencyId==id; }); },
-    listingsByAgent:  function(id){ return DB.properties.filter(function(p){ return p.agentId==id; }); },
-    agentsByAgency:   function(id){ return DB.agents.filter(function(a){ return a.agencyId==id; }); },
-    reviewsByAgency:  function(id){ return DB.reviews.filter(function(r){ return r.agencyId==id; }); },
-    complexesByDeveloper: function(id){ return DB.complexes.filter(function(c){ return c.developerId==id; }); },
-
-    /* View for search_page + homepage (their `PROPERTIES` array shape) */
-    searchView: DB.properties.map(function(p){
-      return {
-        id:p.id, title:p.title, price:p.priceStr, priceNum:p.priceNum,
-        rooms:p.rooms, surface:p.surfaceStr, surfaceNum:p.surfaceNum,
-        type:p.type, subtype:p.subtype, furnished:p.furnished, mode:p.mode,
-        address:p.address, city:p.city, lng:p.lng, lat:p.lat,
-        photo:p.photo, photos:p.photos, agencyId:p.agencyId, agentId:p.agentId,
-        status:p.status, bathrooms:p.bathrooms, energyClass:p.energyClass,
-        yearBuilt:p.yearBuilt, pricePerSqm:p.pricePerSqm,
-        floor:p.floor, totalFloors:p.totalFloors, balcony:p.balcony,
-        parking:p.parking, lotSize:p.lotSize, garden:p.garden, elevator:p.elevator
-      };
-    }),
-
-    /* View for compare page (its `ALL_PROPERTIES` object, capitalized labels) */
-    compareView: (function(){
-      var o={};
-      DB.properties.forEach(function(p){
-        o[p.id]={
-          id:p.id, title:p.title, address:p.address, price:p.price,
-          pricePerSqm:p.pricePerSqm, status:p.status,
-          mode:cap(p.mode), type:cap(p.type), subtype:cap(p.subtype||'Standard'),
-          area:p.area, rooms:p.rooms, bathrooms:p.bathrooms,
-          floor:p.floor, totalFloors:p.totalFloors, lotSize:p.lotSize,
-          furnished:p.furnished?'Yes':'No', parking:p.parking, balcony:p.balcony,
-          garden:p.garden, pool:p.pool, elevator:p.elevator, storage:p.storage, ac:p.ac,
-          yearBuilt:p.yearBuilt, energyClass:p.energyClass, construction:p.construction,
-          heating:p.heating, orientation:p.orientation,
-          agency:(AG[p.agencyId]||{}).name, agent:(AGT[p.agentId]||{}).name,
-          listedDate:p.listedDate, lng:p.lng, lat:p.lat, photos:p.photos
-        };
-      });
-      return o;
-    })(),
-
-    /* View for ImobiroSearchMobile (its `properties` array shape: numeric price, coords:[lng,lat], badge, extras) */
-    mobileSearchView: DB.properties.map(function(p){
-      var badge = p.status==='New' ? {type:'new',label:'New'}
-                : p.status==='Price Drop' ? {type:'drop',label:'Price Drop'}
-                : p.mode==='rent' ? {type:'rent',label:'For Rent'} : null;
-      var extras=[];
-      if(p.balcony && p.balcony!=='—') extras.push(p.balcony.split(' ')[0]);
-      if(p.garden) extras.push('Garden');
-      if(p.parking && p.parking!=='—'){ var m=String(p.parking).match(/\d+/); extras.push(m? m[0]+' spot':'Parking'); }
-      if(!extras.length) extras.push(p.furnished?'Furnished':'Unfurnished');
-      return {
-        id:p.id, title:p.title, price:p.priceNum, type:p.type, rooms:p.rooms, baths:p.bathrooms,
-        area:p.area,
-        floor: p.type==='house' ? ('P+'+Math.max(1,(p.totalFloors||2)-1)) : ((p.floor!=null?p.floor:'-')+'/'+(p.totalFloors||'-')),
-        location:p.address, badge:badge, extras:extras, img:p.photo, coords:[p.lng,p.lat],
-        /* compatibility fields for filter/marker code paths */
-        priceNum:p.priceNum, surfaceNum:p.area, surface:p.surfaceStr, mode:p.mode,
-        subtype:p.subtype, furnished:p.furnished, address:p.address, photo:p.photo, lat:p.lat, lng:p.lng
-      };
-    }),
-
-    /* Listing card shape (used by agency_detail ALL_LISTINGS + agent_detail AGENT_LISTINGS) */
-    listingCard: function(p){
-      return { id:p.id, title:p.title, mode:p.mode, price:p.priceStr, surface:p.surfaceStr,
-               rooms:p.rooms, bathrooms:p.bathrooms, address:p.address, photo:p.photo, type:p.type };
-    },
-    /* Objects keyed by agency/agent id -> arrays (shapes the detail pages expect) */
-    listingCardsByAgency: (function(){ var o={}; DB.properties.forEach(function(p){ (o[p.agencyId]=o[p.agencyId]||[]).push(
-        { id:p.id, title:p.title, mode:p.mode, price:p.priceStr, surface:p.surfaceStr, rooms:p.rooms, bathrooms:p.bathrooms, address:p.address, photo:p.photo, type:p.type }); }); return o; })(),
-    listingCardsByAgent: (function(){ var o={}; DB.properties.forEach(function(p){ (o[p.agentId]=o[p.agentId]||[]).push(
-        { id:p.id, title:p.title, mode:p.mode, price:p.priceStr, surface:p.surfaceStr, rooms:p.rooms, bathrooms:p.bathrooms, address:p.address, photo:p.photo, type:p.type }); }); return o; })(),
-    agentCardsByAgency: (function(){ var o={}; DB.agents.forEach(function(a){ (o[a.agencyId]=o[a.agencyId]||[]).push(
-        { id:a.id, name:a.name, initials:a.initials, title:a.title, listings:a.listingsCount, phone:a.phone, email:a.email, colorIdx:a.colorIdx }); }); return o; })(),
-    reviewsMap: (function(){ var o={}; DB.reviews.forEach(function(r){ (o[r.agencyId]=o[r.agencyId]||[]).push(r); }); return o; })(),
-
-    fmt: fmt
-  };
-
-  global.IMOBIRO = IMOBIRO;
-  /* Back-compat globals some pages reference directly */
-  if (!global.PROPERTIES_DATA) global.PROPERTIES_DATA = IMOBIRO.searchView;
-})(typeof window !== 'undefined' ? window : this);
-"""
-
-with open("data/mock-data.js","w",encoding="utf-8") as f:
-    f.write(header)
-    f.write(json.dumps(DB, ensure_ascii=False, indent=2))
-    f.write(api)
-
-print("Wrote data/mock-data.js")
+print("Wrote per-type files: data/{properties,agencies,agents,developers,complexes,reviews}.js")
 print("Properties:", len(properties), "| Agencies:", len(agencies),
       "| Agents:", len(agents), "| Developers:", len(developers),
       "| Complexes:", len(complexes), "| Reviews:", len(reviews))
-from collections import Counter
 print("By city:", dict(Counter(p["city"] for p in properties)))
-print("By mode:", dict(Counter(p["mode"] for p in properties)))
 print("By type:", dict(Counter(p["type"] for p in properties)))
+print("Complexes by status:", dict(Counter(c["status"] for c in complexes)))
+print("Dev projects:", {d["name"]: d["projectsCount"] for d in developers})

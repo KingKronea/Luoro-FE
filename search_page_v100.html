@@ -13,7 +13,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
 <!-- Shared mock database (single source of truth) -->
-<script src="data/mock-data.js"></script>
+<script src="data/properties.js"></script>
+<script src="data/agencies.js"></script>
+<script src="data/agents.js"></script>
+<script src="data/developers.js"></script>
+<script src="data/complexes.js"></script>
+<script src="data/reviews.js"></script>
+<script src="data/imobiro.js"></script>
 <style>
     #map { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
     .maplibregl-ctrl-bottom-left,
@@ -710,7 +716,7 @@
         // In a real website, this list would come from your database.
         // Each property needs a lng (longitude) and lat (latitude) coordinate.
         // softgen.ai will replace this array with a real API call later.
-        // ---- DATA: now sourced from the shared mock database (data/mock-data.js) ----
+        // ---- DATA: now sourced from the shared mock database (via data/imobiro.js) ----
         const PROPERTIES = (window.IMOBIRO && IMOBIRO.searchView) ? IMOBIRO.searchView : [];
 
         // Build one result-list card from a property record (apartment | house).
