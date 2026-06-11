@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.css"/>
 <script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<!-- Shared mock database + dashboard card hydrator -->
+<script src="data/mock-data.js"></script>
+<script src="data/dash-hydrate.js"></script>
 <script>
 tailwind.config = {
   darkMode: 'class',
@@ -322,7 +325,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
         <div class="flex-1 overflow-y-auto p-4 space-y-3" id="listings-cards">
 
           <!-- Card: Active -->
-          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all" data-type="apartment" data-status="active" data-views="342" data-contacts="18" data-saves="24" data-clicks="156" data-inquiries="18" data-map-index="0" data-expires="2026-06-28" data-completeness="92" data-boosted="true" data-commission="2.5" onmouseenter="hlPin('listings',0)" onmouseleave="unhlPin('listings',0)">
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all" data-prop-id="1" data-type="apartment" data-status="active" data-views="342" data-contacts="18" data-saves="24" data-clicks="156" data-inquiries="18" data-map-index="0" data-expires="2026-06-28" data-completeness="92" data-boosted="true" data-commission="2.5" onmouseenter="hlPin('listings',0)" onmouseleave="unhlPin('listings',0)">
             <div class="relative sm:w-56 h-40 sm:h-auto shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
               <div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-[#2563EB]/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Active</div>
               <div class="absolute top-2 right-2 z-10 flex items-center gap-1 bg-amber-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="material-symbols-outlined text-[10px]">trending_up</span> Boosted</div>
@@ -362,7 +365,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           </div>
 
           <!-- Card: Active House -->
-          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all" data-type="house" data-status="active" data-views="521" data-contacts="24" data-saves="38" data-clicks="287" data-inquiries="24" data-map-index="1" data-expires="2026-06-05" data-completeness="78" data-boosted="false" onmouseenter="hlPin('listings',1)" onmouseleave="unhlPin('listings',1)">
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden hover:border-[#2563EB]/50 transition-all" data-prop-id="2" data-type="house" data-status="active" data-views="521" data-contacts="24" data-saves="38" data-clicks="287" data-inquiries="24" data-map-index="1" data-expires="2026-06-05" data-completeness="78" data-boosted="false" onmouseenter="hlPin('listings',1)" onmouseleave="unhlPin('listings',1)">
             <div class="relative sm:w-56 h-40 sm:h-auto shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
               <div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-[#2563EB]/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Active</div>
               <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
@@ -398,7 +401,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           </div>
 
           <!-- Card: Paused -->
-          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden" data-type="apartment" data-status="paused" data-views="89" data-contacts="3" data-saves="5" data-clicks="42" data-inquiries="3" data-map-index="2" data-expires="2026-07-20" data-completeness="65" data-boosted="false" onmouseenter="hlPin('listings',2)" onmouseleave="unhlPin('listings',2)">
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] flex flex-col sm:flex-row overflow-hidden" data-prop-id="3" data-type="apartment" data-status="paused" data-views="89" data-contacts="3" data-saves="5" data-clicks="42" data-inquiries="3" data-map-index="2" data-expires="2026-07-20" data-completeness="65" data-boosted="false" onmouseenter="hlPin('listings',2)" onmouseleave="unhlPin('listings',2)">
             <div class="relative sm:w-56 h-40 sm:h-auto shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
               <div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-amber-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Paused</div>
               <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80" class="w-full h-full object-cover opacity-75 group-hover:scale-105 transition-transform duration-500"/>
@@ -466,7 +469,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           </div>
 
           <!-- Card: Expired -->
-          <div class="group bg-white dark:bg-[#111] rounded-xl border border-red-200 dark:border-red-900/50 flex flex-col sm:flex-row overflow-hidden" data-type="apartment" data-status="expired" data-views="118" data-contacts="0">
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-red-200 dark:border-red-900/50 flex flex-col sm:flex-row overflow-hidden" data-prop-id="4" data-type="apartment" data-status="expired" data-views="118" data-contacts="0">
             <div class="relative sm:w-56 h-40 sm:h-auto shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
               <div class="absolute top-2 left-2 z-10 flex items-center gap-1 bg-red-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Expired</div>
               <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400&q=80" class="w-full h-full object-cover opacity-50 grayscale"/>
@@ -611,7 +614,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
         <div class="flex-1 overflow-y-auto p-4 space-y-3" id="saved-cards">
 
           <!-- Saved card 1 -->
-          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] overflow-visible hover:border-[#2563EB]/50 transition-all flex flex-col sm:flex-row" data-type="apartment" data-map-index="0" onmouseenter="hlPin('saved',0)" onmouseleave="unhlPin('saved',0)">
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] overflow-visible hover:border-[#2563EB]/50 transition-all flex flex-col sm:flex-row" data-prop-id="6" data-type="apartment" data-map-index="0" onmouseenter="hlPin('saved',0)" onmouseleave="unhlPin('saved',0)">
             <div class="relative sm:w-56 h-40 sm:h-40 shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
               <div class="absolute top-2 left-2 z-10 bg-[#2563EB] text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">New</div>
               <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&q=80"/>
@@ -640,7 +643,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           </div>
 
           <!-- Saved card 2 -->
-          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] overflow-visible hover:border-[#2563EB]/50 transition-all flex flex-col sm:flex-row" data-type="house" data-map-index="1" onmouseenter="hlPin('saved',1)" onmouseleave="unhlPin('saved',1)">
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] overflow-visible hover:border-[#2563EB]/50 transition-all flex flex-col sm:flex-row" data-prop-id="5" data-type="house" data-map-index="1" onmouseenter="hlPin('saved',1)" onmouseleave="unhlPin('saved',1)">
             <div class="relative sm:w-56 h-40 sm:h-40 shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
               <div class="absolute top-2 left-2 z-10 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Price Drop</div>
               <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80"/>
@@ -668,7 +671,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           </div>
 
           <!-- Saved card 3 -->
-          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] overflow-visible hover:border-[#2563EB]/50 transition-all flex flex-col sm:flex-row" data-type="apartment" data-map-index="2" onmouseenter="hlPin('saved',2)" onmouseleave="unhlPin('saved',2)">
+          <div class="group bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] overflow-visible hover:border-[#2563EB]/50 transition-all flex flex-col sm:flex-row" data-prop-id="7" data-type="apartment" data-map-index="2" onmouseenter="hlPin('saved',2)" onmouseleave="unhlPin('saved',2)">
             <div class="relative sm:w-56 h-40 sm:h-40 shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
               <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80"/>
             </div>
