@@ -390,14 +390,14 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         <span class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
       </button>
       <div style="min-width:0;">
-        <div id="go-tb-title">3-room apartment · Floreasca</div>
-        <div id="go-tb-addr">Str. Floreasca nr. 12, Bucharest</div>
+        <div id="go-tb-title" data-pd="title">3-room apartment · Floreasca</div>
+        <div id="go-tb-addr" data-pd="address">Str. Floreasca nr. 12, Bucharest</div>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
       <div style="text-align:right;margin-right:4px;">
-        <div class="go-price-text" style="font-size:20px;font-weight:900;line-height:1.2;letter-spacing:-0.4px;">€145,000</div>
-        <div class="go-meta-text" style="font-size:12px;">€1,706/m²</div>
+        <div class="go-price-text" data-pd="priceStr" style="font-size:20px;font-weight:900;line-height:1.2;letter-spacing:-0.4px;">€145,000</div>
+        <div class="go-meta-text" data-pd="pricePerSqmStr" style="font-size:12px;">€1,706/m²</div>
       </div>
       <button onclick="toggleSave(this)" class="save-action-btn go-btn-secondary" style="display:flex;align-items:center;gap:4px;height:36px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid;padding:0 12px;">
         <span class="material-symbols-outlined" style="font-size:16px;">bookmark_border</span>Save
@@ -655,14 +655,14 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         <nav class="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 flex-wrap">
           <a href="#" class="hover:text-primary transition">Imobiro.ro</a>
           <span class="material-symbols-outlined text-sm">chevron_right</span>
-          <a href="#" class="hover:text-primary transition">Bucharest</a>
+          <a href="#" class="hover:text-primary transition" data-pd="city">Bucharest</a>
           <span class="material-symbols-outlined text-sm">chevron_right</span>
-          <a href="#" class="hover:text-primary transition">Sector 2</a>
+          <a href="#" class="hover:text-primary transition" data-pd="county">Sector 2</a>
           <span class="material-symbols-outlined text-sm">chevron_right</span>
-          <span class="text-gray-700 dark:text-gray-300 font-medium">Floreasca</span>
+          <span class="text-gray-700 dark:text-gray-300 font-medium" data-pd="neighborhood">Floreasca</span>
         </nav>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(37,99,235,0.1);color:#2563EB;">For Sale</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(37,99,235,0.1);color:#2563EB;" data-pd="modeLabel">For Sale</span>
           <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(245,158,11,0.1);color:#d97706;">New listing</span>
           <span class="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1 ml-1">
             <span class="material-symbols-outlined text-sm">visibility</span>243 views
@@ -671,10 +671,10 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
             <span class="material-symbols-outlined text-sm">schedule</span>15 days ago
           </span>
         </div>
-        <h1 class="text-2xl md:text-3xl lg:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight">3-Room Apartment, Floreasca — fully renovated</h1>
+        <h1 class="text-2xl md:text-3xl lg:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight" data-pd="title">3-Room Apartment, Floreasca — fully renovated</h1>
         <div class="flex items-center gap-1 text-gray-500 dark:text-gray-400 text-sm">
           <span class="material-symbols-outlined text-sm text-primary shrink-0">location_on</span>
-          <span>42 Dorobanților St., apt. 17, Floreasca, Sector 2, Bucharest</span>
+          <span data-pd="address">42 Dorobanților St., apt. 17, Floreasca, Sector 2, Bucharest</span>
         </div>
       </div>
       <!-- Right: price + action buttons -->
@@ -684,8 +684,8 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
             Asking Price
             <span class="bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400 px-1.5 py-0.5 rounded text-[9px] border border-green-200 dark:border-green-500/30">-2% vs last month</span>
           </span>
-          <div class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight">€145,000</div>
-          <span class="text-sm text-gray-400 dark:text-gray-500 mt-0.5">€1,706/m²</span>
+          <div class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight" data-pd="priceStr">€145,000</div>
+          <span class="text-sm text-gray-400 dark:text-gray-500 mt-0.5" data-pd="pricePerSqmStr">€1,706/m²</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button class="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition bg-white dark:bg-[#111111] text-sm font-medium">
@@ -710,25 +710,25 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
     <div class="grid grid-cols-1 md:grid-cols-4 grid-rows-1 md:grid-rows-2 gap-3 h-[320px] md:h-[500px] overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-800">
       <!-- Main image: spans 2 cols × 2 rows on md+ -->
       <div class="gallery-slot md:col-span-2 md:row-span-2" onclick="openGallery(0)">
-        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=80" alt="Living room"/>
+        <img data-pd-img="0" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=80" alt="Living room"/>
         <div class="absolute top-4 left-4 pointer-events-none text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(37,99,235,0.9);color:white;">Featured</div>
       </div>
       <!-- Thumbnails: hidden on mobile -->
       <div class="gallery-slot hidden md:block" onclick="openGallery(1)">
-        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=80" alt="Sofa area"/>
+        <img data-pd-img="1" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=80" alt="Sofa area"/>
       </div>
       <div class="gallery-slot hidden md:block" onclick="openGallery(2)">
-        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80" alt="Kitchen"/>
+        <img data-pd-img="2" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=80" alt="Kitchen"/>
       </div>
       <div class="gallery-slot hidden md:block" onclick="openGallery(3)">
-        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500&q=80" alt="Bedroom"/>
+        <img data-pd-img="3" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500&q=80" alt="Bedroom"/>
       </div>
       <!-- Last thumb: show all overlay -->
       <div class="gallery-slot hidden md:block" onclick="openGallery(4)">
-        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=500&q=80" alt="More photos" style="opacity:0.55;"/>
+        <img data-pd-img="4" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=500&q=80" alt="More photos" style="opacity:0.55;"/>
         <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center pointer-events-none">
           <span class="material-symbols-outlined text-3xl mb-1 text-white">grid_view</span>
-          <span class="font-bold text-sm tracking-widest uppercase text-white">7 Photos</span>
+          <span class="font-bold text-sm tracking-widest uppercase text-white" data-pd="photoCountLabel">7 Photos</span>
         </div>
       </div>
     </div>
@@ -748,35 +748,35 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
           <div class="specs-grid">
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">square_foot</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Usable Area</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none">85 m²</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Usable Area</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="surface">85 m²</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">meeting_room</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Rooms</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none">3</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Rooms</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="rooms">3</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">bathtub</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Bathrooms</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none">1</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Bathrooms</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="bathrooms">1</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">layers</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Floor</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none">4 <span class="text-gray-400 dark:text-gray-600 font-normal">/ 8</span></p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Floor</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="floorLabel">4 <span class="text-gray-400 dark:text-gray-600 font-normal">/ 8</span></p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">calendar_month</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Year Built</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none">2019</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Year Built</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="yearBuilt">2019</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">balcony</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Terrace</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none">8 m²</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Terrace</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="balcony">8 m²</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">local_parking</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Parking</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none">1 spot</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Parking</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="parking">1 spot</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">bolt</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Energy Class</p><p class="text-sm font-bold text-primary leading-none">B</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Energy Class</p><p class="text-sm font-bold text-primary leading-none" data-pd="energyClass">B</p></div>
             </div>
           </div>
         </div>
@@ -784,7 +784,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         <!-- Description -->
         <div class="section-card">
           <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-3">About this property</h2>
-          <div id="desc-content" class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed space-y-3 overflow-hidden" style="max-height:132px;">
+          <div id="desc-content" data-pd-desc class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed space-y-3 overflow-hidden" style="max-height:132px;">
             <p>Stunning 3-room apartment, fully renovated in 2023, located in northern Bucharest just steps from Floreasca Park and Floreasca metro station (M2). The property offers panoramic views and sits on the 4th floor of an 8-storey building constructed in 2019.</p>
             <p>The interior finish is of a high standard throughout: solid hardwood floors in all rooms, triple-glazed windows, air conditioning in the living room and bedroom, and a fully equipped kitchen with premium appliances included. Bathrooms are tiled with imported ceramics and fitted with wall-hung sanitary ware.</p>
             <p>The apartment features an 8 m² south-facing loggia. Also included: a secured underground parking space, a storage unit in the basement, and access to the building's bicycle storage.</p>
@@ -876,12 +876,12 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         <div class="section-card">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-lg font-bold text-gray-900 dark:text-white">Location & nearby</h2>
-            <a href="https://www.google.com/maps?q=44.4601,26.1021" target="_blank" rel="noopener" class="flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-dark transition">
+            <a id="pd-maps-link" href="https://www.google.com/maps?q=44.4601,26.1021" target="_blank" rel="noopener" class="flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-dark transition">
               <span class="material-symbols-outlined text-sm">open_in_new</span>Open in Maps
             </a>
           </div>
           <div id="property-map"></div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5">
+          <div id="pd-nearby-grid" data-pd-nearby class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5">
             <div class="flex items-start gap-3 p-3 bg-gray-50 dark:bg-black rounded-xl border border-gray-200 dark:border-[#1a1a1a]">
               <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:#e0e7ff"><span class="material-symbols-outlined text-sm" style="color:#4f46e5">directions_subway</span></div>
               <div><p class="text-xs font-semibold text-gray-900 dark:text-white">Floreasca Metro</p><p class="text-[11px] text-gray-500 dark:text-gray-400">280m · 4 min walk</p></div>
@@ -936,112 +936,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         <!-- Similar listings -->
         <div>
           <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Similar properties</h2>
-          <div class="space-y-4">
-
-            <!-- Card 1 -->
-            <div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row cursor-pointer">
-              <div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
-                <div class="absolute top-2 left-2 z-10 text-[10px] font-bold uppercase px-2 py-0.5 rounded" style="background:rgba(37,99,235,0.9);color:white;">New</div>
-                <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500&q=80" alt="Apartment"/>
-              </div>
-              <div class="p-4 flex flex-col justify-between w-full">
-                <div>
-                  <div class="flex flex-col items-start gap-1">
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">2-Room Apartment, Dorobanți</h3>
-                    <span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">€89,000</span>
-                  </div>
-                  <p class="text-gray-500 dark:text-gray-400 text-xs flex items-center gap-1 mt-2 mb-3">
-                    <span class="material-symbols-outlined text-xs">location_on</span>Dorobanți, Sector 1
-                  </p>
-                  <div class="flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300">
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bed</span>2 Rms</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bathtub</span>1 Bath</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">square_foot</span>52 m²</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">layers</span>3/6</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">chair</span>Furnished</div>
-                  </div>
-                </div>
-                <div class="flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">
-                  <span class="text-xs text-gray-500 dark:text-gray-400 font-semibold">€1,712/m²</span>
-                  <div class="flex items-center gap-2 ml-auto">
-                    <button class="sim-save-btn" title="Save"><span class="material-symbols-outlined text-sm">bookmark_border</span></button>
-                    <button class="sim-compare-btn" title="Compare"><span class="material-symbols-outlined text-sm">compare_arrows</span></button>
-                    <button class="sim-contact-btn">Contact Agent</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row cursor-pointer">
-              <div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
-                <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500&q=80" alt="Apartment"/>
-              </div>
-              <div class="p-4 flex flex-col justify-between w-full">
-                <div>
-                  <div class="flex flex-col items-start gap-1">
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">3-Room Apartment, Băneasa</h3>
-                    <span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">€165,000</span>
-                  </div>
-                  <p class="text-gray-500 dark:text-gray-400 text-xs flex items-center gap-1 mt-2 mb-3">
-                    <span class="material-symbols-outlined text-xs">location_on</span>Băneasa, Sector 1
-                  </p>
-                  <div class="flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300">
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bed</span>3 Rms</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bathtub</span>2 Bths</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">square_foot</span>92 m²</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">layers</span>2/4</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">balcony</span>Balcony</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">local_parking</span>1 spot</div>
-                  </div>
-                </div>
-                <div class="flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">
-                  <span class="text-xs text-gray-500 dark:text-gray-400 font-semibold">€1,793/m²</span>
-                  <div class="flex items-center gap-2 ml-auto">
-                    <button class="sim-save-btn" title="Save"><span class="material-symbols-outlined text-sm">bookmark_border</span></button>
-                    <button class="sim-compare-btn" title="Compare"><span class="material-symbols-outlined text-sm">compare_arrows</span></button>
-                    <button class="sim-contact-btn">Contact Agent</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row cursor-pointer">
-              <div class="relative sm:w-64 h-48 sm:h-auto sm:self-stretch shrink-0 overflow-hidden rounded-t-xl sm:rounded-tr-none sm:rounded-l-xl">
-                <div class="absolute top-2 left-2 z-10 text-[10px] font-bold uppercase px-2 py-0.5 rounded" style="background:rgba(239,68,68,0.85);color:white;">Price Drop</div>
-                <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500&q=80" alt="Apartment"/>
-              </div>
-              <div class="p-4 flex flex-col justify-between w-full">
-                <div>
-                  <div class="flex flex-col items-start gap-1">
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white truncate pr-2 group-hover:text-primary transition-colors leading-tight">4-Room Apartment, Floreasca</h3>
-                    <span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">€215,000</span>
-                  </div>
-                  <p class="text-gray-500 dark:text-gray-400 text-xs flex items-center gap-1 mt-2 mb-3">
-                    <span class="material-symbols-outlined text-xs">location_on</span>Floreasca, Sector 2
-                  </p>
-                  <div class="flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300">
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bed</span>4 Rms</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">bathtub</span>2 Bths</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">square_foot</span>118 m²</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">layers</span>6/8</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">local_parking</span>2 spots</div>
-                    <div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400 text-sm">balcony</span>Terrace</div>
-                  </div>
-                </div>
-                <div class="flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">
-                  <span class="text-xs text-gray-500 dark:text-gray-400 font-semibold">€1,822/m²</span>
-                  <div class="flex items-center gap-2 ml-auto">
-                    <button class="sim-save-btn" title="Save"><span class="material-symbols-outlined text-sm">bookmark_border</span></button>
-                    <button class="sim-compare-btn" title="Compare"><span class="material-symbols-outlined text-sm">compare_arrows</span></button>
-                    <button class="sim-contact-btn">Contact Agent</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
+          <div class="space-y-4" data-pd-similar><!-- filled from DB --></div>
         </div>
 
       </div><!-- /left -->
@@ -1053,9 +948,9 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
           <!-- Price + actions -->
           <div class="section-card">
             <div class="flex items-baseline gap-2 mb-0.5">
-              <span class="text-3xl font-extrabold text-primary">€145,000</span>
+              <span class="text-3xl font-extrabold text-primary" data-pd="priceStr">€145,000</span>
             </div>
-            <p class="text-xs text-gray-400 dark:text-gray-500 mb-4">€1,706/m² · 85 m²</p>
+            <p class="text-xs text-gray-400 dark:text-gray-500 mb-4" data-pd="priceMetaLabel">€1,706/m² · 85 m²</p>
             <div class="flex gap-2 mb-4">
               <button id="save-btn" onclick="toggleSave()" class="save-action-btn flex-1 flex items-center justify-center gap-1.5 py-2 text-sm font-bold rounded-lg border border-gray-200 dark:border-[#333] text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition">
                 <span class="material-symbols-outlined text-base" id="save-icon">bookmark_border</span>
@@ -1080,14 +975,14 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
           <div class="section-card" id="agent-card">
             <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3">Listed by</p>
             <div class="flex items-center gap-3 mb-4">
-              <div class="w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-950 border border-blue-100 dark:border-blue-900 flex items-center justify-center text-primary font-bold text-lg shrink-0">AP</div>
+              <div class="w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-950 border border-blue-100 dark:border-blue-900 flex items-center justify-center text-primary font-bold text-lg shrink-0" data-pd="agentInitials">AP</div>
               <div class="min-w-0">
-                <p class="font-bold text-sm text-gray-900 dark:text-white">Ana Popescu</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">Premium Real Estate</p>
+                <p class="font-bold text-sm text-gray-900 dark:text-white" data-pd="agentName">Ana Popescu</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400" data-pd="agencyName">Premium Real Estate</p>
                 <div class="flex items-center gap-1 mt-0.5">
                   <span class="material-symbols-outlined text-yellow-400 text-sm" style="font-variation-settings:'FILL' 1">star</span>
-                  <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">4.9</span>
-                  <span class="text-xs text-gray-400 dark:text-gray-500">(47 anunțuri)</span>
+                  <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-pd="agentRating">4.9</span>
+                  <span class="text-xs text-gray-400 dark:text-gray-500" data-pd="agentReviewsLabel">(47 anunțuri)</span>
                 </div>
               </div>
             </div>
@@ -1105,7 +1000,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
               <div>
                 <div class="flex justify-between text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
                   <label>Property price</label>
-                  <span id="mort-price-label" class="font-bold text-gray-900 dark:text-white">€145,000</span>
+                  <span id="mort-price-label" data-pd="priceStr" class="font-bold text-gray-900 dark:text-white">€145,000</span>
                 </div>
                 <input type="range" id="mort-price" min="50000" max="500000" step="5000" value="145000" oninput="calcMortgage()"/>
               </div>
@@ -1155,8 +1050,8 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
 <div id="mobile-bar" class="lg:hidden">
   <div class="flex items-center gap-3">
     <div class="flex-1 min-w-0">
-      <span class="text-xl font-extrabold text-primary">€145,000</span>
-      <span class="text-xs text-gray-400 dark:text-gray-500 ml-1.5">€1,706/m²</span>
+      <span class="text-xl font-extrabold text-primary" data-pd="priceStr">€145,000</span>
+      <span class="text-xs text-gray-400 dark:text-gray-500 ml-1.5" data-pd="pricePerSqmStr">€1,706/m²</span>
     </div>
     <button id="mobile-save-btn" onclick="toggleSave()" class="save-action-btn flex items-center py-2.5 px-3 rounded-lg border border-gray-200 dark:border-[#333] text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition">
       <span class="material-symbols-outlined text-lg" id="mobile-save-icon">bookmark_border</span>
@@ -1225,6 +1120,9 @@ document.addEventListener('click', function(e) {
   var CATS = ['transport','education','shopping','medical','restaurant','bank','park','parking'];
 
   var POIS = []; // populated from Overpass API on first gallery open
+  // Exposed so pd-populate.js can fill the main-page "Location & nearby" grid from the same live fetch.
+  window.loadPOIs = function (cb) { return loadPOIs(cb); };
+  window.getPropertyPOIs = function () { return POIS; };
 
   // Map OSM element tags → our POI category/icon/color
   function classifyOSM(el) {
@@ -1655,15 +1553,17 @@ document.addEventListener('click', function(e) {
 })();
 
 // ── GALLERY / LIGHTBOX ──────────────────────────────────────────────
-var PHOTOS = [
-  'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1400&q=85',
-  'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&q=85',
-  'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=85',
-  'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1400&q=85',
-  'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1400&q=85',
-  'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1400&q=85',
-  'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1400&q=85',
-];
+var PHOTOS = (function(){
+  var _id = parseInt(new URLSearchParams(location.search).get('id'),10);
+  var _p = window.IMOBIRO && IMOBIRO.propertyById(_id);
+  if (_p && _p.photos && _p.photos.length)
+    return _p.photos.map(function(u){ return u.replace(/w=\\d+&h=\\d+/, 'w=1400&h=900'); });
+  return [
+    'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1400&q=85',
+    'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&q=85',
+    'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=85'
+  ];
+})();
 var _lbIdx = 0;
 
 function openLightbox(idx) {
@@ -1941,36 +1841,35 @@ calcMortgage();
 // ── MAP ─────────────────────────────────────────────────────────────
 function initMap() {
   var dk = document.documentElement.classList.contains('dark');
+  // This listing's coordinates from the shared DB (PROP_LNG/LAT are scoped to the POI module).
+  var _mId = parseInt(new URLSearchParams(location.search).get('id'), 10);
+  var _mP = (window.IMOBIRO && IMOBIRO.propertyById(_mId)) || null;
+  var MLNG = _mP ? _mP.lng : 26.1021, MLAT = _mP ? _mP.lat : 44.4601;
   maptilersdk.config.apiKey = 'NpX3aDT6ZEUeVVf0C448';
   window._propMap = new maptilersdk.Map({
     container: 'property-map',
     style: dk ? maptilersdk.MapStyle.STREETS.DARK : maptilersdk.MapStyle.STREETS,
-    center: [26.1021, 44.4601],
+    center: [MLNG, MLAT],
     zoom: 15,
     scrollZoom: false,
   });
   window._propMap.on('load', function() {
-    // Property pin
+    // Property pin (at this listing's coordinates)
     var el = document.createElement('div');
     el.className = 'prop-pin';
     el.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;">home</span>';
-    new maptilersdk.Marker({ element:el, anchor:'center' }).setLngLat([26.1021,44.4601]).addTo(window._propMap);
+    new maptilersdk.Marker({ element:el, anchor:'center' }).setLngLat([MLNG,MLAT]).addTo(window._propMap);
 
-    // POI pins
-    var pois = [
-      { lng:26.1055, lat:44.4630, bg:'#e0e7ff', color:'#4f46e5', icon:'directions_subway' },
-      { lng:26.1000, lat:44.4615, bg:'#d1fae5', color:'#059669', icon:'shopping_cart' },
-      { lng:26.0980, lat:44.4580, bg:'#fce7f3', color:'#db2777', icon:'school' },
-      { lng:26.1040, lat:44.4650, bg:'#d1fae5', color:'#059669', icon:'park' },
-      { lng:26.1060, lat:44.4570, bg:'#fee2e2', color:'#dc2626', icon:'local_hospital' },
-    ];
-    pois.forEach(function(p) {
-      var pe = document.createElement('div');
-      pe.className = 'poi-pin';
-      pe.style.background = p.bg;
-      pe.style.borderColor = p.color;
-      pe.innerHTML = '<span class="material-symbols-outlined" style="font-size:13px;color:'+p.color+'">'+p.icon+'</span>';
-      new maptilersdk.Marker({ element:pe, anchor:'center' }).setLngLat([p.lng,p.lat]).addTo(window._propMap);
+    // POI pins — from the live Overpass fetch (same data as the nearby list)
+    (window.loadPOIs || function(cb){cb&&cb();})(function() {
+      ((window.getPropertyPOIs && window.getPropertyPOIs()) || []).slice(0, 18).forEach(function(p) {
+        var pe = document.createElement('div');
+        pe.className = 'poi-pin';
+        pe.style.background = (p.bg || '#6b7280') + '22';
+        pe.style.borderColor = (p.bg || '#6b7280');
+        pe.innerHTML = '<span class="material-symbols-outlined" style="font-size:13px;color:'+(p.bg||'#6b7280')+'">'+(p.icon||'place')+'</span>';
+        new maptilersdk.Marker({ element:pe, anchor:'center' }).setLngLat([p.lng,p.lat]).addTo(window._propMap);
+      });
     });
 
     // Enable scroll zoom after click

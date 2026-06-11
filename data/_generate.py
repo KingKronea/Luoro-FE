@@ -125,7 +125,7 @@ for city, cfg in CITIES.items():
         lat = round(cfg["lat"] + random.uniform(-0.045,0.045), 4)
         lng = round(cfg["lng"] + random.uniform(-0.055,0.055), 4)
         ph_pool = HOUSE_PHOTOS if is_house else APT_PHOTOS
-        chosen = random.sample(ph_pool, k=min(3,len(ph_pool)))
+        chosen = random.sample(ph_pool, k=min(5,len(ph_pool)))
         agent = random.choice(city_agents)
         agency_id = agent["agencyId"]
         furnished = random.random() < 0.55
