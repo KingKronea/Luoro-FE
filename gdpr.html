@@ -62,11 +62,12 @@ textarea.req-input{height:auto;padding:10px 12px;resize:vertical;}
       <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
     </a>
     <div class="flex items-center gap-3">
+      <select data-lang-selector onchange="setLang(this.value)" title="Language" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-400 py-1.5 pl-2 pr-6 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="ro">RO</option><option value="en">EN</option><option value="de">DE</option><option value="hu">HU</option><option value="it">IT</option><option value="fr">FR</option></select>
       <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition">
         <span class="material-symbols-outlined dark:hidden">dark_mode</span>
         <span class="material-symbols-outlined hidden dark:block">light_mode</span>
       </button>
-      <a href="login.html" class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition">Sign In</a>
+      <a href="login.html" class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition" data-i18n="nav.signIn">Sign In</a>
     </div>
   </div>
 </nav>
@@ -76,12 +77,12 @@ textarea.req-input{height:auto;padding:10px 12px;resize:vertical;}
   <div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
-        <a href="HOMEPAGE_v14.html" class="hover:text-primary transition">Home</a>
+        <a href="HOMEPAGE_v14.html" class="hover:text-primary transition" data-i18n="footer.home">Home</a>
         <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-        <span>GDPR Rights</span>
+        <span data-i18n="gd.bcTitle">GDPR Rights</span>
       </div>
-      <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2">Your GDPR Rights</h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400">Under the EU General Data Protection Regulation (GDPR), you have specific rights over your personal data. We are committed to honoring them.</p>
+      <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2" data-i18n="gd.title">Your GDPR Rights</h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400" data-i18n="gd.subtitle">Under the EU General Data Protection Regulation (GDPR), you have specific rights over your personal data. We are committed to honoring them.</p>
     </div>
   </div>
 
@@ -93,69 +94,69 @@ textarea.req-input{height:auto;padding:10px 12px;resize:vertical;}
 
         <!-- Rights cards -->
         <div>
-          <h2 class="text-[22px] font-bold text-gray-900 dark:text-white mb-6">Rights You Have</h2>
+          <h2 class="text-[22px] font-bold text-gray-900 dark:text-white mb-6" data-i18n="gd.rightsYouHave">Rights You Have</h2>
 
           <div class="right-card">
             <div class="right-icon"><span class="material-symbols-outlined">visibility</span></div>
             <div>
-              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Right of Access (Art. 15)</h3>
-              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0">You can request a copy of all personal data we hold about you, including what data we process, why, and who we share it with. We provide this within 30 days at no cost.</p>
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1" data-i18n="gd.rc1_t">Right of Access (Art. 15)</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0" data-i18n="gd.rc1_p">You can request a copy of all personal data we hold about you, including what data we process, why, and who we share it with. We provide this within 30 days at no cost.</p>
             </div>
           </div>
 
           <div class="right-card">
             <div class="right-icon"><span class="material-symbols-outlined">edit</span></div>
             <div>
-              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Right to Rectification (Art. 16)</h3>
-              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0">If any data we hold about you is inaccurate or incomplete, you have the right to have it corrected. For account data, you can update most information directly in your account settings.</p>
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1" data-i18n="gd.rc2_t">Right to Rectification (Art. 16)</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0" data-i18n="gd.rc2_p">If any data we hold about you is inaccurate or incomplete, you have the right to have it corrected. For account data, you can update most information directly in your account settings.</p>
             </div>
           </div>
 
           <div class="right-card">
             <div class="right-icon"><span class="material-symbols-outlined">delete</span></div>
             <div>
-              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Right to Erasure (Art. 17)</h3>
-              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0">Also known as the "right to be forgotten". You can request deletion of your personal data. We will comply unless we have a legal obligation to retain it (e.g. financial records for 10 years per Romanian law).</p>
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1" data-i18n="gd.rc3_t">Right to Erasure (Art. 17)</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0" data-i18n="gd.rc3_p">Also known as the "right to be forgotten". You can request deletion of your personal data. We will comply unless we have a legal obligation to retain it (e.g. financial records for 10 years per Romanian law).</p>
             </div>
           </div>
 
           <div class="right-card">
             <div class="right-icon"><span class="material-symbols-outlined">pause_circle</span></div>
             <div>
-              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Right to Restriction (Art. 18)</h3>
-              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0">You can request that we limit how we process your data — for example, while you contest its accuracy or object to our processing — without requiring full deletion.</p>
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1" data-i18n="gd.rc4_t">Right to Restriction (Art. 18)</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0" data-i18n="gd.rc4_p">You can request that we limit how we process your data — for example, while you contest its accuracy or object to our processing — without requiring full deletion.</p>
             </div>
           </div>
 
           <div class="right-card">
             <div class="right-icon"><span class="material-symbols-outlined">download</span></div>
             <div>
-              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Right to Portability (Art. 20)</h3>
-              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0">You can receive your personal data in a structured, machine-readable format (JSON or CSV) and transfer it to another service provider.</p>
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1" data-i18n="gd.rc5_t">Right to Portability (Art. 20)</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0" data-i18n="gd.rc5_p">You can receive your personal data in a structured, machine-readable format (JSON or CSV) and transfer it to another service provider.</p>
             </div>
           </div>
 
           <div class="right-card">
             <div class="right-icon"><span class="material-symbols-outlined">block</span></div>
             <div>
-              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Right to Object (Art. 21)</h3>
-              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0">You can object to processing based on legitimate interests or for direct marketing purposes. We will stop unless we have compelling legitimate grounds that override your interests.</p>
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1" data-i18n="gd.rc6_t">Right to Object (Art. 21)</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0" data-i18n="gd.rc6_p">You can object to processing based on legitimate interests or for direct marketing purposes. We will stop unless we have compelling legitimate grounds that override your interests.</p>
             </div>
           </div>
 
           <div class="right-card">
             <div class="right-icon"><span class="material-symbols-outlined">cancel</span></div>
             <div>
-              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Right to Withdraw Consent</h3>
-              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0">Where processing is based on your consent (e.g. marketing emails, non-essential cookies), you can withdraw it at any time. This does not affect the lawfulness of processing before withdrawal.</p>
+              <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1" data-i18n="gd.rc7_t">Right to Withdraw Consent</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mb-0" data-i18n="gd.rc7_p">Where processing is based on your consent (e.g. marketing emails, non-essential cookies), you can withdraw it at any time. This does not affect the lawfulness of processing before withdrawal.</p>
             </div>
           </div>
         </div>
 
         <!-- Request form -->
         <div>
-          <h2 class="text-[22px] font-bold text-gray-900 dark:text-white mb-2">Submit a Data Request</h2>
-          <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">We will verify your identity and respond within <strong class="text-gray-700 dark:text-gray-300">30 days</strong>. For complex requests, we may extend by up to 60 days (with notice).</p>
+          <h2 class="text-[22px] font-bold text-gray-900 dark:text-white mb-2" data-i18n="gd.formTitle">Submit a Data Request</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-6" data-i18n-html="gd.formSub">We will verify your identity and respond within <strong class="text-gray-700 dark:text-gray-300">30 days</strong>. For complex requests, we may extend by up to 60 days (with notice).</p>
 
           <div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-6">
             <div id="req-error" role="alert"></div>
@@ -163,40 +164,40 @@ textarea.req-input{height:auto;padding:10px 12px;resize:vertical;}
             <form id="gdpr-form" novalidate onsubmit="submitRequest(event)">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5">Full Name *</label>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" data-i18n="gd.lbl_name">Full Name *</label>
                   <input id="req-name" type="text" placeholder="Ion Popescu" class="req-input" oninput="clearReqError()"/>
                   <p class="hidden text-xs text-red-600 mt-1" id="req-name-error"></p>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5">Email Address *</label>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" data-i18n="gd.lbl_email">Email Address *</label>
                   <input id="req-email" type="email" placeholder="you@example.com" class="req-input" oninput="clearReqError()"/>
                   <p class="hidden text-xs text-red-600 mt-1" id="req-email-error"></p>
                 </div>
               </div>
 
               <div class="mb-4">
-                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5">Request Type *</label>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" data-i18n="gd.lbl_type">Request Type *</label>
                 <select id="req-type" class="req-input" style="padding-left:12px;" onchange="clearReqError()">
-                  <option value="">Select a request type…</option>
-                  <option value="access">Access — Send me a copy of my data</option>
-                  <option value="rectification">Rectification — Correct my data</option>
-                  <option value="erasure">Erasure — Delete my account and data</option>
-                  <option value="restriction">Restriction — Limit processing of my data</option>
-                  <option value="portability">Portability — Export my data (JSON/CSV)</option>
-                  <option value="object">Object — Stop processing based on legitimate interest</option>
-                  <option value="marketing">Withdraw consent — Unsubscribe from marketing</option>
+                  <option value="" data-i18n="gd.opt_select">Select a request type…</option>
+                  <option value="access" data-i18n="gd.opt_access">Access — Send me a copy of my data</option>
+                  <option value="rectification" data-i18n="gd.opt_rect">Rectification — Correct my data</option>
+                  <option value="erasure" data-i18n="gd.opt_erase">Erasure — Delete my account and data</option>
+                  <option value="restriction" data-i18n="gd.opt_restrict">Restriction — Limit processing of my data</option>
+                  <option value="portability" data-i18n="gd.opt_port">Portability — Export my data (JSON/CSV)</option>
+                  <option value="object" data-i18n="gd.opt_object">Object — Stop processing based on legitimate interest</option>
+                  <option value="marketing" data-i18n="gd.opt_withdraw">Withdraw consent — Unsubscribe from marketing</option>
                 </select>
                 <p class="hidden text-xs text-red-600 mt-1" id="req-type-error"></p>
               </div>
 
               <div class="mb-6">
-                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5">Additional Details <span class="font-normal normal-case tracking-normal text-gray-400">(optional)</span></label>
-                <textarea id="req-details" rows="4" placeholder="Describe your request in more detail…" class="req-input"></textarea>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5"><span data-i18n="gd.lbl_details">Additional Details</span> <span class="font-normal normal-case tracking-normal text-gray-400" data-i18n="gd.lbl_optional">(optional)</span></label>
+                <textarea id="req-details" rows="4" data-i18n-placeholder="gd.ph_details" placeholder="Describe your request in more detail…" class="req-input"></textarea>
               </div>
 
               <button type="submit" id="req-btn"
                 class="w-full h-11 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg transition flex items-center justify-center gap-2 text-sm">
-                <span id="req-btn-text">Submit Request</span>
+                <span id="req-btn-text" data-i18n="gd.btn_submit">Submit Request</span>
                 <span id="req-spinner" class="hidden material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
               </button>
             </form>
@@ -206,8 +207,8 @@ textarea.req-input{height:auto;padding:10px 12px;resize:vertical;}
               <div class="w-14 h-14 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mx-auto mb-4">
                 <span class="material-symbols-outlined text-green-600 dark:text-green-400" style="font-size:28px">check_circle</span>
               </div>
-              <h3 class="text-[16px] font-bold text-gray-900 dark:text-white mb-2">Request received</h3>
-              <p class="text-sm text-gray-500 dark:text-gray-400">We'll verify your identity and respond to <strong id="success-email" class="text-gray-700 dark:text-gray-300"></strong> within 30 days.</p>
+              <h3 class="text-[16px] font-bold text-gray-900 dark:text-white mb-2" data-i18n="gd.succ_title" data-i18n="gd.tl_received">Request received</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400"><span data-i18n="gd.succ_pre">We'll verify your identity and respond to </span><strong id="success-email" class="text-gray-700 dark:text-gray-300"></strong><span data-i18n="gd.succ_post"> within 30 days.</span></p>
             </div>
           </div>
         </div>
@@ -218,27 +219,27 @@ textarea.req-input{height:auto;padding:10px 12px;resize:vertical;}
 
         <!-- Timeline -->
         <div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-          <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-4">What happens next?</h3>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-4" data-i18n="gd.next">What happens next?</h3>
           <div class="space-y-4">
             <div class="flex gap-3">
               <div class="w-6 h-6 rounded-full bg-primary text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</div>
               <div>
                 <p class="text-sm font-semibold text-gray-900 dark:text-white">Request received</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">Immediately</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400" data-i18n="gd.tl_immediately">Immediately</p>
               </div>
             </div>
             <div class="flex gap-3">
               <div class="w-6 h-6 rounded-full bg-primary text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</div>
               <div>
-                <p class="text-sm font-semibold text-gray-900 dark:text-white">Identity verification</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">Within 2 business days</p>
+                <p class="text-sm font-semibold text-gray-900 dark:text-white" data-i18n="gd.tl_verify">Identity verification</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400" data-i18n="gd.tl_2days">Within 2 business days</p>
               </div>
             </div>
             <div class="flex gap-3">
               <div class="w-6 h-6 rounded-full bg-primary text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</div>
               <div>
-                <p class="text-sm font-semibold text-gray-900 dark:text-white">Request fulfilled</p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">Within 30 days</p>
+                <p class="text-sm font-semibold text-gray-900 dark:text-white" data-i18n="gd.tl_fulfilled">Request fulfilled</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400" data-i18n="gd.tl_30days">Within 30 days</p>
               </div>
             </div>
           </div>
@@ -246,41 +247,41 @@ textarea.req-input{height:auto;padding:10px 12px;resize:vertical;}
 
         <!-- Quick actions for logged-in users -->
         <div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-          <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-3">Quick self-service</h3>
-          <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">If you have an account, you can handle many requests yourself:</p>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-3" data-i18n="gd.qss">Quick self-service</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-4" data-i18n="gd.qss_intro">If you have an account, you can handle many requests yourself:</p>
           <div class="space-y-2">
             <a href="account_dashboard_v2.html" class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 hover:text-primary transition p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50">
               <span class="material-symbols-outlined text-[18px] text-gray-400">manage_accounts</span>
-              Edit account details
+              <span data-i18n="gd.qs_edit">Edit account details</span>
             </a>
             <a href="account_dashboard_v2.html" class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 hover:text-primary transition p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50">
               <span class="material-symbols-outlined text-[18px] text-gray-400">notifications_off</span>
-              Manage email preferences
+              <span data-i18n="gd.qs_prefs">Manage email preferences</span>
             </a>
             <a href="account_dashboard_v2.html" class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 hover:text-primary transition p-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50">
               <span class="material-symbols-outlined text-[18px] text-gray-400">delete_forever</span>
-              Delete your account
+              <span data-i18n="gd.qs_delete">Delete your account</span>
             </a>
           </div>
         </div>
 
         <!-- Supervisory authority -->
         <div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-          <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Supervisory Authority</h3>
-          <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">You have the right to lodge a complaint with the Romanian national data protection authority:</p>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-2" data-i18n="gd.sa">Supervisory Authority</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-3" data-i18n="gd.sa_intro">You have the right to lodge a complaint with the Romanian national data protection authority:</p>
           <p class="text-sm font-semibold text-gray-900 dark:text-white">ANSPDCP</p>
-          <p class="text-xs text-gray-500 dark:text-gray-400">B-dul G-ral. Gheorghe Magheru 28-30, Sector 1, Bucharest</p>
+          <p class="text-xs text-gray-500 dark:text-gray-400" data-i18n="gd.sa_addr">B-dul G-ral. Gheorghe Magheru 28-30, Sector 1, Bucharest</p>
           <a href="https://www.dataprotection.ro" target="_blank" rel="noopener" class="text-xs text-primary hover:text-primary-dark transition mt-1 block">www.dataprotection.ro →</a>
         </div>
 
         <div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-5">
-          <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Related pages</h3>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-2" data-i18n="gd.rel">Related pages</h3>
           <div class="space-y-1">
             <a href="privacy.html" class="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-primary transition">
-              <span class="material-symbols-outlined text-[16px]">policy</span> Privacy Policy
+              <span class="material-symbols-outlined text-[16px]">policy</span> <span data-i18n="gd.rel_privacy">Privacy Policy</span>
             </a>
             <a href="terms.html" class="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-primary transition">
-              <span class="material-symbols-outlined text-[16px]">gavel</span> Terms of Service
+              <span class="material-symbols-outlined text-[16px]">gavel</span> <span data-i18n="gd.rel_terms">Terms of Service</span>
             </a>
           </div>
         </div>
@@ -291,11 +292,11 @@ textarea.req-input{height:auto;padding:10px 12px;resize:vertical;}
 
 <footer class="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 py-8 mt-8">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <span class="text-xs text-gray-400">&copy; 2026 Imobiro.ro. All rights reserved.</span>
+    <span class="text-xs text-gray-400" data-i18n="footer.copyright">&copy; 2026 Imobiro.ro. All rights reserved.</span>
     <div class="flex items-center gap-4 text-xs text-gray-400">
-      <a href="terms.html" class="hover:text-primary transition">Terms</a>
-      <a href="privacy.html" class="hover:text-primary transition">Privacy</a>
-      <a href="gdpr.html" class="hover:text-primary transition font-medium text-primary">GDPR</a>
+      <a href="terms.html" class="hover:text-primary transition" data-i18n="footer.terms">Terms</a>
+      <a href="privacy.html" class="hover:text-primary transition" data-i18n="footer.privacy">Privacy</a>
+      <a href="gdpr.html" class="hover:text-primary transition font-medium text-primary" data-i18n="footer.gdpr">GDPR</a>
     </div>
   </div>
 </footer>
@@ -307,6 +308,7 @@ function toggleTheme() {
   else { d.classList.add('dark'); localStorage.theme = 'dark'; }
 }
 
+function T(k,fb){ return (window.t)?window.t(k):fb; }
 function clearReqError() {
   document.getElementById('req-error').style.display = 'none';
 }
@@ -326,15 +328,15 @@ function submitRequest(e) {
   // Clear previous errors
   document.querySelectorAll('[id$="-error"]').forEach(function(el) { el.classList.add('hidden'); });
 
-  if (!name)  { showFieldError('req-name', 'Full name is required.'); ok = false; }
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFieldError('req-email', 'Valid email required.'); ok = false; }
-  if (!type)  { showFieldError('req-type', 'Please select a request type.'); ok = false; }
+  if (!name)  { showFieldError('req-name', T('gd.err_name','Full name is required.')); ok = false; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFieldError('req-email', T('gd.err_email','Valid email required.')); ok = false; }
+  if (!type)  { showFieldError('req-type', T('gd.err_type','Please select a request type.')); ok = false; }
   if (!ok) return;
 
   var btn  = document.getElementById('req-btn');
   var txt  = document.getElementById('req-btn-text');
   var spin = document.getElementById('req-spinner');
-  btn.disabled = true; txt.textContent = 'Submitting…'; spin.classList.remove('hidden');
+  btn.disabled = true; txt.textContent = T('gd.submitting','Submitting…'); spin.classList.remove('hidden');
 
   setTimeout(function() {
     document.getElementById('gdpr-form').style.display = 'none';
@@ -344,5 +346,6 @@ function submitRequest(e) {
   }, 1200);
 }
 </script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

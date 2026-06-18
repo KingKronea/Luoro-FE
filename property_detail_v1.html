@@ -10,14 +10,16 @@
 <script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
 <!-- Shared mock database + property-detail populator (fills [data-pd] hooks from ?id) -->
-<script src="data/properties.js"></script>
-<script src="data/agencies.js"></script>
-<script src="data/agents.js"></script>
-<script src="data/developers.js"></script>
-<script src="data/complexes.js"></script>
-<script src="data/reviews.js"></script>
-<script src="data/imobiro.js"></script>
-<script src="data/pd-populate.js"></script>
+<script>document.write('<scr'+'ipt src="data/properties.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agencies.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agents.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script src="data/imobiro.js?v=20260613a"></script>
+<script>document.write('<scr'+'ipt src="data/pd-populate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="trust.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script src="pd-insights.js"></script>
 <script>
 tailwind.config = {
   darkMode: 'class',
@@ -406,12 +408,12 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         <div class="go-meta-text" data-pd="pricePerSqmStr" style="font-size:12px;">€1,706/m²</div>
       </div>
       <button onclick="toggleSave(this)" class="save-action-btn go-btn-secondary" style="display:flex;align-items:center;gap:4px;height:36px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid;padding:0 12px;">
-        <span class="material-symbols-outlined" style="font-size:16px;">bookmark_border</span>Save
+        <span class="material-symbols-outlined" style="font-size:16px;">bookmark_border</span><span data-i18n="pd.save">Save</span>
       </button>
       <button onclick="openShare()" class="go-btn-secondary" style="display:flex;align-items:center;gap:4px;height:36px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid;padding:0 12px;">
-        <span class="material-symbols-outlined" style="font-size:16px;">ios_share</span>Share
+        <span class="material-symbols-outlined" style="font-size:16px;">ios_share</span><span data-i18n="pd.share">Share</span>
       </button>
-      <button onclick="closeGallery();setTimeout(function(){var t=document.getElementById('msg-textarea');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.focus();}},200)" style="height:36px;border-radius:8px;background:#2563EB;color:white;font-size:13px;font-weight:700;border:none;cursor:pointer;padding:0 16px;" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='#2563EB'">Contact Agent</button>
+      <button onclick="closeGallery();setTimeout(function(){var t=document.getElementById('msg-textarea');if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.focus();}},200)" style="height:36px;border-radius:8px;background:#2563EB;color:white;font-size:13px;font-weight:700;border:none;cursor:pointer;padding:0 16px;" onmouseover="this.style.background='#1d4ed8'" onmouseout="this.style.background='#2563EB'"><span data-i18n="pd.contactAgent">Contact Agent</span></button>
     </div>
   </div>
   <!-- Main area: photo/map + panel -->
@@ -422,7 +424,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
       <div id="go-photo-view" onclick="openFromGallery()">
         <img id="go-img" src="" alt="Property photo"/>
         <div id="go-photo-counter">1 / 7</div>
-        <div id="go-hint"><span class="material-symbols-outlined" style="font-size:13px;">zoom_in</span>Fullscreen</div>
+        <div id="go-hint"><span class="material-symbols-outlined" style="font-size:13px;">zoom_in</span><span data-i18n="pd.fullscreen">Fullscreen</span></div>
         <button class="go-nav-btn" id="go-prev-btn" onclick="event.stopPropagation();goNav(-1)"><span class="material-symbols-outlined">chevron_left</span></button>
         <button class="go-nav-btn" id="go-next-btn" onclick="event.stopPropagation();goNav(1)"><span class="material-symbols-outlined">chevron_right</span></button>
       </div>
@@ -441,74 +443,74 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
     <div id="go-panel">
       <!-- Quick property specs -->
       <div style="padding:12px 16px;flex-shrink:0;">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;" class="go-label-text">Property Details</div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;" class="go-label-text" data-i18n="pd.propDetailsUpper">Property Details</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;row-gap:10px;">
           <div style="display:flex;align-items:center;gap:7px;">
             <span class="material-symbols-outlined go-spec-icon" style="font-size:16px;">bed</span>
-            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text">Rooms</div><div style="font-size:13px;font-weight:700;" class="go-value-text">3</div></div>
+            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text" data-i18n="pd.rooms">Rooms</div><div style="font-size:13px;font-weight:700;" class="go-value-text">3</div></div>
           </div>
           <div style="display:flex;align-items:center;gap:7px;">
             <span class="material-symbols-outlined go-spec-icon" style="font-size:16px;">square_foot</span>
-            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text">Area</div><div style="font-size:13px;font-weight:700;" class="go-value-text">85 m²</div></div>
+            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text" data-i18n="pd.area">Area</div><div style="font-size:13px;font-weight:700;" class="go-value-text">85 m²</div></div>
           </div>
           <div style="display:flex;align-items:center;gap:7px;">
             <span class="material-symbols-outlined go-spec-icon" style="font-size:16px;">bathroom</span>
-            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text">Bathrooms</div><div style="font-size:13px;font-weight:700;" class="go-value-text">1</div></div>
+            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text" data-i18n="pd.bathrooms">Bathrooms</div><div style="font-size:13px;font-weight:700;" class="go-value-text">1</div></div>
           </div>
           <div style="display:flex;align-items:center;gap:7px;">
             <span class="material-symbols-outlined go-spec-icon" style="font-size:16px;">elevator</span>
-            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text">Floor</div><div style="font-size:13px;font-weight:700;" class="go-value-text">4 / 8</div></div>
+            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text" data-i18n="pd.floor">Floor</div><div style="font-size:13px;font-weight:700;" class="go-value-text">4 / 8</div></div>
           </div>
           <div style="display:flex;align-items:center;gap:7px;">
             <span class="material-symbols-outlined go-spec-icon" style="font-size:16px;">calendar_today</span>
-            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text">Year Built</div><div style="font-size:13px;font-weight:700;" class="go-value-text">2018</div></div>
+            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text" data-i18n="pd.yearBuilt">Year Built</div><div style="font-size:13px;font-weight:700;" class="go-value-text">2018</div></div>
           </div>
           <div style="display:flex;align-items:center;gap:7px;">
             <span class="material-symbols-outlined go-spec-icon" style="font-size:16px;">local_parking</span>
-            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text">Parking</div><div style="font-size:13px;font-weight:700;" class="go-value-text">1 spot</div></div>
+            <div><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;" class="go-label-text" data-i18n="pd.parking">Parking</div><div style="font-size:13px;font-weight:700;" class="go-value-text">1 spot</div></div>
           </div>
         </div>
       </div>
       <!-- Nearby places + POI filters + map window -->
       <div class="go-pdiv" style="padding:12px 16px;display:flex;flex-direction:column;gap:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;" class="go-label-text">Nearby Places</div>
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;" class="go-label-text" data-i18n="pd.nearbyPlaces">Nearby Places</div>
           <button id="go-map-toggle-btn" onclick="toggleGoMapView()" style="display:flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#2563EB;background:none;border:none;cursor:pointer;padding:0;font-family:inherit;">
             <span class="material-symbols-outlined" style="font-size:14px;">map</span>
-            <span id="go-map-toggle-label">View Map</span>
+            <span id="go-map-toggle-label" data-i18n="pd.viewMap">View Map</span>
           </button>
         </div>
         <!-- POI filter pills -->
         <div id="go-poi-filters" style="display:flex;flex-wrap:wrap;gap:4px;">
-          <button class="go-poi-filter active" onclick="filterPOIs('all',this)">All</button>
-          <button class="go-poi-filter" onclick="filterPOIs('transport',this)"><span class="material-symbols-outlined" style="font-size:11px;">commute</span>Transport</button>
-          <button class="go-poi-filter" onclick="filterPOIs('education',this)"><span class="material-symbols-outlined" style="font-size:11px;">school</span>Education</button>
-          <button class="go-poi-filter" onclick="filterPOIs('shopping',this)"><span class="material-symbols-outlined" style="font-size:11px;">shopping_cart</span>Shopping</button>
-          <button class="go-poi-filter" onclick="filterPOIs('medical',this)"><span class="material-symbols-outlined" style="font-size:11px;">local_hospital</span>Medical</button>
-          <button class="go-poi-filter" onclick="filterPOIs('restaurant',this)"><span class="material-symbols-outlined" style="font-size:11px;">restaurant</span>Restaurants</button>
-          <button class="go-poi-filter" onclick="filterPOIs('bank',this)"><span class="material-symbols-outlined" style="font-size:11px;">account_balance</span>Banks</button>
-          <button class="go-poi-filter" onclick="filterPOIs('park',this)"><span class="material-symbols-outlined" style="font-size:11px;">park</span>Parks</button>
-          <button class="go-poi-filter" onclick="filterPOIs('parking',this)"><span class="material-symbols-outlined" style="font-size:11px;">local_parking</span>Parking</button>
+          <button class="go-poi-filter active" onclick="filterPOIs('all',this)"><span data-i18n="pd.poiAll">All</span></button>
+          <button class="go-poi-filter" onclick="filterPOIs('transport',this)"><span class="material-symbols-outlined" style="font-size:11px;">commute</span><span data-i18n="pd.poiTransport">Transport</span></button>
+          <button class="go-poi-filter" onclick="filterPOIs('education',this)"><span class="material-symbols-outlined" style="font-size:11px;">school</span><span data-i18n="pd.poiEducation">Education</span></button>
+          <button class="go-poi-filter" onclick="filterPOIs('shopping',this)"><span class="material-symbols-outlined" style="font-size:11px;">shopping_cart</span><span data-i18n="pd.poiShopping">Shopping</span></button>
+          <button class="go-poi-filter" onclick="filterPOIs('medical',this)"><span class="material-symbols-outlined" style="font-size:11px;">local_hospital</span><span data-i18n="pd.poiMedical">Medical</span></button>
+          <button class="go-poi-filter" onclick="filterPOIs('restaurant',this)"><span class="material-symbols-outlined" style="font-size:11px;">restaurant</span><span data-i18n="pd.poiRestaurants">Restaurants</span></button>
+          <button class="go-poi-filter" onclick="filterPOIs('bank',this)"><span class="material-symbols-outlined" style="font-size:11px;">account_balance</span><span data-i18n="pd.poiBanks">Banks</span></button>
+          <button class="go-poi-filter" onclick="filterPOIs('park',this)"><span class="material-symbols-outlined" style="font-size:11px;">park</span><span data-i18n="pd.poiParks">Parks</span></button>
+          <button class="go-poi-filter" onclick="filterPOIs('parking',this)"><span class="material-symbols-outlined" style="font-size:11px;">local_parking</span><span data-i18n="pd.poiParking">Parking</span></button>
         </div>
         <!-- Small window: mini-map (default) or last photo (when in map mode) -->
         <div id="go-panel-window" onclick="toggleGoMapView()">
           <div id="go-mini-map"></div>
           <div id="go-panel-window-label">
-            <span class="material-symbols-outlined" style="font-size:11px;">open_in_full</span>EXPAND MAP
+            <span class="material-symbols-outlined" style="font-size:11px;">open_in_full</span><span data-i18n="pd.expandMap">EXPAND MAP</span>
           </div>
           <!-- Photo preview shown when in map mode -->
           <div id="go-panel-photo" onclick="event.stopPropagation();toggleGoMapView()">
             <img id="go-panel-photo-img" src="" alt=""/>
             <div style="position:absolute;inset:0;background:rgba(0,0,0,0.22);display:flex;align-items:flex-end;padding:8px;pointer-events:none;">
               <div style="background:rgba(0,0,0,0.6);color:white;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;display:flex;align-items:center;gap:3px;letter-spacing:0.04em;">
-                <span class="material-symbols-outlined" style="font-size:11px;">photo_library</span>BACK TO PHOTOS
+                <span class="material-symbols-outlined" style="font-size:11px;">photo_library</span><span data-i18n="pd.backToPhotos">BACK TO PHOTOS</span>
               </div>
             </div>
           </div>
         </div>
         <!-- Expand POI list -->
         <button id="go-poi-expand-btn" onclick="togglePoiList()">
-          <span style="font-size:12px;font-weight:600;color:#2563EB;" id="go-poi-expand-label">Show nearest places</span>
+          <span style="font-size:12px;font-weight:600;color:#2563EB;" id="go-poi-expand-label" data-i18n="pd.showNearest">Show nearest places</span>
           <span class="material-symbols-outlined" id="go-poi-expand-icon" style="font-size:16px;color:#2563EB;transition:transform 0.2s;">expand_more</span>
         </button>
         <div id="go-poi-list" style="display:none;flex-direction:column;gap:6px;padding-bottom:4px;"></div>
@@ -537,19 +539,19 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
 <div id="share-modal" class="modal-overlay hidden">
   <div class="modal-box p-6">
     <div class="flex items-center justify-between mb-4">
-      <h3 class="text-base font-bold text-gray-900 dark:text-white">Share this property</h3>
+      <h3 class="text-base font-bold text-gray-900 dark:text-white"><span data-i18n="pd.shareThis">Share this property</span></h3>
       <button onclick="closeShare()" class="w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 transition">
         <span class="material-symbols-outlined text-lg">close</span>
       </button>
     </div>
     <div class="flex items-center gap-2 bg-gray-100 dark:bg-[#1a1a1a] rounded-lg px-3 py-2.5 mb-4">
       <span class="text-xs text-gray-600 dark:text-gray-400 flex-1 truncate" id="share-url-text">https://imobiro.ro/property/floreasca-3-camere-apt-2847</span>
-      <button onclick="copyShareLink()" id="copy-btn" class="text-xs font-bold text-primary hover:text-primary-dark transition shrink-0">Copy</button>
+      <button onclick="copyShareLink()" id="copy-btn" class="text-xs font-bold text-primary hover:text-primary-dark transition shrink-0"><span data-i18n="pd.copy">Copy</span></button>
     </div>
     <div class="grid grid-cols-3 gap-3">
       <button class="flex flex-col items-center gap-1.5 py-3 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-primary/50 transition group">
         <span class="material-symbols-outlined text-2xl text-gray-400 group-hover:text-primary transition">mail</span>
-        <span class="text-xs font-medium text-gray-600 dark:text-gray-400">Email</span>
+        <span class="text-xs font-medium text-gray-600 dark:text-gray-400"><span data-i18n="pd.email">Email</span></span>
       </button>
       <button class="flex flex-col items-center gap-1.5 py-3 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-primary/50 transition group">
         <span class="material-symbols-outlined text-2xl text-gray-400 group-hover:text-primary transition">chat</span>
@@ -557,7 +559,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
       </button>
       <button class="flex flex-col items-center gap-1.5 py-3 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-primary/50 transition group">
         <span class="material-symbols-outlined text-2xl text-gray-400 group-hover:text-primary transition">ios_share</span>
-        <span class="text-xs font-medium text-gray-600 dark:text-gray-400">More</span>
+        <span class="text-xs font-medium text-gray-600 dark:text-gray-400"><span data-i18n="pd.more">More</span></span>
       </button>
     </div>
   </div>
@@ -567,35 +569,35 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
 <div id="report-modal" class="modal-overlay hidden">
   <div class="modal-box p-6">
     <div class="flex items-center justify-between mb-4">
-      <h3 class="text-base font-bold text-gray-900 dark:text-white">Report this listing</h3>
+      <h3 class="text-base font-bold text-gray-900 dark:text-white"><span data-i18n="pd.reportThis">Report this listing</span></h3>
       <button onclick="closeReport()" class="w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 transition">
         <span class="material-symbols-outlined text-lg">close</span>
       </button>
     </div>
-    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Why are you reporting this listing?</p>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4"><span data-i18n="pd.reportWhy">Why are you reporting this listing?</span></p>
     <div class="space-y-2 mb-4">
       <label class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 dark:border-gray-800 cursor-pointer hover:border-primary/40 transition">
         <input type="radio" name="report-reason" value="inaccurate" class="accent-primary shrink-0"/>
-        <span class="text-sm text-gray-700 dark:text-gray-300">Inaccurate information</span>
+        <span class="text-sm text-gray-700 dark:text-gray-300" data-i18n="pd.reportInaccurate">Inaccurate information</span>
       </label>
       <label class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 dark:border-gray-800 cursor-pointer hover:border-primary/40 transition">
         <input type="radio" name="report-reason" value="sold" class="accent-primary shrink-0"/>
-        <span class="text-sm text-gray-700 dark:text-gray-300">Already sold / rented</span>
+        <span class="text-sm text-gray-700 dark:text-gray-300" data-i18n="pd.reportSold">Already sold / rented</span>
       </label>
       <label class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 dark:border-gray-800 cursor-pointer hover:border-primary/40 transition">
         <input type="radio" name="report-reason" value="scam" class="accent-primary shrink-0"/>
-        <span class="text-sm text-gray-700 dark:text-gray-300">Possible scam or fraud</span>
+        <span class="text-sm text-gray-700 dark:text-gray-300" data-i18n="pd.reportScam">Possible scam or fraud</span>
       </label>
       <label class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 dark:border-gray-800 cursor-pointer hover:border-primary/40 transition">
         <input type="radio" name="report-reason" value="duplicate" class="accent-primary shrink-0"/>
-        <span class="text-sm text-gray-700 dark:text-gray-300">Duplicate listing</span>
+        <span class="text-sm text-gray-700 dark:text-gray-300" data-i18n="pd.reportDuplicate">Duplicate listing</span>
       </label>
       <label class="flex items-center gap-3 p-3 rounded-lg border border-gray-200 dark:border-gray-800 cursor-pointer hover:border-primary/40 transition">
         <input type="radio" name="report-reason" value="other" class="accent-primary shrink-0"/>
-        <span class="text-sm text-gray-700 dark:text-gray-300">Other</span>
+        <span class="text-sm text-gray-700 dark:text-gray-300" data-i18n="pd.reportOther">Other</span>
       </label>
     </div>
-    <button onclick="submitReport()" class="w-full py-2.5 bg-primary text-white font-bold rounded-lg hover:bg-primary-dark transition text-sm">Submit Report</button>
+    <button onclick="submitReport()" class="w-full py-2.5 bg-primary text-white font-bold rounded-lg hover:bg-primary-dark transition text-sm"><span data-i18n="pd.reportSubmit">Submit Report</span></button>
   </div>
 </div>
 
@@ -609,12 +611,13 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
           <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
         </a>
         <div class="hidden xl:flex items-center space-x-6">
-          <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium transition h-16 flex items-center px-1">Buy</a>
-          <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium transition h-16 flex items-center px-1">Rent</a>
-          <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium transition h-16 flex items-center px-1">Agencies</a>
+          <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium transition h-16 flex items-center px-1" data-i18n="nav.buy">Buy</a>
+          <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium transition h-16 flex items-center px-1" data-i18n="nav.rent">Rent</a>
+          <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium transition h-16 flex items-center px-1" data-i18n="nav.agencies">Agencies</a>
         </div>
       </div>
       <div class="flex items-center gap-3 shrink-0">
+        <select data-lang-selector onchange="setLang(this.value)" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none" style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="hu">Magyar</option><option value="it">Italiano</option><option value="fr">Français</option></select>
         <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition">
           <span class="material-symbols-outlined dark:hidden">dark_mode</span>
           <span class="material-symbols-outlined hidden dark:block">light_mode</span>
@@ -630,17 +633,17 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
             </div>
             <div class="py-1.5">
               <a href="#" class="profile-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300">
-                <span class="material-symbols-outlined text-gray-400 text-[18px]">person</span> My Account
+                <span class="material-symbols-outlined text-gray-400 text-[18px]">person</span> <span data-i18n="pd.menuAccount">My Account</span>
               </a>
               <a href="#" class="profile-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300">
-                <span class="material-symbols-outlined text-gray-400 text-[18px]">bookmark</span> Saved Listings
+                <span class="material-symbols-outlined text-gray-400 text-[18px]">bookmark</span> <span data-i18n="pd.menuSaved">Saved Listings</span>
               </a>
               <a href="#" class="profile-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300">
-                <span class="material-symbols-outlined text-gray-400 text-[18px]">add_home</span> List Property
+                <span class="material-symbols-outlined text-gray-400 text-[18px]">add_home</span> <span data-i18n="nav.listProperty">List Property</span>
               </a>
               <div class="border-t border-gray-100 dark:border-gray-800 my-1"></div>
               <a href="#" class="profile-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-500 dark:text-gray-400">
-                <span class="material-symbols-outlined text-gray-400 text-[18px]">logout</span> Sign out
+                <span class="material-symbols-outlined text-gray-400 text-[18px]">logout</span> <span data-i18n="pd.menuSignOut">Sign out</span>
               </a>
             </div>
           </div>
@@ -669,14 +672,16 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         </nav>
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(37,99,235,0.1);color:#2563EB;" data-pd="modeLabel">For Sale</span>
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(245,158,11,0.1);color:#d97706;">New listing</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(245,158,11,0.1);color:#d97706;" data-i18n="pd.newListing">New listing</span>
           <span class="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1 ml-1">
-            <span class="material-symbols-outlined text-sm">visibility</span>243 views
+            <span class="material-symbols-outlined text-sm">visibility</span>243 <span data-i18n="pd.views">views</span>
           </span>
           <span class="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1">
-            <span class="material-symbols-outlined text-sm">schedule</span>15 days ago
+            <span class="material-symbols-outlined text-sm">schedule</span><span data-trust="dom">15 days on market</span>
           </span>
         </div>
+        <!-- Trust & transparency badges (filled by trust.js on pd:ready) -->
+        <div class="flex flex-wrap items-center gap-2" data-trust="badges"></div>
         <h1 class="text-2xl md:text-3xl lg:text-4xl font-black text-gray-900 dark:text-white tracking-tight leading-tight" data-pd="title">3-Room Apartment, Floreasca — fully renovated</h1>
         <div class="flex items-center gap-1 text-gray-500 dark:text-gray-400 text-sm">
           <span class="material-symbols-outlined text-sm text-primary shrink-0">location_on</span>
@@ -687,24 +692,24 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
       <div class="flex flex-col items-start lg:items-end gap-3 shrink-0">
         <div class="flex flex-col items-start lg:items-end">
           <span class="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-1 flex items-center gap-2">
-            Asking Price
-            <span class="bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400 px-1.5 py-0.5 rounded text-[9px] border border-green-200 dark:border-green-500/30">-2% vs last month</span>
+            <span data-i18n="pd.askingPrice" id="ask-price-label">Asking Price</span>
+            <span class="bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400 px-1.5 py-0.5 rounded text-[9px] border border-green-200 dark:border-green-500/30"><span data-i18n="pd.priceVsLastMonth">-2% vs last month</span></span>
           </span>
           <div class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight" data-pd="priceStr">€145,000</div>
           <span class="text-sm text-gray-400 dark:text-gray-500 mt-0.5" data-pd="pricePerSqmStr">€1,706/m²</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button class="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition bg-white dark:bg-[#111111] text-sm font-medium">
-            <span class="material-symbols-outlined text-sm">compare_arrows</span>Compare
+            <span class="material-symbols-outlined text-sm">compare_arrows</span><span data-i18n="pd.compare">Compare</span>
           </button>
           <button onclick="toggleSave(this)" class="save-action-btn flex items-center gap-1.5 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-primary text-gray-600 dark:text-gray-300 hover:text-primary transition bg-white dark:bg-[#111111] text-sm font-medium">
-            <span class="material-symbols-outlined text-sm">favorite_border</span>Save
+            <span class="material-symbols-outlined text-sm">favorite_border</span><span data-i18n="pd.save">Save</span>
           </button>
           <button onclick="openShare()" class="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-600 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition bg-white dark:bg-[#111111] text-sm font-medium">
-            <span class="material-symbols-outlined text-sm">ios_share</span>Share
+            <span class="material-symbols-outlined text-sm">ios_share</span><span data-i18n="pd.share">Share</span>
           </button>
           <button onclick="openReport()" class="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-red-300 dark:hover:border-red-800 text-gray-600 dark:text-gray-300 hover:text-red-500 transition bg-white dark:bg-[#111111] text-sm font-medium">
-            <span class="material-symbols-outlined text-sm">flag</span>Report
+            <span class="material-symbols-outlined text-sm">flag</span><span data-i18n="pd.report">Report</span>
           </button>
         </div>
       </div>
@@ -717,7 +722,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
       <!-- Main image: spans 2 cols × 2 rows on md+ -->
       <div class="gallery-slot md:col-span-2 md:row-span-2" onclick="openGallery(0)">
         <img data-pd-img="0" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=80" alt="Living room"/>
-        <div class="absolute top-4 left-4 pointer-events-none text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(37,99,235,0.9);color:white;">Featured</div>
+        <div class="absolute top-4 left-4 pointer-events-none text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(37,99,235,0.9);color:white;" data-i18n="pd.featured">Featured</div>
       </div>
       <!-- Thumbnails: hidden on mobile -->
       <div class="gallery-slot hidden md:block" onclick="openGallery(1)">
@@ -754,42 +759,42 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
           <div class="specs-grid">
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">square_foot</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Usable Area</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="surface">85 m²</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1" data-i18n="pd.usableArea">Usable Area</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="surface">85 m²</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">meeting_room</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Rooms</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="rooms">3</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1" data-i18n="pd.rooms">Rooms</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="rooms">3</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">bathtub</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Bathrooms</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="bathrooms">1</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1" data-i18n="pd.bathrooms">Bathrooms</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="bathrooms">1</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">layers</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Floor</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="floorLabel">4 <span class="text-gray-400 dark:text-gray-600 font-normal">/ 8</span></p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1" data-i18n="pd.floor">Floor</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="floorLabel">4 <span class="text-gray-400 dark:text-gray-600 font-normal">/ 8</span></p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">calendar_month</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Year Built</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="yearBuilt">2019</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1" data-i18n="pd.yearBuilt">Year Built</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="yearBuilt">2019</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">balcony</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Terrace</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="balcony">8 m²</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1" data-i18n="pd.terrace">Terrace</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="balcony">8 m²</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">local_parking</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Parking</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="parking">1 spot</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1" data-i18n="pd.parking">Parking</p><p class="text-sm font-bold text-gray-900 dark:text-white leading-none" data-pd="parking">1 spot</p></div>
             </div>
             <div class="flex items-center gap-2.5 px-5 py-3.5">
               <span class="material-symbols-outlined text-gray-400 shrink-0">bolt</span>
-              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1">Energy Class</p><p class="text-sm font-bold text-primary leading-none" data-pd="energyClass">B</p></div>
+              <div><p class="text-[10px] text-gray-500 dark:text-gray-500 font-semibold uppercase tracking-wide leading-none mb-1" data-i18n="pd.energyClass">Energy Class</p><p class="text-sm font-bold text-primary leading-none" data-pd="energyClass">B</p></div>
             </div>
           </div>
         </div>
 
         <!-- Description -->
         <div class="section-card">
-          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-3">About this property</h2>
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-3"><span data-i18n="pd.aboutProperty">About this property</span></h2>
           <div id="desc-content" data-pd-desc class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed space-y-3 overflow-hidden" style="max-height:132px;">
             <p>Stunning 3-room apartment, fully renovated in 2023, located in northern Bucharest just steps from Floreasca Park and Floreasca metro station (M2). The property offers panoramic views and sits on the 4th floor of an 8-storey building constructed in 2019.</p>
             <p>The interior finish is of a high standard throughout: solid hardwood floors in all rooms, triple-glazed windows, air conditioning in the living room and bedroom, and a fully equipped kitchen with premium appliances included. Bathrooms are tiled with imported ceramics and fitted with wall-hung sanitary ware.</p>
@@ -798,81 +803,81 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
           </div>
           <div id="desc-fade" class="relative h-8 -mt-8 pointer-events-none desc-fade-grad"></div>
           <button id="desc-btn" onclick="toggleDesc()" class="mt-1 text-sm font-semibold text-primary hover:text-primary-dark transition flex items-center gap-1">
-            Show more <span class="material-symbols-outlined text-sm">expand_more</span>
+            <span data-i18n="pd.showMore">Show more</span> <span class="material-symbols-outlined text-sm">expand_more</span>
           </button>
         </div>
 
         <!-- Property details table -->
         <div class="section-card">
-          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Property details</h2>
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2"><span data-i18n="pd.propDetails">Property details</span></h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10">
             <div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Property type</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Apartment</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Usable area</span><span class="text-sm font-semibold text-gray-900 dark:text-white">85 m²</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Built area</span><span class="text-sm font-semibold text-gray-900 dark:text-white">96 m²</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Rooms</span><span class="text-sm font-semibold text-gray-900 dark:text-white">3</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Bedrooms</span><span class="text-sm font-semibold text-gray-900 dark:text-white">2</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Bathrooms</span><span class="text-sm font-semibold text-gray-900 dark:text-white">1</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Floor</span><span class="text-sm font-semibold text-gray-900 dark:text-white">4 of 8</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Loggia / Balcony</span><span class="text-sm font-semibold text-gray-900 dark:text-white">8 m²</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.propType">Property type</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Apartment</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.usableAreaLc">Usable area</span><span class="text-sm font-semibold text-gray-900 dark:text-white">85 m²</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.builtArea">Built area</span><span class="text-sm font-semibold text-gray-900 dark:text-white">96 m²</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.rooms">Rooms</span><span class="text-sm font-semibold text-gray-900 dark:text-white">3</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.bedrooms">Bedrooms</span><span class="text-sm font-semibold text-gray-900 dark:text-white">2</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.bathrooms">Bathrooms</span><span class="text-sm font-semibold text-gray-900 dark:text-white">1</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.floor">Floor</span><span class="text-sm font-semibold text-gray-900 dark:text-white">4 of 8</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.loggiaBalcony">Loggia / Balcony</span><span class="text-sm font-semibold text-gray-900 dark:text-white">8 m²</span></div>
             </div>
             <div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Year built</span><span class="text-sm font-semibold text-gray-900 dark:text-white">2019</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Energy class</span><span class="text-sm font-semibold text-primary">B</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Construction</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Monolith</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Heating</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Natural gas</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Hot water</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Own boiler</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Furnished</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Semi-furnished</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Parking</span><span class="text-sm font-semibold text-gray-900 dark:text-white">1 underground spot</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400">Listing ID</span><span class="text-sm font-semibold text-gray-400">APT-2847</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.yearBuiltLc">Year built</span><span class="text-sm font-semibold text-gray-900 dark:text-white">2019</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.energyClassLc">Energy class</span><span class="text-sm font-semibold text-primary">B</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.construction">Construction</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Monolith</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.heating">Heating</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Natural gas</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.hotWater">Hot water</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Own boiler</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.furnished">Furnished</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Semi-furnished</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.parking">Parking</span><span class="text-sm font-semibold text-gray-900 dark:text-white">1 underground spot</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.listingId">Listing ID</span><span class="text-sm font-semibold text-gray-400">APT-2847</span></div>
             </div>
           </div>
         </div>
 
         <!-- Features & Amenities -->
         <div class="section-card">
-          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Features & amenities</h2>
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4" data-i18n="pd.featuresAmenities">Features & amenities</h2>
           <div class="space-y-5">
             <div>
-              <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3">Interior</p>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3"><span data-i18n="pd.interior">Interior</span></p>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">floors</span>Hardwood floors</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">window</span>Triple glazing</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">ac_unit</span>Air conditioning</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">thermostat</span>Smart thermostat</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">kitchen</span>Fitted kitchen</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">balcony</span>Loggia 8 m²</div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">floors</span><span data-i18n="pd.amHardwood">Hardwood floors</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">window</span><span data-i18n="pd.amTripleGlaze">Triple glazing</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">ac_unit</span><span data-i18n="pd.amAC">Air conditioning</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">thermostat</span><span data-i18n="pd.amThermostat">Smart thermostat</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">kitchen</span><span data-i18n="pd.amFittedKitchen">Fitted kitchen</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">balcony</span><span data-i18n="pd.amLoggia">Loggia 8 m²</span></div>
               </div>
             </div>
             <div>
-              <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3">Building</p>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3"><span data-i18n="pd.building">Building</span></p>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">local_parking</span>Underground parking</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">elevator</span>Elevator</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">security</span>Intercom / Security</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">warehouse</span>Storage unit</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">pedal_bike</span>Bicycle storage</div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">local_parking</span><span data-i18n="pd.amUndergroundParking">Underground parking</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">elevator</span><span data-i18n="pd.amElevator">Elevator</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">security</span><span data-i18n="pd.amIntercom">Intercom / Security</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">warehouse</span><span data-i18n="pd.amStorage">Storage unit</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">pedal_bike</span><span data-i18n="pd.amBikeStorage">Bicycle storage</span></div>
               </div>
             </div>
             <div>
-              <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3">Utilities</p>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3"><span data-i18n="pd.utilities">Utilities</span></p>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">local_fire_department</span>Natural gas</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">water_drop</span>Own hot water</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">electric_bolt</span>Individual meter</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">wifi</span>Fiber internet</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">cable</span>Cable TV</div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">local_fire_department</span><span data-i18n="pd.naturalGas">Natural gas</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">water_drop</span><span data-i18n="pd.amOwnHotWater">Own hot water</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">electric_bolt</span><span data-i18n="pd.amIndividualMeter">Individual meter</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">wifi</span><span data-i18n="pd.amFiber">Fiber internet</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">cable</span><span data-i18n="pd.amCableTV">Cable TV</span></div>
               </div>
             </div>
             <div>
-              <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3">Building extras</p>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3"><span data-i18n="pd.buildingExtras">Building extras</span></p>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">fitness_center</span>Gym</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">pool</span>Swimming pool</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">concierge</span>Concierge</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">local_laundry_service</span>Laundry room</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">package_2</span>Parcel locker</div>
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">electric_car</span>EV charging</div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">fitness_center</span><span data-i18n="pd.amGym">Gym</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">pool</span><span data-i18n="pd.amPool">Swimming pool</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">concierge</span><span data-i18n="pd.amConcierge">Concierge</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">local_laundry_service</span><span data-i18n="pd.amLaundry">Laundry room</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">package_2</span><span data-i18n="pd.amParcelLocker">Parcel locker</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">electric_car</span><span data-i18n="pd.amEVCharging">EV charging</span></div>
               </div>
             </div>
           </div>
@@ -881,9 +886,9 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         <!-- Location + Map + POIs -->
         <div class="section-card">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-bold text-gray-900 dark:text-white">Location & nearby</h2>
+            <h2 class="text-lg font-bold text-gray-900 dark:text-white"><span data-i18n="pd.locationNearby">Location & nearby</span></h2>
             <a id="pd-maps-link" href="https://www.google.com/maps?q=44.4601,26.1021" target="_blank" rel="noopener" class="flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-dark transition">
-              <span class="material-symbols-outlined text-sm">open_in_new</span>Open in Maps
+              <span class="material-symbols-outlined text-sm">open_in_new</span><span data-i18n="pd.openInMaps">Open in Maps</span>
             </a>
           </div>
           <div id="property-map"></div>
@@ -918,9 +923,9 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         <!-- Price History -->
         <div class="section-card">
           <div class="flex items-center justify-between mb-5">
-            <h2 class="text-lg font-bold text-gray-900 dark:text-white">Price history</h2>
+            <h2 class="text-lg font-bold text-gray-900 dark:text-white"><span data-i18n="pd.priceHistory">Price history</span></h2>
             <div class="flex items-center gap-1.5 text-xs font-semibold">
-              <span class="text-gray-400">Total reduction:</span>
+              <span class="text-gray-400" data-i18n="pd.totalReduction">Total reduction:</span>
               <span class="text-green-600 dark:text-green-400 flex items-center gap-0.5">
                 <span class="material-symbols-outlined text-sm">trending_down</span>−€15,000 (9.4%)
               </span>
@@ -939,9 +944,52 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
           </div>
         </div>
 
+        <!-- ── MARKET INSIGHTS (filled by pd-insights.js) ─────────────── -->
+        <div class="section-card" id="pd-insights" style="display:none">
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-1"><span data-i18n="pd.marketInsights">Market insights</span></h2>
+          <p class="text-xs text-gray-400 dark:text-gray-500 mb-5"><span data-i18n="pd.insightsIntro">How this listing compares to others in</span> <span id="pdi-area" data-i18n="pd.theArea">the area</span>.</p>
+          <!-- price/m² vs neighbourhood median -->
+          <div class="rounded-xl border border-gray-200 dark:border-[#222] p-4 mb-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-semibold text-gray-900 dark:text-white"><span data-i18n="pd.pricePerSqmVs">Price per m² vs. area median</span></span>
+              <span id="pdi-verdict" class="text-xs font-bold px-2 py-0.5 rounded-full">—</span>
+            </div>
+            <div class="relative h-2 rounded-full bg-gray-100 dark:bg-black overflow-hidden mb-2">
+              <div class="absolute top-0 bottom-0 w-px bg-gray-400 dark:bg-gray-500" style="left:50%"></div>
+              <div id="pdi-bar" class="absolute top-0 bottom-0 rounded-full bg-primary" style="left:50%;width:0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gray-500 dark:text-gray-400"><span data-i18n="pd.thisLabel">This:</span> <b id="pdi-this" class="text-gray-900 dark:text-white">—</b></span>
+              <span class="text-gray-500 dark:text-gray-400"><span data-i18n="pd.areaMedian">Area median:</span> <b id="pdi-median" class="text-gray-900 dark:text-white">—</b></span>
+            </div>
+          </div>
+          <!-- comparables -->
+          <div class="rounded-xl border border-gray-200 dark:border-[#222] p-4">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-sm font-semibold text-gray-900 dark:text-white" id="pdi-comp-title" data-i18n="pd.comparableListings">Comparable listings</span>
+              <a id="pdi-comp-link" href="#" class="text-xs font-semibold text-primary hover:underline" data-i18n="pd.seeAll">See all ↗</a>
+            </div>
+            <div id="pdi-comparables" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- ── FLOOR PLAN (filled by pd-insights.js) ──────────────────── -->
+        <div class="section-card" id="pd-floorplan" style="display:none">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold text-gray-900 dark:text-white"><span data-i18n="pd.floorPlan">Floor plan</span></h2>
+            <button onclick="pdiToggleFloorplan()" class="text-xs font-semibold text-primary hover:underline flex items-center gap-1">
+              <span class="material-symbols-outlined text-sm" id="pdi-fp-icon">open_in_full</span><span id="pdi-fp-label" data-i18n="pd.enlarge">Enlarge</span>
+            </button>
+          </div>
+          <div id="pdi-fp-wrap" class="rounded-xl border border-gray-200 dark:border-[#222] bg-gray-50 dark:bg-black p-4 overflow-hidden transition-all" style="height:320px;">
+            <svg id="pdi-fp-svg" viewBox="0 0 400 300" class="w-full h-full"></svg>
+          </div>
+          <p class="text-[11px] text-gray-400 dark:text-gray-500 mt-2 flex items-center gap-1"><span class="material-symbols-outlined text-xs">info</span><span id="pdi-fp-note">Schematic layout generated from the listing's room & surface data.</span></p>
+        </div>
+
         <!-- Similar listings -->
         <div>
-          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Similar properties</h2>
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-4"><span data-i18n="pd.similarProperties">Similar properties</span></h2>
           <div class="space-y-4" data-pd-similar><!-- filled from DB --></div>
         </div>
 
@@ -956,7 +1004,14 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
             <div class="flex items-baseline gap-2 mb-0.5">
               <span class="text-3xl font-extrabold text-primary" data-pd="priceStr">€145,000</span>
             </div>
-            <p class="text-xs text-gray-400 dark:text-gray-500 mb-4" data-pd="priceMetaLabel">€1,706/m² · 85 m²</p>
+            <p class="text-xs text-gray-400 dark:text-gray-500 mb-3" data-pd="priceMetaLabel">€1,706/m² · 85 m²</p>
+            <!-- Listing completeness (filled by trust.js) -->
+            <div class="mb-4 p-3 rounded-lg bg-gray-50 dark:bg-black border border-gray-100 dark:border-[#1a1a1a]">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400"><span data-i18n="pd.listingCompleteness">Listing completeness</span></span>
+              </div>
+              <div data-trust="completeness"></div>
+            </div>
             <div class="flex gap-2 mb-4">
               <button id="save-btn" onclick="toggleSave()" class="save-action-btn flex-1 flex items-center justify-center gap-1.5 py-2 text-sm font-bold rounded-lg border border-gray-200 dark:border-[#333] text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition">
                 <span class="material-symbols-outlined text-base" id="save-icon">bookmark_border</span>
@@ -970,7 +1025,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
               </button>
             </div>
             <button onclick="document.getElementById('agent-card').scrollIntoView({behavior:'smooth',block:'nearest'})" class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary-dark transition text-sm flex items-center justify-center gap-2">
-              <span class="material-symbols-outlined text-base">chat</span>Contact agent
+              <span class="material-symbols-outlined text-base">chat</span><span data-i18n="pd.contactAgentLc">Contact agent</span>
             </button>
             <button class="w-full mt-2 py-2.5 border border-gray-200 dark:border-[#333] text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:border-primary hover:text-primary transition text-sm flex items-center justify-center gap-2">
               <span class="material-symbols-outlined text-base">phone</span>+40 721 234 567
@@ -979,7 +1034,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
 
           <!-- Agent card -->
           <div class="section-card" id="agent-card">
-            <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3">Listed by</p>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3"><span data-i18n="pd.listedBy">Listed by</span></p>
             <div class="flex items-center gap-3 mb-4">
               <div class="w-12 h-12 rounded-full bg-blue-50 dark:bg-blue-950 border border-blue-100 dark:border-blue-900 flex items-center justify-center text-primary font-bold text-lg shrink-0" data-pd="agentInitials">AP</div>
               <div class="min-w-0">
@@ -992,56 +1047,71 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
                 </div>
               </div>
             </div>
-            <textarea id="msg-textarea" rows="3" placeholder="Hello, I am interested in this apartment and would like more information…" class="w-full text-sm text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#3a3a3a] rounded-lg px-3 py-2.5 placeholder-gray-400 dark:placeholder-gray-600 mb-3 focus:outline-none focus:border-gray-400 dark:focus:border-gray-600 transition" style="resize:none;"></textarea>
-            <button onclick="sendMessage()" class="w-full py-2.5 bg-primary text-white font-bold rounded-lg hover:bg-primary-dark transition text-sm">Send message</button>
-            <p class="text-[10px] text-gray-400 dark:text-gray-600 text-center mt-2">Typically replies within 2 hours</p>
+            <!-- Seller history (filled by pd-insights.js) -->
+            <div id="pdi-seller" class="grid grid-cols-3 gap-2 mb-4" style="display:none">
+              <div class="rounded-lg bg-gray-50 dark:bg-black border border-gray-100 dark:border-[#1a1a1a] p-2 text-center">
+                <div class="text-base font-extrabold text-gray-900 dark:text-white" id="pdi-s-listings">—</div>
+                <div class="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wide leading-tight mt-0.5"><span data-i18n="pd.activeListings">Active listings</span></div>
+              </div>
+              <div class="rounded-lg bg-gray-50 dark:bg-black border border-gray-100 dark:border-[#1a1a1a] p-2 text-center">
+                <div class="text-base font-extrabold text-gray-900 dark:text-white" id="pdi-s-days">—</div>
+                <div class="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wide leading-tight mt-0.5"><span data-i18n="pd.avgDaysToSell">Avg. days to sell</span></div>
+              </div>
+              <div class="rounded-lg bg-gray-50 dark:bg-black border border-gray-100 dark:border-[#1a1a1a] p-2 text-center">
+                <div class="text-base font-extrabold text-gray-900 dark:text-white" id="pdi-s-rating">—</div>
+                <div class="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wide leading-tight mt-0.5"><span data-i18n="pd.sellerRating">Seller rating</span></div>
+              </div>
+            </div>
+            <textarea id="msg-textarea" rows="3" data-i18n-placeholder="pd.msgPlaceholder" placeholder="Hello, I am interested in this apartment and would like more information…" class="w-full text-sm text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#3a3a3a] rounded-lg px-3 py-2.5 placeholder-gray-400 dark:placeholder-gray-600 mb-3 focus:outline-none focus:border-gray-400 dark:focus:border-gray-600 transition" style="resize:none;"></textarea>
+            <button onclick="sendMessage()" class="w-full py-2.5 bg-primary text-white font-bold rounded-lg hover:bg-primary-dark transition text-sm"><span data-i18n="pd.sendMessage">Send message</span></button>
+            <p class="text-[10px] text-gray-400 dark:text-gray-600 text-center mt-2"><span data-i18n="pd.repliesWithin">Typically replies within 2 hours</span></p>
           </div>
 
           <!-- Mortgage calculator -->
           <div class="section-card">
             <h3 class="text-base font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-              <span class="material-symbols-outlined text-primary text-lg">calculate</span>Mortgage calculator
+              <span class="material-symbols-outlined text-primary text-lg">calculate</span><span data-i18n="pd.mortgageCalc">Mortgage calculator</span>
             </h3>
             <div class="space-y-4">
               <div>
                 <div class="flex justify-between text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
-                  <label>Property price</label>
+                  <label><span data-i18n="pd.mortPrice">Property price</span></label>
                   <span id="mort-price-label" data-pd="priceStr" class="font-bold text-gray-900 dark:text-white">€145,000</span>
                 </div>
                 <input type="range" id="mort-price" min="50000" max="500000" step="5000" value="145000" oninput="calcMortgage()"/>
               </div>
               <div>
                 <div class="flex justify-between text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
-                  <label>Down payment</label>
+                  <label><span data-i18n="pd.mortDown">Down payment</span></label>
                   <span id="mort-down-label" class="font-bold text-gray-900 dark:text-white">15% · €21,750</span>
                 </div>
                 <input type="range" id="mort-down" min="5" max="50" step="5" value="15" oninput="calcMortgage()"/>
               </div>
               <div>
                 <div class="flex justify-between text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
-                  <label>Annual interest rate</label>
+                  <label><span data-i18n="pd.mortRate">Annual interest rate</span></label>
                   <span id="mort-rate-label" class="font-bold text-gray-900 dark:text-white">6.5%</span>
                 </div>
                 <input type="range" id="mort-rate" min="3" max="12" step="0.5" value="6.5" oninput="calcMortgage()"/>
               </div>
               <div>
                 <div class="flex justify-between text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
-                  <label>Term</label>
+                  <label><span data-i18n="pd.mortTerm">Term</span></label>
                   <span id="mort-term-label" class="font-bold text-gray-900 dark:text-white">25 years</span>
                 </div>
                 <input type="range" id="mort-term" min="5" max="30" step="5" value="25" oninput="calcMortgage()"/>
               </div>
               <div id="mort-result-box">
                 <div class="flex items-center justify-between">
-                  <span class="text-sm text-gray-600 dark:text-gray-400">Estimated monthly payment</span>
+                  <span class="text-sm text-gray-600 dark:text-gray-400"><span data-i18n="pd.mortMonthly">Estimated monthly payment</span></span>
                   <span id="mort-monthly" class="text-xl font-extrabold text-primary">€831</span>
                 </div>
                 <div class="flex items-center justify-between mt-1">
-                  <span class="text-xs text-gray-400 dark:text-gray-500">Loan amount</span>
+                  <span class="text-xs text-gray-400 dark:text-gray-500"><span data-i18n="pd.mortLoan">Loan amount</span></span>
                   <span id="mort-loan" class="text-xs font-semibold text-gray-600 dark:text-gray-400">€123,250</span>
                 </div>
               </div>
-              <p class="text-[10px] text-gray-400 dark:text-gray-600 leading-relaxed">Indicative estimate only. Contact a bank for personalised offers.</p>
+              <p class="text-[10px] text-gray-400 dark:text-gray-600 leading-relaxed"><span data-i18n="pd.mortDisclaimer">Indicative estimate only. Contact a bank for personalised offers.</span></p>
             </div>
           </div>
 
@@ -1065,14 +1135,13 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
     <button onclick="openShare()" class="flex items-center py-2.5 px-3 rounded-lg border border-gray-200 dark:border-[#333] text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition">
       <span class="material-symbols-outlined text-lg">ios_share</span>
     </button>
-    <button class="py-2.5 px-5 bg-primary text-white font-bold rounded-lg hover:bg-primary-dark transition text-sm shrink-0">
-      Contact
-    </button>
+    <button class="py-2.5 px-5 bg-primary text-white font-bold rounded-lg hover:bg-primary-dark transition text-sm shrink-0"><span data-i18n="pd.contactShort">Contact</span></button>
   </div>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════ JS -->
 <script>
+function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
 // ── THEME ───────────────────────────────────────────────────────────
 (function() {
   var t = localStorage.getItem('imobiro-theme');
@@ -1242,7 +1311,7 @@ document.addEventListener('click', function(e) {
         var lat = el.type === 'node' ? el.lat : (el.center ? el.center.lat : null);
         var lng = el.type === 'node' ? el.lon : (el.center ? el.center.lon : null);
         if (!lat || !lng) return;
-        var defaultNames = { transport:'Stație transport', education:'Unitate de învățământ', shopping:'Magazin', medical:'Unitate medicală', restaurant:'Restaurant', bank:'Bancă', park:'Parc', parking:'Parcare' };
+        var defaultNames = { transport:T('pd.poiNameTransport','Stație transport'), education:T('pd.poiNameEducation','Unitate de învățământ'), shopping:T('pd.poiNameShopping','Magazin'), medical:T('pd.poiNameMedical','Unitate medicală'), restaurant:T('pd.poiNameRestaurant','Restaurant'), bank:T('pd.poiNameBank','Bancă'), park:T('pd.poiNamePark','Parc'), parking:T('pd.poiNameParking','Parcare') };
         var name = (el.tags && el.tags.name) ? el.tags.name : defaultNames[info.cat] || info.cat;
         POIS.push({ cat:info.cat, lng:lng, lat:lat, icon:info.icon, bg:info.bg, name:name, dist:'', distVal:0 });
       });
@@ -1395,11 +1464,11 @@ document.addEventListener('click', function(e) {
       list.style.display = 'flex';
       renderPoiList(_activeCat);
       if (icon) icon.style.transform = 'rotate(180deg)';
-      if (label) label.textContent = 'Hide nearest places';
+      if (label) label.textContent = T('pd.hideNearest','Hide nearest places');
     } else {
       list.style.display = 'none';
       if (icon) icon.style.transform = '';
-      if (label) label.textContent = 'Show nearest places';
+      if (label) label.textContent = T('pd.showNearest','Show nearest places');
     }
   };
 
@@ -1416,7 +1485,7 @@ document.addEventListener('click', function(e) {
       photoView.style.display = 'none';
       mapView.style.display   = 'block';
       if (strip) strip.style.display = 'none';
-      if (label) label.textContent   = 'View Photos';
+      if (label) label.textContent   = T('pd.viewPhotos','View Photos');
       if (icon)  icon.textContent    = 'photo_library';
       // Panel window: show last photo, hide mini-map
       if (miniMapEl)  miniMapEl.style.display  = 'none';
@@ -1428,12 +1497,12 @@ document.addEventListener('click', function(e) {
       photoView.style.display = '';
       mapView.style.display   = 'none';
       if (strip) strip.style.display  = '';
-      if (label) label.textContent    = 'View Map';
+      if (label) label.textContent    = T('pd.viewMap','View Map');
       if (icon)  icon.textContent     = 'map';
       // Panel window: show mini-map, hide photo
       if (miniMapEl)  miniMapEl.style.display  = 'block';
       if (panelPhoto) panelPhoto.style.display  = 'none';
-      if (winLabel) { winLabel.style.display = ''; winLabel.innerHTML = '<span class="material-symbols-outlined" style="font-size:11px;">open_in_full</span>EXPAND MAP'; }
+      if (winLabel) { winLabel.style.display = ''; winLabel.innerHTML = '<span class="material-symbols-outlined" style="font-size:11px;">open_in_full</span>'+T('pd.expandMap','EXPAND MAP'); }
     }
   }
 
@@ -1624,11 +1693,11 @@ function toggleDesc() {
   if (_descOpen) {
     c.style.maxHeight = 'none';
     f.style.display = 'none';
-    b.innerHTML = 'Show less <span class="material-symbols-outlined text-sm">expand_less</span>';
+    b.innerHTML = T('pd.showLess','Show less') + ' <span class="material-symbols-outlined text-sm">expand_less</span>';
   } else {
     c.style.maxHeight = '132px';
     f.style.display = '';
-    b.innerHTML = 'Show more <span class="material-symbols-outlined text-sm">expand_more</span>';
+    b.innerHTML = T('pd.showMore','Show more') + ' <span class="material-symbols-outlined text-sm">expand_more</span>';
   }
 }
 // Init desc fade dark mode
@@ -1656,7 +1725,7 @@ function toggleSave() {
   var sl = document.getElementById('save-label');
   var mi = document.getElementById('mobile-save-icon');
   if (si) si.textContent = _saved ? 'bookmark' : 'bookmark_border';
-  if (sl) sl.textContent = _saved ? 'Saved' : 'Save';
+  if (sl) sl.textContent = _saved ? T('pd.saved','Saved') : T('pd.save','Save');
   if (mi) mi.textContent = _saved ? 'bookmark' : 'bookmark_border';
 }
 function openShare() { document.getElementById('share-modal').classList.remove('hidden'); }
@@ -1666,8 +1735,8 @@ function copyShareLink() {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(txt).then(function() {
       var btn = document.getElementById('copy-btn');
-      btn.textContent = 'Copied!';
-      setTimeout(function() { btn.textContent = 'Copy'; }, 2000);
+      btn.textContent = T('pd.copied','Copied!');
+      setTimeout(function() { btn.textContent = T('pd.copy','Copy'); }, 2000);
     });
   }
 }
@@ -1851,6 +1920,7 @@ function initMap() {
   var _mId = parseInt(new URLSearchParams(location.search).get('id'), 10);
   var _mP = (window.IMOBIRO && IMOBIRO.propertyById(_mId)) || null;
   var MLNG = _mP ? _mP.lng : 26.1021, MLAT = _mP ? _mP.lat : 44.4601;
+  window._PD_HOME = [MLNG, MLAT];   // this listing's coords, exposed for the commute calculator
   maptilersdk.config.apiKey = 'NpX3aDT6ZEUeVVf0C448';
   window._propMap = new maptilersdk.Map({
     container: 'property-map',
@@ -1882,7 +1952,125 @@ function initMap() {
     window._propMap.getCanvas().addEventListener('click', function() {
       window._propMap.scrollZoom.enable();
     });
+
+    // Commute calculator (point-to-point from this listing)
+    _pdInitCommute();
   });
+}
+
+// ── COMMUTE CALCULATOR (point-to-point from this listing) ───────────────
+// Reuses the search page's effective-speed model: straight-line km/h that bakes in road
+// detour + typical RO traffic (NO Google routing). Answers "how far is this home from X?".
+var _PD_CM_SPEED = { offpeak:{drive:16,bike:11,walk:4}, rush:{drive:9,bike:10,walk:4} };
+var _pdCmDest=null, _pdCmMode='drive', _pdCmPeak='offpeak', _pdCmClick=false, _pdCmMarker=null;
+
+function _pdHavKm(aLat,aLng,bLat,bLng){
+  var R=6371, rl=aLat*Math.PI/180;
+  var dLat=(bLat-aLat)*Math.PI/180, dLng=(bLng-aLng)*Math.PI/180;
+  var x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(rl)*Math.cos(bLat*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+}
+function _pdCmMins(km){ var t=_PD_CM_SPEED[_pdCmPeak]||_PD_CM_SPEED.offpeak; return Math.max(1, Math.round(km/(t[_pdCmMode]||16)*60)); }
+
+function _pdInitCommute(){
+  var host=document.getElementById('property-map');
+  if(!host || document.getElementById('pd-commute-btn')) return;
+  var btn=document.createElement('button');
+  btn.id='pd-commute-btn'; btn.type='button'; btn.title=T('pd.commuteBtnTitle','Commute time from this home');
+  btn.className='absolute top-2.5 right-2.5 z-[5] flex items-center gap-1.5 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-gray-700 dark:text-gray-200 shadow-lg hover:text-primary transition';
+  btn.innerHTML='<span class="material-symbols-outlined text-primary" style="font-size:16px">commute</span>'+T('pd.commute','Commute');
+  btn.onclick=togglePdCommute;
+  host.appendChild(btn);
+  window._propMap.on('click', function(e){
+    if(!_pdCmClick) return;
+    _pdCmClick=false; window._propMap.getCanvas().style.cursor='';
+    setPdCommuteDest(e.lngLat.lng, e.lngLat.lat, T('pd.pinnedDest','Pinned destination'));
+  });
+  // a dark/light toggle re-styles the map (setStyle) and wipes the line layer — re-add it
+  window._propMap.on('styledata', function(){
+    if(_pdCmDest && !window._propMap.getSource('pd-cm-line')){
+      var H=window._PD_HOME||[26.1021,44.4601];
+      window._propMap.addSource('pd-cm-line',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[[H[0],H[1]],[_pdCmDest.lng,_pdCmDest.lat]]}}});
+      window._propMap.addLayer({id:'pd-cm-line',type:'line',source:'pd-cm-line',paint:{'line-color':'#059669','line-width':2.5,'line-dasharray':[2,1.5]}});
+    }
+  });
+}
+function togglePdCommute(){
+  var p=document.getElementById('pd-commute-panel'); if(!p){ _pdBuildCommutePanel(); p=document.getElementById('pd-commute-panel'); }
+  var show=(p.style.display==='none'||!p.style.display); p.style.display=show?'block':'none';
+  var b=document.getElementById('pd-commute-btn'); if(b) b.classList.toggle('text-primary',show);
+}
+function _pdBuildCommutePanel(){
+  var host=document.getElementById('property-map');
+  var modes=['drive','bike','walk'], ic={drive:'directions_car',bike:'directions_bike',walk:'directions_walk'};
+  var p=document.createElement('div'); p.id='pd-commute-panel';
+  p.className='absolute z-[6] bg-white dark:bg-surface-dark rounded-xl shadow-2xl border border-gray-200 dark:border-gray-800 p-3 w-64';
+  p.style.top='52px'; p.style.right='10px';
+  p.innerHTML=
+    '<div class="flex items-center justify-between mb-2"><span class="text-xs font-bold text-gray-900 dark:text-white flex items-center gap-1"><span class="material-symbols-outlined text-primary text-base">commute</span>'+T('pd.commuteTime','Commute time')+'</span>'+
+    '<button onclick="togglePdCommute()" class="text-gray-400 hover:text-red-500" title="'+T('pd.close','Close')+'"><span class="material-symbols-outlined text-base">close</span></button></div>'+
+    '<div class="flex gap-1.5 mb-2"><input id="pd-cm-addr" type="text" placeholder="'+T('pd.commutePH','Workplace, school…')+'" onkeydown="if(event.key===\'Enter\')geocodePdCommute()" class="flex-1 text-xs h-9 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-black px-2 text-gray-900 dark:text-white"/>'+
+    '<button onclick="geocodePdCommute()" class="shrink-0 text-xs font-bold bg-primary text-white rounded-lg px-2.5">'+T('pd.set','Set')+'</button></div>'+
+    '<button onclick="enterPdCommuteClick()" class="text-[11px] font-semibold text-primary flex items-center gap-1 mb-2.5"><span class="material-symbols-outlined" style="font-size:14px">ads_click</span>'+T('pd.orClickMap','…or click the map')+'</button>'+
+    '<div class="flex gap-1 mb-2" id="pd-cm-modes">'+
+      modes.map(function(m){ return '<button onclick="setPdCommuteMode(\''+m+'\')" data-cm="'+m+'" class="pd-cm-mode flex-1 flex items-center justify-center gap-1 text-[11px] font-semibold py-1.5 rounded-lg border '+(m==='drive'?'border-primary text-primary bg-primary/10':'border-gray-200 dark:border-gray-700 text-gray-500')+'"><span class="material-symbols-outlined" style="font-size:15px">'+ic[m]+'</span>'+T('pd.mode_'+m, m.charAt(0).toUpperCase()+m.slice(1))+'</button>'; }).join('')+
+    '</div>'+
+    '<div class="flex gap-1 mb-2.5" id="pd-cm-peak">'+
+      [['offpeak',T('pd.offPeakBtn','Off-peak'),'schedule'],['rush',T('pd.rushHourBtn','Rush hour'),'traffic']].map(function(x){ return '<button onclick="setPdCommutePeak(\''+x[0]+'\')" data-pk="'+x[0]+'" class="pd-cm-peak-btn flex-1 flex items-center justify-center gap-1 text-[11px] font-semibold py-1.5 rounded-lg border '+(x[0]==='offpeak'?'border-primary text-primary bg-primary/10':'border-gray-200 dark:border-gray-700 text-gray-500')+'"><span class="material-symbols-outlined" style="font-size:14px">'+x[2]+'</span>'+x[1]+'</button>'; }).join('')+
+    '</div>'+
+    '<div id="pd-cm-result" class="text-[11px] text-gray-500 dark:text-gray-400 leading-snug">'+T('pd.commuteEnter','Enter a destination to estimate your commute from this home.')+'</div>'+
+    '<p class="text-[10px] text-gray-400 dark:text-gray-600 mt-1.5 leading-snug">'+T('pd.commuteApprox','Approximate — straight-line estimate allowing for road routes & typical RO traffic.')+'</p>';
+  host.appendChild(p);
+}
+function setPdCommuteMode(m){ _pdCmMode=m; document.querySelectorAll('#pd-cm-modes .pd-cm-mode').forEach(function(b){ var on=b.getAttribute('data-cm')===m; b.classList.toggle('border-primary',on); b.classList.toggle('text-primary',on); b.classList.toggle('bg-primary/10',on); b.classList.toggle('text-gray-500',!on); b.classList.toggle('border-gray-200',!on); b.classList.toggle('dark:border-gray-700',!on); }); _pdCommuteRecalc(); }
+function setPdCommutePeak(pk){ _pdCmPeak=pk; document.querySelectorAll('#pd-cm-peak .pd-cm-peak-btn').forEach(function(b){ var on=b.getAttribute('data-pk')===pk; b.classList.toggle('border-primary',on); b.classList.toggle('text-primary',on); b.classList.toggle('bg-primary/10',on); b.classList.toggle('text-gray-500',!on); b.classList.toggle('border-gray-200',!on); b.classList.toggle('dark:border-gray-700',!on); }); _pdCommuteRecalc(); }
+function enterPdCommuteClick(){ _pdCmClick=true; if(window._propMap) window._propMap.getCanvas().style.cursor='crosshair'; var r=document.getElementById('pd-cm-result'); if(r) r.textContent=T('pd.commuteClickDrop','Click the map to drop your destination…'); }
+function geocodePdCommute(){
+  var q=((document.getElementById('pd-cm-addr')||{}).value||'').trim(); if(!q) return;
+  var r=document.getElementById('pd-cm-result');
+  var key=(window.maptilersdk && maptilersdk.config && maptilersdk.config.apiKey)||'';
+  if(!key){ if(r) r.textContent=T('pd.geoUnavail','Geocoder unavailable — click the map instead.'); return; }
+  if(r) r.textContent=T('pd.searching','Searching…');
+  fetch('https://api.maptiler.com/geocoding/'+encodeURIComponent(q)+'.json?key='+encodeURIComponent(key)+'&country=ro&limit=1')
+    .then(function(x){ return x.json(); })
+    .then(function(d){ if(d && d.features && d.features.length){ var c=d.features[0].center; setPdCommuteDest(c[0],c[1], d.features[0].place_name||q); } else if(r){ r.textContent=T('pd.addrNotFound','Address not found — try clicking the map.'); } })
+    .catch(function(){ if(r) r.textContent=T('pd.geoUnreach','Geocoder unreachable — click the map.'); });
+}
+function setPdCommuteDest(lng,lat,label){ _pdCmDest={lng:lng,lat:lat,label:label||T('pd.destination','Destination')}; _pdDrawCommute(); _pdCommuteRecalc(); }
+function _pdDrawCommute(){
+  if(!window._propMap || !_pdCmDest) return;
+  var m=window._propMap, H=window._PD_HOME||[26.1021,44.4601];
+  var line={type:'Feature',geometry:{type:'LineString',coordinates:[[H[0],H[1]],[_pdCmDest.lng,_pdCmDest.lat]]}};
+  if(m.getSource('pd-cm-line')) m.getSource('pd-cm-line').setData(line);
+  else { m.addSource('pd-cm-line',{type:'geojson',data:line}); m.addLayer({id:'pd-cm-line',type:'line',source:'pd-cm-line',paint:{'line-color':'#059669','line-width':2.5,'line-dasharray':[2,1.5]}}); }
+  if(!_pdCmMarker){
+    var el=document.createElement('div');
+    el.style.cssText='width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#059669;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;';
+    el.innerHTML='<span class="material-symbols-outlined" style="font-size:14px;color:#fff;transform:rotate(45deg)">location_on</span>';
+    _pdCmMarker=new maptilersdk.Marker({element:el,anchor:'bottom'});
+  }
+  _pdCmMarker.setLngLat([_pdCmDest.lng,_pdCmDest.lat]).addTo(m);
+  var sw=[Math.min(H[0],_pdCmDest.lng),Math.min(H[1],_pdCmDest.lat)];
+  var ne=[Math.max(H[0],_pdCmDest.lng),Math.max(H[1],_pdCmDest.lat)];
+  try{ m.fitBounds([sw,ne],{padding:70,maxZoom:15,duration:600}); }catch(e){}
+}
+function _pdCommuteRecalc(){
+  var r=document.getElementById('pd-cm-result'); if(!r) return;
+  if(!_pdCmDest){ r.innerHTML=T('pd.commuteEnter','Enter a destination to estimate your commute from this home.'); return; }
+  var H=window._PD_HOME||[26.1021,44.4601];
+  var km=_pdHavKm(H[1],H[0],_pdCmDest.lat,_pdCmDest.lng), mins=_pdCmMins(km);
+  var dest=_pdCmDest.label.length>34?_pdCmDest.label.slice(0,34)+'…':_pdCmDest.label;
+  r.innerHTML='<div class="flex items-baseline gap-1.5 mb-0.5"><span class="text-lg font-extrabold text-primary">≈ '+mins+' min</span><span class="text-[11px] font-semibold text-gray-500 dark:text-gray-400">'+T('pd.mode_'+_pdCmMode,_pdCmMode)+' · '+(_pdCmPeak==='rush'?T('pd.rushHour','rush hour'):T('pd.offPeak','off-peak'))+'</span></div>'+
+    '<div class="text-[11px] text-gray-500 dark:text-gray-400">'+T('pd.toDest','to')+' <b class="text-gray-700 dark:text-gray-200">'+dest+'</b> · '+km.toFixed(1)+' km '+T('pd.straightLine','straight-line')+'</div>'+
+    '<button onclick="clearPdCommute()" class="text-[11px] font-semibold text-gray-400 hover:text-red-500 mt-1">'+T('pd.clearDest','Clear destination')+'</button>';
+}
+function clearPdCommute(){
+  _pdCmDest=null;
+  var m=window._propMap;
+  if(m){ if(m.getLayer('pd-cm-line')) m.removeLayer('pd-cm-line'); if(m.getSource('pd-cm-line')) m.removeSource('pd-cm-line'); }
+  if(_pdCmMarker){ _pdCmMarker.remove(); }
+  var a=document.getElementById('pd-cm-addr'); if(a) a.value='';
+  _pdCommuteRecalc();
 }
 document.addEventListener('DOMContentLoaded', function() {
   if (typeof maptilersdk !== 'undefined') initMap();
@@ -1903,9 +2091,9 @@ document.addEventListener('DOMContentLoaded', function() {
   banner.id = 'preview-banner';
   banner.style.cssText = 'position:fixed;top:64px;left:0;right:0;z-index:99;background:#111827;border-bottom:2px solid #2563EB;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:Inter,sans-serif;flex-wrap:wrap;';
   banner.innerHTML = '<span class="material-symbols-outlined" style="color:#2563EB;font-size:20px">visibility</span>' +
-    '<span style="color:#e5e5e5;font-size:13px;font-weight:600">Preview Only</span>' +
-    '<span style="color:#9ca3af;font-size:12px">— This is how your listing will look. Submit for review to publish the live version.</span>' +
-    '<a href="list_property_v73.html" style="margin-left:12px;background:#2563EB;color:white;font-size:11px;font-weight:700;padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">Back to Editor</a>';
+    '<span style="color:#e5e5e5;font-size:13px;font-weight:600">'+T('pd.previewOnly','Preview Only')+'</span>' +
+    '<span style="color:#9ca3af;font-size:12px">'+T('pd.previewDesc','— This is how your listing will look. Submit for review to publish the live version.')+'</span>' +
+    '<a href="list_property_v100.html" style="margin-left:12px;background:#2563EB;color:white;font-size:11px;font-weight:700;padding:6px 14px;border-radius:6px;text-decoration:none;white-space:nowrap;">'+T('pd.backToEditor','Back to Editor')+'</a>';
   document.body.prepend(banner);
   // Push main content down
   var main = document.querySelector('main');
@@ -1913,20 +2101,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Title
   var h1 = document.querySelector('h1');
-  if (h1) h1.textContent = d.title || 'Untitled Listing';
+  if (h1) h1.textContent = d.title || T('pd.untitledListing','Untitled Listing');
   document.title = (d.title || 'Preview') + ' — Imobiro Preview';
 
   // Address (span inside the div right after h1)
   var addrDiv = h1?.nextElementSibling;
   if (addrDiv) {
     var addrSpan = addrDiv.querySelector('span:not(.material-symbols-outlined)');
-    if (addrSpan) addrSpan.textContent = d.address || 'No location set';
+    if (addrSpan) addrSpan.textContent = d.address || T('pd.noLocation','No location set');
   }
 
   // Intent badge (For Sale / For Rent)
   var intentBadge = document.querySelector('[style*="rgba(37,99,235,0.1)"]');
   if (intentBadge && d.intent) {
-    intentBadge.textContent = d.intent === 'Rent' ? 'For Rent' : 'For Sale';
+    intentBadge.textContent = d.intent === 'Rent' ? T('pd.forRent','For Rent') : T('pd.forSale','For Sale');
     if (d.intent === 'Rent') {
       intentBadge.style.background = 'rgba(16,185,129,0.1)';
       intentBadge.style.color = '#059669';
@@ -1948,23 +2136,23 @@ document.addEventListener('DOMContentLoaded', function() {
   if (askLabel && d.intent) {
     var oldBadge = askLabel.querySelector('span.bg-green-100, span[class*="bg-green"]');
     if (oldBadge) oldBadge.remove();
-    askLabel.childNodes[0].textContent = d.intent === 'Rent' ? 'Monthly Rent ' : 'Asking Price ';
+    var askSpan = document.getElementById('ask-price-label'); if (askSpan) askSpan.textContent = d.intent === 'Rent' ? T('pd.monthlyRent','Monthly Rent') : T('pd.askingPrice','Asking Price');
   }
 
   // Quick specs bar (specs-grid)
   var specCells = document.querySelectorAll('.specs-grid > div');
   specCells.forEach(function(cell) {
-    var label = cell.querySelector('.text-\\[10px\\]')?.textContent?.trim() || '';
+    var lblEl = cell.querySelector('[data-i18n]'); var label = lblEl ? lblEl.getAttribute('data-i18n') : '';
     var val = cell.querySelector('.text-sm.font-bold');
     if (!val) return;
-    if (label === 'Usable Area' && d.area) val.textContent = d.area + ' m²';
-    if (label === 'Rooms' && d.rooms) val.textContent = d.rooms;
-    if (label === 'Bathrooms' && d.baths) val.textContent = d.baths;
-    if (label === 'Floor' && (d.floor || d.totalFloors)) {
+    if (label === 'pd.usableArea' && d.area) val.textContent = d.area + ' m²';
+    if (label === 'pd.rooms' && d.rooms) val.textContent = d.rooms;
+    if (label === 'pd.bathrooms' && d.baths) val.textContent = d.baths;
+    if (label === 'pd.floor' && (d.floor || d.totalFloors)) {
       val.innerHTML = (d.floor || '—') + (d.totalFloors ? ' <span class="text-gray-400 dark:text-gray-600 font-normal">/ ' + d.totalFloors + '</span>' : '');
     }
-    if (label === 'Year Built' && d.yearBuilt) val.textContent = d.yearBuilt;
-    if (label === 'Energy Class' && d.energyClass) val.textContent = d.energyClass;
+    if (label === 'pd.yearBuilt' && d.yearBuilt) val.textContent = d.yearBuilt;
+    if (label === 'pd.energyClass' && d.energyClass) val.textContent = d.energyClass;
   });
 
   // Description
@@ -1980,24 +2168,24 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Property details table (spec-rows)
   document.querySelectorAll('.spec-row').forEach(function(row) {
-    var label = row.querySelector('.text-gray-500, .text-gray-400')?.textContent?.trim() || '';
+    var lblEl = row.querySelector('[data-i18n]'); var label = lblEl ? lblEl.getAttribute('data-i18n') : '';
     var val = row.querySelector('.font-semibold');
     if (!val) return;
-    if (label === 'Property type' && d.type) val.textContent = d.type.charAt(0).toUpperCase() + d.type.slice(1) + (d.subtype ? ' — ' + d.subtype : '');
-    if (label === 'Usable area' && d.area) val.textContent = d.area + ' m²';
-    if (label === 'Rooms' && d.rooms) val.textContent = d.rooms;
-    if (label === 'Bathrooms' && d.baths) val.textContent = d.baths;
-    if (label === 'Floor' && (d.floor || d.totalFloors)) val.textContent = (d.floor || '—') + (d.totalFloors ? ' of ' + d.totalFloors : '');
-    if (label === 'Year built' && d.yearBuilt) val.textContent = d.yearBuilt;
-    if (label === 'Energy class' && d.energyClass) val.textContent = d.energyClass;
-    if (label === 'Furnished' && d.furnished) val.textContent = d.furnished === 'Yes' ? 'Furnished' : d.furnished === 'No' ? 'Unfurnished' : d.furnished;
+    if (label === 'pd.propType' && d.type) val.textContent = d.type.charAt(0).toUpperCase() + d.type.slice(1) + (d.subtype ? ' — ' + d.subtype : '');
+    if (label === 'pd.usableAreaLc' && d.area) val.textContent = d.area + ' m²';
+    if (label === 'pd.rooms' && d.rooms) val.textContent = d.rooms;
+    if (label === 'pd.bathrooms' && d.baths) val.textContent = d.baths;
+    if (label === 'pd.floor' && (d.floor || d.totalFloors)) val.textContent = (d.floor || '—') + (d.totalFloors ? ' ' + T('pd.floorOf','of') + ' ' + d.totalFloors : '');
+    if (label === 'pd.yearBuiltLc' && d.yearBuilt) val.textContent = d.yearBuilt;
+    if (label === 'pd.energyClassLc' && d.energyClass) val.textContent = d.energyClass;
+    if (label === 'pd.furnished' && d.furnished) val.textContent = d.furnished === 'Yes' ? T('pd.furnished','Furnished') : d.furnished === 'No' ? T('pd.unfurnished','Unfurnished') : d.furnished;
   });
 
   // Features & amenities — replace all groups with user's features
   if (d.features && d.features.length) {
     var featSection = null;
     document.querySelectorAll('h2').forEach(function(h) {
-      if (h.textContent.includes('Features') || h.textContent.includes('amenities')) featSection = h.closest('.section-card');
+      if (h.getAttribute('data-i18n') === 'pd.featuresAmenities') featSection = h.closest('.section-card');
     });
     if (featSection) {
       var container = featSection.querySelector('.space-y-5');
@@ -2019,7 +2207,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     // Update photo count label
     var countLabel = document.querySelector('.gallery-slot .font-bold.text-sm');
-    if (countLabel) countLabel.textContent = d.photos.length + ' Photos';
+    if (countLabel) countLabel.textContent = d.photos.length + ' ' + T('pd.photos','Photos');
     // Update gallery overlay images array if it exists
     if (window.GO_IMGS) {
       window.GO_IMGS = sorted.map(function(p) { return p.url; });
@@ -2079,5 +2267,18 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 })();
 </script>
+<script>
+/* i18n: regenerate JS-built content on language change + initial load */
+(function(){
+  function rerender(){
+    try { if (window.pdPopulate) window.pdPopulate(); } catch(e){}
+    try { if (window.IMOBIROInsights && window.PD_PROPERTY) window.IMOBIROInsights.run(window.PD_PROPERTY); } catch(e){}
+    try { if (typeof calcMortgage === "function") calcMortgage(); } catch(e){}
+  }
+  window.addEventListener("imobiro:langchange", rerender);
+  window.addEventListener("load", rerender);
+})();
+</script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

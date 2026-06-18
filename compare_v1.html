@@ -12,13 +12,13 @@
 <script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
 <!-- Shared mock database (single source of truth) -->
-<script src="data/properties.js"></script>
-<script src="data/agencies.js"></script>
-<script src="data/agents.js"></script>
-<script src="data/developers.js"></script>
-<script src="data/complexes.js"></script>
-<script src="data/reviews.js"></script>
-<script src="data/imobiro.js"></script>
+<script>document.write('<scr'+'ipt src="data/properties.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agencies.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agents.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -163,7 +163,7 @@ html.dark .best-cell-hl { background:rgba(16,185,129,.09) !important; }
     <div class="flex items-center gap-3 min-w-0">
       <button onclick="goBack()" class="flex items-center gap-1 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition shrink-0">
         <span class="material-symbols-outlined text-[18px]">arrow_back</span>
-        <span class="hidden sm:inline">Back to Search</span>
+        <span class="hidden sm:inline" data-i18n="cmp.backToSearch">Back to Search</span>
       </button>
       <div class="w-px h-4 bg-gray-200 dark:bg-gray-800 shrink-0"></div>
       <a href="HOMEPAGE_v14.html" class="flex items-center gap-2 min-w-0">
@@ -175,17 +175,18 @@ html.dark .best-cell-hl { background:rgba(16,185,129,.09) !important; }
     </div>
     <div class="hidden md:flex items-center gap-2">
       <span class="material-symbols-outlined text-primary text-lg">compare_arrows</span>
-      <span class="text-sm font-bold text-gray-900 dark:text-white">Compare Properties</span>
+      <span class="text-sm font-bold text-gray-900 dark:text-white" data-i18n="cmp.compareProperties">Compare Properties</span>
       <span id="nav-count" class="w-5 h-5 rounded-full bg-primary text-white text-[10px] font-black flex items-center justify-center">0</span>
     </div>
     <div class="flex items-center gap-2 shrink-0">
       <button id="nav-add-btn" onclick="goAddProperty()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-primary border border-primary rounded-lg hover:bg-primary/5 transition">
-        <span class="material-symbols-outlined text-sm">add</span>Add Property
+        <span class="material-symbols-outlined text-sm">add</span><span data-i18n="cmp.addProperty">Add Property</span>
       </button>
       <button onclick="clearAll()" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-red-400 hover:text-red-500 dark:hover:border-red-500 dark:hover:text-red-400 transition">
         <span class="material-symbols-outlined text-sm">delete_sweep</span>
-        <span class="hidden sm:inline">Clear All</span>
+        <span class="hidden sm:inline" data-i18n="cmp.clearAll">Clear All</span>
       </button>
+      <select data-lang-selector onchange="setLang(this.value)" title="Language" class="bg-transparent border border-gray-200 dark:border-gray-700 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-300 py-1.5 pl-2 pr-6 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="ro">RO</option><option value="en">EN</option><option value="de">DE</option><option value="hu">HU</option><option value="it">IT</option><option value="fr">FR</option></select>
       <button onclick="toggleTheme()" class="w-9 h-9 flex items-center justify-center rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-primary hover:text-primary transition">
         <span class="material-symbols-outlined text-[18px]" id="theme-icon">dark_mode</span>
       </button>
@@ -200,7 +201,7 @@ html.dark .best-cell-hl { background:rgba(16,185,129,.09) !important; }
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-stretch">
     <!-- Label spacer — same width as table's label column -->
     <div id="sbar-label" class="bg-white/95 dark:bg-black/95 flex items-center shrink-0 z-10" style="width:160px">
-      <span class="text-[9px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-600">Property</span>
+      <span class="text-[9px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-600" data-i18n="cmp.property">Property</span>
     </div>
     <!-- Scrolling items — clips in sync with table -->
     <div class="flex-1 overflow-hidden">
@@ -219,10 +220,10 @@ html.dark .best-cell-hl { background:rgba(16,185,129,.09) !important; }
     <div class="w-20 h-20 rounded-2xl bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 flex items-center justify-center mb-6">
       <span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-4xl">compare_arrows</span>
     </div>
-    <h2 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2">No properties to compare</h2>
-    <p class="text-sm text-gray-500 dark:text-gray-400 mb-8 max-w-xs">Add properties to compare from the search page.</p>
+    <h2 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2" data-i18n="cmp.emptyTitle">No properties to compare</h2>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-8 max-w-xs" data-i18n="cmp.emptyDesc">Add properties to compare from the search page.</p>
     <button onclick="goAddProperty()" class="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-xl text-sm font-bold hover:bg-primary-dark transition">
-      <span class="material-symbols-outlined text-base">search</span>Browse Properties
+      <span class="material-symbols-outlined text-base">search</span><span data-i18n="cmp.browseProperties">Browse Properties</span>
     </button>
   </div>
 
@@ -233,10 +234,10 @@ html.dark .best-cell-hl { background:rgba(16,185,129,.09) !important; }
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
       <div class="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 class="text-[22px] font-extrabold text-gray-900 dark:text-white leading-tight">Compare Properties</h1>
+          <h1 class="text-[22px] font-extrabold text-gray-900 dark:text-white leading-tight" data-i18n="cmp.compareProperties">Compare Properties</h1>
           <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-            <span id="compare-count" class="font-bold text-gray-700 dark:text-gray-300">4</span> properties &mdash;
-            <span class="text-xs">drag columns to reorder</span>
+            <span id="compare-count" class="font-bold text-gray-700 dark:text-gray-300">4</span> <span data-i18n="cmp.propertiesWord">properties</span> &mdash;
+            <span class="text-xs" data-i18n="cmp.dragReorder">drag columns to reorder</span>
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -244,23 +245,23 @@ html.dark .best-cell-hl { background:rgba(16,185,129,.09) !important; }
           <div class="relative">
             <button onclick="toggleSortDropdown()" id="sort-btn" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-primary hover:text-primary transition bg-white dark:bg-surface-dark">
               <span class="material-symbols-outlined text-sm">sort</span>
-              <span id="sort-label">Sort</span>
+              <span id="sort-label" data-i18n="cmp.sort">Sort</span>
               <span class="material-symbols-outlined text-sm">expand_more</span>
             </button>
             <div id="sort-dropdown" class="absolute right-0 top-full mt-1.5 z-[60] w-52 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden">
               <div class="py-1">
-                <button onclick="sortProps('price-asc')"   class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="text-gray-400 w-4">€↑</span>Price (Low → High)</button>
-                <button onclick="sortProps('price-desc')"  class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="text-gray-400 w-4">€↓</span>Price (High → Low)</button>
-                <button onclick="sortProps('area-desc')"   class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="material-symbols-outlined text-gray-400 text-sm w-4">square_foot</span>Largest Area First</button>
-                <button onclick="sortProps('year-desc')"   class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="material-symbols-outlined text-gray-400 text-sm w-4">calendar_today</span>Newest Build</button>
-                <button onclick="sortProps('name-asc')"    class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="text-gray-400 w-4">A↑</span>Name (A → Z)</button>
+                <button onclick="sortProps('price-asc')"   class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="text-gray-400 w-4">€↑</span><span data-i18n="cmp.sortPriceLowHigh">Price (Low → High)</span></button>
+                <button onclick="sortProps('price-desc')"  class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="text-gray-400 w-4">€↓</span><span data-i18n="cmp.sortPriceHighLow">Price (High → Low)</span></button>
+                <button onclick="sortProps('area-desc')"   class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="material-symbols-outlined text-gray-400 text-sm w-4">square_foot</span><span data-i18n="cmp.sortLargestArea">Largest Area First</span></button>
+                <button onclick="sortProps('year-desc')"   class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="material-symbols-outlined text-gray-400 text-sm w-4">calendar_today</span><span data-i18n="cmp.sortNewestBuild">Newest Build</span></button>
+                <button onclick="sortProps('name-asc')"    class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="text-gray-400 w-4">A↑</span><span data-i18n="cmp.sortNameAZ">Name (A → Z)</span></button>
                 <div class="border-t border-gray-100 dark:border-gray-800 my-1"></div>
-                <button onclick="sortProps('default')"     class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="material-symbols-outlined text-gray-400 text-sm w-4">restart_alt</span>Default Order</button>
+                <button onclick="sortProps('default')"     class="sort-opt w-full text-left px-4 py-2 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-2"><span class="material-symbols-outlined text-gray-400 text-sm w-4">restart_alt</span><span data-i18n="cmp.sortDefault">Default Order</span></button>
               </div>
             </div>
           </div>
           <button id="mobile-add-btn" onclick="goAddProperty()" class="sm:hidden flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-primary border border-primary rounded-lg hover:bg-primary/5 transition">
-            <span class="material-symbols-outlined text-sm">add</span>Add
+            <span class="material-symbols-outlined text-sm">add</span><span data-i18n="cmp.add">Add</span>
           </button>
         </div>
       </div>
@@ -270,9 +271,9 @@ html.dark .best-cell-hl { background:rgba(16,185,129,.09) !important; }
     <div id="single-banner" style="display:none" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3">
       <div class="flex items-center gap-3 bg-gray-50 dark:bg-gray-900/60 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3">
         <span class="material-symbols-outlined text-primary text-xl shrink-0">info</span>
-        <p class="text-sm text-gray-600 dark:text-gray-400 flex-1">Only 1 property selected — <a id="single-view-link" href="#" class="text-primary font-bold hover:underline">View Full Listing</a> or add more properties to compare them side by side.</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 flex-1"><span data-i18n="cmp.singlePre">Only 1 property selected — </span><a id="single-view-link" href="#" class="text-primary font-bold hover:underline" data-i18n="cmp.viewFullListing">View Full Listing</a><span data-i18n="cmp.singlePost"> or add more properties to compare them side by side.</span></p>
         <button onclick="goAddProperty()" class="shrink-0 flex items-center gap-1 text-xs font-bold text-primary border border-primary rounded-lg px-3 py-1.5 hover:bg-primary/5 transition">
-          <span class="material-symbols-outlined text-sm">add</span>Add Property
+          <span class="material-symbols-outlined text-sm">add</span><span data-i18n="cmp.addProperty">Add Property</span>
         </button>
       </div>
     </div>
@@ -289,7 +290,7 @@ html.dark .best-cell-hl { background:rgba(16,185,129,.09) !important; }
       <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
         <div class="flex items-center gap-2">
           <span class="material-symbols-outlined text-primary text-xl">map</span>
-          <h2 class="text-[17px] font-extrabold text-gray-900 dark:text-white">Location on Map</h2>
+          <h2 class="text-[17px] font-extrabold text-gray-900 dark:text-white" data-i18n="cmp.locationMap">Location on Map</h2>
         </div>
         <div id="map-legend" class="flex items-center gap-4 flex-wrap"></div>
       </div>
@@ -311,6 +312,7 @@ html.dark .best-cell-hl { background:rgba(16,185,129,.09) !important; }
 ══════════════════════════════════════════════════════════════════════════ -->
 <script>
 // ─── THEME ──────────────────────────────────────────────────────────────────
+function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
 function toggleTheme() {
   var isDark = document.documentElement.classList.contains('dark');
   document.documentElement.classList.toggle('dark', !isDark);
@@ -330,7 +332,7 @@ var ALL_PROPERTIES = (window.IMOBIRO && IMOBIRO.compareView) ? IMOBIRO.compareVi
 
 // ─── SECTION / ROW DEFINITIONS ───────────────────────────────────────────────
 var SECTIONS = [
-  { title:'Overview', icon:'info', rows:[
+  { title:'Overview', t:'cmp.sec_overview', icon:'info', rows:[
     { key:'price',        label:'Price',             fmt:'currency',  best:'min',    icon:'euro'          },
     { key:'pricePerSqm',  label:'Price / m²',        fmt:'priceSqm',  best:'min',    icon:'analytics'     },
     { key:'status',       label:'Listing Status',    fmt:'status',                   icon:'label'         },
@@ -338,7 +340,7 @@ var SECTIONS = [
     { key:'type',         label:'Property Type',     fmt:'text',                     icon:'home'          },
     { key:'subtype',      label:'Subtype',           fmt:'text',                     icon:'category'      }
   ]},
-  { title:'Dimensions & Space', icon:'square_foot', rows:[
+  { title:'Dimensions & Space', t:'cmp.sec_dimensions', icon:'square_foot', rows:[
     { key:'area',         label:'Usable Area',       fmt:'sqm',       best:'max',    icon:'square_foot'   },
     { key:'rooms',        label:'Rooms',             fmt:'integer',   best:'max',    icon:'bed'           },
     { key:'bathrooms',    label:'Bathrooms',         fmt:'integer',   best:'max',    icon:'bathtub'       },
@@ -346,7 +348,7 @@ var SECTIONS = [
     { key:'totalFloors',  label:'Total Floors',      fmt:'integer',                  icon:'apartment'     },
     { key:'lotSize',      label:'Lot Size',          fmt:'sqm',       best:'max',    icon:'landscape'     }
   ]},
-  { title:'Features & Amenities', icon:'star', rows:[
+  { title:'Features & Amenities', t:'cmp.sec_features', icon:'star', rows:[
     { key:'furnished',    label:'Furnished',         fmt:'furnished',                icon:'chair'         },
     { key:'parking',      label:'Parking',           fmt:'text',                     icon:'local_parking' },
     { key:'balcony',      label:'Balcony / Terrace', fmt:'text',                     icon:'balcony'       },
@@ -356,14 +358,14 @@ var SECTIONS = [
     { key:'storage',      label:'Storage Room',      fmt:'bool',                     icon:'inventory_2'   },
     { key:'ac',           label:'Air Conditioning',  fmt:'bool',                     icon:'ac_unit'       }
   ]},
-  { title:'Construction & Energy', icon:'construction', rows:[
+  { title:'Construction & Energy', t:'cmp.sec_construction', icon:'construction', rows:[
     { key:'yearBuilt',    label:'Year Built',        fmt:'integer',   best:'max',    icon:'calendar_today'},
     { key:'energyClass',  label:'Energy Class',      fmt:'energy',    best:'energy', icon:'bolt'          },
     { key:'construction', label:'Construction',      fmt:'text',                     icon:'foundation'    },
     { key:'heating',      label:'Heating',           fmt:'text',                     icon:'thermostat'    },
     { key:'orientation',  label:'Orientation',       fmt:'text',                     icon:'explore'       }
   ]},
-  { title:'Listing Details', icon:'list_alt', rows:[
+  { title:'Listing Details', t:'cmp.sec_listing', icon:'list_alt', rows:[
     { key:'agency',       label:'Agency',            fmt:'text',                     icon:'corporate_fare'},
     { key:'agent',        label:'Agent',             fmt:'text',                     icon:'person'        },
     { key:'listedDate',   label:'Listed Date',       fmt:'date',                     icon:'event'         }
@@ -607,9 +609,9 @@ function fmt(row, val) {
     case 'priceSqm':    return '<span class="font-bold text-gray-900 dark:text-white">€'+Number(val).toLocaleString('ro-RO')+'</span><span class="text-gray-400 text-[11px]"> /m²</span>';
     case 'sqm':         return '<span class="font-semibold text-gray-800 dark:text-gray-200">'+Number(val).toLocaleString('ro-RO')+'</span><span class="text-gray-400 text-[11px]"> m²</span>';
     case 'integer':     return '<span class="font-semibold text-gray-800 dark:text-gray-200">'+val+'</span>';
-    case 'floor':       return val!==null?'<span class="font-medium text-gray-700 dark:text-gray-300">'+val+'<sup class="text-[10px] text-gray-400 ml-px">th</sup> floor</span>':'<span class="text-gray-300 dark:text-gray-700">—</span>';
+    case 'floor':       return val!==null?'<span class="font-medium text-gray-700 dark:text-gray-300">'+val+'<sup class="text-[10px] text-gray-400 ml-px">'+T('cmp.floorOrd','th')+'</sup> '+T('cmp.floor','floor')+'</span>':'<span class="text-gray-300 dark:text-gray-700">—</span>';
     case 'text':        return '<span class="text-gray-700 dark:text-gray-300 text-[13px]">'+escHtml(String(val))+'</span>';
-    case 'bool':        return val?'<span class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-[13px] font-semibold"><span class="material-symbols-outlined text-[17px]">check_circle</span>Yes</span>':'<span class="flex items-center gap-1.5 text-gray-300 dark:text-gray-600 text-[13px]"><span class="material-symbols-outlined text-[17px]">remove_circle</span>No</span>';
+    case 'bool':        return val?'<span class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-[13px] font-semibold"><span class="material-symbols-outlined text-[17px]">check_circle</span>'+T('cmp.yes','Yes')+'</span>':'<span class="flex items-center gap-1.5 text-gray-300 dark:text-gray-600 text-[13px]"><span class="material-symbols-outlined text-[17px]">remove_circle</span>'+T('cmp.no','No')+'</span>';
     case 'status': {
       var sMap={'New':{l:'rgba(245,158,11,.12) #d97706',d:'rgba(245,158,11,.18) #fbbf24'},'Price Drop':{l:'rgba(239,68,68,.10) #dc2626',d:'rgba(239,68,68,.16) #f87171'},'For Rent':{l:'rgba(16,185,129,.10) #059669',d:'rgba(16,185,129,.16) #34d399'},'For Sale':{l:'rgba(37,99,235,.10) #2563EB',d:'rgba(37,99,235,.16) #60a5fa'}};
       var s=sMap[val]||{l:'rgba(107,114,128,.10) #6b7280',d:'rgba(107,114,128,.14) #9ca3af'};
@@ -623,7 +625,7 @@ function fmt(row, val) {
       return '<span style="background:'+pm[0]+';color:'+pm[1]+'" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:11px">'+m.ic+'</span>'+escHtml(val)+'</span>';
     }
     case 'furnished': {
-      var fMap={'Yes':{ic:'check_circle',cls:'text-emerald-600 dark:text-emerald-400',lb:'Furnished'},'No':{ic:'cancel',cls:'text-gray-400 dark:text-gray-600',lb:'Unfurnished'},'Partial':{ic:'indeterminate_check_box',cls:'text-amber-500 dark:text-amber-400',lb:'Semi-furnished'}};
+      var fMap={'Yes':{ic:'check_circle',cls:'text-emerald-600 dark:text-emerald-400',lb:T('cmp.furnished','Furnished')},'No':{ic:'cancel',cls:'text-gray-400 dark:text-gray-600',lb:T('cmp.unfurnished','Unfurnished')},'Partial':{ic:'indeterminate_check_box',cls:'text-amber-500 dark:text-amber-400',lb:T('cmp.semiFurnished','Semi-furnished')}};
       var f=fMap[val]||{ic:'help',cls:'text-gray-400',lb:escHtml(val)};
       return '<span class="flex items-center gap-1.5 text-[13px] font-medium '+f.cls+'"><span class="material-symbols-outlined text-base">'+f.ic+'</span>'+f.lb+'</span>';
     }
@@ -688,7 +690,7 @@ function renderHeaderRow(container) {
   var lc=document.createElement('div');
   lc.className='cmp-label-cell flex items-end border-r border-gray-200 dark:border-gray-800 p-4 pb-3 shrink-0';
   lc.style.cssText='width:'+LABEL_W+'px;background:'+(isDark?'#111111':'#ffffff');
-  lc.innerHTML='<span class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-600">Property</span>';
+  lc.innerHTML='<span class="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-600">' + T('cmp.property','Property') + '</span>';
   row.appendChild(lc);
 
   var colsWrap=document.createElement('div');
@@ -767,7 +769,7 @@ function renderBody(container) {
     sh.innerHTML=
       '<div class="cmp-label-cell border-r border-gray-200 dark:border-gray-800 px-4 py-2 flex items-center gap-1.5 shrink-0" style="width:'+LABEL_W+'px;background:'+(isDark?'rgba(0,0,0,0.5)':'#f9fafb')+'">'+
         '<span class="material-symbols-outlined text-primary" style="font-size:14px">'+section.icon+'</span>'+
-        '<span class="text-[10px] font-black uppercase tracking-widest text-gray-600 dark:text-gray-400">'+section.title+'</span>'+
+        '<span class="text-[10px] font-black uppercase tracking-widest text-gray-600 dark:text-gray-400">'+T(section.t, section.title)+'</span>'+
       '</div>'+
       '<div class="flex flex-1">'+_properties.map(function(_,i){
         return '<div style="width:'+COL_W+'px;flex-shrink:0;background:'+(isDark?COL_BG_D[i]:COL_BG_L[i])+'" class="border-l border-gray-200 dark:border-gray-800"></div>';
@@ -787,7 +789,7 @@ function renderBody(container) {
       var labelHtml=
         '<div class="cmp-label-cell border-r border-gray-100 dark:border-gray-800 px-3.5 py-3 flex items-center gap-2 shrink-0" style="width:'+LABEL_W+'px;background:'+rowBg+'">'+
           '<span class="material-symbols-outlined text-gray-300 dark:text-gray-700 shrink-0" style="font-size:14px">'+row.icon+'</span>'+
-          '<span class="text-[11px] font-semibold text-gray-500 dark:text-gray-500 leading-tight">'+row.label+'</span>'+
+          '<span class="text-[11px] font-semibold text-gray-500 dark:text-gray-500 leading-tight">'+T('cmp.row_'+row.key, row.label)+'</span>'+
         '</div>';
 
       var dataCols='<div class="flex flex-1">';
@@ -819,8 +821,8 @@ function computeBest() {
         if (valid.length<2) return;
         var target=row.best==='min'?Math.min.apply(null,valid):Math.max.apply(null,valid);
         var bc=row.best==='min'?'badge-best':'badge-most';
-        var bl=row.best==='min'?'★ Best':'↑ Most';
-        if (row.key==='yearBuilt'){bc='badge-new';bl='★ Newest';}
+        var bl=row.best==='min'?T('cmp.best','★ Best'):T('cmp.most','↑ Most');
+        if (row.key==='yearBuilt'){bc='badge-new';bl=T('cmp.newest','★ Newest');}
         nums.forEach(function(v,i){
           if (v===target){
             var cell=document.getElementById('dcell-'+row.key+'-'+i);
@@ -837,7 +839,7 @@ function computeBest() {
         eVals.forEach(function(v,i){ var r=ENERGY_RANK.indexOf(v); if(r!==-1&&r<br){br=r;bi=i;} });
         if (bi!==-1&&eVals.filter(Boolean).length>1){
           var c=document.getElementById('dcell-energyClass-'+bi);
-          if(c) c.innerHTML+=('<span class="val-badge badge-best">★ Best</span>');
+          if(c) c.innerHTML+=('<span class="val-badge badge-best">'+T('cmp.best','★ Best')+'</span>');
         }
       }
     });
@@ -933,8 +935,8 @@ function closeSortDropdown() {
 }
 function sortProps(key) {
   closeSortDropdown();
-  var labels={'price-asc':'Price ↑','price-desc':'Price ↓','area-desc':'Largest Area','year-desc':'Newest Built','name-asc':'Name A→Z','default':'Default'};
-  document.getElementById('sort-label').textContent=labels[key]||'Sort';
+  var labels={'price-asc':T('cmp.slPriceAsc','Price ↑'),'price-desc':T('cmp.slPriceDesc','Price ↓'),'area-desc':T('cmp.slArea','Largest Area'),'year-desc':T('cmp.slYear','Newest Built'),'name-asc':T('cmp.slName','Name A→Z'),'default':T('cmp.slDefault','Default')};
+  document.getElementById('sort-label').textContent=labels[key]||T('cmp.sort','Sort');
   if (key==='default') { _properties=_origOrder.slice(); }
   else {
     _properties.sort(function(a,b){
@@ -1065,5 +1067,10 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 });
 </script>
+<script>
+window.addEventListener('imobiro:langchange', function(){ if(window.safeRerender && _properties.length) safeRerender(); });
+window.addEventListener('load', function(){ if(window.safeRerender && _properties.length) safeRerender(); });
+</script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

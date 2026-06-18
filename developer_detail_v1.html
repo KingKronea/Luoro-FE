@@ -8,13 +8,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
 <!-- Shared mock database (per-type files) + access layer -->
-<script src="data/properties.js"></script>
-<script src="data/agencies.js"></script>
-<script src="data/agents.js"></script>
-<script src="data/developers.js"></script>
-<script src="data/complexes.js"></script>
-<script src="data/reviews.js"></script>
-<script src="data/imobiro.js"></script>
+<script>document.write('<scr'+'ipt src="data/properties.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agencies.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agents.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -103,15 +103,15 @@ tailwind.config = {
           <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
         </a>
         <div class="hidden xl:flex items-center space-x-6">
-          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
-          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Rent</a>
-          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Agencies</a>
-          <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="developers_v1.html">Developers</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.buy">Buy</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.rent">Rent</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.agencies">Agencies</a>
+          <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="developers_v1.html" data-i18n="nav.developers">Developers</a>
         </div>
       </div>
       <div class="flex items-center gap-3 shrink-0">
         <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition" href="#">
-          <span class="material-symbols-outlined" style="font-size:20px">add_circle</span>List Property
+          <span class="material-symbols-outlined" style="font-size:20px">add_circle</span><span data-i18n="nav.listProperty">List Property</span>
         </a>
         <div class="relative z-50">
           <details class="group relative">
@@ -130,7 +130,7 @@ tailwind.config = {
           <span class="material-symbols-outlined hidden dark:block">light_mode</span>
         </button>
         <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition flex items-center gap-1.5" href="#">
-          <span class="material-symbols-outlined text-sm">login</span>Sign In
+          <span class="material-symbols-outlined text-sm">login</span><span data-i18n="nav.signIn">Sign In</span>
         </a>
       </div>
     </div>
@@ -149,32 +149,32 @@ tailwind.config = {
           <span class="material-symbols-outlined text-primary" style="font-size:22px">home</span>
           <span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span>
         </div>
-        <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mb-5" data-i18n="footer.tagline">Find your dream property with our extensive listings.</p>
         <div class="flex gap-3">
           <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">public</span></a>
           <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">email</span></a>
         </div>
       </div>
       <div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.quickLinks">Quick Links</h4>
         <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
-          <li><a class="hover:text-primary" href="#">Home</a></li>
-          <li><a class="hover:text-primary" href="#">Properties</a></li>
-          <li><a class="hover:text-primary" href="#">Agencies</a></li>
-          <li><a class="hover:text-primary" href="developers_v1.html">Developers</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.home">Home</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.properties">Properties</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.agencies">Agencies</a></li>
+          <li><a class="hover:text-primary" href="developers_v1.html" data-i18n="footer.developers">Developers</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Property Types</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.propertyTypes">Property Types</h4>
         <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
-          <li><a class="hover:text-primary" href="#">Apartments</a></li>
-          <li><a class="hover:text-primary" href="#">Houses</a></li>
-          <li><a class="hover:text-primary" href="#">Commercial</a></li>
-          <li><a class="hover:text-primary" href="#">Land</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.apartments">Apartments</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.houses">Houses</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.commercial">Commercial</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.land">Land</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.contactUs">Contact Us</h4>
         <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
           <li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li>
           <li>info@imobiro.ro</li><li>+40 123 456 789</li>
@@ -182,10 +182,10 @@ tailwind.config = {
       </div>
     </div>
     <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <span class="text-xs text-gray-400">&copy; 2025 Imobiro.ro. All rights reserved.</span>
+      <span class="text-xs text-gray-400" data-i18n="footer.copyright">&copy; 2025 Imobiro.ro. All rights reserved.</span>
       <div class="flex items-center gap-2">
         <span class="material-symbols-outlined text-gray-400" style="font-size:16px">language</span>
-        <select class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
+        <select data-lang-selector onchange="setLang(this.value)" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
           style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em">
           <option value="ro">Română</option><option value="en" selected>English</option>
           <option value="hu">Magyar</option><option value="de">Deutsch</option>
@@ -197,6 +197,7 @@ tailwind.config = {
 
 <!-- ─── JAVASCRIPT ─────────────────────────────────────────────────────────── -->
 <script>
+function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
 function toggleTheme() {
   var d = document.documentElement;
   if (d.classList.contains('dark')) { d.classList.remove('dark'); localStorage.theme='light'; }
@@ -232,9 +233,9 @@ function getQueryParam(name) {
 }
 
 function statusLabel(s) {
-  if (s === 'completed')       return 'Completed';
-  if (s === 'in-construction') return 'In Construction';
-  return 'Planned';
+  if (s === 'completed')       return T('cx.completed','Completed');
+  if (s === 'in-construction') return T('dvd.inConstruction','In Construction');
+  return T('dvd.planned','Planned');
 }
 function statusColor(s) {
   if (s === 'completed')       return 'rgba(37,99,235,0.1)::#2563EB';
@@ -278,25 +279,25 @@ function renderUnitQV(ut) {
   var cols = specs ? 4 : 2;
 
   var statsHtml = '<div style="display:grid;grid-template-columns:repeat(' + cols + ',1fr);gap:10px;margin-bottom:10px;">';
-  statsHtml += '<div><div class="unit-qv-label">Surface</div><div class="unit-qv-value">' + ut.surfaceRange + '</div></div>';
+  statsHtml += '<div><div class="unit-qv-label">' + T('cx.surface','Surface') + '</div><div class="unit-qv-value">' + ut.surfaceRange + '</div></div>';
   if (specs) {
     statsHtml +=
-      '<div><div class="unit-qv-label">Baths</div>' +
+      '<div><div class="unit-qv-label">' + T('dvd.baths','Baths') + '</div>' +
         '<div class="unit-qv-value" style="display:flex;align-items:center;gap:3px;">' +
           '<span class="material-symbols-outlined" style="font-size:14px;color:#6b7280">bathtub</span>' + specs.baths +
         '</div></div>' +
-      '<div><div class="unit-qv-label">Terraces</div>' +
+      '<div><div class="unit-qv-label">' + T('dvd.terraces','Terraces') + '</div>' +
         '<div class="unit-qv-value" style="display:flex;align-items:center;gap:3px;">' +
           '<span class="material-symbols-outlined" style="font-size:14px;color:#6b7280">balcony</span>' + specs.terraces +
         '</div></div>' +
-      '<div><div class="unit-qv-label">Parking</div>' +
+      '<div><div class="unit-qv-label">' + T('dvd.parking','Parking') + '</div>' +
         '<div class="unit-qv-value">' +
           (specs.parking === 'included'
-            ? '<span style="color:#059669;">Included</span>'
-            : '<span style="color:#d97706;">Optional</span>') +
+            ? '<span style="color:#059669;">' + T('dvd.included','Included') + '</span>'
+            : '<span style="color:#d97706;">' + T('dvd.optional','Optional') + '</span>') +
         '</div></div>';
   } else {
-    statsHtml += '<div><div class="unit-qv-label">Units</div><div class="unit-qv-value">' + ut.count + '</div></div>';
+    statsHtml += '<div><div class="unit-qv-label">' + T('dvd.unitsLabel','Units') + '</div><div class="unit-qv-value">' + ut.count + '</div></div>';
   }
   statsHtml += '</div>';
 
@@ -305,12 +306,12 @@ function renderUnitQV(ut) {
       statsHtml +
       '<div class="unit-qv-footer">' +
         (ut.priceFrom > 0
-          ? '<div><div class="unit-qv-label">Starting from</div>' +
+          ? '<div><div class="unit-qv-label">' + T('cx.startingFrom','Starting from') + '</div>' +
             '<div style="font-size:15px;font-weight:800;color:#2563EB;">' + fmtPrice(ut.priceFrom) + '</div></div>'
           : '<div></div>') +
         '<div style="text-align:right;">' +
-          '<div class="unit-qv-label">Available</div>' +
-          '<div style="font-size:13px;font-weight:700;color:#059669;">' + ut.count + ' units</div>' +
+          '<div class="unit-qv-label">' + T('cx.available','Available') + '</div>' +
+          '<div style="font-size:13px;font-weight:700;color:#059669;">' + ut.count + ' ' + T('cx.units','units') + '</div>' +
         '</div>' +
       '</div>' +
     '</div>'
@@ -343,13 +344,13 @@ function renderProjectCard(proj, devColorIdx) {
 
   // Price label
   var priceLabel = (proj.priceMin && proj.priceMin > 0)
-    ? 'From ' + fmtPrice(proj.priceMin)
-    : 'Price on request';
+    ? T('dvd.from','From ') + fmtPrice(proj.priceMin)
+    : T('cx.priceOnRequest','Price on request');
 
   // Available label
   var availLabel = '';
-  if (proj.available > 0)          availLabel = proj.available + ' units available';
-  else if (proj.status==='completed') availLabel = 'Sold out';
+  if (proj.available > 0)          availLabel = proj.available + ' ' + T('cx.unitsAvailable','units available');
+  else if (proj.status==='completed') availLabel = T('cx.soldOut','Sold out');
 
   // Delivery + progress
   var deliveryHtml = proj.deliveryDate
@@ -361,7 +362,7 @@ function renderProjectCard(proj, devColorIdx) {
     progressHtml = (
       '<div style="margin-top:10px;">' +
         '<div style="display:flex;justify-content:space-between;font-size:11px;color:#6b7280;margin-bottom:4px;">' +
-          '<span>Construction progress</span><span style="font-weight:700;color:#2563EB">' + proj.progress + '%</span>' +
+          '<span>' + T('cx.constructionProgress','Construction progress') + '</span><span style="font-weight:700;color:#2563EB">' + proj.progress + '%</span>' +
         '</div>' +
         '<div class="proj-progress-track" style="height:5px;border-radius:3px;background:#e5e7eb;overflow:hidden;">' +
           '<div style="height:100%;width:' + proj.progress + '%;background:#2563EB;border-radius:3px;transition:width 0.6s;"></div>' +
@@ -406,7 +407,7 @@ function renderProjectCard(proj, devColorIdx) {
           var label = a.replace(/_/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
           return (
             '<span class="proj-amenity-chip" style="display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#6b7280;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:6px;padding:3px 8px;">' +
-              '<span class="material-symbols-outlined" style="font-size:13px">' + icon + '</span>' + label +
+              '<span class="material-symbols-outlined" style="font-size:13px">' + icon + '</span>' + T('cx.am_'+a, label) +
             '</span>'
           );
         }).join('') +
@@ -416,10 +417,10 @@ function renderProjectCard(proj, devColorIdx) {
 
   // Specs row
   var specs = [
-    proj.floors ? proj.floors + ' floors' : null,
+    proj.floors ? proj.floors + ' ' + T('cx.floors','floors') : null,
     (proj.surfaceMin && proj.surfaceMax && proj.type==='Residential')
       ? proj.surfaceMin + '–' + proj.surfaceMax + ' m²' : null,
-    proj.units > 1 ? proj.units.toLocaleString('en') + ' units total' : null
+    proj.units > 1 ? proj.units.toLocaleString('en') + ' ' + T('dvd.unitsTotal','units total') : null
   ].filter(Boolean);
 
   var specsHtml = specs.length
@@ -493,7 +494,7 @@ function renderProjectCard(proj, devColorIdx) {
             'padding:6px 14px;border:1.5px solid #2563EB;border-radius:8px;transition:all 0.15s;" ' +
             'onmouseover="this.style.background=\'#2563EB\';this.style.color=\'white\';" ' +
             'onmouseout="this.style.background=\'\';this.style.color=\'#2563EB\';">' +
-            'View Complex <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span>' +
+            T('dvd.viewComplex','View Complex') + ' <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span>' +
           '</a>' +
         '</div>' +
 
@@ -513,31 +514,31 @@ function renderTabContent(dev, projects) {
 function renderOverview(dev, projects) {
   var recent = projects.slice(0, 3);
   var specPills = dev.specialties.map(function(s) {
-    return '<span class="theme-spec-pill inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#1a1a1a] bg-[#F3F4F6] dark:bg-black text-gray-600 dark:text-gray-400">' + s + '</span>';
+    return '<span class="theme-spec-pill inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#1a1a1a] bg-[#F3F4F6] dark:bg-black text-gray-600 dark:text-gray-400">' + T('spec.'+s, s) + '</span>';
   }).join('');
 
   var statsHtml =
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-6">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Company Statistics</h3>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('dvd.companyStats','Company Statistics') + '</h3>' +
       '</div>' +
       '<div class="grid grid-cols-2 sm:grid-cols-4">' +
-        statBlock(dev.completed, 'Completed', 'text-primary', true) +
-        statBlock(dev.ongoing, 'Ongoing', 'text-gray-900 dark:text-white', true) +
-        statBlock(dev.units.toLocaleString('en'), 'Total Units', 'text-gray-900 dark:text-white', true) +
-        statBlock((2026 - dev.founded) + ' yrs', 'Experience', 'text-gray-900 dark:text-white', false) +
+        statBlock(dev.completed, T('cx.completed','Completed'), 'text-primary', true) +
+        statBlock(dev.ongoing, T('dv.ongoing','Ongoing'), 'text-gray-900 dark:text-white', true) +
+        statBlock(dev.units.toLocaleString('en'), T('cx.totalUnits','Total Units'), 'text-gray-900 dark:text-white', true) +
+        statBlock((2026 - dev.founded) + ' ' + T('ag.yrs','yrs'), T('ag.experience','Experience'), 'text-gray-900 dark:text-white', false) +
       '</div>' +
     '</div>';
 
   var expertHtml =
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-6">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Experience & Expertise</h3>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('dvd.expertise','Experience & Expertise') + '</h3>' +
       '</div>' +
       '<div class="p-5 space-y-4">' +
         '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">' + dev.experience + '</p>' +
         '<div>' +
-          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Specialties</div>' +
+          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">' + T('ag.specialties','Specialties') + '</div>' +
           '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
         '</div>' +
       '</div>' +
@@ -546,13 +547,13 @@ function renderOverview(dev, projects) {
   var recentHtml =
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a] flex items-center justify-between">' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Recent Projects</h3>' +
-        (projects.length > 3 ? '<button onclick="switchTab(\'projects\')" class="text-[12px] font-medium text-primary hover:text-primary-dark transition">View all ' + projects.length + ' →</button>' : '') +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('dvd.recentProjects','Recent Projects') + '</h3>' +
+        (projects.length > 3 ? '<button onclick="switchTab(\'projects\')" class="text-[12px] font-medium text-primary hover:text-primary-dark transition">' + T('ag.viewAll','View all') + ' ' + projects.length + ' →</button>' : '') +
       '</div>' +
       '<div class="p-4 space-y-3">' +
         (recent.length > 0
           ? recent.map(function(p) { return renderProjectCard(p, dev.colorIdx); }).join('')
-          : '<p class="text-[13px] text-gray-500 dark:text-gray-500 text-center py-6">No projects listed yet.</p>') +
+          : '<p class="text-[13px] text-gray-500 dark:text-gray-500 text-center py-6">' + T('dvd.noProjects','No projects listed yet.') + '</p>') +
       '</div>' +
     '</div>';
 
@@ -585,12 +586,12 @@ function renderProjects(dev, projects) {
   return (
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a] flex flex-wrap gap-3 items-center justify-between">' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">All Projects <span class="font-normal text-gray-500 dark:text-gray-400">(' + projects.length + ')</span></h3>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('dvd.allProjects','All Projects') + ' <span class="font-normal text-gray-500 dark:text-gray-400">(' + projects.length + ')</span></h3>' +
         '<div class="flex flex-wrap gap-1.5">' +
-          pill('all', 'All', projects.length) +
-          pill('completed', 'Completed', completedCount) +
-          pill('in-construction', 'In Construction', inConstructionCount) +
-          pill('planned', 'Planned', plannedCount) +
+          pill('all', T('ag.all','All'), projects.length) +
+          pill('completed', T('cx.completed','Completed'), completedCount) +
+          pill('in-construction', T('dvd.inConstruction','In Construction'), inConstructionCount) +
+          pill('planned', T('dvd.planned','Planned'), plannedCount) +
         '</div>' +
       '</div>' +
       '<div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">' +
@@ -598,7 +599,7 @@ function renderProjects(dev, projects) {
           ? filtered.map(function(p) { return renderProjectCard(p, dev.colorIdx); }).join('')
           : '<div class="col-span-2 py-12 text-center">' +
               '<span class="material-symbols-outlined text-gray-300 dark:text-gray-700 mb-3" style="font-size:40px">domain_disabled</span>' +
-              '<p class="text-[13px] text-gray-500 dark:text-gray-500">No projects in this category.</p>' +
+              '<p class="text-[13px] text-gray-500 dark:text-gray-500">' + T('dvd.noProjectsCategory','No projects in this category.') + '</p>' +
             '</div>') +
       '</div>' +
     '</div>'
@@ -607,15 +608,15 @@ function renderProjects(dev, projects) {
 
 function renderAbout(dev) {
   var infoRows = [
-    ['Founded', dev.founded],
-    ['Years in Business', (2026 - dev.founded) + ' years'],
-    ['Headquarters', dev.location],
-    ['Completed Projects', dev.completed],
-    ['Ongoing Projects', dev.ongoing],
-    ['Total Units Delivered', dev.units.toLocaleString('en')],
-    ['Email', '<a href="mailto:' + dev.email + '" class="text-primary hover:underline">' + dev.email + '</a>'],
-    ['Phone', '<a href="tel:' + dev.phone + '" class="text-primary hover:underline">' + dev.phone + '</a>'],
-    ['Website', dev.website ? '<a href="https://' + dev.website + '" target="_blank" class="text-primary hover:underline">' + dev.website + '</a>' : '—'],
+    [T('dvd.founded','Founded'), dev.founded],
+    [T('dvd.yearsInBusiness','Years in Business'), (2026 - dev.founded) + ' ' + T('ag.years','years')],
+    [T('dvd.headquarters','Headquarters'), dev.location],
+    [T('dvd.completedProjects','Completed Projects'), dev.completed],
+    [T('dvd.ongoingProjects','Ongoing Projects'), dev.ongoing],
+    [T('dvd.totalUnitsDelivered','Total Units Delivered'), dev.units.toLocaleString('en')],
+    [T('ag.email','Email'), '<a href="mailto:' + dev.email + '" class="text-primary hover:underline">' + dev.email + '</a>'],
+    [T('ag.phone','Phone'), '<a href="tel:' + dev.phone + '" class="text-primary hover:underline">' + dev.phone + '</a>'],
+    [T('dvd.website','Website'), dev.website ? '<a href="https://' + dev.website + '" target="_blank" class="text-primary hover:underline">' + dev.website + '</a>' : '—'],
   ];
 
   var infoHtml = infoRows.map(function(r, i) {
@@ -635,14 +636,14 @@ function renderAbout(dev) {
   return (
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-6">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Company Information</h3>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('dvd.companyInfo','Company Information') + '</h3>' +
       '</div>' +
       '<div class="px-5">' + infoHtml + '</div>' +
     '</div>' +
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a] flex items-center gap-2">' +
         '<span class="material-symbols-outlined text-primary" style="font-size:18px">verified</span>' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Certifications & Awards</h3>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('dvd.certifications','Certifications & Awards') + '</h3>' +
       '</div>' +
       '<div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">' + certHtml + '</div>' +
     '</div>'
@@ -652,25 +653,25 @@ function renderAbout(dev) {
 // ── Sidebar ───────────────────────────────────────────────────────────────────
 function renderSidebar(dev, projects) {
   var quickStats = [
-    ['Founded', dev.founded],
-    ['Experience', (2026 - dev.founded) + ' yrs'],
-    ['Completed', dev.completed + ' projects'],
-    ['Ongoing', dev.ongoing + ' projects'],
-    ['Total Units', dev.units.toLocaleString('en')],
+    [T('dvd.founded','Founded'), dev.founded],
+    [T('ag.experience','Experience'), (2026 - dev.founded) + ' ' + T('ag.yrs','yrs')],
+    [T('cx.completed','Completed'), dev.completed + ' ' + T('dv.projectsWord','projects')],
+    [T('dv.ongoing','Ongoing'), dev.ongoing + ' ' + T('dv.projectsWord','projects')],
+    [T('cx.totalUnits','Total Units'), dev.units.toLocaleString('en')],
   ];
 
   return (
     /* Contact card */
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Contact</h3>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.contact','Contact') + '</h3>' +
       '</div>' +
       '<div class="p-5 space-y-4">' +
-        contactRow('call',  'Phone',   dev.phone,   'tel:' + dev.phone) +
-        contactRow('mail',  'Email',   dev.email,   'mailto:' + dev.email) +
-        (dev.website ? contactRow('language', 'Website', dev.website, 'https://' + dev.website, true) : '') +
+        contactRow('call',  T('ag.phone','Phone'),   dev.phone,   'tel:' + dev.phone) +
+        contactRow('mail',  T('ag.email','Email'),   dev.email,   'mailto:' + dev.email) +
+        (dev.website ? contactRow('language', T('dvd.website','Website'), dev.website, 'https://' + dev.website, true) : '') +
         '<a href="mailto:' + dev.email + '" class="mt-2 flex items-center justify-center gap-2 w-full bg-primary hover:bg-primary-dark text-white font-bold text-[13px] py-2.5 rounded-lg transition">' +
-          '<span class="material-symbols-outlined" style="font-size:16px">mail</span>Contact Developer' +
+          '<span class="material-symbols-outlined" style="font-size:16px">mail</span>' + T('dvd.contactDeveloper','Contact Developer') + '' +
         '</a>' +
       '</div>' +
     '</div>' +
@@ -678,7 +679,7 @@ function renderSidebar(dev, projects) {
     /* Quick stats */
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Quick Stats</h3>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('dvd.quickStats','Quick Stats') + '</h3>' +
       '</div>' +
       '<div class="px-5 py-1">' +
         quickStats.map(function(r, i) {
@@ -693,14 +694,14 @@ function renderSidebar(dev, projects) {
     /* Browse more */
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Browse More</h3>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.browseMore','Browse More') + '</h3>' +
       '</div>' +
       '<div class="p-4 space-y-2">' +
         '<a href="developers_v1.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
-          '<span class="material-symbols-outlined" style="font-size:16px">group</span>All Developers' +
+          '<span class="material-symbols-outlined" style="font-size:16px">group</span>' + T('dvd.allDevelopers','All Developers') + '' +
         '</a>' +
         '<a href="search_page_v100.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
-          '<span class="material-symbols-outlined" style="font-size:16px">search</span>Search Properties' +
+          '<span class="material-symbols-outlined" style="font-size:16px">search</span>' + T('ag.searchProperties','Search Properties') + '' +
         '</a>' +
       '</div>' +
     '</div>'
@@ -724,7 +725,7 @@ function renderPage(dev) {
   var color    = AVATAR_COLORS[dev.colorIdx % AVATAR_COLORS.length];
   var yearsActive = 2026 - dev.founded;
   var specPills = dev.specialties.map(function(s) {
-    return '<span class="theme-spec-pill inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#1a1a1a] bg-[#F3F4F6] dark:bg-black text-gray-600 dark:text-gray-400">' + s + '</span>';
+    return '<span class="theme-spec-pill inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border border-[#e5e7eb] dark:border-[#1a1a1a] bg-[#F3F4F6] dark:bg-black text-gray-600 dark:text-gray-400">' + T('spec.'+s, s) + '</span>';
   }).join('');
 
   var tabHtml = function(id, label) {
@@ -736,9 +737,9 @@ function renderPage(dev) {
     /* Breadcrumb */
     '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">' +
       '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">' +
-        '<a href="HOMEPAGE_v14.html" class="hover:text-primary transition">Home</a>' +
+        '<a href="HOMEPAGE_v14.html" class="hover:text-primary transition">' + T('footer.home','Home') + '</a>' +
         '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
-        '<a href="developers_v1.html" class="hover:text-primary transition">Developers</a>' +
+        '<a href="developers_v1.html" class="hover:text-primary transition">' + T('nav.developers','Developers') + '</a>' +
         '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
         '<span class="text-gray-900 dark:text-white font-medium">' + dev.name + '</span>' +
       '</div>' +
@@ -748,7 +749,7 @@ function renderPage(dev) {
     '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">' +
       '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">' +
         '<a href="developers_v1.html" class="inline-flex items-center gap-1 text-[13px] font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition mb-6">' +
-          '<span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>Back to Developers' +
+          '<span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>' + T('dvd.backToDevelopers','Back to Developers') + '' +
         '</a>' +
         '<div class="flex flex-col lg:flex-row lg:items-start gap-6">' +
 
@@ -759,7 +760,7 @@ function renderPage(dev) {
               '<h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white leading-tight mb-1">' + dev.name + '</h1>' +
               '<div class="flex flex-wrap items-center gap-3 mb-3 text-[13px] text-gray-500 dark:text-gray-400">' +
                 '<span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:14px">location_on</span>' + dev.location + '</span>' +
-                '<span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:14px">history</span>Est. ' + dev.founded + ' · ' + yearsActive + ' yrs</span>' +
+                '<span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:14px">history</span>' + T('dvd.est','Est. ') + dev.founded + ' · ' + yearsActive + ' ' + T('ag.yrs','yrs') + '</span>' +
               '</div>' +
               '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed mb-4 max-w-2xl">' + dev.description + '</p>' +
               '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
@@ -768,9 +769,9 @@ function renderPage(dev) {
 
           /* Right: stats strip */
           '<div class="flex lg:flex-col gap-4 lg:gap-2 shrink-0">' +
-            heroStat(dev.completed, 'Completed') +
-            heroStat(dev.ongoing, 'Ongoing') +
-            heroStat(dev.units.toLocaleString('en'), 'Units') +
+            heroStat(dev.completed, T('cx.completed','Completed')) +
+            heroStat(dev.ongoing, T('dv.ongoing','Ongoing')) +
+            heroStat(dev.units.toLocaleString('en'), T('dv.units','Units')) +
           '</div>' +
 
         '</div>' +
@@ -781,9 +782,9 @@ function renderPage(dev) {
     '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 sticky top-16 z-40">' +
       '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">' +
         '<div class="flex items-center gap-6">' +
-          tabHtml('overview', 'Overview') +
-          tabHtml('projects', 'Projects (' + projects.length + ')') +
-          tabHtml('about', 'About') +
+          tabHtml('overview', T('ag.overview','Overview')) +
+          tabHtml('projects', T('dv.projects','Projects') + ' (' + projects.length + ')') +
+          tabHtml('about', T('ag.about','About')) +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -846,7 +847,10 @@ function applyDarkThemePills() {
   if (tabParam === 'projects' || tabParam === 'about') currentTab = tabParam;
 
   renderPage(currentDev);
+  window.addEventListener('imobiro:langchange', function(){ if(currentDev) renderPage(currentDev); });
+  window.addEventListener('load', function(){ if(currentDev) renderPage(currentDev); });
 })();
 </script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

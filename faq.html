@@ -44,20 +44,21 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
       <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
     </a>
     <div class="hidden md:flex items-center space-x-6">
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Rent</a>
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Agencies</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.buy">Buy</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.rent">Rent</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.agencies">Agencies</a>
     </div>
   </div>
   <div class="flex items-center gap-3">
-    <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary" href="list_property_v72.html">
-      <span class="material-symbols-outlined">add_circle</span>List Property</a>
+    <select data-lang-selector onchange="setLang(this.value)" title="Language" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-400 py-1.5 pl-2 pr-6 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="ro">RO</option><option value="en">EN</option><option value="de">DE</option><option value="hu">HU</option><option value="it">IT</option><option value="fr">FR</option></select>
+    <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary" href="list_property_v100.html">
+      <span class="material-symbols-outlined">add_circle</span><span data-i18n="nav.listProperty">List Property</span></a>
     <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition" onclick="document.documentElement.classList.toggle('dark')">
       <span class="material-symbols-outlined dark:hidden">dark_mode</span>
       <span class="material-symbols-outlined hidden dark:block">light_mode</span>
     </button>
     <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded font-medium text-sm transition flex items-center gap-1.5" href="#">
-      <span class="material-symbols-outlined text-sm">login</span>Sign In</a>
+      <span class="material-symbols-outlined text-sm">login</span><span data-i18n="nav.signIn">Sign In</span></a>
   </div>
 </div>
 </div>
@@ -68,18 +69,18 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
 <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
 
   <div class="text-center mb-10">
-    <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2">Frequently Asked Questions</h1>
-    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">Everything you need to know about using Imobiro.</p>
+    <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2" data-i18n="faq.title">Frequently Asked Questions</h1>
+    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]" data-i18n="faq.subtitle">Everything you need to know about using Imobiro.</p>
   </div>
 
   <!-- Category filter -->
   <div class="flex flex-wrap gap-2 mb-8 justify-center">
-    <button onclick="filterFaq('all')" class="faq-cat active-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="all">All</button>
-    <button onclick="filterFaq('account')" class="faq-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="account">Account</button>
-    <button onclick="filterFaq('listing')" class="faq-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="listing">Listings</button>
-    <button onclick="filterFaq('pricing')" class="faq-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="pricing">Pricing</button>
-    <button onclick="filterFaq('search')" class="faq-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="search">Search</button>
-    <button onclick="filterFaq('agency')" class="faq-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="agency">Agencies</button>
+    <button onclick="filterFaq('all')" class="faq-cat active-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="all" data-i18n="faq.catAll">All</button>
+    <button onclick="filterFaq('account')" class="faq-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="account" data-i18n="faq.catAccount">Account</button>
+    <button onclick="filterFaq('listing')" class="faq-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="listing" data-i18n="faq.catListings">Listings</button>
+    <button onclick="filterFaq('pricing')" class="faq-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="pricing" data-i18n="faq.catPricing">Pricing</button>
+    <button onclick="filterFaq('search')" class="faq-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="search" data-i18n="faq.catSearch">Search</button>
+    <button onclick="filterFaq('agency')" class="faq-cat px-3 py-1.5 text-xs font-bold rounded-full border transition" data-cat="agency" data-i18n="faq.catAgencies">Agencies</button>
   </div>
 
   <!-- FAQ items -->
@@ -88,145 +89,145 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
     <!-- Account -->
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="account">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">How do I create an account?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q1">How do I create an account?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Click "Sign In" in the top-right corner, then select "Create Account". Choose your account type (Buyer, Seller, Agent, or Agency) and fill in your details. You'll receive a verification email to confirm your account.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n="faq.a1">Click "Sign In" in the top-right corner, then select "Create Account". Choose your account type (Buyer, Seller, Agent, or Agency) and fill in your details. You'll receive a verification email to confirm your account.</p>
       </div>
     </div>
 
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="account">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">What account types are available?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q2">What account types are available?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">There are four account types: <strong>Buyer</strong> (searching for property), <strong>Seller</strong> (individual owner listing property), <strong>Agent</strong> (individual real estate agent), and <strong>Agency</strong> (real estate company with team management). Account type is set at registration and cannot be changed.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n-html="faq.a2">There are four account types: <strong>Buyer</strong> (searching for property), <strong>Seller</strong> (individual owner listing property), <strong>Agent</strong> (individual real estate agent), and <strong>Agency</strong> (real estate company with team management). Account type is set at registration and cannot be changed.</p>
       </div>
     </div>
 
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="account">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">Can I change my subscription plan?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q3">Can I change my subscription plan?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Yes, you can upgrade or downgrade at any time from your Account Dashboard under the Subscription section. Upgrades take effect immediately, and downgrades apply at the end of your current billing cycle. If you downgrade and exceed the new plan's listing limit, excess listings will be paused.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n="faq.a3">Yes, you can upgrade or downgrade at any time from your Account Dashboard under the Subscription section. Upgrades take effect immediately, and downgrades apply at the end of your current billing cycle. If you downgrade and exceed the new plan's listing limit, excess listings will be paused.</p>
       </div>
     </div>
 
     <!-- Listings -->
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="listing">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">How do I list a property?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q4">How do I list a property?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Click "List Property" in the navigation bar. Fill in your property's location, details, features, and upload photos. You can save your progress as a draft at any point. When ready, click "Submit for Review" — our team will review and approve your listing within 24 hours.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n="faq.a4">Click "List Property" in the navigation bar. Fill in your property's location, details, features, and upload photos. You can save your progress as a draft at any point. When ready, click "Submit for Review" — our team will review and approve your listing within 24 hours.</p>
       </div>
     </div>
 
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="listing">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">How long does a listing stay active?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q5">How long does a listing stay active?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Personal accounts (Normal, Plus, Pro, Premium) get 30-day listing duration. Pro and Premium accounts also get 5 extended slots with 45-day duration. Agency accounts get 60-day duration for all listings. You can extend an expired listing for a small fee without using a new slot.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n="faq.a5">Personal accounts (Normal, Plus, Pro, Premium) get 30-day listing duration. Pro and Premium accounts also get 5 extended slots with 45-day duration. Agency accounts get 60-day duration for all listings. You can extend an expired listing for a small fee without using a new slot.</p>
       </div>
     </div>
 
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="listing">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">How many photos can I upload?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q6">How many photos can I upload?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">All personal plans allow up to 30 photos per listing, with a minimum of 5 required. Photos must be tagged to rooms (Kitchen, Bathroom, Bedroom, etc.). Agency accounts get 40–60 max photos depending on their slot tier.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n="faq.a6">All personal plans allow up to 30 photos per listing, with a minimum of 5 required. Photos must be tagged to rooms (Kitchen, Bathroom, Bedroom, etc.). Agency accounts get 40–60 max photos depending on their slot tier.</p>
       </div>
     </div>
 
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="listing">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">What are commission badges?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q7">What are commission badges?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Every listing shows a commission transparency badge: <strong class="text-green-600">Preț Final Confirmat</strong> (final price, no extra commission), <strong class="text-amber-600">Comision X% Declarat</strong> (disclosed commission rate), or <strong class="text-red-600">Comision Nedeclarat</strong> (undisclosed commission). Buyers can filter by commission status in search.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n-html="faq.a7">Every listing shows a commission transparency badge: <strong class="text-green-600">Preț Final Confirmat</strong> (final price, no extra commission), <strong class="text-amber-600">Comision X% Declarat</strong> (disclosed commission rate), or <strong class="text-red-600">Comision Nedeclarat</strong> (undisclosed commission). Buyers can filter by commission status in search.</p>
       </div>
     </div>
 
     <!-- Pricing -->
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="pricing">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">Is Imobiro free to use?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q8">Is Imobiro free to use?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Yes! Searching, saving, and browsing properties is completely free. The free Normal plan also lets you list up to 5 properties. Paid plans (Plus €4.99/mo, Pro €14.99/mo, Premium €29.99/mo) offer more listing slots, extended durations, advanced analytics, and an ad-free experience.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n="faq.a8">Yes! Searching, saving, and browsing properties is completely free. The free Normal plan also lets you list up to 5 properties. Paid plans (Plus €4.99/mo, Pro €14.99/mo, Premium €29.99/mo) offer more listing slots, extended durations, advanced analytics, and an ad-free experience.</p>
       </div>
     </div>
 
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="pricing">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">What does boosting a listing do?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q9">What does boosting a listing do?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Boosting places your listing higher in the default "Recommended" sort order and adds a "Promovat" badge. Boosts are available for 15 or 30 days. Important: boosts never override user-selected sort order or filters — they only affect the default sorting. Maximum 1 boosted listing appears per ~15 organic results.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n="faq.a9">Boosting places your listing higher in the default "Recommended" sort order and adds a "Promovat" badge. Boosts are available for 15 or 30 days. Important: boosts never override user-selected sort order or filters — they only affect the default sorting. Maximum 1 boosted listing appears per ~15 organic results.</p>
       </div>
     </div>
 
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="pricing">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">Are there bundle discounts?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q10">Are there bundle discounts?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Yes, for Plus, Pro, Premium, and Agency plans: pay 3 months upfront for 10% off, 6 months for 15% off, or 12 months for 25% off. The Normal (free) plan has no bundle discounts.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n="faq.a10">Yes, for Plus, Pro, Premium, and Agency plans: pay 3 months upfront for 10% off, 6 months for 15% off, or 12 months for 25% off. The Normal (free) plan has no bundle discounts.</p>
       </div>
     </div>
 
     <!-- Search -->
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="search">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">How does the map search work?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q11">How does the map search work?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Our split-view search shows listings alongside an interactive map. You can pan and zoom to search by area, draw a custom boundary to define your exact search zone, or enable "Search as I move" to automatically update results as you navigate the map. Switch between list, grid, and map-only views.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n="faq.a11">Our split-view search shows listings alongside an interactive map. You can pan and zoom to search by area, draw a custom boundary to define your exact search zone, or enable "Search as I move" to automatically update results as you navigate the map. Switch between list, grid, and map-only views.</p>
       </div>
     </div>
 
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="search">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">Can I save searches and get alerts?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q12">Can I save searches and get alerts?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Yes! Save any search with all its filters, and toggle email/push alerts to get notified when new matching listings appear. Manage all your saved searches and alert preferences from your Account Dashboard.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n="faq.a12">Yes! Save any search with all its filters, and toggle email/push alerts to get notified when new matching listings appear. Manage all your saved searches and alert preferences from your Account Dashboard.</p>
       </div>
     </div>
 
     <!-- Agencies -->
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="agency">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">How does agency pricing work?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q13">How does agency pricing work?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Agency pricing is per listing slot, with volume discounts. You choose how many slots you need (20 to 1,000), and the per-slot price decreases with volume. Prices also vary by region: Bucharest, major cities (Cluj, Timișoara, Iași, etc.), and the rest of Romania. See our <a href="pricing.html" class="text-primary hover:underline">Pricing page</a> for the full calculator.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n-html="faq.a13">Agency pricing is per listing slot, with volume discounts. You choose how many slots you need (20 to 1,000), and the per-slot price decreases with volume. Prices also vary by region: Bucharest, major cities (Cluj, Timișoara, Iași, etc.), and the rest of Romania. See our <a href="pricing.html" class="text-primary hover:underline">Pricing page</a> for the full calculator.</p>
       </div>
     </div>
 
     <div class="faq-item bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden" data-cat="agency">
       <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4">Can I add team members to my agency?</span>
+        <span class="text-sm font-bold text-gray-900 dark:text-white pr-4" data-i18n="faq.q14">Can I add team members to my agency?</span>
         <span class="material-symbols-outlined text-[#6b7280] text-lg shrink-0 faq-icon transition">expand_more</span>
       </button>
       <div class="faq-body hidden px-5 pb-4">
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed">Yes. Agency accounts include sub-accounts for team members. The number of sub-accounts scales with your slot count: 20–40 slots get 2 sub-accounts, 50–100 get 5, 100–200 get 10, 200–500 get 20, and 500+ get 30. Each team member gets their own login and can manage assigned listings.</p>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed" data-i18n="faq.a14">Yes. Agency accounts include sub-accounts for team members. The number of sub-accounts scales with your slot count: 20–40 slots get 2 sub-accounts, 50–100 get 5, 100–200 get 10, 200–500 get 20, and 500+ get 30. Each team member gets their own login and can manage assigned listings.</p>
       </div>
     </div>
 
@@ -234,9 +235,9 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
 
   <!-- Contact CTA -->
   <div class="text-center mt-10 pt-8 border-t border-[#e5e7eb] dark:border-[#222]">
-    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mb-3">Still have questions?</p>
+    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mb-3" data-i18n="faq.ctaText">Still have questions?</p>
     <a href="contact.html" class="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-lg font-bold text-sm transition inline-flex items-center gap-2">
-      <span class="material-symbols-outlined text-sm">email</span> Contact Us
+      <span class="material-symbols-outlined text-sm">email</span> <span data-i18n="contact.title">Contact Us</span>
     </a>
   </div>
 
@@ -249,18 +250,18 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
 <div class="col-span-2 md:col-span-1">
 <div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary" style="font-size:22px">home</span><span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span></div>
-<p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-5" data-i18n="footer.tagline">Find your dream property with our extensive listings.</p>
 </div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="HOMEPAGE_v14.html">Home</a></li><li><a class="hover:text-primary" href="#">Properties</a></li><li><a class="hover:text-primary" href="#">Agents</a></li><li><a class="hover:text-primary" href="about.html">About</a></li></ul></div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Resources</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="pricing.html">Pricing</a></li><li><a class="hover:text-primary" href="faq.html">FAQ</a></li><li><a class="hover:text-primary" href="contact.html">Contact</a></li><li><a class="hover:text-primary" href="mortgage_calculator.html">Mortgage Calculator</a></li></ul></div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li><li>info@imobiro.ro</li><li>+40 123 456 789</li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.quickLinks">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="HOMEPAGE_v14.html" data-i18n="footer.home">Home</a></li><li><a class="hover:text-primary" href="#" data-i18n="footer.properties">Properties</a></li><li><a class="hover:text-primary" href="#" data-i18n="footer.agents">Agents</a></li><li><a class="hover:text-primary" href="about.html" data-i18n="footer.about">About</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.resources">Resources</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="pricing.html" data-i18n="footer.pricing">Pricing</a></li><li><a class="hover:text-primary" href="faq.html" data-i18n="footer.faq">FAQ</a></li><li><a class="hover:text-primary" href="contact.html" data-i18n="footer.contact">Contact</a></li><li><a class="hover:text-primary" href="mortgage_calculator.html" data-i18n="footer.mortgageCalc">Mortgage Calculator</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.contactUs">Contact Us</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li><li>info@imobiro.ro</li><li>+40 123 456 789</li></ul></div>
 </div>
 <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-<span class="text-xs text-gray-400">&copy; 2025 Imobiro.ro. All rights reserved.</span>
+<span class="text-xs text-gray-400" data-i18n="footer.copyright">&copy; 2025 Imobiro.ro. All rights reserved.</span>
 <div class="flex gap-4 text-xs text-gray-400">
-<a href="terms.html" class="hover:text-primary">Terms</a>
-<a href="privacy.html" class="hover:text-primary">Privacy</a>
-<a href="gdpr.html" class="hover:text-primary">GDPR</a>
+<a href="terms.html" class="hover:text-primary" data-i18n="footer.terms">Terms</a>
+<a href="privacy.html" class="hover:text-primary" data-i18n="footer.privacy">Privacy</a>
+<a href="gdpr.html" class="hover:text-primary" data-i18n="footer.gdpr">GDPR</a>
 </div>
 </div>
 </div></footer>
@@ -294,5 +295,6 @@ function filterFaq(cat) {
 
 filterFaq('all');
 </script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

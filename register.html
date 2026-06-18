@@ -83,7 +83,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
         <span class="material-symbols-outlined dark:hidden">dark_mode</span>
         <span class="material-symbols-outlined hidden dark:block">light_mode</span>
       </button>
-      <a href="login.html" class="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition">Sign in</a>
+      <select data-lang-selector onchange="setLang(this.value)" title="Language" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-400 py-1.5 pl-2 pr-6 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="ro">RO</option><option value="en">EN</option><option value="de">DE</option><option value="hu">HU</option><option value="it">IT</option><option value="fr">FR</option></select>
+      <a href="login.html" data-i18n="auth.signIn" class="text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition">Sign in</a>
     </div>
   </div>
 </nav>
@@ -97,27 +98,27 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
       <span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
     </div>
 
-    <h1 class="text-[22px] font-bold text-gray-900 dark:text-white mb-1">Create your account</h1>
-    <p class="text-sm text-gray-500 dark:text-gray-400 mb-6">Join thousands of property buyers and sellers in Romania.</p>
+    <h1 class="text-[22px] font-bold text-gray-900 dark:text-white mb-1" data-i18n="auth.registerTitle">Create your account</h1>
+    <p class="text-sm text-gray-500 dark:text-gray-400 mb-6" data-i18n="auth.registerSubtitle">Join thousands of property buyers and sellers in Romania.</p>
 
     <!-- Error banner -->
     <div id="error-banner" role="alert"></div>
 
     <!-- Account type -->
     <div class="mb-5">
-      <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">I am a</p>
+      <p class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2" data-i18n="auth.iAmA">I am a</p>
       <div class="flex gap-2">
         <button class="acct-type-btn active" onclick="setType('buyer',this)" id="type-buyer">
           <span class="material-symbols-outlined text-[20px]">person</span>
-          Buyer / Renter
+          <span data-i18n="auth.buyerRenter">Buyer / Renter</span>
         </button>
         <button class="acct-type-btn" onclick="setType('owner',this)" id="type-owner">
           <span class="material-symbols-outlined text-[20px]">home_work</span>
-          Property Owner
+          <span data-i18n="auth.propertyOwner">Property Owner</span>
         </button>
         <button class="acct-type-btn" onclick="setType('agent',this)" id="type-agent">
           <span class="material-symbols-outlined text-[20px]">badge</span>
-          Agent / Agency
+          <span data-i18n="auth.agentAgency">Agent / Agency</span>
         </button>
       </div>
       <input type="hidden" id="account-type" value="buyer"/>
@@ -128,7 +129,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
       <!-- Name row -->
       <div class="grid grid-cols-2 gap-3 mb-4">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" for="first-name">First name</label>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" for="first-name" data-i18n="auth.firstName">First name</label>
           <div class="relative">
             <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[18px] pointer-events-none">person</span>
             <input id="first-name" type="text" autocomplete="given-name" placeholder="Ion"
@@ -137,7 +138,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
           <p class="hidden text-xs text-red-600 mt-1" id="first-name-error"></p>
         </div>
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" for="last-name">Last name</label>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" for="last-name" data-i18n="auth.lastName">Last name</label>
           <div class="relative">
             <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[18px] pointer-events-none">person</span>
             <input id="last-name" type="text" autocomplete="family-name" placeholder="Popescu"
@@ -149,7 +150,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 
       <!-- Email -->
       <div class="mb-4">
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" for="email">Email address</label>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" for="email" data-i18n="auth.emailLabel">Email address</label>
         <div class="relative">
           <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[18px] pointer-events-none">mail</span>
           <input id="email" type="email" autocomplete="email" placeholder="you@example.com"
@@ -161,7 +162,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
       <!-- Phone (optional) -->
       <div class="mb-4">
         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" for="phone">
-          Phone <span class="font-normal normal-case tracking-normal text-gray-400">(optional)</span>
+          <span data-i18n="auth.phone">Phone</span> <span class="font-normal normal-case tracking-normal text-gray-400" data-i18n="auth.optional">(optional)</span>
         </label>
         <div class="relative">
           <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[18px] pointer-events-none">phone</span>
@@ -173,7 +174,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 
       <!-- Password -->
       <div class="mb-4">
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" for="password">Password</label>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" for="password" data-i18n="auth.passwordLabel">Password</label>
         <div class="relative">
           <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[18px] pointer-events-none">lock</span>
           <input id="password" type="password" autocomplete="new-password" placeholder="Min. 8 characters"
@@ -190,7 +191,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 
       <!-- Confirm password -->
       <div class="mb-5">
-        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" for="confirm-password">Confirm password</label>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5" for="confirm-password" data-i18n="auth.confirmPassword">Confirm password</label>
         <div class="relative">
           <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-[18px] pointer-events-none">lock</span>
           <input id="confirm-password" type="password" autocomplete="new-password" placeholder="Repeat password"
@@ -207,8 +208,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
       <label class="flex items-start gap-2.5 mb-6 cursor-pointer select-none">
         <input type="checkbox" id="terms" class="accent-primary w-4 h-4 rounded mt-0.5 shrink-0"/>
         <span class="text-sm text-gray-600 dark:text-gray-400">
-          I agree to the <a href="terms.html" class="text-primary hover:text-primary-dark font-medium transition">Terms of Service</a>
-          and <a href="privacy.html" class="text-primary hover:text-primary-dark font-medium transition">Privacy Policy</a>
+          <span data-i18n="auth.agreeTo">I agree to the</span> <a href="terms.html" data-i18n="auth.termsOfService" class="text-primary hover:text-primary-dark font-medium transition">Terms of Service</a>
+          <span data-i18n="auth.and">and</span> <a href="privacy.html" data-i18n="auth.privacyPolicy" class="text-primary hover:text-primary-dark font-medium transition">Privacy Policy</a>
         </span>
       </label>
       <p class="hidden text-xs text-red-600 -mt-4 mb-4" id="terms-error"></p>
@@ -216,12 +217,12 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
       <!-- Submit -->
       <button type="submit" id="submit-btn"
         class="w-full h-11 bg-primary hover:bg-primary-dark text-white font-bold rounded-lg transition flex items-center justify-center gap-2 text-sm">
-        <span id="btn-text">Create Account</span>
+        <span id="btn-text" data-i18n="auth.createAccount">Create Account</span>
         <span id="btn-spinner" class="hidden material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
       </button>
     </form>
 
-    <div class="divider mt-6"><span>or sign up with</span></div>
+    <div class="divider mt-6"><span data-i18n="auth.orSignUp">or sign up with</span></div>
 
     <div class="grid grid-cols-2 gap-3 mb-6">
       <button onclick="socialLogin('google')"
@@ -244,8 +245,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
     </div>
 
     <p class="text-center text-sm text-gray-500 dark:text-gray-400">
-      Already have an account?
-      <a href="login.html" class="text-primary hover:text-primary-dark font-semibold transition">Sign in</a>
+      <span data-i18n="auth.haveAccount">Already have an account?</span>
+      <a href="login.html" data-i18n="auth.signIn" class="text-primary hover:text-primary-dark font-semibold transition">Sign in</a>
     </p>
   </div>
 </main>
@@ -319,7 +320,7 @@ function setLoading(on) {
   var txt  = document.getElementById('btn-text');
   var spin = document.getElementById('btn-spinner');
   btn.disabled = on;
-  txt.textContent = on ? 'Creating account…' : 'Create Account';
+  txt.textContent = on ? (window.t ? t('auth.creatingAccount') : 'Creating account…') : (window.t ? t('auth.createAccount') : 'Create Account');
   spin.classList.toggle('hidden', !on);
 }
 
@@ -361,5 +362,6 @@ function socialLogin(provider) {
   showBanner('Social login is not yet configured.');
 }
 </script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

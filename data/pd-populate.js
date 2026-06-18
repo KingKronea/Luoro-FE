@@ -23,6 +23,7 @@
  * page gradually. The map auto-centers on the right property already.
  * ============================================================ */
 (function () {
+  function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
   function qp(name) { return new URLSearchParams(location.search).get(name); }
 
   function run() {
@@ -40,15 +41,15 @@
       floorLabel:    p.type === 'house'
                        ? ('P+' + Math.max(1, (p.totalFloors || 2) - 1))
                        : ((p.floor != null ? p.floor : '-') + '/' + (p.totalFloors || '-')),
-      furnishedLabel: p.furnished ? 'Furnished' : 'Unfurnished',
+      furnishedLabel: p.furnished ? T('pd.furnished','Furnished') : T('pd.unfurnished','Unfurnished'),
       pricePerSqmStr: p.pricePerSqm ? ('€' + p.pricePerSqm.toLocaleString('en-US') + '/m²') : '—',
-      modeLabel:      p.mode === 'rent' ? 'For Rent' : 'For Sale',
-      photoCountLabel: (p.photos ? p.photos.length : 0) + ' Photos',
+      modeLabel:      p.mode === 'rent' ? T('pd.forRent','For Rent') : T('pd.forSale','For Sale'),
+      photoCountLabel: (p.photos ? p.photos.length : 0) + ' ' + T('pd.photos','Photos'),
       priceMetaLabel: (p.pricePerSqm ? ('€' + p.pricePerSqm.toLocaleString('en-US') + '/m² · ') : '') + p.surfaceStr,
       agentName:  agent.name,  agentPhone: agent.phone, agentEmail: agent.email,
       agentInitials: agent.initials,
       agentRating:  agent.rating != null ? agent.rating.toFixed(1) : '',
-      agentReviewsLabel: '(' + (agent.reviews || 0) + ' reviews)',
+      agentReviewsLabel: '(' + (agent.reviews || 0) + ' ' + T('ag.reviewsWord','reviews') + ')',
       agencyName: agency.name
     };
     function val(f) { return derived[f] != null ? derived[f] : p[f]; }
@@ -78,18 +79,34 @@
     // --- description (generated from this property's facts) ---
     var desc = document.querySelector('[data-pd-desc]');
     if (desc) {
-      var typeWord = p.subtype ? p.subtype : (p.type === 'house' ? 'house' : (p.rooms + '-room apartment'));
-      desc.innerHTML =
-        '<p>This ' + typeWord + ' is located in ' + p.neighborhood + ', ' + p.city +
-          ', offering ' + p.area + ' m² of ' + (p.furnished ? 'fully furnished' : 'unfurnished') +
-          ' space across ' + p.rooms + ' room' + (p.rooms > 1 ? 's' : '') + ' and ' + p.bathrooms +
-          ' bathroom' + (p.bathrooms > 1 ? 's' : '') + '.</p>' +
-        '<p>Built in ' + p.yearBuilt + ' (' + p.construction.toLowerCase() + '), it has an energy class of ' +
-          p.energyClass + ', ' + p.heating.toLowerCase() + ' heating and a ' + p.orientation +
-          ' orientation. Parking: ' + p.parking + '.</p>' +
-        '<p>' + (p.mode === 'rent' ? 'Available for rent' : 'For sale') + ' at ' + p.priceStr +
-          (p.pricePerSqm ? ' (€' + p.pricePerSqm.toLocaleString('en-US') + '/m²)' : '') +
-          ', listed by ' + (agency.name || 'our agency') + '.</p>';
+      var _lang = (window.getLang && window.getLang()) || 'ro';
+      var _ppm = p.pricePerSqm ? (' (€' + p.pricePerSqm.toLocaleString('en-US') + '/m²)') : '';
+      if (_lang === 'ro') {
+        var typeWordRo = p.subtype ? p.subtype : (p.type === 'house' ? 'casă' : ('apartament cu ' + p.rooms + ' camere'));
+        var agRo = agency.name || 'agenția noastră';
+        desc.innerHTML =
+          '<p>Acest imobil de tip ' + typeWordRo + ' se află în ' + p.neighborhood + ', ' + p.city +
+            ' și oferă ' + p.area + ' m² de spațiu ' + (p.furnished ? 'complet mobilat' : 'nemobilat') +
+            ', cu ' + p.rooms + ' camere și ' + p.bathrooms + (p.bathrooms > 1 ? ' băi' : ' baie') + '.</p>' +
+          '<p>Construit în ' + p.yearBuilt + ' (' + p.construction.toLowerCase() + '), are clasă energetică ' +
+            p.energyClass + ', încălzire ' + p.heating.toLowerCase() + ' și orientare ' + p.orientation +
+            '. Parcare: ' + p.parking + '.</p>' +
+          '<p>' + (p.mode === 'rent' ? 'Disponibil pentru închiriere' : 'De vânzare') + ' la ' + p.priceStr +
+            _ppm + ', listat de ' + agRo + '.</p>';
+      } else {
+        var typeWord = p.subtype ? p.subtype : (p.type === 'house' ? 'house' : (p.rooms + '-room apartment'));
+        var agEn = agency.name || 'our agency';
+        desc.innerHTML =
+          '<p>This ' + typeWord + ' is located in ' + p.neighborhood + ', ' + p.city +
+            ', offering ' + p.area + ' m² of ' + (p.furnished ? 'fully furnished' : 'unfurnished') +
+            ' space across ' + p.rooms + ' room' + (p.rooms > 1 ? 's' : '') + ' and ' + p.bathrooms +
+            ' bathroom' + (p.bathrooms > 1 ? 's' : '') + '.</p>' +
+          '<p>Built in ' + p.yearBuilt + ' (' + p.construction.toLowerCase() + '), it has an energy class of ' +
+            p.energyClass + ', ' + p.heating.toLowerCase() + ' heating and a ' + p.orientation +
+            ' orientation. Parking: ' + p.parking + '.</p>' +
+          '<p>' + (p.mode === 'rent' ? 'Available for rent' : 'For sale') + ' at ' + p.priceStr +
+            _ppm + ', listed by ' + agEn + '.</p>';
+      }
     }
 
     // --- similar listings (same horizontal card style as the page) ---
@@ -117,7 +134,7 @@
               '<span class="text-primary font-extrabold text-xl whitespace-nowrap mt-1">' + s.price + '</span></div>' +
             '<p class="text-gray-500 dark:text-gray-400 text-xs flex items-center gap-1 mt-2 mb-3"><span class="material-symbols-outlined text-xs">location_on</span>' + s.address + '</p>' +
             '<div class="flex flex-wrap items-center gap-2 text-gray-700 dark:text-gray-300">' +
-              chip('bed', s.rooms + ' Rms') + chip('bathtub', (s.bathrooms || 1) + ' Bths') + chip('square_foot', s.surface) +
+              chip('bed', s.rooms + ' ' + T('pd.rmsShort','Rms')) + chip('bathtub', (s.bathrooms || 1) + ' ' + T('pd.bthsShort','Bths')) + chip('square_foot', s.surface) +
             '</div></div>' +
             '<div class="flex items-center mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 gap-2">' +
               '<span class="text-xs text-gray-500 dark:text-gray-400 font-semibold">' + ppsqm + '</span></div>' +
@@ -151,7 +168,7 @@
           var c = poi.bg || '#6b7280';
           return '<div class="flex items-start gap-3 p-3 bg-gray-50 dark:bg-black rounded-xl border border-gray-200 dark:border-[#1a1a1a]">' +
             '<div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:' + c + '22"><span class="material-symbols-outlined text-sm" style="color:' + c + '">' + (poi.icon || 'place') + '</span></div>' +
-            '<div class="min-w-0"><p class="text-xs font-semibold text-gray-900 dark:text-white truncate">' + (poi.name || 'Nearby place') + '</p><p class="text-[11px] text-gray-500 dark:text-gray-400">' + (poi.dist || '') + '</p></div>' +
+            '<div class="min-w-0"><p class="text-xs font-semibold text-gray-900 dark:text-white truncate">' + (poi.name || T('pd.nearbyPlaceFallback','Nearby place')) + '</p><p class="text-[11px] text-gray-500 dark:text-gray-400">' + (poi.dist || '') + '</p></div>' +
           '</div>';
         }).join('');
       });
@@ -163,6 +180,7 @@
     document.dispatchEvent(new CustomEvent('pd:ready', { detail: p }));
   }
 
+  window.pdPopulate = run;
   if (document.readyState !== 'loading') run();
   else document.addEventListener('DOMContentLoaded', run);
 })();

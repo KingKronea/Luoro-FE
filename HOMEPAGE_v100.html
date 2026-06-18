@@ -10,13 +10,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
 <!-- Shared mock database -->
-<script src="data/properties.js"></script>
-<script src="data/agencies.js"></script>
-<script src="data/agents.js"></script>
-<script src="data/developers.js"></script>
-<script src="data/complexes.js"></script>
-<script src="data/reviews.js"></script>
-<script src="data/imobiro.js"></script>
+<script>document.write('<scr'+'ipt src="data/properties.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agencies.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agents.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <style>
     #map { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
     .maplibregl-ctrl-bottom-left,
@@ -402,6 +402,12 @@
         padding: 4px 8px !important;
     }
     html.dark .property-popup .maplibregl-popup-close-button { color: #9ca3af !important; }
+    .transp-pill { transition: all 0.15s; padding: 6px 13px; border-radius: 9999px; font-size: 12px; font-weight: 600; border: 1px solid; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
+    .transp-pill.active { border-color: #2563EB; background: rgba(37,99,235,0.1); color: #2563EB; }
+    html.dark .transp-pill.active { border-color: #3b82f6; background: rgba(59,130,246,0.15); color: #60a5fa; }
+    .transp-pill:not(.active) { border-color: #d1d5db; color: #6b7280; }
+    html.dark .transp-pill:not(.active) { border-color: #374151; color: #9ca3af; }
+    .transp-pill:not(.active):hover { border-color: #2563EB; color: #2563EB; }
 </style>
 <script>
 tailwind.config={darkMode:"class",theme:{extend:{colors:{
@@ -541,7 +547,19 @@ html, body { overflow-y: auto !important; height: auto !important; }
         // ---- DATA from shared mock database (via data/imobiro.js) ----
         const PROPERTIES = (window.IMOBIRO && IMOBIRO.searchView) ? IMOBIRO.searchView : [];
 
-        // Render the "Newly Listed" grid from the DB (one listing per city for variety).
+        // Relative "posted" label from a listing's listedDate (YYYY-MM-DD)
+        function _relPosted(d){
+            if(!d) return '';
+            var t=new Date(d).getTime(); if(isNaN(t)) return '';
+            var days=Math.floor((Date.now()-t)/86400000);
+            if(days<=0) return 'today';
+            if(days===1) return 'yesterday';
+            if(days<7) return days+' days ago';
+            if(days<30) return Math.floor(days/7)+'w ago';
+            if(days<365) return Math.floor(days/30)+'mo ago';
+            return Math.floor(days/365)+'y ago';
+        }
+        // Render the "Newly Listed" grid from the DB (newest first, one per city for variety).
         function buildFeaturedCard(p){
             var badge = p.status==='New' ? ['bg-primary','New']
                       : p.mode==='rent' ? ['bg-gray-700','For Rent']
@@ -555,16 +573,20 @@ html, body { overflow-y: auto !important; height: auto !important; }
                 +'<div class="relative h-52 overflow-hidden">'
                 +'<div class="absolute top-2 left-2 z-10 '+badge[0]+' text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">'+badge[1]+'</div>'
                 +'<img alt="'+p.title+'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="'+p.photo+'"/>'
+                +((p.photos&&p.photos.length>1)?'<div class="absolute bottom-2 right-2 z-10 flex items-center gap-1 bg-black/60 text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-md"><span class="material-symbols-outlined" style="font-size:12px">photo_library</span>'+p.photos.length+'</div>':'')
                 +'</div><div class="p-4"><div class="flex flex-col items-start gap-0.5">'
                 +'<h3 class="text-base font-bold text-gray-900 dark:text-white truncate w-full group-hover:text-primary transition-colors leading-tight">'+p.title+'</h3>'
                 +'<span class="text-primary font-extrabold text-lg whitespace-nowrap mt-0.5">'+p.price+'</span></div>'
-                +'<p class="text-gray-500 dark:text-gray-400 text-xs flex items-center gap-1 mt-2 mb-3"><span class="material-symbols-outlined" style="font-size:12px">location_on</span>'+p.address+'</p>'
+                +'<p class="text-gray-500 dark:text-gray-400 text-xs flex items-center gap-1 mt-2 mb-1"><span class="material-symbols-outlined" style="font-size:12px">location_on</span>'+p.address+'</p>'
+                +(_relPosted(p.listedDate)?'<p class="text-[11px] text-gray-400 dark:text-gray-500 flex items-center gap-1 mb-3"><span class="material-symbols-outlined" style="font-size:12px">schedule</span>Posted '+_relPosted(p.listedDate)+'</p>':'<div class="mb-3"></div>')
                 +'<div class="flex flex-wrap items-center gap-1.5">'+chips+'</div></div></a>';
         }
         function renderNewlyListed(){
             var grid=document.getElementById('home-newly-grid'); if(!grid||!PROPERTIES.length)return;
-            var step=Math.max(1,Math.floor(PROPERTIES.length/6)), items=[];
-            for(var k=0;k<6;k++){ var it=PROPERTIES[k*step]; if(it)items.push(it); }
+            var sorted=PROPERTIES.slice().sort(function(a,b){ return new Date(b.listedDate||0)-new Date(a.listedDate||0); });
+            var seen={}, items=[];
+            for(var i=0;i<sorted.length && items.length<6;i++){ var c=sorted[i].city||''; if(seen[c])continue; seen[c]=1; items.push(sorted[i]); }
+            for(var j=0;j<sorted.length && items.length<6;j++){ if(items.indexOf(sorted[j])<0) items.push(sorted[j]); }
             grid.innerHTML=items.map(buildFeaturedCard).join('');
         }
         document.addEventListener('DOMContentLoaded',renderNewlyListed);
@@ -2744,6 +2766,7 @@ html, body { overflow-y: auto !important; height: auto !important; }
         function switchFilterType(type) {
             currentFilterType = type;
             _activeFilters.type = type;
+            if (typeof applySimpleAdvanced === 'function') { try { applySimpleAdvanced(); } catch(e){} }
             setTimeout(updateSortMenu, 0);
             setTimeout(function(){ renderCards(); renderMarkers(); countMatchingProperties(); }, 0);
             ['any','apartment','house','land','commercial'].forEach(function(t) {
@@ -2794,6 +2817,130 @@ html, body { overflow-y: auto !important; height: auto !important; }
                 if (active) b.classList.add('bg-primary','text-white','shadow-lg','shadow-primary/20');
                 else        b.classList.add('text-gray-500','dark:text-gray-400');
             });
+            if (typeof applySimpleAdvanced === 'function') { try { applySimpleAdvanced(); } catch(e){} }
+        }
+
+        // ══ SIMPLE/ADVANCED + SMART FILTERS (ported from search for popup parity) ══
+        var _DETAIL_KEY='imobiro_filter_detail';
+        var _filterDetail='simple'; try{_filterDetail=localStorage.getItem(_DETAIL_KEY)||'simple';}catch(e){}
+        var _SIMPLE_HIDE={ apartment:['Building Material','Renovation','No. of levels','Orientation','Seismic Risk','Energy Class'], house:['Building Material','Street Frontage','Orientation','Energy Class','Seismic Risk'] };
+        var _SIMPLE_HIDE_CB={ house:['Swimming Pool','Basement','Air Conditioning','Alarm system'] };
+        function _fpanel(t){ return document.getElementById('filters-'+t); }
+        function _norm(s){ return (s||'').replace(/\s+/g,' ').trim(); }
+        function _blockByLabel(p,text){ var ls=p.querySelectorAll('label'); for(var i=0;i<ls.length;i++){ if(_norm(ls[i].textContent)!==text)continue; var el=ls[i]; while(el.parentElement&&el.parentElement!==p&&!/space-y-3/.test(el.parentElement.className||''))el=el.parentElement; return el; } return null; }
+        function _checkboxByLabel(p,text){ var ls=p.querySelectorAll('label'); for(var i=0;i<ls.length;i++){ if(ls[i].querySelector('input[type="checkbox"]')&&_norm(ls[i].textContent)===text)return ls[i]; } return null; }
+        function _sectionByHeading(p,name){ var hs=p.querySelectorAll('h3'); for(var i=0;i<hs.length;i++){ if(_norm(hs[i].textContent)===name){ var el=hs[i]; while(el.parentElement&&el.parentElement!==p)el=el.parentElement; return (el.parentElement===p)?el:null; } } return null; }
+        var _structDone=false,_hFurn=null,_hFurnAnchor=null,_hFurnInterior=null,_hHoa=null;
+        function _applyStructuralOnce(){ if(_structDone)return; var ap=_fpanel('apartment'),hp=_fpanel('house'); if(!ap&&!hp)return; _structDone=true; if(ap){var ug=_checkboxByLabel(ap,'Underground parking'); if(ug)ug.style.display='none';} if(hp){ _hFurn=_blockByLabel(hp,'Furnished'); if(_hFurn){_hFurnAnchor=_hFurn.nextElementSibling;_hFurnInterior=_hFurn.parentElement;} _hHoa=_blockByLabel(hp,'HOA / Maintenance (\u20ac/month)'); } }
+        function _placeHouseFurnished(simple){ if(!_hFurn)return; if(simple){ if(_hHoa&&_hHoa.parentElement&&_hFurn.nextElementSibling!==_hHoa)_hHoa.parentElement.insertBefore(_hFurn,_hHoa);} else if(_hFurnInterior){ if(_hFurnAnchor&&_hFurnAnchor.parentElement===_hFurnInterior)_hFurnInterior.insertBefore(_hFurn,_hFurnAnchor); else _hFurnInterior.appendChild(_hFurn);} }
+        function _relocateSmartRow(t){ var row=document.getElementById('smart-filters-row'); if(!row)return; var p=_fpanel(t); if(!p)return; row.classList.add('mt-5'); var park=_sectionByHeading(p,'Parking'); if(park)p.insertBefore(row,park); else p.appendChild(row); var aptHouse=(t==='apartment'||t==='house'); var nvr=document.getElementById('nvr-group'); if(nvr)nvr.style.display=aptHouse?'':'none'; var pet=document.getElementById('pet-group'); if(pet){ var showPet=aptHouse&&(currentMode==='rent'); pet.style.display=showPet?'':'none'; if(!showPet){var pcb=document.getElementById('pet-friendly-cb'); if(pcb)pcb.checked=false;} } row.style.display=''; }
+        function _paintDetailButtons(){ var s=document.getElementById('mode-simple'),a=document.getElementById('mode-advanced'); var on='flex-1 px-3 py-1 text-xs font-bold rounded-md transition bg-primary text-white'; var off='flex-1 px-3 py-1 text-xs font-bold rounded-md transition text-gray-500 dark:text-gray-400'; if(s)s.className=(_filterDetail==='simple')?on:off; if(a)a.className=(_filterDetail==='advanced')?on:off; }
+        window.applySimpleAdvanced=function(){ _applyStructuralOnce(); var t=(typeof currentFilterType!=='undefined'&&currentFilterType)||'any'; _relocateSmartRow(t); var dt=document.getElementById('detail-toggle'); if(dt)dt.style.display=(t==='apartment'||t==='house')?'flex':'none'; var simple=(_filterDetail==='simple'); _placeHouseFurnished(simple); ['apartment','house'].forEach(function(pt){ var p=_fpanel(pt); if(!p)return; (_SIMPLE_HIDE[pt]||[]).forEach(function(lbl){var b=_blockByLabel(p,lbl); if(b)b.style.display=simple?'none':'';}); (_SIMPLE_HIDE_CB[pt]||[]).forEach(function(lbl){var c=_checkboxByLabel(p,lbl); if(c)c.style.display=simple?'none':'';}); }); _paintDetailButtons(); };
+        window.setFilterDetail=function(mode){ _filterDetail=mode; try{localStorage.setItem(_DETAIL_KEY,mode);}catch(e){} window.applySimpleAdvanced(); };
+        document.addEventListener('DOMContentLoaded',function(){ try{window.applySimpleAdvanced();}catch(e){} });
+        var _nvr='any',_domMax=0;
+        window.setNvr=function(btn){ _nvr=btn.getAttribute('data-nvr')||'any'; document.querySelectorAll('#nvr-group .transp-pill').forEach(function(b){b.classList.toggle('active',b===btn);}); };
+        window.setDom=function(btn){ _domMax=parseInt(btn.getAttribute('data-dom'),10)||0; document.querySelectorAll('#dom-group .transp-pill').forEach(function(b){b.classList.toggle('active',b===btn);}); };
+        window._onSmartChange=function(){};
+        window.toggleTransp=function(btn){ btn.classList.toggle('active'); var v=btn.getAttribute('data-transp'); if(btn.classList.contains('active')&&(v==='final'||v==='declared')){ var other=v==='final'?'declared':'final'; var ob=document.querySelector('.transp-pill[data-transp="'+other+'"]'); if(ob)ob.classList.remove('active'); } };
+        // ── Carry full filter state to the search page (ported from search) ──
+        function _readTransparency() {
+            var out = [];
+            document.querySelectorAll('#transp-pills .transp-pill.active').forEach(function(b){ out.push(b.getAttribute('data-transp')); });
+            return out;
+        }
+        function _readSmart(){ var pet = document.getElementById('pet-friendly-cb'); return { nvr:_nvr, domMax:_domMax, pet: pet ? pet.checked : false }; }
+        function _snapshotFilters() {
+            var state = {};
+            var popup = document.getElementById('filter-popup');
+            if (!popup) return state;
+            // All text inputs with an id
+            popup.querySelectorAll('input[type="text"][id]').forEach(function(inp) {
+                if (inp.value && inp.value !== '0' && inp.value !== '') state['i:' + inp.id] = inp.value;
+            });
+            // All selects with an id
+            popup.querySelectorAll('select[id]').forEach(function(sel) {
+                if (sel.selectedIndex > 0) state['s:' + sel.id] = sel.selectedIndex;
+            });
+            // All anonymous selects — track by label text
+            popup.querySelectorAll('select:not([id])').forEach(function(sel) {
+                if (sel.selectedIndex <= 0) return;
+                var label = sel.closest('div')?.previousElementSibling;
+                if (!label) { var wrap = sel.closest('.relative'); if (wrap) label = wrap.previousElementSibling; }
+                var key = label ? label.textContent.trim() : '';
+                if (key) state['sl:' + key] = sel.selectedIndex;
+            });
+            // Multi-select checkbox panels (id ending in -panel)
+            popup.querySelectorAll('[id$="-panel"]').forEach(function(panel) {
+                var checked = [];
+                panel.querySelectorAll('input[type="checkbox"]').forEach(function(cb, i) { if (cb.checked) checked.push(i); });
+                if (checked.length) state['mp:' + panel.id] = checked;
+            });
+            // Tog3 buttons (Any/Yes/No) — find the active one
+            popup.querySelectorAll('.flex.rounded-\\[10px\\]').forEach(function(group) {
+                var btns = group.querySelectorAll('button');
+                if (btns.length < 2 || btns.length > 3) return;
+                var activeIdx = -1;
+                btns.forEach(function(b, i) { if (b.classList.contains('text-primary') || b.classList.contains('bg-primary/10')) activeIdx = i; });
+                if (activeIdx <= 0) return; // 0 = Any (default)
+                var label = group.closest('div')?.previousElementSibling;
+                var key = label ? label.textContent.trim() : '';
+                if (key) state['t3:' + key] = activeIdx;
+            });
+            // Energy class buttons
+            var energyOff = [];
+            popup.querySelectorAll('.energy-btn').forEach(function(b, i) {
+                if (b.getAttribute('data-active') !== '1') energyOff.push(i);
+            });
+            if (energyOff.length) state['energy'] = energyOff;
+            // Orientation buttons
+            ['search-apt-orientation','search-hs-orientation'].forEach(function(id) {
+                var wrap = document.getElementById(id);
+                if (!wrap) return;
+                var active = [];
+                wrap.querySelectorAll('.ftype-sub').forEach(function(b) { if (b.classList.contains('active-sub')) active.push(b.dataset.dir); });
+                if (active.length) state['or:' + id] = active;
+            });
+            // Subtype buttons
+            var subtypeWrap = document.getElementById('subtypes-' + (currentFilterType || 'any'));
+            if (subtypeWrap) {
+                var activeSubs = [];
+                subtypeWrap.querySelectorAll('button').forEach(function(b, i) { if (i > 0 && b.classList.contains('active-sub')) activeSubs.push(i); });
+                if (activeSubs.length) state['subtypes'] = activeSubs;
+            }
+            // Parking buttons
+            var parkActive = [];
+            popup.querySelectorAll('.parking-btn.park-active').forEach(function(b) { if (b.id) parkActive.push(b.id); });
+            if (parkActive.length) state['parkBtns'] = parkActive;
+            // Parking counter values
+            popup.querySelectorAll('.parking-btn').forEach(function(){}); // already captured via input[id]
+            // Terrace wraps visibility
+            ['apt-terrace-wrap','hse-terrace-wrap'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el && el.style.display !== 'none') state['tw:' + id] = 1;
+            });
+            // Extras checkboxes (no id, under Extras column)
+            popup.querySelectorAll('.custom-checkbox').forEach(function(cb, i) {
+                if (cb.checked) { if (!state['cbs']) state['cbs'] = []; state['cbs'].push(i); }
+            });
+            // Underground slide visible
+            var underRow = document.getElementById('hse-row-underground');
+            if (underRow && underRow.classList.contains('visible')) state['hseUnderVis'] = 1;
+            // Transparency / trust pills
+            var transp = _readTransparency();
+            if (transp.length) state['transp'] = transp;
+            // Smart (trio) filters
+            var sf = _readSmart();
+            if (sf.nvr && sf.nvr !== 'any') state['nvr'] = sf.nvr;
+            if (sf.domMax) state['dom'] = sf.domMax;
+            if (sf.pet) state['pet'] = 1;
+            return state;
+        }
+        function _hpFilterParams(p){
+            var loc=((document.getElementById('hp-nav-location')||{}).value||(document.getElementById('hp-location')||{}).value||'');
+            if(loc && loc.trim()) p.set('q', loc.trim());
+            try{ if(typeof _snapshotFilters==='function'){ var snap=_snapshotFilters(); if(snap && Object.keys(snap).length) p.set('f', btoa(unescape(encodeURIComponent(JSON.stringify(snap))))); } }catch(e){}
+            try{ if(typeof _drawPoints!=='undefined' && _drawFinished && _drawPoints.length>=3) p.set('poly', _drawPoints.map(function(pt){return pt[0].toFixed(5)+','+pt[1].toFixed(5);}).join(';')); }catch(e){}
         }
 
         // ─── MULTI-CHECKBOX DROPDOWN ────────────────────────────────────────
@@ -3661,6 +3808,7 @@ switchMode = function(mode) {
 // Sync homepage type selector when filter popup type changes
 switchFilterType = function(type) {
     _spSwitchFilterType(type);
+    if (typeof applySimpleAdvanced === 'function') { try { applySimpleAdvanced(); } catch(e){} }
     hpCurrentType = type;
     var lbl=document.getElementById('hp-type-label');
     if(lbl) lbl.textContent = HP_TYPE_LABELS[type]||'Any type';
@@ -3712,7 +3860,39 @@ function closeCxFilter() {
     var p = document.getElementById('cx-filter-popup');
     if (p) p.style.display = 'none';
 }
-function cxApplyFilters() { closeCxFilter(); }
+function cxApplyFilters() { closeCxFilter(); hpSearch(); }
+// Capture the entire complex-filter popup state into a plain object
+function cxSnapshot(){
+    var s={};
+    var pt=document.querySelector('#cx-filter-popup .cx-type-btn.cx-type-active');
+    s.proptype = pt ? (pt.getAttribute('data-type')||'apt') : 'apt';
+    // Subtypes (from the visible sub container, excluding "Any")
+    var subC = s.proptype==='house' ? document.getElementById('cx-sub-house') : document.getElementById('cx-sub-apt');
+    var subs=[];
+    if(subC){ subC.querySelectorAll('.ftype-sub.active-sub').forEach(function(b){ var c=b.cloneNode(true); var ic=c.querySelector('.material-symbols-outlined'); if(ic)ic.remove(); var t=c.textContent.trim(); if(t&&t!=='Any')subs.push(t); }); }
+    if(subs.length) s.subtypes=subs;
+    function val(id){ var el=document.getElementById(id); return el?(el.value||'').toString().trim():''; }
+    function num(id){ var raw=val(id); if(/ground/i.test(raw)) return '0'; var v=raw.replace(/[^0-9.]/g,''); return v; }
+    var dev=val('cx-developer'); if(dev) s.developer=dev;
+    var loc=val('cx-location');  if(loc) s.location=loc;
+    var cty=val('cx-county');    if(cty) s.county=cty;
+    [['cx-price-min','priceMin'],['cx-price-max','priceMax'],['cx-ppsm-min','ppsmMin'],['cx-ppsm-max','ppsmMax'],
+     ['cx-area-min','areaMin'],['cx-area-max','areaMax'],['cx-rooms-min','roomsMin'],['cx-rooms-max','roomsMax'],
+     ['cx-baths-min','bathsMin'],['cx-baths-max','bathsMax'],['cx-floor-min','floorMin'],['cx-floor-max','floorMax'],
+     ['cx-units-min','unitsMin'],['cx-units-max','unitsMax']
+    ].forEach(function(p){ var v=num(p[0]); if(v!=='') s[p[1]]=v; });
+    var vd=document.getElementById('cx-verified-dev');   if(vd&&vd.checked) s.verifiedDev=1;
+    var ao=document.getElementById('cx-available-only');  if(ao&&ao.checked) s.availableOnly=1;
+    ['ctype','status','delivery','progress','energy','finish','amenity','offer'].forEach(function(g){
+        var vals=[];
+        document.querySelectorAll('#cx-filter-popup .cx-tog.cx-active[data-group="'+g+'"]').forEach(function(b){
+            vals.push(b.getAttribute('data-val')||b.textContent.trim());
+        });
+        if(vals.length) s[g]=vals;
+    });
+    return s;
+}
+function cxSerialize(s){ try{ return btoa(unescape(encodeURIComponent(JSON.stringify(s||cxSnapshot())))); }catch(e){ return ''; } }
 // Format combo input values with unit suffixes
 function cxFormatWithUnit(inp) {
     var id = inp.id || '';
@@ -3722,7 +3902,7 @@ function cxFormatWithUnit(inp) {
     var num = v.replace(/\./g,'');
     if (!num || isNaN(num)) return;
     var formatted = Number(num).toLocaleString('de-DE');
-    if (id.indexOf('price') !== -1) {
+    if (id.indexOf('price') !== -1 || id.indexOf('ppsm') !== -1) {
         inp.value = '€ ' + formatted;
     } else if (id.indexOf('area') !== -1) {
         inp.value = formatted + ' m²';
@@ -3768,9 +3948,9 @@ function cxResetFilters() {
     document.querySelectorAll('.cx-type-btn').forEach(function(b){ b.classList.remove('cx-type-active'); });
     var aptBtn = document.querySelector('.cx-type-btn[data-type="apt"]');
     if(aptBtn) aptBtn.classList.add('cx-type-active');
-    var apt=document.getElementById('cx-sub-apt'); if(apt) apt.style.display='';
-    var house=document.getElementById('cx-sub-house'); if(house) house.style.display='none';
-    var floor=document.getElementById('cx-floor-section'); if(floor) floor.style.display='';
+    var apt=document.getElementById('cx-sub-apt'); if(apt){ apt.hidden=false; apt.style.display=''; }
+    var house=document.getElementById('cx-sub-house'); if(house){ house.hidden=true; house.style.display='none'; }
+    var floor=document.getElementById('cx-floor-section'); if(floor){ floor.hidden=false; floor.style.display=''; }
     // Reset subtype selections to "Any"
     document.querySelectorAll('#cx-sub-apt .ftype-sub, #cx-sub-house .ftype-sub').forEach(function(b){
         b.classList.remove('active-sub');
@@ -3778,20 +3958,28 @@ function cxResetFilters() {
     document.querySelectorAll('#cx-sub-apt .ftype-sub:first-child, #cx-sub-house .ftype-sub:first-child').forEach(function(b){
         b.classList.add('active-sub');
     });
-    // Clear inputs
-    ['cx-price-min','cx-price-max','cx-area-min','cx-area-max','cx-rooms-min','cx-rooms-max','cx-floor-min','cx-floor-max','cx-developer','cx-location','cx-county'].forEach(function(id) {
+    // Clear text / combo inputs
+    ['cx-price-min','cx-price-max','cx-ppsm-min','cx-ppsm-max','cx-area-min','cx-area-max','cx-rooms-min','cx-rooms-max','cx-baths-min','cx-baths-max','cx-floor-min','cx-floor-max','cx-units-min','cx-units-max','cx-developer','cx-location'].forEach(function(id) {
         var el = document.getElementById(id);
         if (el) el.value = '';
     });
-    // Reset selects and checkbox
-    var fmin=document.getElementById('cx-floor-min'); if(fmin) fmin.selectedIndex=0;
-    var fmax=document.getElementById('cx-floor-max'); if(fmax) fmax.selectedIndex=0;
-    var flast=document.getElementById('cx-last-floor'); if(flast) flast.checked=false;
+    // Reset checkboxes
+    ['cx-verified-dev','cx-available-only'].forEach(function(id){ var c=document.getElementById(id); if(c) c.checked=false; });
+    // Reset county select + its synced label
     var cty=document.getElementById('cx-county'); if(cty) cty.selectedIndex=0;
+    var clbl=document.getElementById('hp-county-label'); if(clbl) clbl.textContent='County';
+    if(typeof hpCurrentCounty!=='undefined') hpCurrentCounty='';
 }
 // cx-tog wiring moved to DOMContentLoaded
 function closePopup(){ var p=document.getElementById('filter-popup'); if(p) p.style.display='none'; }
-applyFilters = function() { closePopup(); };
+applyFilters = function() {
+    var p = new URLSearchParams();
+    p.set('mode', (typeof currentMode!=='undefined'&&currentMode)?currentMode:(hpCurrentTab==='rent'?'rent':'buy'));
+    p.set('type', (typeof currentFilterType!=='undefined'&&currentFilterType)?currentFilterType:(hpCurrentType||'any'));
+    try{ _hpFilterParams(p); }catch(e){}
+    if(hpCurrentTab!=='complex'){try{_hpFilterParams(p);}catch(e){}}
+    window.location.href='search_page_v100.html?'+p.toString();
+};
 initMap=function(){};
 pickSort=function(k){_currentSort=k;};
 updateSortMenu=function(){};
@@ -3920,6 +4108,7 @@ function hpDrawSearch(){
             p.set('bbox',[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(','));
         }
     }catch(e){}
+    if(hpCurrentTab!=='complex'){try{_hpFilterParams(p);}catch(e){}}
     window.location.href='search_page_v100.html?'+p.toString();
 }
 
@@ -4031,47 +4220,22 @@ function hpSearch(){
     var type=(typeof currentFilterType!=='undefined'&&currentFilterType!=='any')?currentFilterType:hpCurrentType;
     p.set('type',type);
     if(hpCurrentTab==='complex'){
-        var cxCounty=(document.getElementById('cx-county')||{}).value||hpCurrentCounty||'';
-        if(cxCounty)p.set('county',cxCounty);
-        var cn=(document.getElementById('hp-complex-name')||{}).value||'';
-        if(cn.trim())p.set('complexName',cn.trim()); p.set('type','complex');
-        // Collect complex filter values
-        var cpMin=(document.getElementById('cx-price-min')||{}).value||'';
-        var cpMax=(document.getElementById('cx-price-max')||{}).value||'';
-        if(cpMin)p.set('priceMin',cpMin); if(cpMax)p.set('priceMax',cpMax);
-        var caMin=(document.getElementById('cx-area-min')||{}).value||'';
-        var caMax=(document.getElementById('cx-area-max')||{}).value||'';
-        if(caMin)p.set('areaMin',caMin); if(caMax)p.set('areaMax',caMax);
-        var dev=(document.getElementById('cx-developer')||{}).value||'';
-        if(dev.trim())p.set('developer',dev.trim());
-        // Collect rooms
-        var rMin=(document.getElementById('cx-rooms-min')||{}).value||'';
-        var rMax=(document.getElementById('cx-rooms-max')||{}).value||'';
-        if(rMin)p.set('roomsMin',rMin); if(rMax)p.set('roomsMax',rMax);
-        // Collect floor
-        var fMin=(document.getElementById('cx-floor-min')||{}).value||'';
-        var fMax=(document.getElementById('cx-floor-max')||{}).value||'';
-        if(fMin)p.set('floorMin',fMin); if(fMax)p.set('floorMax',fMax);
-        var fLast=document.getElementById('cx-last-floor');
-        if(fLast&&fLast.checked)p.set('lastFloor','1');
-        // Collect active subtype
-        var activeSub=document.querySelector('#cx-sub-apt:not([style*="none"]) .ftype-sub.active-sub, #cx-sub-house:not([style*="none"]) .ftype-sub.active-sub');
-        if(activeSub&&activeSub.textContent.trim()!=='Any')p.set('subtype',activeSub.textContent.trim());
-        // Collect active proptype
-        var activeProp=document.querySelector('.cx-proptype.active-sub');
-        if(activeProp)p.set('proptype',activeProp.dataset.type);
-        // Collect toggled values
-        ['status','year','amenity','energy','finish'].forEach(function(grp){
-            var vals=[];
-            document.querySelectorAll('#cx-filter-popup .cx-tog.cx-active[data-group="'+grp+'"]').forEach(function(b){
-                vals.push(b.textContent.trim());
-            });
-            if(vals.length)p.set(grp,vals.join(','));
-        });
+        p.set('type','complex');
+        var snap=cxSnapshot();
+        // Flat params for readability / SEO / back-compat
+        if(snap.county)    p.set('county',snap.county);
+        if(snap.location)  p.set('location',snap.location);
+        if(snap.developer) p.set('developer',snap.developer);
+        if(snap.priceMin)  p.set('priceMin',snap.priceMin);
+        if(snap.priceMax)  p.set('priceMax',snap.priceMax);
+        if(snap.proptype)  p.set('proptype',snap.proptype);
+        // Full lossless complex-filter state (decoded by the search page)
+        var enc=cxSerialize(snap); if(enc) p.set('cxf',enc);
     } else {
         var loc=(document.getElementById('hp-location')||{}).value||'';
         if(loc.trim())p.set('location',loc.trim());
     }
+    if(hpCurrentTab!=='complex'){try{_hpFilterParams(p);}catch(e){}}
     window.location.href='search_page_v100.html?'+p.toString();
 }
 
@@ -4423,11 +4587,17 @@ document.addEventListener('DOMContentLoaded',function(){
 <div id="filter-subtype-row">
 <div id="subtypes-any" style="display:none" class="flex gap-1.5 flex-wrap mt-2"></div><div id="subtypes-apartment" style="display:flex" class="flex gap-1.5 flex-wrap mt-2"><button type="button" onclick="selectSubtype(this,'')" class="ftype-sub active-sub" data-i18n="sub.any">Any</button><button type="button" onclick="selectSubtype(this,'studio')" class="ftype-sub" data-i18n="sub.studio" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">single_bed</span>Studio</button><button type="button" onclick="selectSubtype(this,'penthouse')" class="ftype-sub" data-i18n="sub.penthouse" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">roofing</span>Penthouse</button><button type="button" onclick="selectSubtype(this,'loft')" class="ftype-sub" data-i18n="sub.loft" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">layers</span>Loft</button><button type="button" onclick="selectSubtype(this,'normal')" class="ftype-sub" data-i18n="sub.normal" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">apartment</span>Normal</button></div><div id="subtypes-house" style="display:none" class="flex gap-1.5 flex-wrap mt-2"><button type="button" onclick="selectSubtype(this,'')" class="ftype-sub active-sub" data-i18n="sub.any">Any</button><button type="button" onclick="selectSubtype(this,'individual')" class="ftype-sub" data-i18n="sub.individual" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">house</span>Individual</button><button type="button" onclick="selectSubtype(this,'duplex')" class="ftype-sub" data-i18n="sub.duplex" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">vertical_split</span>Duplex</button><button type="button" onclick="selectSubtype(this,'coupled')" class="ftype-sub" data-i18n="sub.semiDetached" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">join_left</span>Semi-Detached</button><button type="button" onclick="selectSubtype(this,'rowhouse')" class="ftype-sub" data-i18n="sub.rowHouse" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">more_horiz</span>Row House</button><button type="button" onclick="selectSubtype(this,'villa')" class="ftype-sub" data-i18n="sub.villa" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">villa</span>Villa</button></div><div id="subtypes-land" data-single="true" style="display:none" class="flex gap-1.5 flex-wrap mt-2"><button type="button" onclick="selectSubtype(this,'');ldSyncPanel('');" class="ftype-sub active-sub">Any</button><button type="button" onclick="selectSubtypeSingle(this);ldSyncPanel('residential_land');" class="ftype-sub" data-i18n="sub.residential" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">house</span>Residential</button><button type="button" onclick="selectSubtypeSingle(this);ldSyncPanel('agricultural');" class="ftype-sub" data-i18n="sub.agricultural" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">agriculture</span>Agricultural</button><button type="button" onclick="selectSubtypeSingle(this);ldSyncPanel('industrial_land');" class="ftype-sub" data-i18n="sub.industrial" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">factory</span>Industrial</button><button type="button" onclick="selectSubtypeSingle(this);ldSyncPanel('forest');" class="ftype-sub" data-i18n="sub.forest" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">forest</span>Forest / Silvic</button></div><div id="subtypes-commercial" data-single="true" data-type="commercial" style="display:none" class="flex gap-1.5 flex-wrap mt-2"><button type="button" onclick="selectSubtype(this,'');switchCmType('');" class="ftype-sub active-sub">Any</button><button type="button" onclick="selectSubtypeSingle(this);cmSyncPanel('retail');" class="ftype-sub" data-i18n="sub.retail" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">storefront</span>Retail</button><button type="button" onclick="selectSubtypeSingle(this);cmSyncPanel('office');" class="ftype-sub" data-i18n="sub.offices" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">business_center</span>Offices</button><button type="button" onclick="selectSubtypeSingle(this);cmSyncPanel('industrial_cm');" class="ftype-sub" data-i18n="sub.industrial" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">warehouse</span>Industrial</button><button type="button" onclick="selectSubtypeSingle(this);cmSyncPanel('horeca');" class="ftype-sub" data-i18n="sub.horeca" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">restaurant</span>HoReCa</button><button type="button" onclick="selectSubtypeSingle(this);cmSyncPanel('medical');" class="ftype-sub" data-i18n="sub.medical" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">local_hospital</span>Medical</button><button type="button" onclick="selectSubtypeSingle(this);cmSyncPanel('commercial_dev');" class="ftype-sub" data-i18n="sub.commercialLand" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">landscape</span>Commercial Land</button></div></div>
 </div>
-<div class="flex items-center gap-3 flex-shrink-0">
+<div class="flex items-start gap-3 flex-shrink-0">
 <div id="cm-contract-header" style="display:none" class="flex items-center bg-gray-100 dark:bg-surface-dark rounded-lg px-3 border border-gray-200 dark:border-gray-800 h-[36px] gap-1"><span class="text-xs font-semibold text-gray-500 dark:text-gray-400 whitespace-nowrap" data-i18n="filter.contract">Contract:</span><div class="relative"><select id="cm-contract-type" onchange="switchCmContractType(this.value)" class="bg-transparent border-none text-gray-900 dark:text-white text-sm font-bold focus:ring-0 h-[34px] pl-1 pr-6 appearance-none cursor-pointer"><option value="" data-i18n="contract.any">Any</option><option value="sale" data-i18n="contract.sale">Sale</option><option value="rent" data-i18n="contract.rent">Rent</option><option value="lease" data-i18n="contract.lease">Leasing</option><option value="concession" data-i18n="contract.concession">Concession</option></select><span class="material-symbols-outlined text-sm text-gray-500 absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span></div></div>
+<div class="flex flex-col items-stretch gap-1.5">
 <div id="buy-rent-toggle" class="flex bg-gray-100 dark:bg-surface-dark rounded-lg p-1 border border-gray-200 dark:border-gray-800">
-<button class="mode-btn px-5 py-1.5 rounded-md text-sm font-bold bg-primary text-white shadow-sm" data-mode="buy" onclick="switchMode('buy')" data-i18n="mode.buy">Buy</button>
-<button class="mode-btn px-5 py-1.5 rounded-md text-sm font-medium text-gray-500 dark:text-gray-400 transition" data-mode="rent" onclick="switchMode('rent')" data-i18n="mode.rent">Rent</button>
+<button class="mode-btn flex-1 px-5 py-1.5 rounded-md text-sm font-bold bg-primary text-white shadow-sm" data-mode="buy" onclick="switchMode('buy')" data-i18n="mode.buy">Buy</button>
+<button class="mode-btn flex-1 px-5 py-1.5 rounded-md text-sm font-medium text-gray-500 dark:text-gray-400 transition" data-mode="rent" onclick="switchMode('rent')" data-i18n="mode.rent">Rent</button>
+</div>
+<div id="detail-toggle" class="rounded-lg border border-gray-200 dark:border-gray-700 p-0.5 bg-gray-50 dark:bg-surface-dark" style="display:none" title="Simple shows the essentials · Advanced shows every filter">
+<button type="button" id="mode-simple" onclick="setFilterDetail('simple')" class="flex-1 px-3 py-1 text-xs font-bold rounded-md transition">Simple</button>
+<button type="button" id="mode-advanced" onclick="setFilterDetail('advanced')" class="flex-1 px-3 py-1 text-xs font-bold rounded-md transition">Advanced</button>
+</div>
 </div>
 <button class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-surface-dark rounded-full p-2 transition" onclick="closePopup()">
 <span class="material-symbols-outlined">close</span>
@@ -4436,6 +4606,40 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 <div class="flex-1 overflow-hidden flex">
 <div class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+
+<!-- ── SMART FILTERS row (relocated by JS between the filter columns and Parking) ──── -->
+<div id="smart-filters-row" style="display:none">
+  <div class="rounded-[10px] border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-surface-dark/40 p-4">
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div class="flex items-center gap-2" id="nvr-group">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Listing</span>
+        <button type="button" class="transp-pill active" data-nvr="any" onclick="setNvr(this)">Any</button>
+        <button type="button" class="transp-pill" data-nvr="new" onclick="setNvr(this)"><span class="material-symbols-outlined" style="font-size:15px">fiber_new</span>New build</button>
+        <button type="button" class="transp-pill" data-nvr="resale" onclick="setNvr(this)">Resale</button>
+      </div>
+      <div class="flex items-center gap-2" id="dom-group">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Listed</span>
+        <button type="button" class="transp-pill active" data-dom="0" onclick="setDom(this)">Any time</button>
+        <button type="button" class="transp-pill" data-dom="1" onclick="setDom(this)">Today</button>
+        <button type="button" class="transp-pill" data-dom="7" onclick="setDom(this)">≤ 7 days</button>
+        <button type="button" class="transp-pill" data-dom="30" onclick="setDom(this)">≤ 30 days</button>
+      </div>
+      <label class="flex items-center gap-2 cursor-pointer select-none" id="pet-group">
+        <input type="checkbox" id="pet-friendly-cb" onchange="_onSmartChange()" class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-0"/>
+        <span class="text-sm text-gray-600 dark:text-gray-300 flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:16px">pets</span>Pet-friendly</span>
+      </label>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-gray-200 dark:border-gray-800">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-primary flex items-center gap-1 mr-1"><span class="material-symbols-outlined" style="font-size:15px">verified_user</span>Trust</span>
+      <div class="flex flex-wrap gap-2" id="transp-pills">
+        <button type="button" class="transp-pill" data-transp="owner" onclick="toggleTransp(this)"><span class="material-symbols-outlined" style="font-size:15px">person</span>Direct from owner</button>
+        <button type="button" class="transp-pill" data-transp="verified" onclick="toggleTransp(this)"><span class="material-symbols-outlined" style="font-size:15px">gpp_good</span>Verified owner</button>
+        <button type="button" class="transp-pill" data-transp="final" onclick="toggleTransp(this)"><span class="material-symbols-outlined" style="font-size:15px">sell</span>Preț final</button>
+        <button type="button" class="transp-pill" data-transp="declared" onclick="toggleTransp(this)"><span class="material-symbols-outlined" style="font-size:15px">percent</span>Commission declared</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div id="filters-any" style="display:block">
 <div class="flex items-center gap-2 pb-4 text-gray-500 dark:text-gray-400 text-sm">
@@ -4775,144 +4979,14 @@ Reset All Filters
     </button>
   </div>
 
-  <!-- Scrollable body: 3 columns -->
+  <!-- Scrollable body: complex filters (4 cols + buyer strip) -->
   <div class="flex-1 overflow-y-auto">
-  <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-gray-100 dark:divide-gray-800">
-
-    <!-- COL 1: Subtypes, Developer, Finishes, Energy -->
-    <div class="p-5 space-y-4">
-      <!-- Apartment subtypes -->
-      <div id="cx-sub-apt">
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block" data-i18n="fsub.apartment">Apartment Subtype</label>
-        <div class="flex flex-wrap gap-1.5">
-          <button class="ftype-sub active-sub" onclick="cxSelectSub(this)">Any</button>
-          <button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">single_bed</span>Studio</button>
-          <button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">roofing</span>Penthouse</button>
-          <button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">stairs</span>Loft</button>
-          <button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">view_cozy</span>Maisonette</button>
-        </div>
-      </div>
-      <!-- House subtypes (hidden by default) -->
-      <div id="cx-sub-house" hidden>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block" data-i18n="fsub.house">House Subtype</label>
-        <div class="flex flex-wrap gap-1.5">
-          <button class="ftype-sub active-sub" onclick="cxSelectSub(this)">Any</button>
-          <button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">house</span>Individual</button>
-          <button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">roofing</span>Villa</button>
-          <button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">vertical_split</span>Duplex</button>
-          <button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">view_stream</span>Rowhouse</button>
-          <button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">holiday_village</span>Townhouse</button>
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">County</label>
-        <div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary bg-gray-50 dark:bg-surface-dark h-[42px] items-center relative">
-          <span class="material-symbols-outlined text-gray-400 pl-2.5 shrink-0" style="font-size:16px">map</span>
-          <select id="cx-county" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm py-0 px-2 focus:ring-0 focus:outline-none appearance-none cursor-pointer" onchange="var w=document.getElementById('hp-county-label');if(w)w.textContent=this.value||'County';hpCurrentCounty=this.value">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-gray-100 dark:divide-gray-800"><div class="p-5 space-y-4"><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">County</label><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary bg-gray-50 dark:bg-surface-dark h-[42px] items-center relative"><span class="material-symbols-outlined text-gray-400 pl-2.5 shrink-0" style="font-size:16px">map</span><select id="cx-county" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm py-0 px-2 focus:ring-0 focus:outline-none appearance-none cursor-pointer" onchange="var w=document.getElementById('hp-county-label');if(w)w.textContent=this.value||'County';hpCurrentCounty=this.value">
             <option value="">All counties</option><option value="Alba">Alba</option><option value="Arad">Arad</option><option value="Argeș">Argeș</option><option value="Bacău">Bacău</option><option value="Bihor">Bihor</option><option value="Bistrița-Năsăud">Bistrița-Năsăud</option><option value="Botoșani">Botoșani</option><option value="Brăila">Brăila</option><option value="Brașov">Brașov</option><option value="București">București</option><option value="Buzău">Buzău</option><option value="Călărași">Călărași</option><option value="Cluj">Cluj</option><option value="Constanța">Constanța</option><option value="Covasna">Covasna</option><option value="Dâmbovița">Dâmbovița</option><option value="Dolj">Dolj</option><option value="Galați">Galați</option><option value="Giurgiu">Giurgiu</option><option value="Gorj">Gorj</option><option value="Harghita">Harghita</option><option value="Hunedoara">Hunedoara</option><option value="Ialomița">Ialomița</option><option value="Iași">Iași</option><option value="Ilfov">Ilfov</option><option value="Maramureș">Maramureș</option><option value="Mehedinți">Mehedinți</option><option value="Mureș">Mureș</option><option value="Neamț">Neamț</option><option value="Olt">Olt</option><option value="Prahova">Prahova</option><option value="Sălaj">Sălaj</option><option value="Satu Mare">Satu Mare</option><option value="Sibiu">Sibiu</option><option value="Suceava">Suceava</option><option value="Teleorman">Teleorman</option><option value="Timiș">Timiș</option><option value="Tulcea">Tulcea</option><option value="Vâlcea">Vâlcea</option><option value="Vaslui">Vaslui</option><option value="Vrancea">Vrancea</option>
-          </select>
-          <span class="material-symbols-outlined text-gray-400 pr-2.5 shrink-0 pointer-events-none" style="font-size:16px">expand_more</span>
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Location</label>
-        <div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary bg-gray-50 dark:bg-surface-dark h-[42px] items-center">
-          <span class="material-symbols-outlined text-gray-400 pl-2.5 shrink-0" style="font-size:16px">location_on</span>
-          <input id="cx-location" type="text" placeholder="City, area..." class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm py-0 px-2 focus:ring-0 focus:outline-none"
+          </select><span class="material-symbols-outlined text-gray-400 pr-2.5 shrink-0 pointer-events-none" style="font-size:16px">expand_more</span></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Location</label><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><span class="material-symbols-outlined text-gray-400 pl-2.5 shrink-0" style="font-size:16px">location_on</span><input id="cx-location" type="text" placeholder="City, area..." class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm py-0 px-2 focus:ring-0 focus:outline-none"
             oninput="var m=document.getElementById('hp-location');if(m)m.value=this.value;var n=document.getElementById('hp-nav-location');if(n)n.value=this.value;hpSearchDebounce()"
-            onkeydown="if(event.key==='Enter'){hpHideSugg();hpSearch();}"/>
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Developer</label>
-        <div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary bg-gray-50 dark:bg-surface-dark h-[42px] items-center">
-          <input id="cx-developer" type="text" placeholder="Developer name..." class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm py-0 px-3 focus:ring-0 focus:outline-none" oninput="var cn=document.getElementById('hp-complex-name');if(cn)cn.value=this.value"/>
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Finishes</label>
-        <div class="flex flex-wrap gap-1.5" id="cx-finish-btns">
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish">White box</button>
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish">Semi-finished</button>
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish">Turnkey</button>
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish">Furnished</button>
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block" data-i18n="flt.energyClass">Energy Class</label>
-        <div class="flex gap-1.5" id="cx-energy-btns">
-          <button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy">A</button>
-          <button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy">B</button>
-          <button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy">C</button>
-          <button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy">D</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- COL 2: Price, Area, Rooms, Floor (combo-inputs) -->
-    <div class="p-5 space-y-4">
-      <div>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block" data-i18n="flt.priceRange">Price Range</label>
-        <div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-price-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-price-min',this.value)"><option value="">–</option><option value="50000">€50.000</option><option value="75000">€75.000</option><option value="100000">€100.000</option><option value="125000">€125.000</option><option value="150000">€150.000</option><option value="200000">€200.000</option><option value="250000">€250.000</option><option value="300000">€300.000</option><option value="400000">€400.000</option><option value="500000">€500.000</option><option value="750000">€750.000</option><option value="1000000">€1.000.000</option><option value="1500000">€1.500.000</option><option value="2000000">€2.000.000</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-price-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-price-max',this.value)"><option value="">–</option><option value="50000">€50.000</option><option value="75000">€75.000</option><option value="100000">€100.000</option><option value="125000">€125.000</option><option value="150000">€150.000</option><option value="200000">€200.000</option><option value="250000">€250.000</option><option value="300000">€300.000</option><option value="400000">€400.000</option><option value="500000">€500.000</option><option value="750000">€750.000</option><option value="1000000">€1.000.000</option><option value="1500000">€1.500.000</option><option value="2000000">€2.000.000</option></select></div></div></div>
-      </div>
-      <div>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block" data-i18n="flt.usableArea">Usable Area</label>
-        <div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-area-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-area-min',this.value)"><option value="">–</option><option value="20">20 m²</option><option value="30">30 m²</option><option value="40">40 m²</option><option value="50">50 m²</option><option value="60">60 m²</option><option value="70">70 m²</option><option value="80">80 m²</option><option value="90">90 m²</option><option value="100">100 m²</option><option value="120">120 m²</option><option value="150">150 m²</option><option value="180">180 m²</option><option value="200">200 m²</option><option value="250">250 m²</option><option value="300">300 m²</option><option value="400">400 m²</option><option value="500">500 m²</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-area-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-area-max',this.value)"><option value="">–</option><option value="20">20 m²</option><option value="30">30 m²</option><option value="40">40 m²</option><option value="50">50 m²</option><option value="60">60 m²</option><option value="70">70 m²</option><option value="80">80 m²</option><option value="90">90 m²</option><option value="100">100 m²</option><option value="120">120 m²</option><option value="150">150 m²</option><option value="180">180 m²</option><option value="200">200 m²</option><option value="250">250 m²</option><option value="300">300 m²</option><option value="400">400 m²</option><option value="500">500 m²</option></select></div></div></div>
-      </div>
-      <div>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block" data-i18n="flt.rooms">Rooms</label>
-        <div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-rooms-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-rooms-min',this.value)"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-rooms-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-rooms-max',this.value)"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div></div></div>
-      </div>
-      <!-- Floor: only for apartments -->
-      <div id="cx-floor-section">
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block" data-i18n="flt.floor">Floor</label>
-        <div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-floor-min" type="text" placeholder="Ground" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-floor-min',this.value)"><option value="">–</option><option value="0">Ground</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-floor-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-floor-max',this.value)"><option value="">–</option><option value="0">Ground</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option></select></div></div></div>
-        <label class="flex items-center gap-2 mt-2 text-[11px] text-gray-500 dark:text-gray-400 cursor-pointer select-none">
-          <input type="checkbox" id="cx-last-floor" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-900 text-primary focus:ring-0 cursor-pointer" style="accent-color:#2563EB"/>Last floor only
-        </label>
-      </div>
-    </div>
-
-    <!-- COL 3: Status, Delivery, Amenities -->
-    <div class="p-5 space-y-4">
-      <div>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Completion Status</label>
-        <div class="flex flex-wrap gap-1.5" id="cx-status-btns">
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="status">Under Construction</button>
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="status">Pre-sale</button>
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="status">Completed</button>
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="status">Move-in Ready</button>
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Delivery Year</label>
-        <div class="flex flex-wrap gap-1.5" id="cx-year-btns">
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-semibold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="year">2024</button>
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-semibold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="year">2025</button>
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-semibold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="year">2026</button>
-          <button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-semibold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="year">2027+</button>
-        </div>
-      </div>
-      <div>
-        <label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Complex Amenities</label>
-        <div class="flex flex-wrap gap-1.5" id="cx-amenity-btns">
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">pool</span>Pool</button>
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">fitness_center</span>Gym</button>
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">toys</span>Playground</button>
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">local_parking</span>Parking</button>
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">park</span>Green Spaces</button>
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">security</span>Security</button>
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">ev_station</span>EV Charging</button>
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">smart_toy</span>Smart Home</button>
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">balcony</span>Balcony</button>
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">elevator</span>Elevator</button>
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">storage</span>Storage</button>
-          <button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">concierge</span>Concierge</button>
-        </div>
-      </div>
-    </div>
-
-  </div>
+            onkeydown="if(event.key==='Enter'){hpHideSugg();hpSearch();}"/></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Developer</label><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-developer" type="text" placeholder="Developer name..." class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm py-0 px-3 focus:ring-0 focus:outline-none" oninput="var cn=document.getElementById('hp-complex-name');if(cn)cn.value=this.value"/></div></div><label class="flex items-center gap-2 text-[11px] text-gray-600 dark:text-gray-400 cursor-pointer select-none"><input type="checkbox" id="cx-verified-dev" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-900 text-primary focus:ring-0 cursor-pointer" style="accent-color:#2563EB"/>Verified developer only</label><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Complex Type</label><div class="flex flex-wrap gap-1.5" id="cx-ctype-btns"><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="ctype" data-val="residential">Residential</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="ctype" data-val="mixed">Mixed-use</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="ctype" data-val="gated">Gated community</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="ctype" data-val="highrise">High-rise</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="ctype" data-val="lowrise">Low-rise</button></div></div></div><div class="p-5 space-y-4"><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Construction Status</label><div class="flex flex-wrap gap-1.5" id="cx-status-btns"><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="status" data-val="planned">Planned</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="status" data-val="construction">Under Construction</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="status" data-val="completed">Completed</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Handover</label><div class="flex flex-wrap gap-1.5" id="cx-deliv-btns"><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="delivery" data-val="ready">Ready now</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="delivery" data-val="2024">2024</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="delivery" data-val="2025">2025</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="delivery" data-val="2026">2026</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="delivery" data-val="2027">2027+</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Construction Progress</label><div class="flex flex-wrap gap-1.5" id="cx-progress-btns"><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="progress" data-val="25">25%+</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="progress" data-val="50">50%+</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="progress" data-val="80">80%+</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Energy Class</label><div class="flex flex-wrap gap-1.5" id="cx-energy-btns"><button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy" data-val="A+">A+</button><button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy" data-val="A">A</button><button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy" data-val="B">B</button><button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy" data-val="C">C</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Total Units</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-units-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-units-min',this.value)"><option value="">–</option><option value="50">50</option><option value="100">100</option><option value="150">150</option><option value="200">200</option><option value="300">300</option><option value="500">500</option><option value="750">750</option><option value="1000">1.000</option><option value="1500">1.500</option><option value="2000">2.000</option><option value="3000">3.000</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-units-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-units-max',this.value)"><option value="">–</option><option value="50">50</option><option value="100">100</option><option value="150">150</option><option value="200">200</option><option value="300">300</option><option value="500">500</option><option value="750">750</option><option value="1000">1.000</option><option value="1500">1.500</option><option value="2000">2.000</option><option value="3000">3.000</option></select></div></div></div></div><label class="flex items-center gap-2 text-[11px] text-gray-600 dark:text-gray-400 cursor-pointer select-none"><input type="checkbox" id="cx-available-only" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-900 text-primary focus:ring-0 cursor-pointer" style="accent-color:#2563EB"/>Available units only</label></div><div class="p-5 space-y-4"><div id="cx-sub-apt"><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Apartment Subtype</label><div class="flex flex-wrap gap-1.5"><button class="ftype-sub active-sub" onclick="cxSelectSub(this)">Any</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">single_bed</span>Studio</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">roofing</span>Penthouse</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">stairs</span>Loft</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">view_cozy</span>Maisonette</button></div></div><div id="cx-sub-house" hidden><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">House Subtype</label><div class="flex flex-wrap gap-1.5"><button class="ftype-sub active-sub" onclick="cxSelectSub(this)">Any</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">house</span>Individual</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">roofing</span>Villa</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">vertical_split</span>Duplex</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">view_stream</span>Rowhouse</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">holiday_village</span>Townhouse</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Rooms</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-rooms-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-rooms-min',this.value)"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-rooms-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-rooms-max',this.value)"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div></div></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Bathrooms</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-baths-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-baths-min',this.value)"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-baths-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-baths-max',this.value)"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div></div></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Usable Area</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-area-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-area-min',this.value)"><option value="">–</option><option value="20">20 m²</option><option value="30">30 m²</option><option value="40">40 m²</option><option value="50">50 m²</option><option value="60">60 m²</option><option value="70">70 m²</option><option value="80">80 m²</option><option value="90">90 m²</option><option value="100">100 m²</option><option value="120">120 m²</option><option value="150">150 m²</option><option value="180">180 m²</option><option value="200">200 m²</option><option value="250">250 m²</option><option value="300">300 m²</option><option value="400">400 m²</option><option value="500">500 m²</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-area-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-area-max',this.value)"><option value="">–</option><option value="20">20 m²</option><option value="30">30 m²</option><option value="40">40 m²</option><option value="50">50 m²</option><option value="60">60 m²</option><option value="70">70 m²</option><option value="80">80 m²</option><option value="90">90 m²</option><option value="100">100 m²</option><option value="120">120 m²</option><option value="150">150 m²</option><option value="180">180 m²</option><option value="200">200 m²</option><option value="250">250 m²</option><option value="300">300 m²</option><option value="400">400 m²</option><option value="500">500 m²</option></select></div></div></div></div><div id="cx-floor-section"><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Floor</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-floor-min" type="text" placeholder="Ground" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-floor-min',this.value)"><option value="">–</option><option value="0">Ground</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-floor-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-floor-max',this.value)"><option value="">–</option><option value="0">Ground</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option></select></div></div></div></div></div><div class="p-5 space-y-4"><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Price Range</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-price-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-price-min',this.value)"><option value="">–</option><option value="50000">€50.000</option><option value="75000">€75.000</option><option value="100000">€100.000</option><option value="125000">€125.000</option><option value="150000">€150.000</option><option value="200000">€200.000</option><option value="250000">€250.000</option><option value="300000">€300.000</option><option value="400000">€400.000</option><option value="500000">€500.000</option><option value="750000">€750.000</option><option value="1000000">€1.000.000</option><option value="1500000">€1.500.000</option><option value="2000000">€2.000.000</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-price-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-price-max',this.value)"><option value="">–</option><option value="50000">€50.000</option><option value="75000">€75.000</option><option value="100000">€100.000</option><option value="125000">€125.000</option><option value="150000">€150.000</option><option value="200000">€200.000</option><option value="250000">€250.000</option><option value="300000">€300.000</option><option value="400000">€400.000</option><option value="500000">€500.000</option><option value="750000">€750.000</option><option value="1000000">€1.000.000</option><option value="1500000">€1.500.000</option><option value="2000000">€2.000.000</option></select></div></div></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Price per m²</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-ppsm-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-ppsm-min',this.value)"><option value="">–</option><option value="1000">€1.000</option><option value="1250">€1.250</option><option value="1500">€1.500</option><option value="1750">€1.750</option><option value="2000">€2.000</option><option value="2500">€2.500</option><option value="3000">€3.000</option><option value="3500">€3.500</option><option value="4000">€4.000</option><option value="5000">€5.000</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-ppsm-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-ppsm-max',this.value)"><option value="">–</option><option value="1000">€1.000</option><option value="1250">€1.250</option><option value="1500">€1.500</option><option value="1750">€1.750</option><option value="2000">€2.000</option><option value="2500">€2.500</option><option value="3000">€3.000</option><option value="3500">€3.500</option><option value="4000">€4.000</option><option value="5000">€5.000</option></select></div></div></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Finishes</label><div class="flex flex-wrap gap-1.5" id="cx-finish-btns"><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish" data-val="gray">Gray structure</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish" data-val="semi">Semi-finished</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish" data-val="turnkey">Turnkey</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish" data-val="furnished">Furnished</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Complex Amenities</label><div class="flex flex-wrap gap-1.5" id="cx-amenity-btns"><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="pool"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">pool</span>Pool</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="gym"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">fitness_center</span>Gym</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="playground"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">toys</span>Playground</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="parking"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">local_parking</span>Parking</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="green"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">park</span>Green spaces</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="security"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">security</span>Security</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="ev"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">ev_station</span>EV charging</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="spa"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">spa</span>Spa</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="sauna"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">whatshot</span>Sauna</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="rooftop"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">deck</span>Rooftop</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="coworking"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">groups</span>Co-working</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="concierge"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">concierge</span>Concierge</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="bike"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">pedal_bike</span>Bike storage</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="retail"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">storefront</span>Retail</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="smart"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">smart_toy</span>Smart home</button></div></div></div></div>
+  <div class="px-5 py-4 border-t border-gray-100 dark:border-gray-800"><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Buyer & Offer</label><div class="flex flex-wrap gap-1.5" id="cx-offer-btns"><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="vat9"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">percent</span>VAT 9%</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="installments"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">payments</span>Installments</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="mortgage"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">account_balance</span>Mortgage accepted</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="nouacasa"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">home_work</span>Noua Casă</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="parkingincl"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">local_parking</span>Parking included</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="storageincl"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">inventory_2</span>Storage included</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="promo"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">sell</span>Promotion / discount</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="movein"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">login</span>Move-in ready</button></div></div></div>
   </div>
 
   <!-- Footer -->

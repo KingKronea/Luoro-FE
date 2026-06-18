@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Imobiro – Property Calculators</title>
+<meta name="description" content="Free property calculators for Romania: rental yield, total purchase cost (notary, commission, land registry), monthly rental cost, and renovation estimates."/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    colors: { primary: '#2563EB', 'primary-dark': '#1d4ed8', 'surface-dark': '#111111', 'elevated-dark': '#1a1a1a' },
+    fontFamily: { sans: ['Inter', 'sans-serif'] }
+  } }
+}
+</script>
+<style>
+* { font-family: Inter, sans-serif; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+html.dark ::-webkit-scrollbar-thumb { background: #333; }
+::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+input[type=range] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: #e5e7eb; outline: none; }
+html.dark input[type=range] { background: #333; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #2563EB; cursor: pointer; border: 3px solid white; }
+html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
+.calc-tab { transition: all .15s; cursor: pointer; }
+.input-eur { width:100%; height:42px; padding-left:1.75rem; padding-right:.75rem; border-radius:6px; font-size:14px; font-weight:600; }
+.lbl { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
+</style>
+</head>
+<body class="bg-[#F3F4F6] dark:bg-black text-[#111827] dark:text-[#e5e5e5] min-h-screen flex flex-col">
+
+<!-- NAV -->
+<nav class="fixed w-full z-[100] top-0 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 h-16 shrink-0">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+<div class="flex justify-between h-full items-center">
+  <div class="flex items-center gap-8">
+    <a href="HOMEPAGE_v100.html" class="flex items-center gap-2 cursor-pointer">
+      <span class="material-symbols-outlined text-primary text-3xl">home</span>
+      <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+    </a>
+    <div class="hidden md:flex items-center space-x-6">
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="search_page_v100.html" data-i18n="nav.buy">Buy</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="search_page_v100.html" data-i18n="nav.rent">Rent</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="agencies_v1.html" data-i18n="nav.agencies">Agencies</a>
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary" href="list_property_v100.html">
+      <span class="material-symbols-outlined">add_circle</span><span data-i18n="nav.listProperty">List Property</span></a>
+    <select data-lang-selector onchange="setLang(this.value)" title="Language" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-400 py-1.5 pl-2 pr-6 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="ro">RO</option><option value="en">EN</option><option value="de">DE</option><option value="hu">HU</option><option value="it">IT</option><option value="fr">FR</option></select>
+    <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition" onclick="document.documentElement.classList.toggle('dark')">
+      <span class="material-symbols-outlined dark:hidden">dark_mode</span>
+      <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+    </button>
+    <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded font-medium text-sm transition flex items-center gap-1.5" href="login.html">
+      <span class="material-symbols-outlined text-sm">login</span><span data-i18n="nav.signIn">Sign In</span></a>
+  </div>
+</div>
+</div>
+</nav>
+
+<main class="flex-1 pt-16">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+
+  <!-- Header -->
+  <div class="text-center mb-8">
+    <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2" data-i18n="calc.title">Property Calculators</h1>
+    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] max-w-xl mx-auto" data-i18n="calc.subtitle">Run the numbers before you buy, rent out, or renovate. Tuned for the Romanian market — figures are estimates only.</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="flex flex-wrap items-center justify-center gap-2 mb-8" id="calc-tabs">
+    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="yield" onclick="switchCalc('yield')"><span class="material-symbols-outlined text-lg">trending_up</span>Rental Yield</button>
+    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="purchase" onclick="switchCalc('purchase')"><span class="material-symbols-outlined text-lg">receipt_long</span>Total Purchase Cost</button>
+    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="monthly" onclick="switchCalc('monthly')"><span class="material-symbols-outlined text-lg">calendar_month</span data-i18n="calc.tab_monthly">Monthly Rental Cost</button>
+    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="renovation" onclick="switchCalc('renovation')"><span class="material-symbols-outlined text-lg">construction</span>Renovation</button>
+    <a class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2 border-[#e5e7eb] dark:border-[#374151] text-[#6b7280]" href="mortgage_calculator.html"><span class="material-symbols-outlined text-lg">account_balance</span data-i18n="calc.tab_mortgage">Mortgage ↗</a>
+  </div>
+
+  <!-- ════ YIELD ════ -->
+  <section id="calc-yield" class="grid lg:grid-cols-2 gap-8">
+    <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6 space-y-5">
+      <h2 class="text-base font-bold" data-i18n="calc.y_inputs">Buy-to-let inputs</h2>
+      <div>
+        <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.y_price">Purchase price</label>
+        <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+          <input id="y-price" value="120,000" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcYield()"/></div>
+      </div>
+      <div>
+        <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.y_rent">Expected monthly rent</label>
+        <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+          <input id="y-rent" value="650" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcYield()"/></div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5"><label class="lbl text-[#6b7280] dark:text-[#9ca3af]" data-i18n="calc.y_buycost">Purchase costs (notary, commission…)</label><span class="text-sm font-bold text-primary"><span id="y-buycost-pct">3</span>%</span></div>
+        <input type="range" id="y-buycost" min="0" max="10" step="0.5" value="3" class="w-full" oninput="calcYield()"/>
+        <p class="text-[10px] text-[#9ca3af] mt-1">Added to your invested capital. Use the Total Purchase Cost tab for a precise figure.</p>
+      </div>
+      <div class="border-t border-[#e5e7eb] dark:border-[#222] pt-5 space-y-5">
+        <h3 class="text-sm font-bold" data-i18n="calc.y_running">Annual running costs</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div><div class="flex items-center justify-between mb-1.5"><label class="lbl text-[#6b7280]" data-i18n="calc.y_vacancy">Vacancy</label><span class="text-xs font-bold text-primary"><span id="y-vac-v">8</span>%</span></div>
+            <input type="range" id="y-vac" min="0" max="30" step="1" value="8" class="w-full" oninput="calcYield()"/></div>
+          <div><div class="flex items-center justify-between mb-1.5"><label class="lbl text-[#6b7280]" data-i18n="calc.y_mgmt">Mgmt fee</label><span class="text-xs font-bold text-primary"><span id="y-mgmt-v">0</span>%</span></div>
+            <input type="range" id="y-mgmt" min="0" max="15" step="1" value="0" class="w-full" oninput="calcYield()"/></div>
+        </div>
+        <div>
+          <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.y_maint">Maintenance, insurance & property tax / year</label>
+          <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+            <input id="y-maint" value="600" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcYield()"/></div>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-5">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5 text-center">
+          <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="calc.y_gross">Gross Yield</p>
+          <p class="text-[32px] font-extrabold text-primary leading-none" id="y-gross">6.5%</p>
+        </div>
+        <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5 text-center">
+          <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="calc.y_net">Net Yield</p>
+          <p class="text-[32px] font-extrabold leading-none" id="y-net">4.8%</p>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6 space-y-3">
+        <div class="flex justify-between text-sm"><span class="text-[#6b7280] dark:text-[#9ca3af]" data-i18n="calc.y_grossAnnual">Gross annual rent</span><span class="font-bold" id="y-annual">€7,800</span></div>
+        <div class="flex justify-between text-sm"><span class="text-[#6b7280] dark:text-[#9ca3af]" data-i18n="calc.y_vacLoss">Vacancy loss</span><span class="font-bold text-[#dc2626]" id="y-vacloss">−€624</span></div>
+        <div class="flex justify-between text-sm"><span class="text-[#6b7280] dark:text-[#9ca3af]" data-i18n="calc.y_management">Management</span><span class="font-bold text-[#dc2626]" id="y-mgmtloss">−€0</span></div>
+        <div class="flex justify-between text-sm"><span class="text-[#6b7280] dark:text-[#9ca3af]" data-i18n="calc.y_maintTax">Maintenance & taxes</span><span class="font-bold text-[#dc2626]" id="y-maintloss">−€600</span></div>
+        <div class="flex justify-between text-sm border-t border-[#e5e7eb] dark:border-[#222] pt-3"><span class="font-semibold" data-i18n="calc.y_netIncome">Net annual income</span><span class="font-extrabold text-[#059669]" id="y-netincome">€6,576</span></div>
+        <div class="flex justify-between text-sm"><span class="text-[#6b7280] dark:text-[#9ca3af]" data-i18n="calc.y_invested">Total invested capital</span><span class="font-bold" id="y-invested">€123,600</span></div>
+      </div>
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5 text-center">
+        <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="calc.y_payback">Payback period (rent only)</p>
+        <p class="text-2xl font-extrabold" id="y-payback">18.8 yrs</p>
+      </div>
+      <p class="text-[11px] text-[#9ca3af] text-center" data-i18n="calc.y_disclaimer">Net yield = net annual income ÷ total invested capital. Does not include mortgage interest, capital appreciation, or income tax.</p>
+    </div>
+  </section>
+
+  <!-- ════ PURCHASE COST ════ -->
+  <section id="calc-purchase" class="grid lg:grid-cols-2 gap-8" style="display:none">
+    <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6 space-y-5">
+      <h2 class="text-base font-bold" data-i18n="calc.p_title">What you'll actually pay</h2>
+      <div>
+        <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.p_price">Property price</label>
+        <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+          <input id="p-price" value="120,000" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcPurchase()"/></div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5"><label class="lbl text-[#6b7280]" data-i18n="calc.p_notary">Notary fees (onorariu notarial)</label><span class="text-sm font-bold text-primary"><span id="p-notary-v">1.0</span>%</span></div>
+        <input type="range" id="p-notary" min="0" max="2.5" step="0.1" value="1.0" class="w-full" oninput="calcPurchase()"/>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5"><label class="lbl text-[#6b7280]" data-i18n="calc.p_comm">Agency commission (buyer side)</label><span class="text-sm font-bold text-primary"><span id="p-comm-v">2.0</span>%</span></div>
+        <input type="range" id="p-comm" min="0" max="5" step="0.5" value="2.0" class="w-full" oninput="calcPurchase()"/>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5"><label class="lbl text-[#6b7280]" data-i18n="calc.p_reg">Land registry (intabulare)</label><span class="text-sm font-bold text-primary"><span id="p-reg-v">0.15</span>%</span></div>
+        <input type="range" id="p-reg" min="0" max="1" step="0.05" value="0.15" class="w-full" oninput="calcPurchase()"/>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.p_legal">Legal / due diligence</label>
+          <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+            <input id="p-legal" value="0" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcPurchase()"/></div>
+        </div>
+        <div>
+          <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.p_reno">Renovation budget</label>
+          <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+            <input id="p-reno" value="0" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcPurchase()"/></div>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-5">
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6 text-center">
+        <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="calc.p_allin">All-in cost to acquire</p>
+        <p class="text-[36px] font-extrabold text-primary leading-none" id="p-total">€123,780</p>
+        <p class="text-xs text-[#9ca3af] mt-2"><span id="p-extra-pct">3.2</span><span data-i18n="calc.p_onTop">% on top of the asking price</span></p>
+      </div>
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6">
+        <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-3" data-i18n="calc.p_breakdown">Cost breakdown</p>
+        <div id="p-breakdown" class="space-y-2.5 text-sm"></div>
+        <div class="flex rounded-full overflow-hidden h-3 mt-4" id="p-bar"></div>
+      </div>
+      <p class="text-[11px] text-[#9ca3af] text-center" data-i18n="calc.p_disclaimer">Romanian notary fees are set on a sliding scale by property value; commission is negotiable. Verify exact figures with your notary and agent.</p>
+    </div>
+  </section>
+
+  <!-- ════ MONTHLY RENTAL COST ════ -->
+  <section id="calc-monthly" class="grid lg:grid-cols-2 gap-8" style="display:none">
+    <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6 space-y-5">
+      <h2 class="text-base font-bold" data-i18n="calc.m_title">True monthly cost of renting</h2>
+      <div>
+        <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.m_rent">Monthly rent</label>
+        <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+          <input id="m-rent" value="550" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcMonthly()"/></div>
+      </div>
+      <div>
+        <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.m_hoa">Întreținere (HOA) / month</label>
+        <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+          <input id="m-hoa" value="80" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcMonthly()"/></div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.m_elec">Electricity</label>
+          <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+            <input id="m-elec" value="45" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcMonthly()"/></div>
+        </div>
+        <div>
+          <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.m_gas">Gas / heating</label>
+          <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+            <input id="m-gas" value="50" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcMonthly()"/></div>
+        </div>
+        <div>
+          <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.m_water">Water</label>
+          <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+            <input id="m-water" value="20" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcMonthly()"/></div>
+        </div>
+        <div>
+          <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.m_net">Internet / TV</label>
+          <div class="relative"><span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
+            <input id="m-net" value="10" class="input-eur bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcMonthly()"/></div>
+        </div>
+      </div>
+      <div>
+        <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.m_months">Months left on contract (to amortise deposit)</label>
+        <input id="m-months" type="number" value="12" min="1" class="w-full h-[42px] px-3 rounded-[6px] text-sm font-semibold bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcMonthly()"/>
+        <p class="text-[10px] text-[#9ca3af] mt-1" data-i18n="calc.m_depositNote">Assumes one month's rent as deposit, spread over the contract.</p>
+      </div>
+    </div>
+    <div class="space-y-5">
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6 text-center">
+        <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="calc.m_trueCost">True monthly cost</p>
+        <p class="text-[36px] font-extrabold text-primary leading-none" id="m-total">€800</p>
+        <p class="text-xs text-[#9ca3af] mt-2"><span data-i18n="calc.m_vs">vs.</span> <span id="m-rentonly">€550</span> <span data-i18n="calc.m_sticker">sticker rent</span></p>
+      </div>
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6">
+        <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-3" data-i18n="calc.m_where">Where it goes</p>
+        <div id="m-breakdown" class="space-y-2.5 text-sm"></div>
+      </div>
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5 text-center">
+        <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="calc.m_over12">Cost over 12 months</p>
+        <p class="text-2xl font-extrabold" id="m-annual">€9,600</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ RENOVATION ════ -->
+  <section id="calc-renovation" class="grid lg:grid-cols-2 gap-8" style="display:none">
+    <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6 space-y-5">
+      <h2 class="text-base font-bold" data-i18n="calc.r_title">Renovation estimate</h2>
+      <div>
+        <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.r_surface">Surface to renovate</label>
+        <div class="relative"><input id="r-area" value="65" class="w-full h-[42px] pl-3 pr-12 rounded-[6px] text-sm font-semibold bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] focus:border-[#6b7280] focus:outline-none" oninput="calcReno()"/>
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">m²</span></div>
+      </div>
+      <div>
+        <label class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="calc.r_standard">Standard of finish</label>
+        <div class="grid grid-cols-3 gap-2" id="r-tier-btns">
+          <button class="reno-tier h-12 rounded-lg border text-sm font-semibold flex flex-col items-center justify-center" data-tier="basic" onclick="setReno('basic')"><span data-i18n="calc.r_basic">Basic</span><span class="text-[10px] font-normal text-[#9ca3af]" data-i18n="calc.r_basic_s">cosmetic</span></button>
+          <button class="reno-tier h-12 rounded-lg border text-sm font-semibold flex flex-col items-center justify-center" data-tier="medium" onclick="setReno('medium')"><span data-i18n="calc.r_medium">Medium</span><span class="text-[10px] font-normal text-[#9ca3af]" data-i18n="calc.r_medium_s">full refresh</span></button>
+          <button class="reno-tier h-12 rounded-lg border text-sm font-semibold flex flex-col items-center justify-center" data-tier="premium" onclick="setReno('premium')"><span data-i18n="calc.r_premium">Premium</span><span class="text-[10px] font-normal text-[#9ca3af]" data-i18n="calc.r_premium_s">high-end</span></button>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5"><label class="lbl text-[#6b7280]" data-i18n="calc.r_perSqm">Cost per m²</label><span class="text-sm font-bold text-primary">€<span id="r-persqm-v">350</span>/m²</span></div>
+        <input type="range" id="r-persqm" min="80" max="1000" step="10" value="350" class="w-full" oninput="renoCustom()"/>
+        <p class="text-[10px] text-[#9ca3af] mt-1" data-i18n="calc.r_perSqmNote">Adjust if you have a contractor quote. Defaults are Bucharest 2026 averages.</p>
+      </div>
+      <div class="border-t border-[#e5e7eb] dark:border-[#222] pt-5">
+        <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-3" data-i18n="calc.r_addItems">Add bigger-ticket items</p>
+        <div class="space-y-2" id="r-extras"></div>
+      </div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5"><label class="lbl text-[#6b7280]" data-i18n="calc.r_buffer">Contingency buffer</label><span class="text-sm font-bold text-primary"><span id="r-buffer-v">10</span>%</span></div>
+        <input type="range" id="r-buffer" min="0" max="30" step="5" value="10" class="w-full" oninput="calcReno()"/>
+      </div>
+    </div>
+    <div class="space-y-5">
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6 text-center">
+        <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="calc.r_estTotal">Estimated total</p>
+        <p class="text-[36px] font-extrabold text-primary leading-none" id="r-total">€25,025</p>
+        <p class="text-xs text-[#9ca3af] mt-2">≈ €<span id="r-effective">385</span><span data-i18n="calc.r_allin">/m² all-in</span></p>
+      </div>
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6">
+        <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-3" data-i18n="calc.r_breakdown">Breakdown</p>
+        <div id="r-breakdown" class="space-y-2.5 text-sm"></div>
+      </div>
+      <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5">
+        <p class="lbl text-[#6b7280] dark:text-[#9ca3af] mb-2" data-i18n="calc.r_timeline_t">Typical timeline</p>
+        <p class="text-sm" id="r-timeline">8–12 weeks for a full medium refresh of this size.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 pt-12 pb-8">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+<div class="col-span-2 md:col-span-1">
+<div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary" style="font-size:22px">home</span><span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span></div>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-5" data-i18n="footer.tagline">Find your dream property with our extensive listings.</p>
+</div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.quickLinks">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="HOMEPAGE_v100.html" data-i18n="footer.home">Home</a></li><li><a class="hover:text-primary" href="search_page_v100.html" data-i18n="footer.properties">Properties</a></li><li><a class="hover:text-primary" href="agencies_v1.html" data-i18n="nav.agencies">Agencies</a></li><li><a class="hover:text-primary" href="about.html" data-i18n="footer.about">About</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.calculators">Calculators</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="mortgage_calculator.html" data-i18n="footer.mortgageCalc">Mortgage</a></li><li><a class="hover:text-primary" href="calculators.html" data-i18n="calc.tab_yield">Rental Yield</a></li><li><a class="hover:text-primary" href="calculators.html" data-i18n="calc.tab_purchase">Purchase Cost</a></li><li><a class="hover:text-primary" href="calculators.html" data-i18n="calc.tab_reno">Renovation</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.contactUs">Contact Us</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li><li>info@imobiro.ro</li><li>+40 123 456 789</li></ul></div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+<span class="text-xs text-gray-400" data-i18n="footer.copyright">&copy; 2026 Imobiro.ro. All rights reserved.</span>
+<div class="flex gap-4 text-xs text-gray-400">
+<a href="terms.html" class="hover:text-primary" data-i18n="footer.terms">Terms</a>
+<a href="privacy.html" class="hover:text-primary" data-i18n="footer.privacy">Privacy</a>
+<a href="gdpr.html" class="hover:text-primary" data-i18n="footer.gdpr">GDPR</a>
+</div>
+</div>
+</div></footer>
+
+<script src="cookie-banner.js"></script>
+<script>
+function pn(s){ return parseFloat(String(s).replace(/[^0-9.]/g,'')) || 0; }
+function fmt(n){ return n.toLocaleString('en-US',{maximumFractionDigits:0}); }
+function eur(n){ return '€'+fmt(Math.round(n)); }
+function g(id){ return document.getElementById(id); }
+function gv(id){ var el=g(id); return el?pn(el.value):0; }
+function T(k,fb){ return (window.t)?window.t(k):fb; }
+
+// ── TABS ──────────────────────────────────────────────
+var CALCS=['yield','purchase','monthly','renovation'];
+function paintTabs(active){
+  document.querySelectorAll('#calc-tabs .calc-tab[data-tab]').forEach(function(b){
+    var on=b.dataset.tab===active;
+    b.className='calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2 '+
+      (on?'border-[#2563EB] bg-[rgba(37,99,235,0.1)] text-[#2563EB]':'border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] dark:text-[#9ca3af] hover:border-[#2563EB] hover:text-[#2563EB]');
+  });
+}
+window.switchCalc=function(name){
+  CALCS.forEach(function(c){ var el=document.getElementById('calc-'+c); if(el) el.style.display=(c===name)?'grid':'none'; });
+  paintTabs(name);
+  try{ history.replaceState(null,'','#'+name); }catch(e){}
+};
+
+// ── YIELD ─────────────────────────────────────────────
+window.calcYield=function(){
+  var price=gv('y-price'), rent=gv('y-rent'), buyPct=gv('y-buycost');
+  var vac=gv('y-vac'), mgmt=gv('y-mgmt'), maint=gv('y-maint');
+  document.getElementById('y-buycost-pct').textContent=buyPct;
+  document.getElementById('y-vac-v').textContent=vac;
+  document.getElementById('y-mgmt-v').textContent=mgmt;
+  var annual=rent*12;
+  var vacLoss=annual*vac/100;
+  var effRent=annual-vacLoss;
+  var mgmtLoss=effRent*mgmt/100;
+  var net=effRent-mgmtLoss-maint;
+  var invested=price*(1+buyPct/100);
+  var gross=price>0?annual/price*100:0;
+  var netY=invested>0?net/invested*100:0;
+  document.getElementById('y-gross').textContent=gross.toFixed(1)+'%';
+  var netEl=document.getElementById('y-net');
+  netEl.textContent=netY.toFixed(1)+'%';
+  netEl.style.color = netY>=5?'#059669':(netY>=3?'#d97706':'#dc2626');
+  document.getElementById('y-annual').textContent=eur(annual);
+  document.getElementById('y-vacloss').textContent='−'+eur(vacLoss);
+  document.getElementById('y-mgmtloss').textContent='−'+eur(mgmtLoss);
+  document.getElementById('y-maintloss').textContent='−'+eur(maint);
+  document.getElementById('y-netincome').textContent=eur(net);
+  document.getElementById('y-invested').textContent=eur(invested);
+  document.getElementById('y-payback').textContent=(net>0?(invested/net).toFixed(1):'∞')+' '+T('calc.y_yrs','yrs');
+};
+
+// ── PURCHASE COST ─────────────────────────────────────
+window.calcPurchase=function(){
+  var price=gv('p-price'), notary=gv('p-notary'), comm=gv('p-comm'), reg=gv('p-reg');
+  var legal=gv('p-legal'), reno=gv('p-reno');
+  document.getElementById('p-notary-v').textContent=notary.toFixed(1);
+  document.getElementById('p-comm-v').textContent=comm.toFixed(1);
+  document.getElementById('p-reg-v').textContent=reg.toFixed(2);
+  var notaryF=price*notary/100, commF=price*comm/100, regF=price*reg/100;
+  var extras=notaryF+commF+regF+legal+reno;
+  var total=price+extras;
+  document.getElementById('p-total').textContent=eur(total);
+  document.getElementById('p-extra-pct').textContent=price>0?((extras)/price*100).toFixed(1):'0';
+  var rows=[
+    {label:T('calc.pb_price','Property price'), val:price, color:'#2563EB'},
+    {label:T('calc.pb_notary','Notary fees'), val:notaryF, color:'#60a5fa'},
+    {label:T('calc.pb_comm','Agency commission'), val:commF, color:'#93c5fd'},
+    {label:T('calc.pb_reg','Land registry'), val:regF, color:'#059669'},
+    {label:T('calc.pb_legal','Legal / due diligence'), val:legal, color:'#d97706'},
+    {label:T('calc.pb_reno','Renovation budget'), val:reno, color:'#dc2626'}
+  ].filter(function(r){return r.val>0;});
+  document.getElementById('p-breakdown').innerHTML=rows.map(function(r){
+    return '<div class="flex justify-between items-center"><span class="flex items-center gap-2 text-[#6b7280] dark:text-[#9ca3af]"><span class="w-2.5 h-2.5 rounded-full" style="background:'+r.color+'"></span>'+r.label+'</span><span class="font-bold">'+eur(r.val)+'</span></div>';
+  }).join('');
+  document.getElementById('p-bar').innerHTML=rows.map(function(r){
+    return '<div style="width:'+(total>0?r.val/total*100:0)+'%;background:'+r.color+'"></div>';
+  }).join('');
+};
+
+// ── MONTHLY RENTAL COST ───────────────────────────────
+window.calcMonthly=function(){
+  var rent=gv('m-rent'), hoa=gv('m-hoa'), elec=gv('m-elec'), gas=gv('m-gas'),
+      water=gv('m-water'), net=gv('m-net'), months=Math.max(1,gv('m-months'));
+  var deposit=rent/months; // one month's rent amortised
+  var total=rent+hoa+elec+gas+water+net+deposit;
+  document.getElementById('m-total').textContent=eur(total);
+  document.getElementById('m-rentonly').textContent=eur(rent);
+  document.getElementById('m-annual').textContent=eur(total*12);
+  var rows=[
+    {label:T('calc.mb_rent','Rent'), val:rent, color:'#2563EB'},
+    {label:T('calc.mb_hoa','Întreținere (HOA)'), val:hoa, color:'#60a5fa'},
+    {label:T('calc.mb_elec','Electricity'), val:elec, color:'#93c5fd'},
+    {label:T('calc.mb_gas','Gas / heating'), val:gas, color:'#d97706'},
+    {label:T('calc.mb_water','Water'), val:water, color:'#059669'},
+    {label:T('calc.mb_net','Internet / TV'), val:net, color:'#9ca3af'},
+    {label:T('calc.mb_deposit','Deposit (amortised)'), val:deposit, color:'#dc2626'}
+  ].filter(function(r){return r.val>0;});
+  document.getElementById('m-breakdown').innerHTML=rows.map(function(r){
+    return '<div class="flex justify-between items-center"><span class="flex items-center gap-2 text-[#6b7280] dark:text-[#9ca3af]"><span class="w-2.5 h-2.5 rounded-full" style="background:'+r.color+'"></span>'+r.label+'</span><span class="font-bold">'+eur(r.val)+T('calc.perMo','/mo')+'</span></div>';
+  }).join('');
+};
+
+// ── RENOVATION ────────────────────────────────────────
+var RENO_TIERS={basic:150, medium:350, premium:650};
+var _renoTier='medium';
+var RENO_EXTRAS=[
+  {k:'kitchen', key:'calc.re_kitchen', label:'New kitchen', cost:4500},
+  {k:'bath', key:'calc.re_bath', label:'Bathroom refit', cost:3500},
+  {k:'windows', key:'calc.re_windows', label:'Replace windows (tâmplărie PVC)', cost:3000},
+  {k:'electrical', key:'calc.re_electrical', label:'Rewire electrical', cost:2500},
+  {k:'plumbing', key:'calc.re_plumbing', label:'Replumb', cost:2200},
+  {k:'heating', key:'calc.re_heating', label:'New centrală / heating', cost:2800}
+];
+function buildRenoExtras(){
+  document.getElementById('r-extras').innerHTML=RENO_EXTRAS.map(function(x){
+    var lbl=T(x.key,x.label);
+    return '<label class="flex items-center justify-between gap-3 cursor-pointer text-sm">'+
+      '<span class="flex items-center gap-2"><input type="checkbox" class="reno-ex rounded border-[#d1d5db] dark:border-[#3a3a3a] text-[#2563EB] focus:ring-0" data-cost="'+x.cost+'" data-label="'+lbl+'" onchange="calcReno()"/> '+lbl+'</span>'+
+      '<span class="text-[#6b7280] dark:text-[#9ca3af]">'+eur(x.cost)+'</span></label>';
+  }).join('');
+}
+window.setReno=function(tier){
+  _renoTier=tier;
+  document.getElementById('r-persqm').value=RENO_TIERS[tier];
+  document.getElementById('r-persqm-v').textContent=RENO_TIERS[tier];
+  paintRenoTiers();
+  calcReno();
+};
+window.renoCustom=function(){
+  var v=pn(document.getElementById('r-persqm').value);
+  document.getElementById('r-persqm-v').textContent=v;
+  // mark which tier this matches, else none
+  _renoTier = (v===RENO_TIERS.basic?'basic':v===RENO_TIERS.medium?'medium':v===RENO_TIERS.premium?'premium':'custom');
+  paintRenoTiers();
+  calcReno();
+};
+function paintRenoTiers(){
+  document.querySelectorAll('.reno-tier').forEach(function(b){
+    var on=b.dataset.tier===_renoTier;
+    b.className='reno-tier h-12 rounded-lg border text-sm font-semibold flex flex-col items-center justify-center '+
+      (on?'border-[#2563EB] bg-[rgba(37,99,235,0.1)] text-[#2563EB]':'border-[#e5e7eb] dark:border-[#374151] text-[#111827] dark:text-[#e5e5e5] hover:border-[#2563EB]');
+  });
+}
+window.calcReno=function(){
+  var area=gv('r-area'), perSqm=gv('r-persqm'), buffer=gv('r-buffer');
+  document.getElementById('r-buffer-v').textContent=buffer;
+  var base=area*perSqm;
+  var extrasTotal=0, extraRows=[];
+  document.querySelectorAll('.reno-ex:checked').forEach(function(c){
+    var cost=pn(c.dataset.cost); extrasTotal+=cost; extraRows.push({label:c.dataset.label, val:cost});
+  });
+  var sub=base+extrasTotal;
+  var buf=sub*buffer/100;
+  var total=sub+buf;
+  document.getElementById('r-total').textContent=eur(total);
+  document.getElementById('r-effective').textContent=area>0?fmt(Math.round(total/area)):'0';
+  var rows=[{label:T('calc.r_works','Works')+' ('+fmt(area)+' m² × '+eur(perSqm)+')', val:base}].concat(extraRows).concat([{label:T('calc.r_contingency','Contingency')+' ('+buffer+'%)', val:buf}]);
+  document.getElementById('r-breakdown').innerHTML=rows.filter(function(r){return r.val>0;}).map(function(r){
+    return '<div class="flex justify-between"><span class="text-[#6b7280] dark:text-[#9ca3af]">'+r.label+'</span><span class="font-bold">'+eur(r.val)+'</span></div>';
+  }).join('');
+  var weeks = Math.max(2, Math.round(area/10) + (extraRows.length*1.5) + (_renoTier==='premium'?4:_renoTier==='basic'?0:2));
+  document.getElementById('r-timeline').textContent='≈ '+weeks+'–'+(weeks+4)+' '+T('calc.r_timeline','weeks for this scope. Premium finishes and structural work add time.');
+};
+
+// ── INIT ──────────────────────────────────────────────
+buildRenoExtras();
+paintRenoTiers();
+calcYield(); calcPurchase(); calcMonthly(); calcReno();
+var hash=(location.hash||'').replace('#','');
+switchCalc(CALCS.indexOf(hash)>=0?hash:'yield');
+function recalcAll(){ if(window.calcYield){ buildRenoExtras(); calcYield(); calcPurchase(); calcMonthly(); calcReno(); } }
+window.addEventListener('imobiro:langchange', recalcAll);
+window.addEventListener('load', recalcAll);
+</script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+</body>
+</html>

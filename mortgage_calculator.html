@@ -43,25 +43,26 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
 <div class="flex justify-between h-full items-center">
   <div class="flex items-center gap-8">
-    <a href="HOMEPAGE_v14.html" class="flex items-center gap-2 cursor-pointer">
+    <a href="HOMEPAGE_v100.html" class="flex items-center gap-2 cursor-pointer">
       <span class="material-symbols-outlined text-primary text-3xl">home</span>
       <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
     </a>
     <div class="hidden md:flex items-center space-x-6">
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Rent</a>
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Agencies</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.buy">Buy</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.rent">Rent</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.agencies">Agencies</a>
     </div>
   </div>
   <div class="flex items-center gap-3">
-    <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary" href="list_property_v72.html">
-      <span class="material-symbols-outlined">add_circle</span>List Property</a>
+    <select data-lang-selector onchange="setLang(this.value)" title="Language" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-400 py-1.5 pl-2 pr-6 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="ro">RO</option><option value="en">EN</option><option value="de">DE</option><option value="hu">HU</option><option value="it">IT</option><option value="fr">FR</option></select>
+    <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary" href="list_property_v100.html">
+      <span class="material-symbols-outlined">add_circle</span><span data-i18n="nav.listProperty">List Property</span></a>
     <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition" onclick="document.documentElement.classList.toggle('dark')">
       <span class="material-symbols-outlined dark:hidden">dark_mode</span>
       <span class="material-symbols-outlined hidden dark:block">light_mode</span>
     </button>
     <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded font-medium text-sm transition flex items-center gap-1.5" href="#">
-      <span class="material-symbols-outlined text-sm">login</span>Sign In</a>
+      <span class="material-symbols-outlined text-sm">login</span><span data-i18n="nav.signIn">Sign In</span></a>
   </div>
 </div>
 </div>
@@ -73,8 +74,8 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
 
   <!-- Header -->
   <div class="text-center mb-10">
-    <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2">Mortgage Calculator</h1>
-    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] max-w-lg mx-auto">Estimate your monthly mortgage payment based on property price, down payment, interest rate, and loan term.</p>
+    <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2" data-i18n="mc.title">Mortgage Calculator</h1>
+    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] max-w-lg mx-auto" data-i18n="mc.subtitle">Estimate your monthly mortgage payment based on property price, down payment, interest rate, and loan term.</p>
   </div>
 
   <div class="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
@@ -84,7 +85,7 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
 
       <!-- Property Price -->
       <div>
-        <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-2 block">Property Price</label>
+        <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="mc.propPrice">Property Price</label>
         <div class="relative">
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
           <input type="text" id="mc-price" value="150,000" class="w-full h-[42px] pl-7 pr-3 bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-[6px] text-sm font-semibold text-gray-900 dark:text-white focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none" oninput="syncSlider('price')"/>
@@ -95,7 +96,7 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
 
       <!-- Down Payment -->
       <div>
-        <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-2 block">Down Payment</label>
+        <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="mc.downPayment" data-i18n="mc.sumDown">Down Payment</label>
         <div class="flex gap-2">
           <div class="relative flex-1">
             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">€</span>
@@ -112,7 +113,7 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
 
       <!-- Interest Rate -->
       <div>
-        <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-2 block">Annual Interest Rate</label>
+        <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="mc.interestRate">Annual Interest Rate</label>
         <div class="relative">
           <input type="text" id="mc-rate" value="5.5" class="w-full h-[42px] pl-3 pr-7 bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-[6px] text-sm font-semibold text-gray-900 dark:text-white focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none" oninput="calc()"/>
           <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">%</span>
@@ -123,13 +124,13 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
 
       <!-- Loan Term -->
       <div>
-        <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-2 block">Loan Term</label>
+        <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="mc.loanTerm">Loan Term</label>
         <div class="relative">
           <input type="text" id="mc-term" value="25" class="w-full h-[42px] pl-3 pr-12 bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-[6px] text-sm font-semibold text-gray-900 dark:text-white focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none" oninput="calc()"/>
-          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]">years</span>
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[#6b7280]" data-i18n="mc.years">years</span>
         </div>
         <input type="range" id="mc-term-r" min="1" max="35" step="1" value="25" class="w-full mt-2" oninput="document.getElementById('mc-term').value=this.value;calc()"/>
-        <div class="flex justify-between text-[10px] text-[#9ca3af] mt-1"><span>1 year</span><span>35 years</span></div>
+        <div class="flex justify-between text-[10px] text-[#9ca3af] mt-1"><span data-i18n="mc.term1">1 year</span><span data-i18n="mc.term35">35 years</span></div>
       </div>
 
     </div>
@@ -139,23 +140,23 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
 
       <!-- Monthly Payment Card -->
       <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6 text-center">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1">Monthly Payment</p>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="mc.monthlyPayment">Monthly Payment</p>
         <p class="text-[36px] font-extrabold text-primary" id="mc-monthly">€682</p>
-        <p class="text-xs text-[#9ca3af] mt-1">for <span id="mc-months">300</span> months</p>
+        <p class="text-xs text-[#9ca3af] mt-1"><span data-i18n="mc.for">for</span> <span id="mc-months">300</span> <span data-i18n="mc.months">months</span></p>
       </div>
 
       <!-- Summary Grid -->
       <div class="grid grid-cols-2 gap-4">
         <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1">Loan Amount</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="mc.loanAmount">Loan Amount</p>
           <p class="text-lg font-bold text-gray-900 dark:text-white" id="mc-loan">€120,000</p>
         </div>
         <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1">Total Interest</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="mc.totalInterest">Total Interest</p>
           <p class="text-lg font-bold text-gray-900 dark:text-white" id="mc-interest">€84,498</p>
         </div>
         <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1">Total Cost</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="mc.totalCost">Total Cost</p>
           <p class="text-lg font-bold text-gray-900 dark:text-white" id="mc-total">€234,498</p>
         </div>
         <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4">
@@ -166,7 +167,7 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
 
       <!-- Breakdown Bar -->
       <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-6">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-3">Payment Breakdown</p>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-3" data-i18n="mc.paymentBreakdown">Payment Breakdown</p>
         <div class="flex rounded-full overflow-hidden h-4 mb-4">
           <div id="mc-bar-principal" class="bg-primary transition-all" style="width:58%"></div>
           <div id="mc-bar-interest" class="bg-[#93c5fd] dark:bg-[#1e40af] transition-all" style="width:42%"></div>
@@ -174,11 +175,11 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
         <div class="flex items-center gap-6 text-xs">
           <div class="flex items-center gap-2">
             <span class="w-3 h-3 rounded-full bg-primary"></span>
-            <span class="text-[#6b7280] dark:text-[#9ca3af]">Principal: <strong class="text-gray-900 dark:text-white" id="mc-leg-p">€120,000</strong></span>
+            <span class="text-[#6b7280] dark:text-[#9ca3af]"><span data-i18n="mc.legPrincipal">Principal:</span> <strong class="text-gray-900 dark:text-white" id="mc-leg-p">€120,000</strong></span>
           </div>
           <div class="flex items-center gap-2">
             <span class="w-3 h-3 rounded-full bg-[#93c5fd] dark:bg-[#1e40af]"></span>
-            <span class="text-[#6b7280] dark:text-[#9ca3af]">Interest: <strong class="text-gray-900 dark:text-white" id="mc-leg-i">€84,498</strong></span>
+            <span class="text-[#6b7280] dark:text-[#9ca3af]"><span data-i18n="mc.legInterest">Interest:</span> <strong class="text-gray-900 dark:text-white" id="mc-leg-i">€84,498</strong></span>
           </div>
         </div>
       </div>
@@ -186,7 +187,7 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
       <!-- Amortization Toggle -->
       <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">
         <button onclick="toggleAmort()" class="w-full flex items-center justify-between px-6 py-4 hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">
-          <span class="text-sm font-bold text-gray-900 dark:text-white">Amortization Schedule</span>
+          <span class="text-sm font-bold text-gray-900 dark:text-white" data-i18n="mc.amortSchedule">Amortization Schedule</span>
           <span class="material-symbols-outlined text-[#6b7280] transition" id="mc-amort-icon">expand_more</span>
         </button>
         <div id="mc-amort" class="hidden border-t border-[#e5e7eb] dark:border-[#222]">
@@ -194,10 +195,10 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
             <table class="w-full text-xs">
               <thead class="sticky top-0 bg-[#F3F4F6] dark:bg-[#1a1a1a]">
                 <tr class="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">
-                  <th class="px-4 py-2 text-left">Year</th>
-                  <th class="px-4 py-2 text-right">Principal</th>
-                  <th class="px-4 py-2 text-right">Interest</th>
-                  <th class="px-4 py-2 text-right">Balance</th>
+                  <th class="px-4 py-2 text-left" data-i18n="mc.thYear">Year</th>
+                  <th class="px-4 py-2 text-right" data-i18n="mc.thPrincipal">Principal</th>
+                  <th class="px-4 py-2 text-right" data-i18n="mc.thInterest">Interest</th>
+                  <th class="px-4 py-2 text-right" data-i18n="mc.thBalance">Balance</th>
                 </tr>
               </thead>
               <tbody id="mc-amort-body"></tbody>
@@ -207,7 +208,7 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
       </div>
 
       <!-- Disclaimer -->
-      <p class="text-[11px] text-[#9ca3af] text-center">This calculator provides estimates only. Actual rates and terms may vary. Consult a bank or financial advisor for precise figures.</p>
+      <p class="text-[11px] text-[#9ca3af] text-center" data-i18n="mc.disclaimer">This calculator provides estimates only. Actual rates and terms may vary. Consult a bank or financial advisor for precise figures.</p>
 
     </div>
   </div>
@@ -220,18 +221,18 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
 <div class="col-span-2 md:col-span-1">
 <div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary" style="font-size:22px">home</span><span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span></div>
-<p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-5" data-i18n="footer.tagline">Find your dream property with our extensive listings.</p>
 </div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="HOMEPAGE_v14.html">Home</a></li><li><a class="hover:text-primary" href="#">Properties</a></li><li><a class="hover:text-primary" href="#">Agents</a></li><li><a class="hover:text-primary" href="about.html">About</a></li></ul></div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Resources</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="pricing.html">Pricing</a></li><li><a class="hover:text-primary" href="faq.html">FAQ</a></li><li><a class="hover:text-primary" href="contact.html">Contact</a></li><li><a class="hover:text-primary" href="mortgage_calculator.html">Mortgage Calculator</a></li></ul></div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li><li>info@imobiro.ro</li><li>+40 123 456 789</li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.quickLinks">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="HOMEPAGE_v100.html" data-i18n="footer.home">Home</a></li><li><a class="hover:text-primary" href="#" data-i18n="footer.properties">Properties</a></li><li><a class="hover:text-primary" href="#" data-i18n="footer.agents">Agents</a></li><li><a class="hover:text-primary" href="about.html" data-i18n="footer.about">About</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.resources">Resources</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="pricing.html" data-i18n="footer.pricing">Pricing</a></li><li><a class="hover:text-primary" href="faq.html" data-i18n="footer.faq">FAQ</a></li><li><a class="hover:text-primary" href="contact.html" data-i18n="footer.contact">Contact</a></li><li><a class="hover:text-primary" href="mortgage_calculator.html" data-i18n="footer.mortgageCalc">Mortgage Calculator</a></li><li><a class="hover:text-primary" href="calculators.html">Yield & Cost Calculators</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.contactUs">Contact Us</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li><li>info@imobiro.ro</li><li>+40 123 456 789</li></ul></div>
 </div>
 <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-<span class="text-xs text-gray-400">&copy; 2025 Imobiro.ro. All rights reserved.</span>
+<span class="text-xs text-gray-400" data-i18n="footer.copyright">&copy; 2025 Imobiro.ro. All rights reserved.</span>
 <div class="flex gap-4 text-xs text-gray-400">
-<a href="terms.html" class="hover:text-primary">Terms</a>
-<a href="privacy.html" class="hover:text-primary">Privacy</a>
-<a href="gdpr.html" class="hover:text-primary">GDPR</a>
+<a href="terms.html" class="hover:text-primary" data-i18n="footer.terms">Terms</a>
+<a href="privacy.html" class="hover:text-primary" data-i18n="footer.privacy">Privacy</a>
+<a href="gdpr.html" class="hover:text-primary" data-i18n="footer.gdpr">GDPR</a>
 </div>
 </div>
 </div></footer>
@@ -364,5 +365,6 @@ function toggleAmort() {
 
 calc();
 </script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

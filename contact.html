@@ -44,20 +44,21 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
       <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
     </a>
     <div class="hidden md:flex items-center space-x-6">
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Rent</a>
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Agencies</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.buy">Buy</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.rent">Rent</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.agencies">Agencies</a>
     </div>
   </div>
   <div class="flex items-center gap-3">
-    <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary" href="list_property_v72.html">
-      <span class="material-symbols-outlined">add_circle</span>List Property</a>
+    <select data-lang-selector onchange="setLang(this.value)" title="Language" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-400 py-1.5 pl-2 pr-6 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="ro">RO</option><option value="en">EN</option><option value="de">DE</option><option value="hu">HU</option><option value="it">IT</option><option value="fr">FR</option></select>
+    <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary" href="list_property_v100.html">
+      <span class="material-symbols-outlined">add_circle</span><span data-i18n="nav.listProperty">List Property</span></a>
     <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition" onclick="document.documentElement.classList.toggle('dark')">
       <span class="material-symbols-outlined dark:hidden">dark_mode</span>
       <span class="material-symbols-outlined hidden dark:block">light_mode</span>
     </button>
     <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded font-medium text-sm transition flex items-center gap-1.5" href="#">
-      <span class="material-symbols-outlined text-sm">login</span>Sign In</a>
+      <span class="material-symbols-outlined text-sm">login</span><span data-i18n="nav.signIn">Sign In</span></a>
   </div>
 </div>
 </div>
@@ -68,8 +69,8 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
 
   <div class="text-center mb-10">
-    <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2">Contact Us</h1>
-    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] max-w-lg mx-auto">Have a question, suggestion, or need help? We'd love to hear from you.</p>
+    <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2" data-i18n="contact.title">Contact Us</h1>
+    <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] max-w-lg mx-auto" data-i18n="contact.subtitle">Have a question, suggestion, or need help? We'd love to hear from you.</p>
   </div>
 
   <div class="grid lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -82,7 +83,7 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
           <span class="material-symbols-outlined text-primary text-xl">location_on</span>
         </div>
         <div>
-          <p class="text-sm font-bold text-gray-900 dark:text-white mb-1">Address</p>
+          <p class="text-sm font-bold text-gray-900 dark:text-white mb-1" data-i18n="contact.address">Address</p>
           <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">Str. Proprietarilor 1<br/>Bucharest, Romania</p>
         </div>
       </div>
@@ -92,7 +93,7 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
           <span class="material-symbols-outlined text-primary text-xl">email</span>
         </div>
         <div>
-          <p class="text-sm font-bold text-gray-900 dark:text-white mb-1">Email</p>
+          <p class="text-sm font-bold text-gray-900 dark:text-white mb-1" data-i18n="contact.email">Email</p>
           <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">info@imobiro.ro</p>
           <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">support@imobiro.ro</p>
         </div>
@@ -103,9 +104,9 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
           <span class="material-symbols-outlined text-primary text-xl">call</span>
         </div>
         <div>
-          <p class="text-sm font-bold text-gray-900 dark:text-white mb-1">Phone</p>
+          <p class="text-sm font-bold text-gray-900 dark:text-white mb-1" data-i18n="auth.phone">Phone</p>
           <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">+40 123 456 789</p>
-          <p class="text-xs text-[#9ca3af] mt-1">Mon – Fri, 9:00 – 18:00</p>
+          <p class="text-xs text-[#9ca3af] mt-1" data-i18n="contact.phoneHours">Mon – Fri, 9:00 – 18:00</p>
         </div>
       </div>
 
@@ -114,10 +115,10 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
           <span class="material-symbols-outlined text-primary text-xl">schedule</span>
         </div>
         <div>
-          <p class="text-sm font-bold text-gray-900 dark:text-white mb-1">Business Hours</p>
-          <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">Monday – Friday: 9:00 – 18:00</p>
-          <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">Saturday: 10:00 – 14:00</p>
-          <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">Sunday: Closed</p>
+          <p class="text-sm font-bold text-gray-900 dark:text-white mb-1" data-i18n="contact.businessHours">Business Hours</p>
+          <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]" data-i18n="contact.hoursMonFri">Monday – Friday: 9:00 – 18:00</p>
+          <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]" data-i18n="contact.hoursSat">Saturday: 10:00 – 14:00</p>
+          <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]" data-i18n="contact.hoursSun">Sunday: Closed</p>
         </div>
       </div>
 
@@ -129,49 +130,49 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
       <form id="contact-form" onsubmit="submitContact(event)">
         <div class="grid sm:grid-cols-2 gap-4 mb-4">
           <div>
-            <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1.5 block">First Name</label>
+            <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1.5 block" data-i18n="auth.firstName">First Name</label>
             <input type="text" required class="w-full h-[42px] px-3 bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-[6px] text-sm text-gray-900 dark:text-white focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none" placeholder="Ion"/>
           </div>
           <div>
-            <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1.5 block">Last Name</label>
+            <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1.5 block" data-i18n="auth.lastName">Last Name</label>
             <input type="text" required class="w-full h-[42px] px-3 bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-[6px] text-sm text-gray-900 dark:text-white focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none" placeholder="Popescu"/>
           </div>
         </div>
 
         <div class="mb-4">
-          <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1.5 block">Email</label>
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1.5 block" data-i18n="contact.email">Email</label>
           <input type="email" required class="w-full h-[42px] px-3 bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-[6px] text-sm text-gray-900 dark:text-white focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none" placeholder="ion@example.com"/>
         </div>
 
         <div class="mb-4">
-          <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1.5 block">Subject</label>
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1.5 block" data-i18n="contact.subject">Subject</label>
           <div class="relative">
             <select required class="w-full h-[42px] px-3 bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-[6px] text-sm text-gray-900 dark:text-white focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none appearance-none pr-8">
-              <option value="">Select a topic...</option>
-              <option>General inquiry</option>
-              <option>Account support</option>
-              <option>Listing issue</option>
-              <option>Report a problem</option>
-              <option>Partnership / Business</option>
-              <option>Press / Media</option>
-              <option>Other</option>
+              <option value="" data-i18n="contact.subjSelect">Select a topic...</option>
+              <option data-i18n="contact.subjGeneral">General inquiry</option>
+              <option data-i18n="contact.subjAccount">Account support</option>
+              <option data-i18n="contact.subjListing">Listing issue</option>
+              <option data-i18n="contact.subjReport">Report a problem</option>
+              <option data-i18n="contact.subjPartnership">Partnership / Business</option>
+              <option data-i18n="contact.subjPress">Press / Media</option>
+              <option data-i18n="contact.subjOther">Other</option>
             </select>
             <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-[#6b7280] text-sm pointer-events-none">expand_more</span>
           </div>
         </div>
 
         <div class="mb-4">
-          <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1.5 block">Message</label>
-          <textarea required rows="5" class="w-full px-3 py-2.5 bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-[6px] text-sm text-gray-900 dark:text-white focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none resize-none" placeholder="Tell us how we can help..."></textarea>
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1.5 block" data-i18n="contact.message">Message</label>
+          <textarea required rows="5" class="w-full px-3 py-2.5 bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-[6px] text-sm text-gray-900 dark:text-white focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none resize-none" placeholder="Tell us how we can help..." data-i18n-placeholder="contact.messagePlaceholder"></textarea>
         </div>
 
         <div class="flex items-start gap-2 mb-6">
           <input type="checkbox" required class="w-4 h-4 mt-0.5 rounded border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] text-primary focus:ring-0 cursor-pointer"/>
-          <span class="text-xs text-[#6b7280] dark:text-[#9ca3af]">I agree to the <a href="privacy.html" class="text-primary hover:underline">Privacy Policy</a> and consent to my data being processed.</span>
+          <span class="text-xs text-[#6b7280] dark:text-[#9ca3af]"><span data-i18n="auth.agreeTo">I agree to the</span> <a href="privacy.html" data-i18n="auth.privacyPolicy" class="text-primary hover:underline">Privacy Policy</a> <span data-i18n="contact.consentEnd">and consent to my data being processed.</span></span>
         </div>
 
         <button type="submit" id="contact-submit" class="w-full sm:w-auto bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-lg font-bold text-sm transition flex items-center justify-center gap-2">
-          <span class="material-symbols-outlined text-sm">send</span> Send Message
+          <span class="material-symbols-outlined text-sm">send</span> <span data-i18n="contact.sendMessage">Send Message</span>
         </button>
       </form>
 
@@ -180,9 +181,9 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
         <div class="w-14 h-14 rounded-full bg-[rgba(37,99,235,0.1)] flex items-center justify-center mx-auto mb-4">
           <span class="material-symbols-outlined text-primary text-3xl">check_circle</span>
         </div>
-        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Message Sent</h3>
-        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mb-6">Thank you for reaching out. We'll get back to you within 1–2 business days.</p>
-        <button onclick="resetContact()" class="text-sm font-bold text-primary hover:text-primary-dark transition">Send another message</button>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2" data-i18n="contact.messageSent">Message Sent</h3>
+        <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mb-6" data-i18n="contact.successText">Thank you for reaching out. We'll get back to you within 1–2 business days.</p>
+        <button onclick="resetContact()" class="text-sm font-bold text-primary hover:text-primary-dark transition" data-i18n="contact.sendAnother">Send another message</button>
       </div>
 
     </div>
@@ -196,18 +197,18 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
 <div class="col-span-2 md:col-span-1">
 <div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary" style="font-size:22px">home</span><span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span></div>
-<p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-5" data-i18n="footer.tagline">Find your dream property with our extensive listings.</p>
 </div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="HOMEPAGE_v14.html">Home</a></li><li><a class="hover:text-primary" href="#">Properties</a></li><li><a class="hover:text-primary" href="#">Agents</a></li><li><a class="hover:text-primary" href="about.html">About</a></li></ul></div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Resources</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="pricing.html">Pricing</a></li><li><a class="hover:text-primary" href="faq.html">FAQ</a></li><li><a class="hover:text-primary" href="contact.html">Contact</a></li><li><a class="hover:text-primary" href="mortgage_calculator.html">Mortgage Calculator</a></li></ul></div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li><li>info@imobiro.ro</li><li>+40 123 456 789</li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.quickLinks">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="HOMEPAGE_v14.html" data-i18n="footer.home">Home</a></li><li><a class="hover:text-primary" href="#" data-i18n="footer.properties">Properties</a></li><li><a class="hover:text-primary" href="#" data-i18n="footer.agents">Agents</a></li><li><a class="hover:text-primary" href="about.html" data-i18n="footer.about">About</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.resources">Resources</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="pricing.html" data-i18n="footer.pricing">Pricing</a></li><li><a class="hover:text-primary" href="faq.html" data-i18n="footer.faq">FAQ</a></li><li><a class="hover:text-primary" href="contact.html" data-i18n="footer.contact">Contact</a></li><li><a class="hover:text-primary" href="mortgage_calculator.html" data-i18n="footer.mortgageCalc">Mortgage Calculator</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.contactUs">Contact Us</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li><li>info@imobiro.ro</li><li>+40 123 456 789</li></ul></div>
 </div>
 <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-<span class="text-xs text-gray-400">&copy; 2025 Imobiro.ro. All rights reserved.</span>
+<span class="text-xs text-gray-400" data-i18n="footer.copyright">&copy; 2025 Imobiro.ro. All rights reserved.</span>
 <div class="flex gap-4 text-xs text-gray-400">
-<a href="terms.html" class="hover:text-primary">Terms</a>
-<a href="privacy.html" class="hover:text-primary">Privacy</a>
-<a href="gdpr.html" class="hover:text-primary">GDPR</a>
+<a href="terms.html" class="hover:text-primary" data-i18n="footer.terms">Terms</a>
+<a href="privacy.html" class="hover:text-primary" data-i18n="footer.privacy">Privacy</a>
+<a href="gdpr.html" class="hover:text-primary" data-i18n="footer.gdpr">GDPR</a>
 </div>
 </div>
 </div></footer>
@@ -225,5 +226,6 @@ function resetContact() {
   document.getElementById('contact-success').classList.add('hidden');
 }
 </script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

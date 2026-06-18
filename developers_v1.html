@@ -8,13 +8,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
 <!-- Shared mock database (single source of truth) -->
-<script src="data/properties.js"></script>
-<script src="data/agencies.js"></script>
-<script src="data/agents.js"></script>
-<script src="data/developers.js"></script>
-<script src="data/complexes.js"></script>
-<script src="data/reviews.js"></script>
-<script src="data/imobiro.js"></script>
+<script>document.write('<scr'+'ipt src="data/properties.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agencies.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agents.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -78,15 +78,15 @@ tailwind.config = {
           <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
         </a>
         <div class="hidden xl:flex items-center space-x-6">
-          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
-          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Rent</a>
-          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Agencies</a>
-          <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="#">Developers</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.buy">Buy</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.rent">Rent</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.agencies">Agencies</a>
+          <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="#" data-i18n="nav.developers">Developers</a>
         </div>
       </div>
       <div class="flex items-center gap-3 shrink-0">
         <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition" href="#">
-          <span class="material-symbols-outlined" style="font-size:20px">add_circle</span>List Property
+          <span class="material-symbols-outlined" style="font-size:20px">add_circle</span><span data-i18n="nav.listProperty">List Property</span>
         </a>
         <div class="relative z-50">
           <details class="group relative">
@@ -105,7 +105,7 @@ tailwind.config = {
           <span class="material-symbols-outlined hidden dark:block">light_mode</span>
         </button>
         <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition flex items-center gap-1.5" href="#">
-          <span class="material-symbols-outlined text-sm">login</span>Sign In
+          <span class="material-symbols-outlined text-sm">login</span><span data-i18n="nav.signIn">Sign In</span>
         </a>
       </div>
     </div>
@@ -119,27 +119,27 @@ tailwind.config = {
       <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
         <div>
           <div class="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 mb-3">
-            <a href="HOMEPAGE_v14.html" class="hover:text-primary transition">Home</a>
+            <a href="HOMEPAGE_v14.html" class="hover:text-primary transition" data-i18n="footer.home">Home</a>
             <span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>
-            <span class="text-gray-900 dark:text-white font-medium">Developers</span>
+            <span class="text-gray-900 dark:text-white font-medium" data-i18n="nav.developers">Developers</span>
           </div>
-          <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2 leading-tight">Real Estate Developers</h1>
-          <p class="text-sm text-gray-500 dark:text-gray-400 max-w-xl">Discover Romania's top real estate developers. Residential, commercial, and mixed-use projects across major cities.</p>
+          <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-2  leading-tight" data-i18n="dv.title">Real Estate Developers</h1>
+          <p class="text-sm text-gray-500 dark:text-gray-400  max-w-xl" data-i18n="dv.subtitle">Discover Romania's top real estate developers. Residential, commercial, and mixed-use projects across major cities.</p>
         </div>
         <div class="flex items-center gap-6 shrink-0">
           <div class="text-center">
             <div class="text-[22px] font-extrabold text-primary leading-none mb-1" id="stat-devs">8</div>
-            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Developers</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500  dark:text-gray-400" data-i18n="nav.developers">Developers</div>
           </div>
           <div class="w-px h-10 bg-gray-200 dark:bg-gray-800"></div>
           <div class="text-center">
             <div class="text-[22px] font-extrabold text-gray-900 dark:text-white leading-none mb-1">92</div>
-            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Projects</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500  dark:text-gray-400" data-i18n="dv.projects">Projects</div>
           </div>
           <div class="w-px h-10 bg-gray-200 dark:bg-gray-800"></div>
           <div class="text-center">
             <div class="text-[22px] font-extrabold text-gray-900 dark:text-white leading-none mb-1">28,400+</div>
-            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Units</div>
+            <div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400" data-i18n="dv.units">Units</div>
           </div>
         </div>
       </div>
@@ -153,31 +153,31 @@ tailwind.config = {
     <div class="flex flex-wrap gap-3 items-center">
       <div class="relative" style="min-width:220px">
         <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" style="font-size:18px">search</span>
-        <input type="text" id="dev-search" placeholder="Search developers…" autocomplete="off"
+        <input type="text" id="dev-search" data-i18n-placeholder="dv.searchPlaceholder" placeholder="Search developers…" autocomplete="off"
           oninput="filterDevs()"
           class="w-full pl-9 pr-3 bg-gray-100 dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:border-[#6b7280] dark:focus:border-[#737373] rounded-md text-sm transition"
           style="height:42px"/>
       </div>
       <div class="flex items-center gap-1.5 flex-wrap">
-        <button class="spec-pill active px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="all"          onclick="setSpec(this)">All</button>
-        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Residential"         onclick="setSpec(this)">Residential</button>
-        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Commercial"          onclick="setSpec(this)">Commercial</button>
-        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Mixed"               onclick="setSpec(this)">Mixed</button>
-        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Offices"             onclick="setSpec(this)">Offices</button>
-        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Industrial"          onclick="setSpec(this)">Industrial</button>
+        <button class="spec-pill active px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="all"          onclick="setSpec(this)" data-i18n="ag.all">All</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Residential"         onclick="setSpec(this)" data-i18n="spec.Residential">Residential</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Commercial"          onclick="setSpec(this)" data-i18n="spec.Commercial">Commercial</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Mixed"               onclick="setSpec(this)" data-i18n="spec.Mixed">Mixed</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Offices"             onclick="setSpec(this)" data-i18n="spec.Offices">Offices</button>
+        <button class="spec-pill px-3 py-1.5 rounded-full text-xs font-medium border" data-spec="Industrial"          onclick="setSpec(this)" data-i18n="spec.Industrial">Industrial</button>
       </div>
       <div class="flex items-center gap-2 ml-auto shrink-0">
-        <span class="text-xs text-gray-500 dark:text-gray-400 hidden sm:inline">Sort:</span>
+        <span class="text-xs text-gray-500 dark:text-gray-400 hidden sm:inline" data-i18n="agc.sort">Sort:</span>
         <div class="relative">
           <select id="dev-sort" onchange="filterDevs()"
             class="bg-gray-100 dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] text-gray-700 dark:text-gray-300 text-xs font-medium rounded-md pl-3 pr-8 focus:outline-none focus:border-[#6b7280] cursor-pointer transition"
             style="height:36px; background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.5rem center; background-size:1em 1em;">
-            <option value="name-asc">Name A–Z</option>
-            <option value="name-desc">Name Z–A</option>
-            <option value="projects-desc">Most Active</option>
-            <option value="units-desc">Most Units</option>
-            <option value="founded-asc">Oldest First</option>
-            <option value="founded-desc">Newest First</option>
+            <option value="name-asc" data-i18n="agc.sortNameAsc">Name A–Z</option>
+            <option value="name-desc" data-i18n="agc.sortNameDesc">Name Z–A</option>
+            <option value="projects-desc" data-i18n="dv.sortActive">Most Active</option>
+            <option value="units-desc" data-i18n="dv.sortUnits">Most Units</option>
+            <option value="founded-asc" data-i18n="agc.sortOldest">Oldest First</option>
+            <option value="founded-desc" data-i18n="agc.sortNewest">Newest First</option>
           </select>
         </div>
       </div>
@@ -189,7 +189,7 @@ tailwind.config = {
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
   <div class="flex items-center justify-between mb-6">
     <p class="text-sm text-gray-500 dark:text-gray-400">
-      <span id="results-count" class="font-bold text-gray-900 dark:text-white">8</span> developers found
+      <span id="results-count" class="font-bold text-gray-900 dark:text-white">8</span> <span data-i18n="dv.found">developers found</span>
     </p>
   </div>
 
@@ -197,21 +197,21 @@ tailwind.config = {
 
   <div id="dev-empty" class="hidden py-20 flex flex-col items-center text-center">
     <span class="material-symbols-outlined text-gray-300 dark:text-gray-700 mb-4" style="font-size:56px">domain_disabled</span>
-    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">No developers found</h3>
-    <p class="text-sm text-gray-500 dark:text-gray-500 mb-5">Try different keywords or reset the filters.</p>
+    <h3 class="text-lg font-semibold text-gray-700 dark:text-gray-300  mb-2" data-i18n="dv.noneTitle">No developers found</h3>
+    <p class="text-sm text-gray-500 dark:text-gray-500  mb-5" data-i18n="agc.noneDesc">Try different keywords or reset the filters.</p>
     <button onclick="resetFilters()"
-      class="px-4 py-2 border border-[#d1d5db] dark:border-[#374151] rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition">
+      class="px-4 py-2 border border-[#d1d5db] dark:border-[#374151] rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition" data-i18n="agc.reset">
       Reset Filters
     </button>
   </div>
 
   <div class="mt-14 bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
     <div>
-      <h3 class="text-[22px] font-bold text-gray-900 dark:text-white mb-1">Are you a real estate developer?</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-400 max-w-lg">List your projects on Imobiro.ro and reach thousands of active buyers across Romania.</p>
+      <h3 class="text-[22px] font-bold text-gray-900 dark:text-white  mb-1" data-i18n="dv.ctaTitle">Are you a real estate developer?</h3>
+      <p class="text-sm text-gray-500 dark:text-gray-400  max-w-lg" data-i18n="dv.ctaDesc">List your projects on Imobiro.ro and reach thousands of active buyers across Romania.</p>
     </div>
     <a href="#" class="shrink-0 bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-lg font-bold text-sm transition flex items-center gap-2">
-      <span class="material-symbols-outlined" style="font-size:18px">add_business</span>Get Listed
+      <span class="material-symbols-outlined" style="font-size:18px">add_business</span><span data-i18n="agc.getListed">Get Listed</span>
     </a>
   </div>
 </div>
@@ -225,32 +225,32 @@ tailwind.config = {
           <span class="material-symbols-outlined text-primary" style="font-size:22px">home</span>
           <span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span>
         </div>
-        <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mb-5" data-i18n="footer.tagline">Find your dream property with our extensive listings.</p>
         <div class="flex gap-3">
           <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">public</span></a>
           <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">email</span></a>
         </div>
       </div>
       <div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.quickLinks">Quick Links</h4>
         <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
-          <li><a class="hover:text-primary" href="#">Home</a></li>
-          <li><a class="hover:text-primary" href="#">Properties</a></li>
-          <li><a class="hover:text-primary" href="#">Agencies</a></li>
-          <li><a class="hover:text-primary" href="#">Developers</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.home">Home</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.properties">Properties</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.agencies">Agencies</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.developers">Developers</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Property Types</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.propertyTypes">Property Types</h4>
         <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
-          <li><a class="hover:text-primary" href="#">Apartments</a></li>
-          <li><a class="hover:text-primary" href="#">Houses</a></li>
-          <li><a class="hover:text-primary" href="#">Commercial</a></li>
-          <li><a class="hover:text-primary" href="#">Land</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.apartments">Apartments</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.houses">Houses</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.commercial">Commercial</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.land">Land</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.contactUs">Contact Us</h4>
         <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
           <li>Str. Proprietarilor 1</li>
           <li>Bucharest, Romania</li>
@@ -260,10 +260,10 @@ tailwind.config = {
       </div>
     </div>
     <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <span class="text-xs text-gray-400">&copy; 2025 Imobiro.ro. All rights reserved.</span>
+      <span class="text-xs text-gray-400" data-i18n="footer.copyright">&copy; 2025 Imobiro.ro. All rights reserved.</span>
       <div class="flex items-center gap-2">
         <span class="material-symbols-outlined text-gray-400" style="font-size:16px">language</span>
-        <select class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
+        <select data-lang-selector onchange="setLang(this.value)" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
           style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em">
           <option value="ro">Română</option>
           <option value="en">English</option>
@@ -277,6 +277,7 @@ tailwind.config = {
 
 <!-- ─── JAVASCRIPT ─────────────────────────────────────────────────────────── -->
 <script>
+function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
 function toggleTheme() {
   var d = document.documentElement;
   if (d.classList.contains('dark')) { d.classList.remove('dark'); localStorage.theme = 'light'; }
@@ -300,7 +301,7 @@ function renderDevCard(dev, colorIdx) {
   var yearsActive = 2026 - dev.founded;
   var totalProjects = dev.completed + dev.ongoing;
   var specPills = dev.specialties.map(function(s) {
-    return '<span class="dark-spec-pill" style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:9999px;font-size:10px;font-weight:500;border:1px solid #e5e7eb;background:#F3F4F6;color:#6b7280">' + s + '</span>';
+    return '<span class="dark-spec-pill" style="display:inline-flex;align-items:center;padding:2px 10px;border-radius:9999px;font-size:10px;font-weight:500;border:1px solid #e5e7eb;background:#F3F4F6;color:#6b7280">' + T('spec.'+s, s) + '</span>';
   }).join('');
 
   return (
@@ -315,7 +316,7 @@ function renderDevCard(dev, colorIdx) {
           '</div>' +
           '<div class="flex items-center gap-1 text-[12px] text-gray-500 dark:text-gray-400">' +
             '<span class="material-symbols-outlined" style="font-size:13px">history</span>' +
-            '<span>' + yearsActive + ' yrs active · Est. ' + dev.founded + '</span>' +
+            '<span>' + yearsActive + ' ' + T('agc.yrsActiveEst','yrs active · Est.') + ' ' + dev.founded + '</span>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -324,15 +325,15 @@ function renderDevCard(dev, colorIdx) {
       '<div class="mx-5 mb-4 grid grid-cols-3 border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
         '<div class="py-3 text-center border-r border-[#e5e7eb] dark:border-[#222]">' +
           '<div class="text-[18px] font-extrabold text-primary leading-none mb-0.5">' + dev.completed + '</div>' +
-          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Completed</div>' +
+          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">' + T('dv.completed','Completed') + '</div>' +
         '</div>' +
         '<div class="py-3 text-center border-r border-[#e5e7eb] dark:border-[#222]">' +
           '<div class="text-[18px] font-extrabold text-gray-900 dark:text-white leading-none mb-0.5">' + dev.ongoing + '</div>' +
-          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Ongoing</div>' +
+          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">' + T('dv.ongoing','Ongoing') + '</div>' +
         '</div>' +
         '<div class="py-3 text-center">' +
           '<div class="text-[18px] font-extrabold text-gray-900 dark:text-white leading-none mb-0.5">' + dev.units.toLocaleString('en') + '</div>' +
-          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">Units</div>' +
+          '<div class="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">' + T('dv.units','Units') + '</div>' +
         '</div>' +
       '</div>' +
       '<div class="px-5 pb-4 flex items-center gap-4 border-t border-[#f3f4f6] dark:border-[#1a1a1a] pt-3">' +
@@ -347,10 +348,10 @@ function renderDevCard(dev, colorIdx) {
       '</div>' +
       '<div class="px-5 pb-5 mt-auto flex gap-2">' +
         '<a href="developer_detail_v1.html?id=' + dev.id + '" class="flex-1 bg-primary hover:bg-primary-dark text-white text-[13px] font-bold py-2 rounded-lg text-center transition flex items-center justify-center gap-1.5">' +
-          '<span class="material-symbols-outlined" style="font-size:15px">person</span>View Profile' +
+          '<span class="material-symbols-outlined" style="font-size:15px">person</span>' + T('agc.viewProfile','View Profile') + '' +
         '</a>' +
         '<a href="developer_detail_v1.html?id=' + dev.id + '&tab=projects" class="flex items-center gap-1 px-3 py-2 border border-[#e5e7eb] dark:border-[#374151] rounded-lg text-[12px] font-medium text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition whitespace-nowrap">' +
-          '<span class="material-symbols-outlined" style="font-size:14px">apartment</span>' + totalProjects + ' projects' +
+          '<span class="material-symbols-outlined" style="font-size:14px">apartment</span>' + totalProjects + ' ' + T('dv.projectsWord','projects') +
         '</a>' +
       '</div>' +
     '</div>'
@@ -425,6 +426,9 @@ function resetFilters() {
 }
 
 filterDevs();
+window.addEventListener('imobiro:langchange', filterDevs);
+window.addEventListener('load', filterDevs);
 </script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

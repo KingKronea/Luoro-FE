@@ -10,13 +10,14 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <!-- Shared mock database (per-type files) + access layer -->
-<script src="data/properties.js"></script>
-<script src="data/agencies.js"></script>
-<script src="data/agents.js"></script>
-<script src="data/developers.js"></script>
-<script src="data/complexes.js"></script>
-<script src="data/reviews.js"></script>
-<script src="data/imobiro.js"></script>
+<script>document.write('<scr'+'ipt src="data/properties.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agencies.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agents.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="nearby.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config={darkMode:"class",theme:{extend:{colors:{
   primary:"#2563EB","primary-dark":"#1d4ed8",
@@ -91,18 +92,19 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
         <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
       </a>
       <div class="hidden xl:flex items-center space-x-6">
-        <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
-        <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Rent</a>
-        <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="developers_v1.html">Developers</a>
+        <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.buy">Buy</a>
+        <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.rent">Rent</a>
+        <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="developers_v1.html" data-i18n="nav.developers">Developers</a>
       </div>
     </div>
     <div class="flex items-center gap-3">
+      <select data-lang-selector onchange="setLang(this.value)" title="Language" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-400 py-1.5 pl-2 pr-6 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="ro">RO</option><option value="en">EN</option><option value="de">DE</option><option value="hu">HU</option><option value="it">IT</option><option value="fr">FR</option></select>
       <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition">
         <span class="material-symbols-outlined dark:hidden">dark_mode</span>
         <span class="material-symbols-outlined hidden dark:block">light_mode</span>
       </button>
       <a href="login.html" class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition flex items-center gap-1.5">
-        <span class="material-symbols-outlined text-sm">login</span>Sign In
+        <span class="material-symbols-outlined text-sm">login</span><span data-i18n="nav.signIn">Sign In</span>
       </a>
     </div>
   </div>
@@ -187,9 +189,9 @@ function fmtPrice(n) {
   return '€' + n;
 }
 function statusLabel(s) {
-  if (s==='completed') return 'Completed';
-  if (s==='in-construction') return 'Under Construction';
-  return 'Coming Soon';
+  if (s==='completed') return T('cx.completed','Completed');
+  if (s==='in-construction') return T('cx.underConstruction','Under Construction');
+  return T('cx.comingSoon','Coming Soon');
 }
 function statusColor(s) {
   if (s==='completed') return {bg:'rgba(37,99,235,0.1)',text:'#2563EB'};
@@ -226,11 +228,13 @@ document.addEventListener('keydown', function(e){
 // ─── TOAST ────────────────────────────────────────────────────────────────────
 function showToast(msg) {
   var t = document.getElementById('toast');
+  if(window.t){var _v=window.t(msg); if(_v!==msg) msg=_v;}
   t.textContent = msg; t.style.display = 'block';
   setTimeout(function(){ t.style.display='none'; }, 3000);
 }
 
 // ─── THEME ────────────────────────────────────────────────────────────────────
+function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
 function toggleTheme() {
   var d = document.documentElement;
   if (d.classList.contains('dark')) { d.classList.remove('dark'); localStorage.theme='light'; }
@@ -248,27 +252,32 @@ function renderUnitDetail(ut, cx) {
   var el = document.getElementById('unit-detail');
   if (!el) return;
   var availColor = ut.available > 0 ? '#059669' : '#9ca3af';
-  var availText  = ut.available > 0 ? ut.available + ' units available' : (cx.status==='completed' ? 'Sold out' : 'TBA');
+  var availText  = ut.available > 0 ? ut.available + ' ' + T('cx.unitsAvailable','units available') : (cx.status==='completed' ? T('cx.soldOut','Sold out') : T('cx.tba','TBA'));
   el.innerHTML = (
     '<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">' +
       '<div class="bg-gray-50 dark:bg-black rounded-xl p-4 text-center">' +
-        '<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold mb-1">Surface</p>' +
+        '<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold mb-1">' + T('cx.surface','Surface') + '</p>' +
         '<p class="text-base font-bold text-gray-900 dark:text-white">' + ut.surfaceRange + '</p>' +
       '</div>' +
       '<div class="bg-gray-50 dark:bg-black rounded-xl p-4 text-center">' +
-        '<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold mb-1">Price From</p>' +
+        '<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold mb-1">' + T('cx.priceFrom','Price From') + '</p>' +
         '<p class="text-base font-bold text-primary">' + fmtPrice(ut.priceFrom) + '</p>' +
       '</div>' +
       '<div class="bg-gray-50 dark:bg-black rounded-xl p-4 text-center">' +
-        '<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold mb-1">Price To</p>' +
+        '<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold mb-1">' + T('cx.priceTo','Price To') + '</p>' +
         '<p class="text-base font-bold text-gray-900 dark:text-white">' + fmtPrice(ut.priceTo) + '</p>' +
       '</div>' +
       '<div class="bg-gray-50 dark:bg-black rounded-xl p-4 text-center">' +
-        '<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold mb-1">Available</p>' +
+        '<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold mb-1">' + T('cx.available','Available') + '</p>' +
         '<p class="text-base font-bold" style="color:' + availColor + '">' + availText + '</p>' +
       '</div>' +
     '</div>' +
-    '<p class="text-xs text-gray-400 dark:text-gray-600 mt-3">Prices are indicative and exclude VAT. Contact agent for exact unit availability and floor plans.</p>'
+    (ut.photos && ut.photos.length
+      ? '<div class="flex gap-2 mt-4 overflow-x-auto pb-1">' +
+          ut.photos.map(function(p,i){ return '<img src="'+p+'" loading="lazy" class="h-24 w-32 object-cover rounded-lg border border-gray-200 dark:border-gray-800 flex-shrink-0 cursor-pointer hover:opacity-90 transition" alt="'+ut.label+' unit photo" onclick="openLightbox(0)"/>'; }).join('') +
+        '</div>'
+      : '') +
+    '<p class="text-xs text-gray-400 dark:text-gray-600 mt-3">' + T('cx.unitDisclaimer','Prices are indicative and exclude VAT. Contact agent for exact unit availability and floor plans.') + '</p>'
   );
 }
 
@@ -276,11 +285,11 @@ function renderUnitDetail(ut, cx) {
 function submitContact(e) {
   e.preventDefault();
   var btn = document.getElementById('contact-btn');
-  btn.disabled = true; btn.textContent = 'Sending…';
+  btn.disabled = true; btn.textContent = T('cx.sending','Sending…');
   setTimeout(function(){
-    btn.disabled = false; btn.textContent = 'Send Enquiry';
+    btn.disabled = false; btn.textContent = T('cx.sendEnquiry','Send Enquiry');
     document.getElementById('contact-form').reset();
-    showToast('Your enquiry has been sent — we\'ll be in touch shortly.');
+    showToast('cx.enquirySent');
   }, 1200);
 }
 
@@ -316,10 +325,10 @@ function renderPage(cx) {
   // Stats bar
   var statsHtml = (
     '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">' +
-      stat('apartment', cx.units.toLocaleString('en') + ' units', 'Total Units') +
-      stat('key', cx.available > 0 ? cx.available + ' available' : (cx.status==='completed'?'Sold out':'Pre-sale'), 'Availability') +
-      stat('stacks', cx.floors + ' floors', 'Building Height') +
-      stat('calendar_month', cx.deliveryDate || 'TBA', 'Delivery') +
+      stat('apartment', cx.units.toLocaleString('en') + ' ' + T('cx.units','units'), T('cx.totalUnits','Total Units')) +
+      stat('key', cx.available > 0 ? cx.available + ' ' + T('cx.availableSuffix','available') : (cx.status==='completed'?T('cx.soldOut','Sold out'):T('cx.preSale','Pre-sale')), T('cx.availability','Availability')) +
+      stat('stacks', cx.floors + ' ' + T('cx.floors','floors'), T('cx.buildingHeight','Building Height')) +
+      stat('calendar_month', cx.deliveryDate || T('cx.tba','TBA'), T('cx.delivery','Delivery')) +
     '</div>'
   );
 
@@ -329,11 +338,11 @@ function renderPage(cx) {
     progressHtml = (
       '<div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-5 mt-4">' +
         '<div class="flex items-center justify-between mb-2">' +
-          '<span class="text-sm font-semibold text-gray-700 dark:text-gray-300">Construction Progress</span>' +
-          '<span class="text-sm font-bold text-primary">' + cx.progress + '% complete</span>' +
+          '<span class="text-sm font-semibold text-gray-700 dark:text-gray-300">' + T('cx.constructionProgress','Construction Progress') + '</span>' +
+          '<span class="text-sm font-bold text-primary">' + cx.progress + '% ' + T('cx.complete','complete') + '</span>' +
         '</div>' +
         '<div class="prog-track"><div class="prog-fill" style="width:'+cx.progress+'%"></div></div>' +
-        '<p class="text-xs text-gray-400 dark:text-gray-500 mt-2">Estimated delivery: <strong class="text-gray-600 dark:text-gray-300">' + (cx.deliveryDate||'TBA') + '</strong></p>' +
+        '<p class="text-xs text-gray-400 dark:text-gray-500 mt-2">' + T('cx.estDelivery','Estimated delivery: ') + '<strong class="text-gray-600 dark:text-gray-300">' + (cx.deliveryDate||T('cx.tba','TBA')) + '</strong></p>' +
       '</div>'
     );
   }
@@ -348,8 +357,8 @@ function renderPage(cx) {
   var unitsHtml = (
     '<div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden mt-4">' +
       '<div class="px-5 py-4 border-b border-gray-100 dark:border-gray-800">' +
-        '<h2 class="text-[16px] font-bold text-gray-900 dark:text-white">Available Unit Types</h2>' +
-        '<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Select a type to see pricing and surface details</p>' +
+        '<h2 class="text-[16px] font-bold text-gray-900 dark:text-white">' + T('cx.availableUnitTypes','Available Unit Types') + '</h2>' +
+        '<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">' + T('cx.selectType','Select a type to see pricing and surface details') + '</p>' +
       '</div>' +
       '<div class="p-5">' +
         '<div class="flex flex-wrap gap-2 mb-5">' + unitTabsHtml + '</div>' +
@@ -378,11 +387,11 @@ function renderPage(cx) {
   if (cx.amenities && cx.amenities.length) {
     amenitiesHtml = (
       '<div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-5 mt-4">' +
-        '<h2 class="text-[16px] font-bold text-gray-900 dark:text-white mb-4">Amenities & Features</h2>' +
+        '<h2 class="text-[16px] font-bold text-gray-900 dark:text-white mb-4">' + T('cx.amenities','Amenities & Features') + '</h2>' +
         '<div class="flex flex-wrap gap-2">' +
           cx.amenities.map(function(a){
             var m = AMENITY_META[a] || {icon:'check_circle',label:a};
-            return '<span class="amenity-chip"><span class="material-symbols-outlined text-primary" style="font-size:16px">'+m.icon+'</span>'+m.label+'</span>';
+            return '<span class="amenity-chip"><span class="material-symbols-outlined text-primary" style="font-size:16px">'+m.icon+'</span>'+T('cx.am_'+a, m.label)+'</span>';
           }).join('') +
         '</div>' +
       '</div>'
@@ -392,8 +401,8 @@ function renderPage(cx) {
   // About
   var aboutHtml = (
     '<div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-5 mt-4">' +
-      '<h2 class="text-[16px] font-bold text-gray-900 dark:text-white mb-3">About the Project</h2>' +
-      '<p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">' + (cx.description || 'No description available.') + '</p>' +
+      '<h2 class="text-[16px] font-bold text-gray-900 dark:text-white mb-3">' + T('cx.aboutProject','About the Project') + '</h2>' +
+      '<p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">' + (cx.description || T('cx.noDescription','No description available.')) + '</p>' +
       highlightsHtml +
     '</div>'
   );
@@ -415,10 +424,10 @@ function renderPage(cx) {
   var mapHtml = (
     '<div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden mt-4">' +
       '<div class="px-5 py-4 border-b border-gray-100 dark:border-gray-800">' +
-        '<h2 class="text-[16px] font-bold text-gray-900 dark:text-white">Location & Neighbourhood</h2>' +
+        '<h2 class="text-[16px] font-bold text-gray-900 dark:text-white">' + T('cx.location','Location & Neighbourhood') + '</h2>' +
       '</div>' +
       '<div id="complex-map"></div>' +
-      (poisHtml ? '<div class="p-5"><h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">Nearby</h3>'+poisHtml+'</div>' : '') +
+      (poisHtml ? '<div class="p-5"><h3 class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">' + T('cx.nearby','Nearby') + '</h3><div id="cx-nearby-list">'+poisHtml+'</div></div>' : '') +
     '</div>'
   );
 
@@ -426,7 +435,7 @@ function renderPage(cx) {
   var similar = COMPLEXES.filter(function(c){ return c.id!==cx.id; }).slice(0,3);
   var similarHtml = similar.length ? (
     '<div class="mt-8">' +
-      '<h2 class="text-[18px] font-bold text-gray-900 dark:text-white mb-4">Similar Complexes</h2>' +
+      '<h2 class="text-[18px] font-bold text-gray-900 dark:text-white mb-4">' + T('cx.similar','Similar Complexes') + '</h2>' +
       '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">' +
         similar.map(function(c){
           var s = statusColor(c.status);
@@ -438,7 +447,7 @@ function renderPage(cx) {
             '<div class="p-3">' +
               '<p class="text-sm font-bold text-gray-900 dark:text-white truncate">'+c.name+'</p>' +
               '<p class="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined" style="font-size:12px">location_on</span>'+c.location+'</p>' +
-              '<p class="text-sm font-extrabold text-primary mt-1.5">'+fmtPrice(c.priceMin)+'<span class="text-xs font-normal text-gray-400"> / from</span></p>' +
+              '<p class="text-sm font-extrabold text-primary mt-1.5">'+fmtPrice(c.priceMin)+'<span class="text-xs font-normal text-gray-400">' + T('cx.fromSuffix',' / from') + '</span></p>' +
             '</div>' +
           '</a>';
         }).join('') +
@@ -447,28 +456,47 @@ function renderPage(cx) {
   ) : '';
 
   // SIDEBAR
+  // Key facts + new-build offer chips
+  var FIN_LABEL={gray:'Gray structure',semi:'Semi-finished',turnkey:'Turnkey',furnished:'Furnished'};
+  function _kchip(txt,icon){ return '<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-black border border-gray-200 dark:border-gray-800 px-2 py-1 rounded-full">'+(icon?'<span class="material-symbols-outlined" style="font-size:13px">'+icon+'</span>':'')+txt+'</span>'; }
+  function _ochip(txt,icon){ return '<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-primary bg-primary/10 px-2 py-1 rounded-full"><span class="material-symbols-outlined" style="font-size:13px">'+icon+'</span>'+txt+'</span>'; }
+  var keyChips='';
+  if(cx.energyClass) keyChips+=_kchip(T('cx.energy','Energy ')+cx.energyClass,'bolt');
+  (cx.finishes||[]).forEach(function(f){ keyChips+=_kchip(T('cx.fin_'+f, FIN_LABEL[f]||f),'format_paint'); });
+  var offerChips='';
+  if(cx.vat9) offerChips+=_ochip(T('cx.vat9','VAT 9%'),'percent');
+  if(cx.installments) offerChips+=_ochip(T('cx.installments','Installments'),'payments');
+  if(cx.mortgage) offerChips+=_ochip(T('cx.mortgage','Mortgage'),'account_balance');
+  if(cx.nouacasa) offerChips+=_ochip(T('cx.nouacasa','Noua Casă'),'home_work');
+  if(cx.parkingIncl) offerChips+=_ochip(T('cx.parkingIncl','Parking incl.'),'local_parking');
+  if(cx.storageIncl) offerChips+=_ochip(T('cx.storageIncl','Storage incl.'),'inventory_2');
+  if(cx.promo) offerChips+=_ochip(T('cx.promotion','Promotion'),'sell');
+  if(cx.moveIn) offerChips+=_ochip(T('cx.moveIn','Move-in ready'),'login');
+  var chipsBlock=(keyChips||offerChips)?'<div class="flex flex-wrap gap-1.5 mb-4">'+keyChips+offerChips+'</div>':'';
+
   // Price card
   var priceCardHtml = (
     '<div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-5">' +
       (cx.priceMin > 0
-        ? '<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold mb-1">Starting from</p>' +
+        ? '<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-semibold mb-1">' + T('cx.startingFrom','Starting from') + '</p>' +
           '<p class="text-[28px] font-extrabold text-primary leading-none mb-1">' + fmtPrice(cx.priceMin) + '</p>' +
-          '<p class="text-xs text-gray-400 dark:text-gray-500 mb-4">Excl. VAT · ' + cx.surfaceMin + '–' + cx.surfaceMax + ' m²</p>'
-        : '<p class="text-base font-bold text-gray-900 dark:text-white mb-4">Price on request</p>') +
+          '<p class="text-xs text-gray-400 dark:text-gray-500 mb-4">' + T('cx.exclVat','Excl. VAT · ') + cx.surfaceMin + '–' + cx.surfaceMax + ' m²' + (cx.pricePerSqm ? ' · ≈€' + cx.pricePerSqm.toLocaleString('de-DE') + '/m²' : '') + '</p>'
+        : '<p class="text-base font-bold text-gray-900 dark:text-white mb-4">' + T('cx.priceOnRequest','Price on request') + '</p>') +
       '<div class="grid grid-cols-2 gap-2 mb-4">' +
         '<div class="bg-gray-50 dark:bg-black rounded-lg p-3 text-center">' +
-          '<p class="text-[11px] text-gray-500 dark:text-gray-400 font-semibold uppercase">Total Units</p>' +
+          '<p class="text-[11px] text-gray-500 dark:text-gray-400 font-semibold uppercase">' + T('cx.totalUnits','Total Units') + '</p>' +
           '<p class="text-base font-bold text-gray-900 dark:text-white">' + cx.units + '</p>' +
         '</div>' +
         '<div class="bg-gray-50 dark:bg-black rounded-lg p-3 text-center">' +
-          '<p class="text-[11px] text-gray-500 dark:text-gray-400 font-semibold uppercase">Available</p>' +
-          '<p class="text-base font-bold" style="color:'+(cx.available>0?'#059669':'#9ca3af')+';">' + (cx.available||'Sold out') + '</p>' +
+          '<p class="text-[11px] text-gray-500 dark:text-gray-400 font-semibold uppercase">' + T('cx.available','Available') + '</p>' +
+          '<p class="text-base font-bold" style="color:'+(cx.available>0?'#059669':'#9ca3af')+';">' + (cx.available||T('cx.soldOut','Sold out')) + '</p>' +
         '</div>' +
       '</div>' +
+      chipsBlock +
       '<a href="#contact-form" onclick="document.getElementById(\'contact-form-wrap\').scrollIntoView({behavior:\'smooth\'})" ' +
-        'class="block w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 rounded-lg text-center text-sm transition mb-2">Request Info & Pricing</a>' +
-      '<button onclick="showToast(\'Saved to favourites\')" class="w-full border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 font-semibold py-2.5 rounded-lg text-sm hover:border-primary hover:text-primary transition flex items-center justify-center gap-1.5">' +
-        '<span class="material-symbols-outlined text-[16px]">favorite_border</span>Save Complex' +
+        'class="block w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 rounded-lg text-center text-sm transition mb-2">' + T('cx.requestInfoPricing','Request Info & Pricing') + '</a>' +
+      '<button onclick="showToast(\'cx.savedFav\')" class="w-full border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 font-semibold py-2.5 rounded-lg text-sm hover:border-primary hover:text-primary transition flex items-center justify-center gap-1.5">' +
+        '<span class="material-symbols-outlined text-[16px]">favorite_border</span>' + T('cx.saveComplex','Save Complex') + '' +
       '</button>' +
     '</div>'
   );
@@ -476,12 +504,12 @@ function renderPage(cx) {
   // Developer card
   var devCardHtml = (
     '<div class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-5 mt-4">' +
-      '<p class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">Developer</p>' +
+      '<p class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">' + T('cx.developer','Developer') + '</p>' +
       '<div class="flex items-center gap-3 mb-4">' +
         '<div class="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-white text-sm flex-shrink-0" style="background:'+devColor+'">'+cx.devInitials+'</div>' +
         '<div>' +
-          '<p class="text-sm font-bold text-gray-900 dark:text-white">' + cx.devName + '</p>' +
-          '<a href="developer_detail_v1.html?id='+cx.devId+'" class="text-xs text-primary hover:text-primary-dark font-medium transition">View full profile →</a>' +
+          '<p class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1">' + cx.devName + (cx.verified ? '<span class="material-symbols-outlined text-primary" style="font-size:15px" title="' + T('cx.verifiedDev','Verified developer') + '">verified</span>' : '') + '</p>' +
+          '<a href="developer_detail_v1.html?id='+cx.devId+'" class="text-xs text-primary hover:text-primary-dark font-medium transition">' + T('cx.viewProfile','View full profile →') + '</a>' +
         '</div>' +
       '</div>' +
       '<div class="space-y-2">' +
@@ -498,27 +526,27 @@ function renderPage(cx) {
   // Contact form
   var contactFormHtml = (
     '<div id="contact-form-wrap" class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-xl p-5 mt-4">' +
-      '<h3 class="text-sm font-bold text-gray-900 dark:text-white mb-4">Request Information</h3>' +
+      '<h3 class="text-sm font-bold text-gray-900 dark:text-white mb-4">' + T('cx.requestInformation','Request Information') + '</h3>' +
       '<form id="contact-form" onsubmit="submitContact(event)" class="space-y-3">' +
-        '<input type="text" placeholder="Your name" required ' +
+        '<input type="text" placeholder="' + T('cx.yourName','Your name') + '" required ' +
           'class="w-full h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-white dark:bg-black text-gray-900 dark:text-white focus:border-primary outline-none transition placeholder-gray-400"/>' +
-        '<input type="email" placeholder="Email address" required ' +
+        '<input type="email" placeholder="' + T('cx.emailAddr','Email address') + '" required ' +
           'class="w-full h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-white dark:bg-black text-gray-900 dark:text-white focus:border-primary outline-none transition placeholder-gray-400"/>' +
-        '<input type="tel" placeholder="Phone number" ' +
+        '<input type="tel" placeholder="' + T('cx.phoneNum','Phone number') + '" ' +
           'class="w-full h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-white dark:bg-black text-gray-900 dark:text-white focus:border-primary outline-none transition placeholder-gray-400"/>' +
         '<select class="w-full h-10 border border-gray-200 dark:border-gray-700 rounded-lg px-3 text-sm bg-white dark:bg-black text-gray-600 dark:text-gray-400 focus:border-primary outline-none transition">' +
-          '<option value="">Interest in…</option>' +
+          '<option value="">' + T('cx.interestIn','Interest in…') + '</option>' +
           cx.unitTypes.map(function(ut){ return '<option>'+ut.label+' ('+ut.surfaceRange+')</option>'; }).join('') +
-          '<option>Investment / Rental</option>' +
-          '<option>General Enquiry</option>' +
+          '<option>' + T('cx.investRental','Investment / Rental') + '</option>' +
+          '<option>' + T('cx.generalEnquiry','General Enquiry') + '</option>' +
         '</select>' +
-        '<textarea rows="3" placeholder="Your message (optional)" ' +
+        '<textarea rows="3" placeholder="' + T('cx.yourMessage','Your message (optional)') + '" ' +
           'class="w-full border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2.5 text-sm bg-white dark:bg-black text-gray-900 dark:text-white focus:border-primary outline-none transition resize-none placeholder-gray-400"></textarea>' +
         '<label class="flex items-start gap-2 cursor-pointer">' +
           '<input type="checkbox" required class="accent-primary mt-0.5 flex-shrink-0"/>' +
-          '<span class="text-xs text-gray-500 dark:text-gray-400">I agree to the <a href="terms.html" class="text-primary hover:underline">Terms</a> and <a href="privacy.html" class="text-primary hover:underline">Privacy Policy</a></span>' +
+          '<span class="text-xs text-gray-500 dark:text-gray-400">' + T('cx.agreePre','I agree to the ') + '<a href="terms.html" class="text-primary hover:underline">' + T('cx.terms','Terms') + '</a>' + T('cx.and',' and ') + '<a href="privacy.html" class="text-primary hover:underline">' + T('cx.privacy','Privacy Policy') + '</a></span>' +
         '</label>' +
-        '<button id="contact-btn" type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-2.5 rounded-lg text-sm transition">Send Enquiry</button>' +
+        '<button id="contact-btn" type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-bold py-2.5 rounded-lg text-sm transition">' + T('cx.sendEnquiry','Send Enquiry') + '</button>' +
       '</form>' +
     '</div>'
   );
@@ -527,9 +555,9 @@ function renderPage(cx) {
   document.getElementById('page-root').innerHTML = (
     // Breadcrumb
     '<nav class="flex items-center gap-1.5 text-xs text-gray-400 mb-4">' +
-      '<a href="HOMEPAGE_v14.html" class="hover:text-primary transition">Home</a>' +
+      '<a href="HOMEPAGE_v14.html" class="hover:text-primary transition">' + T('footer.home','Home') + '</a>' +
       '<span class="material-symbols-outlined text-[14px]">chevron_right</span>' +
-      '<a href="developers_v1.html" class="hover:text-primary transition">Developers</a>' +
+      '<a href="developers_v1.html" class="hover:text-primary transition">' + T('nav.developers','Developers') + '</a>' +
       '<span class="material-symbols-outlined text-[14px]">chevron_right</span>' +
       '<a href="developer_detail_v1.html?id='+cx.devId+'&tab=projects" class="hover:text-primary transition">'+cx.devName+'</a>' +
       '<span class="material-symbols-outlined text-[14px]">chevron_right</span>' +
@@ -548,15 +576,15 @@ function renderPage(cx) {
           '</div>' +
           '<a href="developer_detail_v1.html?id='+cx.devId+'" class="inline-flex items-center gap-1.5 mt-2 text-sm text-primary hover:text-primary-dark font-medium transition">' +
             '<div class="w-5 h-5 rounded flex items-center justify-center text-white text-[9px] font-black" style="background:'+devColor+'">'+cx.devInitials.slice(0,2)+'</div>' +
-            'by '+cx.devName +
+            T('cx.by','by ')+cx.devName +
           '</a>' +
         '</div>' +
         '<div class="flex items-center gap-2 flex-shrink-0">' +
-          '<button onclick="showToast(\'Saved to favourites\')" class="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition text-sm font-medium">' +
-            '<span class="material-symbols-outlined text-[18px]">favorite_border</span>Save' +
+          '<button onclick="showToast(\'cx.savedFav\')" class="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition text-sm font-medium">' +
+            '<span class="material-symbols-outlined text-[18px]">favorite_border</span>' + T('cx.save','Save') + '' +
           '</button>' +
-          '<button onclick="if(navigator.share){navigator.share({title:\''+cx.name+'\',url:window.location.href})}else{navigator.clipboard.writeText(window.location.href);showToast(\'Link copied\')}" class="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition text-sm font-medium">' +
-            '<span class="material-symbols-outlined text-[18px]">share</span>Share' +
+          '<button onclick="if(navigator.share){navigator.share({title:\''+cx.name+'\',url:window.location.href})}else{navigator.clipboard.writeText(window.location.href);showToast(\'cx.linkCopied\')}" class="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition text-sm font-medium">' +
+            '<span class="material-symbols-outlined text-[18px]">share</span>' + T('cx.share','Share') + '' +
           '</button>' +
         '</div>' +
       '</div>' +
@@ -598,6 +626,30 @@ function renderPage(cx) {
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'© OpenStreetMap'}).addTo(map);
     L.circleMarker([lat,lng], {radius:10,fillColor:'#2563EB',color:'white',weight:3,fillOpacity:1})
       .addTo(map).bindPopup('<b>'+cx.name+'</b><br>'+cx.location).openPopup();
+
+    // "What's nearby" — upgrade the static cx.pois list to REAL nearest places (live OSM)
+    // + drop POI markers on the map. Silently keeps the static fallback if Overpass is unreachable.
+    if (window.IMOBIRO_NEARBY) {
+      IMOBIRO_NEARBY.fetchNearby(lat, lng, function (list) {
+        if (!list || !list.length) return;                 // keep the static cx.pois fallback
+        var picks = IMOBIRO_NEARBY.nearestPerCat(list, 6);
+        var host = document.getElementById('cx-nearby-list');
+        if (host) host.innerHTML = picks.map(function (p) {
+          return '<div class="poi-row">' +
+            '<div class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center flex-shrink-0">' +
+              '<span class="material-symbols-outlined text-primary" style="font-size:16px">' + p.icon + '</span>' +
+            '</div>' +
+            '<div class="flex-1 min-w-0"><p class="text-sm font-semibold text-gray-900 dark:text-white truncate">' + p.name + '</p></div>' +
+            '<span class="text-xs font-bold text-gray-500 dark:text-gray-400 flex-shrink-0 ml-2 whitespace-nowrap">' + p.dist + '</span>' +
+          '</div>';
+        }).join('');
+        picks.forEach(function (p) {
+          L.circleMarker([p.lat, p.lng], { radius:5, fillColor:'#2563EB', color:'#ffffff', weight:2, fillOpacity:0.9 })
+            .addTo(map)
+            .bindPopup('<b>' + p.name + '</b><br>' + (IMOBIRO_NEARBY.CATS[p.cat] ? IMOBIRO_NEARBY.CATS[p.cat].label : p.cat) + ' · ' + p.dist);
+        });
+      });
+    }
   }, 100);
 
   // Init first unit tab
@@ -621,7 +673,10 @@ function stat(icon, val, label) {
   var id = new URLSearchParams(window.location.search).get('id') || 'n2';
   currentComplex = getComplex(id);
   renderPage(currentComplex);
+  window.addEventListener('imobiro:langchange', function(){ if(currentComplex) renderPage(currentComplex); });
+  window.addEventListener('load', function(){ if(currentComplex) renderPage(currentComplex); });
 })();
 </script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

@@ -46,20 +46,21 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
       <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
     </a>
     <div class="hidden md:flex items-center space-x-6">
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Rent</a>
-      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Agencies</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.buy">Buy</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.rent">Rent</a>
+      <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.agencies">Agencies</a>
     </div>
   </div>
   <div class="flex items-center gap-3">
-    <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary" href="list_property_v72.html">
-      <span class="material-symbols-outlined">add_circle</span>List Property</a>
+    <select data-lang-selector onchange="setLang(this.value)" title="Language" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs font-medium text-gray-600 dark:text-gray-400 py-1.5 pl-2 pr-6 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="ro">RO</option><option value="en">EN</option><option value="de">DE</option><option value="hu">HU</option><option value="it">IT</option><option value="fr">FR</option></select>
+    <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary" href="list_property_v100.html">
+      <span class="material-symbols-outlined">add_circle</span><span data-i18n="nav.listProperty">List Property</span></a>
     <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition" onclick="document.documentElement.classList.toggle('dark')">
       <span class="material-symbols-outlined dark:hidden">dark_mode</span>
       <span class="material-symbols-outlined hidden dark:block">light_mode</span>
     </button>
     <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded font-medium text-sm transition flex items-center gap-1.5" href="#">
-      <span class="material-symbols-outlined text-sm">login</span>Sign In</a>
+      <span class="material-symbols-outlined text-sm">login</span><span data-i18n="nav.signIn">Sign In</span></a>
   </div>
 </div>
 </div>
@@ -71,20 +72,20 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
   <!-- Hero -->
   <div class="bg-white dark:bg-[#111] border-b border-[#e5e7eb] dark:border-[#222]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center">
-      <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-3">Blog Imobiro</h1>
-      <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] max-w-2xl mx-auto leading-relaxed">Ghiduri, analize de piață și sfaturi practice pentru cumpărători, chiriași, vânzători și investitori imobiliari din România.</p>
+      <h1 class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-3" data-i18n="blog.title">Blog Imobiro</h1>
+      <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] max-w-2xl mx-auto leading-relaxed" data-i18n="blog.subtitle">Ghiduri, analize de piață și sfaturi practice pentru cumpărători, chiriași, vânzători și investitori imobiliari din România.</p>
     </div>
   </div>
 
   <!-- Category Filter -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-2">
     <div class="flex items-center gap-2 flex-wrap" id="category-filters">
-      <button class="blog-cat-btn active px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="all">Toate</button>
-      <button class="blog-cat-btn px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="ghid">Ghiduri</button>
-      <button class="blog-cat-btn px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="piata">Piața imobiliară</button>
-      <button class="blog-cat-btn px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="investitii">Investiții</button>
-      <button class="blog-cat-btn px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="legal">Legal & Taxe</button>
-      <button class="blog-cat-btn px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="design">Design & Renovare</button>
+      <button class="blog-cat-btn active px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="all" data-i18n="blog.catAll">Toate</button>
+      <button class="blog-cat-btn px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="ghid" data-i18n="blog.catGhiduri">Ghiduri</button>
+      <button class="blog-cat-btn px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="piata" data-i18n="blog.catPiata">Piața imobiliară</button>
+      <button class="blog-cat-btn px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="investitii" data-i18n="blog.catInvestitii">Investiții</button>
+      <button class="blog-cat-btn px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="legal" data-i18n="blog.catLegal">Legal & Taxe</button>
+      <button class="blog-cat-btn px-3 py-1.5 rounded-full text-xs font-medium border transition" data-cat="design" data-i18n="blog.catDesign">Design & Renovare</button>
     </div>
   </div>
 
@@ -97,11 +98,11 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
         </div>
         <div class="p-6 lg:p-8 flex flex-col justify-center">
           <div class="flex items-center gap-2 mb-3">
-            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary">Piața imobiliară</span>
-            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(245,158,11,0.1)] text-[#d97706]">Featured</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary" data-i18n="blog.catPiata">Piața imobiliară</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(245,158,11,0.1)] text-[#d97706]" data-i18n="blog.featured">Featured</span>
           </div>
-          <h2 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2 group-hover:text-primary transition">Raport piața imobiliară România — T2 2026</h2>
-          <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed mb-4">Analiză completă a prețurilor pe cele mai importante piețe din România: București, Cluj, Timișoara, Iași și Brașov. Tendințe, cerere vs. ofertă și previziuni pentru restul anului.</p>
+          <h2 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2 group-hover:text-primary transition" data-i18n="blog.t0">Raport piața imobiliară România — T2 2026</h2>
+          <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] leading-relaxed mb-4" data-i18n="blog.e0">Analiză completă a prețurilor pe cele mai importante piețe din România: București, Cluj, Timișoara, Iași și Brașov. Tendințe, cerere vs. ofertă și previziuni pentru restul anului.</p>
           <div class="flex items-center gap-3 text-xs text-[#6b7280] dark:text-[#9ca3af]">
             <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> 28 Mai 2026</span>
             <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> 8 min citire</span>
@@ -120,9 +121,9 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
           <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=260&fit=crop" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"/>
         </div>
         <div class="p-4">
-          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary">Ghid</span>
-          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition">Ghid complet: Prima ta achiziție imobiliară</h3>
-          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2">Tot ce trebuie să știi înainte de a cumpăra primul apartament — de la buget și credit ipotecar la acte și notar.</p>
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary" data-i18n="blog.badgeGhid">Ghid</span>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition" data-i18n="blog.t1">Ghid complet: Prima ta achiziție imobiliară</h3>
+          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2" data-i18n="blog.e1">Tot ce trebuie să știi înainte de a cumpăra primul apartament — de la buget și credit ipotecar la acte și notar.</p>
           <div class="flex items-center gap-3 text-[10px] text-[#9ca3af] mt-3">
             <span>20 Mai 2026</span>
             <span>6 min citire</span>
@@ -135,9 +136,9 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
           <img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=400&h=260&fit=crop" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"/>
         </div>
         <div class="p-4">
-          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary">Investiții</span>
-          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition">Top 5 cartiere pentru investiții în București</h3>
-          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2">Randamente de 5-8% din chirii, potențial de creștere și acces la transport — care sunt cele mai bune zone?</p>
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary" data-i18n="blog.catInvestitii">Investiții</span>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition" data-i18n="blog.t2">Top 5 cartiere pentru investiții în București</h3>
+          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2" data-i18n="blog.e2">Randamente de 5-8% din chirii, potențial de creștere și acces la transport — care sunt cele mai bune zone?</p>
           <div class="flex items-center gap-3 text-[10px] text-[#9ca3af] mt-3">
             <span>15 Mai 2026</span>
             <span>5 min citire</span>
@@ -150,9 +151,9 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
           <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&h=260&fit=crop" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"/>
         </div>
         <div class="p-4">
-          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary">Legal & Taxe</span>
-          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition">Taxe la vânzarea unui apartament în 2026</h3>
-          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2">Impozit pe venit, taxe notariale, comision agenție — cât costă cu adevărat să vinzi o proprietate?</p>
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary" data-i18n="blog.catLegal">Legal & Taxe</span>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition" data-i18n="blog.t3">Taxe la vânzarea unui apartament în 2026</h3>
+          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2" data-i18n="blog.e3">Impozit pe venit, taxe notariale, comision agenție — cât costă cu adevărat să vinzi o proprietate?</p>
           <div class="flex items-center gap-3 text-[10px] text-[#9ca3af] mt-3">
             <span>10 Mai 2026</span>
             <span>4 min citire</span>
@@ -165,9 +166,9 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
           <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=400&h=260&fit=crop" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"/>
         </div>
         <div class="p-4">
-          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary">Design & Renovare</span>
-          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition">Renovare apartament vechi: buget, pași, timeline</h3>
-          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2">Ghid practic pentru renovarea unui apartament din blocurile anilor '80 — de la demolare la finisaje.</p>
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary" data-i18n="blog.catDesign">Design & Renovare</span>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition" data-i18n="blog.t4">Renovare apartament vechi: buget, pași, timeline</h3>
+          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2" data-i18n="blog.e4">Ghid practic pentru renovarea unui apartament din blocurile anilor ’80 — de la demolare la finisaje.</p>
           <div class="flex items-center gap-3 text-[10px] text-[#9ca3af] mt-3">
             <span>5 Mai 2026</span>
             <span>7 min citire</span>
@@ -180,9 +181,9 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
           <img src="https://images.unsplash.com/photo-1560520031-3a4dc4e9de0c?w=400&h=260&fit=crop" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"/>
         </div>
         <div class="p-4">
-          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary">Ghid</span>
-          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition">Cum să alegi agentul imobiliar potrivit</h3>
-          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2">Întrebări pe care să le pui, semnale de alarmă și ce ar trebui să ofere un agent profesionist.</p>
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary" data-i18n="blog.badgeGhid">Ghid</span>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition" data-i18n="blog.t5">Cum să alegi agentul imobiliar potrivit</h3>
+          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2" data-i18n="blog.e5">Întrebări pe care să le pui, semnale de alarmă și ce ar trebui să ofere un agent profesionist.</p>
           <div class="flex items-center gap-3 text-[10px] text-[#9ca3af] mt-3">
             <span>28 Apr 2026</span>
             <span>4 min citire</span>
@@ -195,9 +196,9 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
           <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=260&fit=crop" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"/>
         </div>
         <div class="p-4">
-          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary">Piața imobiliară</span>
-          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition">Cluj-Napoca vs. București: unde merită să cumperi?</h3>
-          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2">Comparație detaliată între cele mai mari două piețe imobiliare din România — prețuri, calitate, perspectivă.</p>
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary" data-i18n="blog.catPiata">Piața imobiliară</span>
+          <h3 class="text-sm font-bold text-gray-900 dark:text-white mt-2 mb-1 group-hover:text-primary transition" data-i18n="blog.t6">Cluj-Napoca vs. București: unde merită să cumperi?</h3>
+          <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] leading-relaxed line-clamp-2" data-i18n="blog.e6">Comparație detaliată între cele mai mari două piețe imobiliare din România — prețuri, calitate, perspectivă.</p>
           <div class="flex items-center gap-3 text-[10px] text-[#9ca3af] mt-3">
             <span>20 Apr 2026</span>
             <span>6 min citire</span>
@@ -209,8 +210,8 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
 
     <!-- Load More -->
     <div class="text-center mt-8">
-      <button class="border border-[#e5e7eb] dark:border-[#222] rounded-lg px-6 py-2.5 text-sm font-medium text-[#6b7280] dark:text-[#9ca3af] hover:border-primary hover:text-primary transition inline-flex items-center gap-2" onclick="this.textContent='Se încarcă...'; setTimeout(function(){ document.querySelector('[data-loadmore]').textContent='Nu mai sunt articole.'; }, 800)" data-loadmore>
-        Încarcă mai multe articole
+      <button class="border border-[#e5e7eb] dark:border-[#222] rounded-lg px-6 py-2.5 text-sm font-medium text-[#6b7280] dark:text-[#9ca3af] hover:border-primary hover:text-primary transition inline-flex items-center gap-2" onclick="this.textContent=(window.t?t('blog.loading'):'Se încarcă...'); setTimeout(function(){ document.querySelector('[data-loadmore]').textContent=(window.t?t('blog.noMore'):'Nu mai sunt articole.'); }, 800)" data-loadmore>
+        <span data-i18n="blog.loadMore">Încarcă mai multe articole</span>
       </button>
     </div>
   </div>
@@ -223,18 +224,18 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
 <div class="col-span-2 md:col-span-1">
 <div class="flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-primary" style="font-size:22px">home</span><span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span></div>
-<p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-5" data-i18n="footer.tagline">Find your dream property with our extensive listings.</p>
 </div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="HOMEPAGE_v14.html">Home</a></li><li><a class="hover:text-primary" href="#">Properties</a></li><li><a class="hover:text-primary" href="#">Agents</a></li><li><a class="hover:text-primary" href="about.html">About</a></li></ul></div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Resources</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="pricing.html">Pricing</a></li><li><a class="hover:text-primary" href="faq.html">FAQ</a></li><li><a class="hover:text-primary" href="contact.html">Contact</a></li><li><a class="hover:text-primary" href="mortgage_calculator.html">Mortgage Calculator</a></li></ul></div>
-<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li><li>info@imobiro.ro</li><li>+40 123 456 789</li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.quickLinks">Quick Links</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="HOMEPAGE_v14.html" data-i18n="footer.home">Home</a></li><li><a class="hover:text-primary" href="#" data-i18n="footer.properties">Properties</a></li><li><a class="hover:text-primary" href="#" data-i18n="footer.agents">Agents</a></li><li><a class="hover:text-primary" href="about.html" data-i18n="footer.about">About</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.resources">Resources</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li><a class="hover:text-primary" href="pricing.html" data-i18n="footer.pricing">Pricing</a></li><li><a class="hover:text-primary" href="faq.html" data-i18n="footer.faq">FAQ</a></li><li><a class="hover:text-primary" href="contact.html" data-i18n="footer.contact">Contact</a></li><li><a class="hover:text-primary" href="mortgage_calculator.html" data-i18n="footer.mortgageCalc">Mortgage Calculator</a></li></ul></div>
+<div><h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.contactUs">Contact Us</h4><ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400"><li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li><li>info@imobiro.ro</li><li>+40 123 456 789</li></ul></div>
 </div>
 <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-<span class="text-xs text-gray-400">&copy; 2025 Imobiro.ro. All rights reserved.</span>
+<span class="text-xs text-gray-400" data-i18n="footer.copyright">&copy; 2025 Imobiro.ro. All rights reserved.</span>
 <div class="flex gap-4 text-xs text-gray-400">
-<a href="terms.html" class="hover:text-primary">Terms</a>
-<a href="privacy.html" class="hover:text-primary">Privacy</a>
-<a href="gdpr.html" class="hover:text-primary">GDPR</a>
+<a href="terms.html" class="hover:text-primary" data-i18n="footer.terms">Terms</a>
+<a href="privacy.html" class="hover:text-primary" data-i18n="footer.privacy">Privacy</a>
+<a href="gdpr.html" class="hover:text-primary" data-i18n="footer.gdpr">GDPR</a>
 </div>
 </div>
 </div></footer>
@@ -283,5 +284,6 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
 </script>
 
 <script src="cookie-banner.js"></script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

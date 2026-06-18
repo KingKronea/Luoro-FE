@@ -8,13 +8,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
 <!-- Shared mock database -->
-<script src="data/properties.js"></script>
-<script src="data/agencies.js"></script>
-<script src="data/agents.js"></script>
-<script src="data/developers.js"></script>
-<script src="data/complexes.js"></script>
-<script src="data/reviews.js"></script>
-<script src="data/imobiro.js"></script>
+<script>document.write('<scr'+'ipt src="data/properties.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agencies.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agents.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -91,15 +91,15 @@ tailwind.config = {
           <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
         </a>
         <div class="hidden xl:flex items-center space-x-6">
-          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="search_page_v100.html">Buy</a>
-          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="search_page_v100.html">Rent</a>
-          <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="agencies_v1.html">Agencies</a>
-          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="developers_v1.html">Developers</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="search_page_v100.html" data-i18n="nav.buy">Buy</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="search_page_v100.html" data-i18n="nav.rent">Rent</a>
+          <a class="text-primary font-semibold h-16 flex items-center px-1 border-b-2 border-primary" href="agencies_v1.html" data-i18n="nav.agencies">Agencies</a>
+          <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="developers_v1.html" data-i18n="nav.developers">Developers</a>
         </div>
       </div>
       <div class="flex items-center gap-3 shrink-0">
-        <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition" href="list_property_v72.html">
-          <span class="material-symbols-outlined" style="font-size:20px">add_circle</span>List Property
+        <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition" href="list_property_v100.html">
+          <span class="material-symbols-outlined" style="font-size:20px">add_circle</span><span data-i18n="nav.listProperty">List Property</span>
         </a>
         <div class="relative z-50">
           <details class="group relative">
@@ -118,7 +118,7 @@ tailwind.config = {
           <span class="material-symbols-outlined hidden dark:block">light_mode</span>
         </button>
         <a class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg font-medium text-sm transition flex items-center gap-1.5" href="#">
-          <span class="material-symbols-outlined text-sm">login</span>Sign In
+          <span class="material-symbols-outlined text-sm">login</span><span data-i18n="nav.signIn">Sign In</span>
         </a>
       </div>
     </div>
@@ -136,32 +136,32 @@ tailwind.config = {
           <span class="material-symbols-outlined text-primary" style="font-size:22px">home</span>
           <span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span>
         </div>
-        <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mb-5" data-i18n="footer.tagline">Find your dream property with our extensive listings.</p>
         <div class="flex gap-3">
           <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">public</span></a>
           <a class="text-gray-400 hover:text-primary transition" href="#"><span class="material-symbols-outlined">email</span></a>
         </div>
       </div>
       <div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Quick Links</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.quickLinks">Quick Links</h4>
         <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
-          <li><a class="hover:text-primary" href="HOMEPAGE_v14.html">Home</a></li>
-          <li><a class="hover:text-primary" href="search_page_v100.html">Properties</a></li>
-          <li><a class="hover:text-primary" href="agencies_v1.html">Agencies</a></li>
-          <li><a class="hover:text-primary" href="developers_v1.html">Developers</a></li>
+          <li><a class="hover:text-primary" href="HOMEPAGE_v14.html" data-i18n="footer.home">Home</a></li>
+          <li><a class="hover:text-primary" href="search_page_v100.html" data-i18n="footer.properties">Properties</a></li>
+          <li><a class="hover:text-primary" href="agencies_v1.html" data-i18n="footer.agencies">Agencies</a></li>
+          <li><a class="hover:text-primary" href="developers_v1.html" data-i18n="footer.developers">Developers</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Property Types</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.propertyTypes">Property Types</h4>
         <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
-          <li><a class="hover:text-primary" href="#">Apartments</a></li>
-          <li><a class="hover:text-primary" href="#">Houses</a></li>
-          <li><a class="hover:text-primary" href="#">Commercial</a></li>
-          <li><a class="hover:text-primary" href="#">Land</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.apartments">Apartments</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.houses">Houses</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.commercial">Commercial</a></li>
+          <li><a class="hover:text-primary" href="#" data-i18n="footer.land">Land</a></li>
         </ul>
       </div>
       <div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm" data-i18n="footer.contactUs">Contact Us</h4>
         <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
           <li>Str. Proprietarilor 1</li>
           <li>Bucharest, Romania</li>
@@ -171,10 +171,10 @@ tailwind.config = {
       </div>
     </div>
     <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <span class="text-xs text-gray-400">&copy; 2026 Imobiro.ro. All rights reserved.</span>
+      <span class="text-xs text-gray-400" data-i18n="footer.copyright">&copy; 2026 Imobiro.ro. All rights reserved.</span>
       <div class="flex items-center gap-2">
         <span class="material-symbols-outlined text-gray-400" style="font-size:16px">language</span>
-        <select class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
+        <select data-lang-selector onchange="setLang(this.value)" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
           style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em">
           <option value="ro">Română</option>
           <option value="en" selected>English</option>
@@ -188,6 +188,7 @@ tailwind.config = {
 
 <!-- ─── JAVASCRIPT ─────────────────────────────────────────────────────────── -->
 <script>
+function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
 function toggleTheme() {
   var d = document.documentElement;
   if (d.classList.contains('dark')) { d.classList.remove('dark'); localStorage.theme='light'; }
@@ -231,10 +232,10 @@ function renderStars(rating, size) {
 
 // ── Property card (search-page format) ───────────────────────────────────────
 function renderPropCard(listing) {
-  var modeLabel = listing.mode === 'rent' ? 'For Rent' : 'For Sale';
+  var modeLabel = listing.mode === 'rent' ? T('ag.forRent','For Rent') : T('ag.forSale','For Sale');
   var badgeBg   = listing.mode === 'rent' ? '#059669' : '#2563EB';
   var pills = [];
-  if (listing.rooms > 0) pills.push({ icon:'bed',        text: listing.rooms + ' rooms' });
+  if (listing.rooms > 0) pills.push({ icon:'bed',        text: listing.rooms + ' ' + T('ag.rooms','rooms') });
   pills.push(              { icon:'square_foot', text: listing.surface });
   var pillsHtml = pills.map(function(p) {
     return '<div class="flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800">' +
@@ -258,7 +259,7 @@ function renderPropCard(listing) {
         '</div>' +
         '<div class="flex items-center gap-2 mt-3 pt-3 border-t border-[#f3f4f6] dark:border-[#1a1a1a]">' +
           '<button class="save-btn px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm">bookmark_border</span></button>' +
-          '<button class="ml-auto contact-agent-btn text-[12px] font-bold px-3 py-1.5 rounded-lg transition">Contact Agent</button>' +
+          '<button class="ml-auto contact-agent-btn text-[12px] font-bold px-3 py-1.5 rounded-lg transition">' + T('ag.contactAgent','Contact Agent') + '</button>' +
         '</div>' +
       '</div>' +
     '</div>'
@@ -281,26 +282,26 @@ function renderOverview(agent) {
 
   var statsHtml =
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
-      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Stats</h3></div>' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.stats','Stats') + '</h3></div>' +
       '<div class="grid grid-cols-2 sm:grid-cols-4">' +
-        statBlock(agent.listings, 'Listings',     'text-primary', true) +
-        statBlock(agent.rating.toFixed(1), 'Rating', 'text-gray-900 dark:text-white', true) +
-        statBlock(agent.reviews,  'Reviews',      'text-gray-900 dark:text-white', true) +
-        statBlock(agent.yearsActive + ' yrs', 'Experience', 'text-gray-900 dark:text-white', false) +
+        statBlock(agent.listings, T('ag.listings','Listings'),     'text-primary', true) +
+        statBlock(agent.rating.toFixed(1), T('ag.rating','Rating'), 'text-gray-900 dark:text-white', true) +
+        statBlock(agent.reviews,  T('ag.reviews','Reviews'),      'text-gray-900 dark:text-white', true) +
+        statBlock(agent.yearsActive + ' ' + T('ag.yrs','yrs'), T('ag.experience','Experience'), 'text-gray-900 dark:text-white', false) +
       '</div>' +
     '</div>';
 
   var aboutHtml =
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
-      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">About</h3></div>' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.about','About') + '</h3></div>' +
       '<div class="p-5 space-y-4">' +
         '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">' + agent.bio + '</p>' +
         '<div>' +
-          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Specialties</div>' +
+          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">' + T('ag.specialties','Specialties') + '</div>' +
           '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
         '</div>' +
         '<div>' +
-          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Languages</div>' +
+          '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">' + T('ag.languages','Languages') + '</div>' +
           '<div class="flex flex-wrap gap-2">' + langPills + '</div>' +
         '</div>' +
       '</div>' +
@@ -309,13 +310,13 @@ function renderOverview(agent) {
   var listingsHtml =
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a] flex items-center justify-between">' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Featured Listings</h3>' +
-        '<button onclick="switchTab(\'listings\')" class="text-[12px] font-medium text-primary hover:text-primary-dark transition">View all ' + agent.listings + ' →</button>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.featuredListings','Featured Listings') + '</h3>' +
+        '<button onclick="switchTab(\'listings\')" class="text-[12px] font-medium text-primary hover:text-primary-dark transition">' + T('ag.viewAll','View all') + ' ' + agent.listings + ' →</button>' +
       '</div>' +
       '<div class="p-4 space-y-3">' +
         (listings.length > 0
           ? listings.map(function(l) { return renderPropCard(l); }).join('')
-          : '<p class="text-[13px] text-gray-500 text-center py-6">No listings yet.</p>') +
+          : '<p class="text-[13px] text-gray-500 text-center py-6">' + T('ag.noListings','No listings yet.') + '</p>') +
       '</div>' +
     '</div>';
 
@@ -335,12 +336,12 @@ function renderListingsTab(agent) {
   return (
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">All Listings <span class="font-normal text-gray-500 dark:text-gray-400">(' + agent.listings + ')</span></h3>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.allListings','All Listings') + ' <span class="font-normal text-gray-500 dark:text-gray-400">(' + agent.listings + ')</span></h3>' +
       '</div>' +
       '<div class="p-4 space-y-3">' +
         (all.length > 0
           ? all.map(function(l) { return renderPropCard(l); }).join('')
-          : '<p class="text-[13px] text-gray-500 text-center py-8">No sample listings available.</p>') +
+          : '<p class="text-[13px] text-gray-500 text-center py-8">' + T('ag.noSampleListings','No sample listings available.') + '</p>') +
       '</div>' +
     '</div>'
   );
@@ -351,22 +352,22 @@ function renderContact(agent) {
   return (
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
       '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]">' +
-        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Send a Message</h3>' +
+        '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.sendMessage','Send a Message') + '</h3>' +
       '</div>' +
       '<div class="p-5 space-y-4">' +
-        '<p class="text-[13px] text-gray-500 dark:text-gray-400">Fill in the form below and ' + agent.name.split(' ')[0] + ' will get back to you as soon as possible.</p>' +
+        '<p class="text-[13px] text-gray-500 dark:text-gray-400">' + T('ag.fillForm_pre','Fill in the form below and ') + agent.name.split(' ')[0] + T('ag.fillForm_post',' will get back to you as soon as possible.') + '</p>' +
         '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
-          formField('text',  'full-name',  'Your Full Name',   'person') +
-          formField('email', 'email-inp',  'Email Address',    'mail') +
-          formField('tel',   'phone-inp',  'Phone Number',     'call') +
+          formField('text',  'full-name',  T('ag.fullName','Your Full Name'),   'person') +
+          formField('email', 'email-inp',  T('ag.emailAddr','Email Address'),    'mail') +
+          formField('tel',   'phone-inp',  T('ag.phoneNum','Phone Number'),     'call') +
         '</div>' +
         '<div>' +
-          '<label class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1.5">Message</label>' +
-          '<textarea rows="5" placeholder="I am interested in one of your listings and would like to arrange a viewing…" ' +
+          '<label class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1.5">' + T('ag.message','Message') + '</label>' +
+          '<textarea rows="5" placeholder="' + T('ag.msgPlaceholder','I am interested in one of your listings and would like to arrange a viewing…') + '" ' +
             'class="w-full bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-md px-3 py-2.5 text-[13px] text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-[#6b7280] dark:focus:border-[#737373] resize-none transition"></textarea>' +
         '</div>' +
         '<button class="w-full bg-primary hover:bg-primary-dark text-white font-bold text-[13px] py-2.5 rounded-lg transition flex items-center justify-center gap-2">' +
-          '<span class="material-symbols-outlined" style="font-size:16px">send</span>Send Message to ' + agent.name.split(' ')[0] +
+          '<span class="material-symbols-outlined" style="font-size:16px">send</span>' + T('ag.sendMsgTo','Send Message to ') + agent.name.split(' ')[0] +
         '</button>' +
       '</div>' +
     '</div>'
@@ -388,35 +389,204 @@ function formField(type, id, placeholder, icon) {
 function renderTabContent(agent) {
   if (currentTab === 'overview')  return renderOverview(agent);
   if (currentTab === 'listings')  return renderListingsTab(agent);
+  if (currentTab === 'reviews')   return renderReviewsTab(agent);
   if (currentTab === 'contact')   return renderContact(agent);
   return '';
+}
+
+// ── REVIEWS TAB (agent ratings + review submission) ────────────────────────────
+// data/reviews.js only carries agency reviews, so synthesize believable per-agent
+// reviews deterministically (averaging ~agent.rating) and merge user-submitted ones
+// from localStorage. Mirrors the agency_detail reviews UX.
+var AR_PER_PAGE = 5, arPage = 1, arFilter = 'all', arSort = 'newest', arSelectedRating = 0;
+var _AR_TEXTS = [
+  "Responsive, knowledgeable, and made the whole process painless.",
+  "Helped us close quickly and negotiated a great price.",
+  "Very professional — answered every question and never pushed us.",
+  "Knows the area inside out and found exactly what we wanted.",
+  "Smooth viewing scheduling and honest about each property's downsides.",
+  "Great communication throughout. Would work with them again.",
+  "Patient with first-time buyers and explained every step.",
+  "Quick to reply and well-prepared for every viewing.",
+  "Handled all the paperwork flawlessly — a stress-free experience.",
+  "Friendly and transparent, with no surprises on commission.",
+  "Went above and beyond to surface off-market options.",
+  "Reliable and punctual. Sold our flat above the asking price.",
+  "Gave us a realistic valuation and a clear plan from day one.",
+  "Sound advice and zero pressure. Genuinely had our interests at heart.",
+  "Always reachable and followed up after the sale too.",
+  "Made a complex purchase feel simple. Highly recommended."
+];
+var _AR_AUTHORS = ["Andrei M.","Elena P.","Cristian D.","Maria I.","Vlad N.","Ioana R.","Bogdan S.","Ana T.","Radu C.","Gabriela V.","Mihai L.","Diana A.","Sorin E.","Raluca F.","George B.","Carmen O."];
+function _arRng(seed){ return function(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }; }
+function agentSeedReviews(agent){
+  var n = Math.max(0, agent.reviews || 0);
+  var rng = _arRng((agent.id || 1) * 9973 + 7);
+  var avg = agent.rating || 4.6;
+  var base = new Date('2026-06-10').getTime(), out = [];
+  for (var i = 0; i < n; i++){
+    var r = Math.round(avg + (rng() - 0.42) * 1.5); if (r > 5) r = 5; if (r < 2) r = 2;
+    var d = new Date(base - Math.floor(i * 9 + rng() * 26) * 86400000);
+    out.push({
+      author:  _AR_AUTHORS[(agent.id * 3 + i) % _AR_AUTHORS.length],
+      rating:  r,
+      date:    d.toISOString().slice(0, 10),
+      verified: rng() > 0.45,
+      text:    _AR_TEXTS[(agent.id * 5 + i * 2) % _AR_TEXTS.length]
+    });
+  }
+  return out;
+}
+function _agentReviewKey(agent){ return 'imobiro_agent_reviews_' + agent.id; }
+function _loadUserReviews(agent){ try { return JSON.parse(localStorage.getItem(_agentReviewKey(agent)) || '[]'); } catch(e){ return []; } }
+function _saveUserReviews(agent, arr){ try { localStorage.setItem(_agentReviewKey(agent), JSON.stringify(arr)); } catch(e){} }
+function getAgentReviews(agent){ return _loadUserReviews(agent).concat(agentSeedReviews(agent)); }
+
+function arFilterSort(all){
+  var a = all.slice();
+  if (arFilter === 'verified') a = a.filter(function(r){ return r.verified; });
+  if (arSort === 'newest')  a.sort(function(x,y){ return new Date(y.date) - new Date(x.date); });
+  if (arSort === 'highest') a.sort(function(x,y){ return y.rating - x.rating || new Date(y.date) - new Date(x.date); });
+  if (arSort === 'lowest')  a.sort(function(x,y){ return x.rating - y.rating || new Date(y.date) - new Date(x.date); });
+  return a;
+}
+function _fmtReviewDate(d){ try { return new Date(d).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); } catch(e){ return d; } }
+function renderAgentReviewCard(review){
+  return '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5">' +
+    '<div class="flex items-center justify-between mb-3"><div class="flex items-center gap-3">' +
+      '<div style="width:36px;height:36px;border-radius:50%;background:#F3F4F6;display:flex;align-items:center;justify-content:center;flex-shrink:0" class="dark:bg-[#1a1a1a]"><span class="material-symbols-outlined text-gray-400 dark:text-gray-600" style="font-size:20px">person</span></div>' +
+      '<div><div class="text-[13px] font-bold text-gray-900 dark:text-white flex items-center gap-1.5">' + review.author +
+        (review.verified ? '<span style="display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:9999px;font-size:9px;font-weight:600;background:rgba(37,99,235,0.1);color:#2563EB"><span class="material-symbols-outlined" style="font-size:10px;font-variation-settings:\'FILL\' 1">verified</span>' + T('ag.verified','Verified') + '</span>' : '') +
+      '</div><div class="text-[11px] text-gray-400 dark:text-gray-500">' + _fmtReviewDate(review.date) + '</div></div>' +
+    '</div><div class="flex items-center gap-0.5">' + renderStars(review.rating, 13) + '</div></div>' +
+    '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">' + review.text + '</p>' +
+  '</div>';
+}
+function arRenderPagination(cur, total){
+  if (total <= 1) return '';
+  var base = 'flex items-center justify-center w-8 h-8 rounded-lg border border-[#e5e7eb] dark:border-[#374151] text-[12px] font-bold transition';
+  var html = '<div class="flex items-center justify-center gap-2 mt-6">';
+  html += '<button class="' + base + (cur <= 1 ? ' opacity-40 pointer-events-none' : ' hover:border-primary hover:text-primary') + '" onclick="arGoPage(' + (cur - 1) + ')"><span class="material-symbols-outlined" style="font-size:16px">chevron_left</span></button>';
+  var st = Math.max(1, cur - 2), en = Math.min(total, st + 4); if (en - st < 4) st = Math.max(1, en - 4);
+  for (var i = st; i <= en; i++){ html += '<button class="' + base + (i === cur ? ' border-primary bg-primary/10 text-primary' : ' hover:border-primary hover:text-primary') + '" onclick="arGoPage(' + i + ')">' + i + '</button>'; }
+  html += '<button class="' + base + (cur >= total ? ' opacity-40 pointer-events-none' : ' hover:border-primary hover:text-primary') + '" onclick="arGoPage(' + (cur + 1) + ')"><span class="material-symbols-outlined" style="font-size:16px">chevron_right</span></button>';
+  return html + '</div>';
+}
+function arInteractiveStars(){
+  var h = '';
+  for (var i = 1; i <= 5; i++){ h += '<span class="material-symbols-outlined star-empty cursor-pointer" style="font-size:24px" data-star="' + i + '" onclick="arSetRating(' + i + ')" onmouseover="arHoverStar(' + i + ')" onmouseout="arUnhover()">star</span>'; }
+  return h;
+}
+function arSetRating(n){ arSelectedRating = n; arUpdateStars(n); }
+function arHoverStar(n){ arUpdateStars(n); }
+function arUnhover(){ arUpdateStars(arSelectedRating); }
+function arUpdateStars(n){
+  document.querySelectorAll('#ar-rating-stars .material-symbols-outlined').forEach(function(s, i){
+    if (i < n){ s.className = 'material-symbols-outlined star-filled cursor-pointer'; s.style.fontVariationSettings = "'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24"; }
+    else      { s.className = 'material-symbols-outlined star-empty cursor-pointer';  s.style.fontVariationSettings = "'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24"; }
+  });
+}
+function arToggleForm(){ var f = document.getElementById('ar-review-form'); if (f) f.classList.toggle('hidden'); }
+function arSubmit(){
+  var name = ((document.getElementById('ar-name') || {}).value || '').trim();
+  var text = ((document.getElementById('ar-text') || {}).value || '').trim();
+  if (!name || !text || arSelectedRating === 0){ alert(T('ag.reviewAlert','Please add your name, a star rating, and a review.')); return; }
+  var arr = _loadUserReviews(currentAgent);
+  arr.unshift({ author: name, rating: arSelectedRating, date: '2026-06-15', verified: false, text: text });
+  _saveUserReviews(currentAgent, arr);
+  arSelectedRating = 0; arPage = 1; arSort = 'newest'; arFilter = 'all';
+  document.getElementById('tab-content').innerHTML = renderTabContent(currentAgent);
+  applyDarkThemePills();
+}
+function arSetFilter(f){ arFilter = f; arPage = 1; document.getElementById('tab-content').innerHTML = renderTabContent(currentAgent); applyDarkThemePills(); }
+function arSetSort(s){ arSort = s; arPage = 1; document.getElementById('tab-content').innerHTML = renderTabContent(currentAgent); applyDarkThemePills(); }
+function arGoPage(p){ arPage = p; document.getElementById('tab-content').innerHTML = renderTabContent(currentAgent); var tc = document.getElementById('tab-content'); if (tc) tc.scrollIntoView({behavior:'smooth', block:'start'}); applyDarkThemePills(); }
+
+function renderReviewsTab(agent){
+  var allReviews = getAgentReviews(agent);
+  var filtered   = arFilterSort(allReviews);
+  var totalPages = Math.ceil(filtered.length / AR_PER_PAGE);
+  if (arPage > totalPages) arPage = totalPages || 1;
+  var start = (arPage - 1) * AR_PER_PAGE, page = filtered.slice(start, start + AR_PER_PAGE);
+  var avg = agent.rating || 0;
+
+  var counts = [0,0,0,0,0];
+  allReviews.forEach(function(r){ if (r.rating >= 1 && r.rating <= 5) counts[r.rating - 1]++; });
+  var verifiedCount = allReviews.filter(function(r){ return r.verified; }).length;
+
+  var barsHtml = '';
+  for (var s = 5; s >= 1; s--){
+    var cnt = counts[s - 1], pct = allReviews.length ? Math.round(cnt / allReviews.length * 100) : 0;
+    barsHtml += '<div class="flex items-center gap-2">' +
+      '<span class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 w-3 text-right shrink-0">' + s + '</span>' +
+      '<span class="material-symbols-outlined star-filled" style="font-size:11px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24">star</span>' +
+      '<div class="flex-1 h-2 rating-bar-bg overflow-hidden"><div class="h-full rating-bar-fill" style="width:' + pct + '%"></div></div>' +
+      '<span class="text-[11px] text-gray-400 dark:text-gray-500 w-6 text-right shrink-0">' + cnt + '</span>' +
+    '</div>';
+  }
+
+  var summaryHtml = '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+    '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a] flex items-center justify-between">' +
+      '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.ratingSummary','Rating Summary') + '</h3>' +
+      '<button onclick="arToggleForm()" class="flex items-center gap-1.5 bg-primary hover:bg-primary-dark text-white text-[12px] font-bold px-3 py-1.5 rounded-lg transition"><span class="material-symbols-outlined" style="font-size:14px">rate_review</span>' + T('ag.writeReview','Write a Review') + '</button>' +
+    '</div>' +
+    '<div class="p-5 flex flex-col sm:flex-row gap-8 items-center sm:items-start">' +
+      '<div class="text-center shrink-0"><div class="text-[52px] font-extrabold text-gray-900 dark:text-white leading-none mb-1">' + avg.toFixed(1) + '</div>' +
+        '<div class="flex items-center justify-center gap-0.5 mb-1">' + renderStars(avg, 18) + '</div>' +
+        '<div class="text-[12px] text-gray-500 dark:text-gray-400">' + allReviews.length + ' ' + T('ag.reviewsWord','reviews') + '</div></div>' +
+      '<div class="flex-1 w-full space-y-1.5">' + barsHtml + '</div>' +
+    '</div></div>';
+
+  var formHtml = '<div id="ar-review-form" class="hidden bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
+    '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.writeReview','Write a Review') + '</h3></div>' +
+    '<div class="p-5 space-y-4">' +
+      '<div><label class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2 block">' + T('ag.yourRating','Your Rating') + '</label><div class="flex items-center gap-1" id="ar-rating-stars">' + arInteractiveStars() + '</div></div>' +
+      '<div><label class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2 block">' + T('ag.yourName','Your Name') + '</label><input type="text" id="ar-name" placeholder="' + T('ag.namePlaceholder','e.g. Ion M.') + '" class="w-full h-[42px] border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md px-3 text-[13px] text-gray-900 dark:text-gray-100 focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none"/></div>' +
+      '<div><label class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2 block">' + T('ag.yourReview','Your Review') + '</label><textarea id="ar-text" rows="4" placeholder="' + T('ag.reviewPlaceholder_pre','Share your experience working with ') + agent.name + '..." class="w-full border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md px-3 py-2 text-[13px] text-gray-900 dark:text-gray-100 focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none resize-none"></textarea></div>' +
+      '<div class="flex items-center gap-3"><button onclick="arSubmit()" class="bg-primary hover:bg-primary-dark text-white text-[12px] font-bold px-4 py-2 rounded-lg transition">' + T('ag.submitReview','Submit Review') + '</button><button onclick="arToggleForm()" class="border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 text-[12px] font-bold px-4 py-2 rounded-lg transition hover:border-primary hover:text-primary">' + T('ag.cancel','Cancel') + '</button></div>' +
+    '</div></div>';
+
+  function pill(id, label){ var on = arFilter === id; return '<button onclick="arSetFilter(\'' + id + '\')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold border transition ' + (on ? 'border-primary bg-primary/10 text-primary' : 'border-gray-300 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-gray-400') + '">' + label + '</button>'; }
+  var filterSortHtml = '<div class="flex flex-wrap items-center justify-between gap-3 mb-4">' +
+    '<div class="flex items-center gap-2">' + pill('all', T('ag.all','All') + ' (' + allReviews.length + ')') + pill('verified', T('ag.verifiedFilter','Verified') + ' (' + verifiedCount + ')') + '</div>' +
+    '<select onchange="arSetSort(this.value)" class="text-[12px] font-medium bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-lg px-3 py-1.5 text-gray-700 dark:text-gray-300 focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none cursor-pointer">' +
+      '<option value="newest"' + (arSort === 'newest' ? ' selected' : '') + '>' + T('ag.newestFirst','Newest first') + '</option>' +
+      '<option value="highest"' + (arSort === 'highest' ? ' selected' : '') + '>' + T('ag.highestRated','Highest rated') + '</option>' +
+      '<option value="lowest"' + (arSort === 'lowest' ? ' selected' : '') + '>' + T('ag.lowestRated','Lowest rated') + '</option>' +
+    '</select></div>';
+
+  var listHtml = '<div class="space-y-4">' +
+    (page.length ? page.map(renderAgentReviewCard).join('') : '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-8 text-center text-[13px] text-gray-500">' + T('ag.noReviewsMatch','No reviews match your filter.') + '</div>') +
+  '</div>' + arRenderPagination(arPage, totalPages);
+
+  return summaryHtml + formHtml + filterSortHtml + listHtml;
 }
 
 // ── Sidebar ───────────────────────────────────────────────────────────────────
 function renderSidebar(agent) {
   var quickStats = [
-    ['Agency',      agent.agencyName],
-    ['Title',       agent.title],
-    ['Experience',  agent.yearsActive + ' years'],
-    ['Listings',    agent.listings + ' active'],
-    ['Rating',      agent.rating.toFixed(1) + ' / 5'],
-    ['Reviews',     agent.reviews],
+    [T('ag.agency','Agency'),      agent.agencyName],
+    [T('ag.title','Title'),       agent.title],
+    [T('ag.experience','Experience'),  agent.yearsActive + ' ' + T('ag.years','years')],
+    [T('ag.listings','Listings'),    agent.listings + ' ' + T('ag.active','active')],
+    [T('ag.rating','Rating'),      agent.rating.toFixed(1) + ' / 5'],
+    [T('ag.reviews','Reviews'),     agent.reviews],
   ];
 
   return (
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
-      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Contact</h3></div>' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.contact','Contact') + '</h3></div>' +
       '<div class="p-5 space-y-4">' +
-        contactRow('call',  'Phone',   agent.phone, 'tel:' + agent.phone) +
-        contactRow('mail',  'Email',   agent.email, 'mailto:' + agent.email) +
+        contactRow('call',  T('ag.phone','Phone'),   agent.phone, 'tel:' + agent.phone) +
+        contactRow('mail',  T('ag.email','Email'),   agent.email, 'mailto:' + agent.email) +
         '<a href="#" onclick="switchTab(\'contact\');return false;" class="mt-2 flex items-center justify-center gap-2 w-full bg-primary hover:bg-primary-dark text-white font-bold text-[13px] py-2.5 rounded-lg transition">' +
-          '<span class="material-symbols-outlined" style="font-size:16px">mail</span>Send a Message' +
+          '<span class="material-symbols-outlined" style="font-size:16px">mail</span>' + T('ag.sendMessage','Send a Message') + '' +
         '</a>' +
       '</div>' +
     '</div>' +
 
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden mb-5">' +
-      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Agent Info</h3></div>' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.agentInfo','Agent Info') + '</h3></div>' +
       '<div class="px-5 py-1">' +
         quickStats.map(function(r, i) {
           return '<div class="flex items-start justify-between gap-4 py-2.5' + (i < quickStats.length - 1 ? ' border-b border-[#f3f4f6] dark:border-[#1a1a1a]' : '') + '">' +
@@ -428,16 +598,16 @@ function renderSidebar(agent) {
     '</div>' +
 
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">' +
-      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">Browse More</h3></div>' +
+      '<div class="px-5 py-4 border-b border-[#f3f4f6] dark:border-[#1a1a1a]"><h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('ag.browseMore','Browse More') + '</h3></div>' +
       '<div class="p-4 space-y-2">' +
         '<a href="agency_detail_v1.html?id=' + agent.agencyId + '" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
           '<span class="material-symbols-outlined" style="font-size:16px">corporate_fare</span>' + agent.agencyName +
         '</a>' +
         '<a href="agencies_v1.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
-          '<span class="material-symbols-outlined" style="font-size:16px">group</span>All Agencies' +
+          '<span class="material-symbols-outlined" style="font-size:16px">group</span>' + T('ag.allAgencies','All Agencies') + '' +
         '</a>' +
         '<a href="search_page_v100.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
-          '<span class="material-symbols-outlined" style="font-size:16px">search</span>Search Properties' +
+          '<span class="material-symbols-outlined" style="font-size:16px">search</span>' + T('ag.searchProperties','Search Properties') + '' +
         '</a>' +
       '</div>' +
     '</div>'
@@ -471,9 +641,9 @@ function renderPage(agent) {
 
     '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">' +
       '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">' +
-        '<a href="HOMEPAGE_v14.html" class="hover:text-primary transition">Home</a>' +
+        '<a href="HOMEPAGE_v14.html" class="hover:text-primary transition">' + T('footer.home','Home') + '</a>' +
         '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
-        '<a href="agencies_v1.html" class="hover:text-primary transition">Agencies</a>' +
+        '<a href="agencies_v1.html" class="hover:text-primary transition">' + T('nav.agencies','Agencies') + '</a>' +
         '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
         '<a href="agency_detail_v1.html?id=' + agent.agencyId + '" class="hover:text-primary transition">' + agent.agencyName + '</a>' +
         '<span class="material-symbols-outlined" style="font-size:14px">chevron_right</span>' +
@@ -484,7 +654,7 @@ function renderPage(agent) {
     '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">' +
       '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">' +
         '<a href="agency_detail_v1.html?id=' + agent.agencyId + '" class="inline-flex items-center gap-1 text-[13px] font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition mb-6">' +
-          '<span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>Back to ' + agent.agencyName +
+          '<span class="material-symbols-outlined" style="font-size:16px">arrow_back</span>' + T('ag.backTo','Back to ') + agent.agencyName +
         '</a>' +
         '<div class="flex flex-col lg:flex-row lg:items-start gap-6">' +
 
@@ -499,21 +669,21 @@ function renderPage(agent) {
                   '<span class="material-symbols-outlined" style="font-size:13px">corporate_fare</span>' + agent.agencyName +
                 '</a>' +
                 '<span>·</span>' +
-                '<span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:13px">history</span>' + yearsActive + ' yrs</span>' +
+                '<span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:13px">history</span>' + yearsActive + ' ' + T('ag.yrs','yrs') + '</span>' +
               '</div>' +
               '<div class="flex items-center gap-1.5 mb-3">' +
                 renderStars(agent.rating, 15) +
                 '<span class="text-[13px] font-bold text-gray-800 dark:text-gray-200 ml-0.5">' + agent.rating.toFixed(1) + '</span>' +
-                '<span class="text-[12px] text-gray-400 dark:text-gray-500">(' + agent.reviews + ' reviews)</span>' +
+                '<span class="text-[12px] text-gray-400 dark:text-gray-500">(' + agent.reviews + ' ' + T('ag.reviewsWord','reviews') + ')</span>' +
               '</div>' +
               '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
             '</div>' +
           '</div>' +
 
           '<div class="flex lg:flex-col gap-4 lg:gap-2 shrink-0">' +
-            heroStat(agent.listings, 'Listings') +
-            heroStat(agent.rating.toFixed(1), 'Rating') +
-            heroStat(agent.yearsActive + ' yrs', 'Experience') +
+            heroStat(agent.listings, T('ag.listings','Listings')) +
+            heroStat(agent.rating.toFixed(1), T('ag.rating','Rating')) +
+            heroStat(agent.yearsActive + ' ' + T('ag.yrs','yrs'), T('ag.experience','Experience')) +
           '</div>' +
 
         '</div>' +
@@ -523,9 +693,10 @@ function renderPage(agent) {
     '<div class="bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 sticky top-16 z-40">' +
       '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">' +
         '<div class="flex items-center gap-6">' +
-          tabHtml('overview', 'Overview') +
-          tabHtml('listings', 'Listings (' + agent.listings + ')') +
-          tabHtml('contact',  'Contact') +
+          tabHtml('overview', T('ag.overview','Overview')) +
+          tabHtml('listings', T('ag.listings','Listings') + ' (' + agent.listings + ')') +
+          tabHtml('reviews',  T('ag.reviews','Reviews') + ' (' + agent.reviews + ')') +
+          tabHtml('contact',  T('ag.contact','Contact')) +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -574,7 +745,10 @@ function applyDarkThemePills() {
   var agentId  = idParam ? parseInt(idParam, 10) : null;
   currentAgent = AGENTS.find(function(a) { return a.id === agentId; }) || AGENTS[0];
   renderPage(currentAgent);
+  window.addEventListener('imobiro:langchange', function(){ if(currentAgent) renderPage(currentAgent); });
+  window.addEventListener('load', function(){ if(currentAgent) renderPage(currentAgent); });
 })();
 </script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>
