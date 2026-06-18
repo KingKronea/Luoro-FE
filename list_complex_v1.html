@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>List Your Property V12 | imobiro.ro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.css"/>
+  <script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary:           "#2563EB",
+            "primary-dark":    "#1d4ed8",
+            "background-dark": "#000000",
+            "surface-dark":    "#111111",
+            "surface-light":   "#FFFFFF",
+            "background-light":"#F3F4F6",
+            "input-border":    "#333333",
+            /* keep legacy aliases so existing classes still work */
+            brand:   "#2563EB",
+            dark:    "#000000",
+            surface: "#ffffff",
+            card:    "#ffffff",
+            border:  "#e5e7eb",
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"],
+            body:    ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.375rem",
+            custom:  "0.5rem",
+          },
+        },
+      },
+    }
+  </script>
+
+  <style id="theme-vars">
+  /* ─── FONTS & BASE ─────────────────────────────────── */
+  * { box-sizing: border-box; }
+  body { font-family:"Inter",sans-serif; }
+
+  /* ─── SCROLLBAR ─────────────────────────────────────── */
+  ::-webkit-scrollbar { width:8px }
+  ::-webkit-scrollbar-track { background:#f3f4f6 }
+  .dark ::-webkit-scrollbar-track { background:#111 }
+  ::-webkit-scrollbar-thumb { background:#d1d5db; border-radius:4px }
+  .dark ::-webkit-scrollbar-thumb { background:#404040 }
+  ::-webkit-scrollbar-thumb:hover { background:#9ca3af }
+
+  /* ─── INPUTS (light) ─────────────────────────────────── */
+  input, select, textarea {
+    background-color:#fff !important;
+    border-color:#d1d5db !important;
+    color:#111827 !important;
+    border-radius:0.375rem !important;
+    font-family:"Inter",sans-serif;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color:#6b7280 !important;
+    outline:none !important;
+    box-shadow:0 0 0 2px rgba(107,114,128,0.15) !important;
+  }
+  input[readonly] { color:#9ca3af !important; cursor:default }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0 }
+  /* transparent combo children */
+  input.bg-transparent {
+    background-color:transparent !important;
+    border-color:transparent !important;
+    box-shadow:none !important;
+    color:inherit !important;
+  }
+
+  /* ─── INPUTS (dark) ─────────────────────────────────── */
+  .dark input, .dark select, .dark textarea {
+    background-color:#141414 !important;
+    border-color:#3a3a3a !important;
+    color:#e5e5e5 !important;
+  }
+  .dark input:focus, .dark select:focus, .dark textarea:focus {
+    border-color:#737373 !important;
+    box-shadow:0 0 0 2px rgba(115,115,115,0.2) !important;
+  }
+  .dark input[readonly] { color:#525252 !important }
+
+  /* ─── TYPE CARDS ─────────────────────────────────────── */
+  .type-card { border-width:1.5px !important }
+  .type-card:not(.selected) { border-color:#e5e7eb !important }
+  .dark .type-card:not(.selected) { border-color:#2e2e2e !important }
+  
+  
+  .type-card.selected { border-color:#2563EB !important; background:rgba(37,99,235,0.05) !important }
+
+  /* ─── INTENT TOGGLE ──────────────────────────────────── */
+  .intent-btn.active { background:#2563EB !important; color:#fff !important }
+  .intent-btn:not(.active):hover { background:rgba(0,0,0,0.05); color:#111; }
+  .dark .intent-btn:not(.active):hover { background:rgba(255,255,255,0.07); color:#fff; }
+
+  /* ─── TIER CARDS ─────────────────────────────────────── */
+  .boost-card { border-width:2px !important; cursor:pointer; transition:border-color .15s,background .15s }
+  .boost-card:not(.tier-selected) { border-color:#e5e7eb !important }
+  .dark .boost-card:not(.tier-selected) { border-color:#2e2e2e !important }
+  .boost-card:not(.tier-selected):hover { border-color:#9ca3af !important; background:rgba(0,0,0,0.02) !important }
+  .dark .boost-card:not(.tier-selected):hover { border-color:#555 !important; background:rgba(255,255,255,0.03) !important }
+  .boost-card.tier-selected[data-boost="standard"] { border-color:#2563EB !important; background:rgba(37,99,235,0.05) !important }
+  .boost-card.tier-selected[data-boost="boost"] { border-color:#2563EB !important; background:rgba(37,99,235,0.05) !important }
+  .boost-card.tier-selected[data-boost="extra"] { border-color:#8B5CF6 !important; background:rgba(139,92,246,0.06) !important }
+
+  /* ─── PARKING ────────────────────────────────────────── */
+  .parking-btn .park-icon, .parking-btn .park-label { color:#9ca3af }
+  .parking-btn:hover .park-icon, .parking-btn:hover .park-label,
+  .parking-btn.park-active .park-icon, .parking-btn.park-active .park-label { color:#2563EB !important }
+  .parking-btn.park-active { border-color:#2563EB !important; background:rgba(37,99,235,0.04) !important }
+
+  /* ─── SUBTYPE PILLS ──────────────────────────────────── */
+  .subtype-btn.active { background:#2563EB; color:#fff; border-color:#2563EB }
+
+  /* ─── FURNISHED TOG3 ─────────────────────────────────── */
+  .furn-btn.tog3-active { background:rgba(37,99,235,0.1); color:#2563EB; font-weight:700 }
+  .dark .furn-btn.tog3-active { background:rgba(255,255,255,0.08); color:#e5e5e5 }
+
+  /* ─── COMMISSION ─────────────────────────────────────── */
+  .comm-sale-btn { transition:background .15s, color .15s }
+  .comm-sale-btn.active { background:#2563EB; color:#fff }
+  .comm-option.border-primary { border-color: #2563EB !important; }
+  .comm-option input[type="radio"] { width:16px; height:16px; cursor:pointer; }
+
+  /* ─── PROGRESS NAV ───────────────────────────────────── */
+  .progress-line { background:#e5e7eb }
+  .dark .progress-line { background:#2e2e2e }
+  .step-dot { transition:background .2s, border-color .2s, box-shadow .2s }
+  .progress-step.active .step-dot {
+    background:#2563EB; border-color:#2563EB;
+    box-shadow:0 0 0 3px rgba(37,99,235,0.2); color:#fff
+  }
+  .progress-step.done .step-dot { background:#2563EB; border-color:#2563EB; color:#fff }
+  .dark
+  .progress-step.done .step-label { color:#9ca3af }
+
+  /* ─── CALENDAR ───────────────────────────────────────── */
+  .cal-day { transition:background .1s, border-color .1s }
+  .cal-day:not(.past):hover { background:rgba(107,114,128,0.1); border-color:rgba(107,114,128,0.3) }
+  .cal-day.blocked { background:rgba(239,68,68,0.1); border-color:rgba(239,68,68,0.25); color:#dc2626 }
+  .cal-day.past { opacity:.35; cursor:not-allowed !important }
+  .dark .cal-day:not(.past):not(.blocked) { color:#a3a3a3 }
+
+  /* ─── ACCORDION ──────────────────────────────────────── */
+  details > summary { list-style:none }
+  details > summary::-webkit-details-marker { display:none }
+  details[open] .expand-icon { transform:rotate(180deg) }
+  .expand-icon { transition:transform .2s ease }
+
+  /* ─── RENAME INPUT ───────────────────────────────────── */
+  .room-name-input {
+    background:transparent !important; border:none !important;
+    border-bottom:1px solid #9ca3af !important; border-radius:0 !important;
+    padding:0 2px !important; font-weight:700; font-size:.875rem;
+    width:100%; text-align:center; outline:none !important; box-shadow:none !important;
+  }
+
+  /* ─── MAPTILER ───────────────────────────────────────── */
+  .maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right,
+  .maplibregl-ctrl-top-right { display:none }
+  .maplibregl-ctrl-attrib { display:none !important }
+  .maplibregl-popup-content {
+    background:#fff !important; color:#111827 !important;
+    border-radius:.5rem !important; border:1px solid #e5e7eb !important; padding:12px 16px !important;
+  }
+  .maplibregl-popup-tip { border-top-color:#fff !important }
+  .dark .maplibregl-popup-content {
+    background:#111 !important; color:#e5e5e5 !important; border-color:#2e2e2e !important;
+  }
+  .dark .maplibregl-popup-tip { border-top-color:#1a1a1a !important }
+
+  /* ─── MAP PINS (search page exact) ──────────────────── */
+  .mp-wrap { display:flex; flex-direction:column; align-items:center; width:max-content; cursor:pointer }
+  .mp-wrap.popup-open { visibility:hidden; pointer-events:none }
+  .mp-pill {
+    position:relative; font-family:"Inter",sans-serif; font-size:12px; font-weight:700;
+    padding:5px 11px; border-radius:20px; white-space:nowrap; user-select:none; border:2.5px solid;
+    line-height:1.3; box-shadow:0 2px 8px rgba(0,0,0,0.18); margin-bottom:11px;
+    transition:background .15s,color .15s,border-color .15s,transform .15s; transform-origin:bottom center;
+  }
+  .mp-pill::before,.mp-pill::after {
+    content:''; position:absolute; left:50%; transform:translateX(-50%);
+    width:0; height:0; border-left:solid transparent; border-right:solid transparent;
+    border-top:solid; pointer-events:none;
+  }
+  .mp-pill::before { border-left-width:7px; border-right-width:7px; border-top-width:9px; bottom:-12px; z-index:0 }
+  .mp-pill::after  { border-left-width:5px; border-right-width:5px; border-top-width:7px; bottom:-10px; z-index:1 }
+  /* Light default */
+  .mp-pill { background:#fff; color:#2563EB; border-color:#2563EB }
+  .mp-pill::before { border-top-color:#2563EB } .mp-pill::after { border-top-color:#fff }
+  .mp-wrap:hover .mp-pill { background:#2563EB; color:#fff; border-color:#fff; transform:scale(1.1) }
+  .mp-wrap:hover .mp-pill::before { border-top-color:#fff }
+  .mp-wrap:hover .mp-pill::after  { border-top-color:#2563EB }
+  /* Dark */
+  .dark .mp-pill { background:#2563EB; color:#fff; border-color:#fff }
+  .dark .mp-pill::before { border-top-color:#fff } .dark .mp-pill::after { border-top-color:#2563EB }
+  .dark .mp-wrap:hover .mp-pill { background:#fff; color:#2563EB; border-color:#2563EB; transform:scale(1.1) }
+  .dark .mp-wrap:hover .mp-pill::before { border-top-color:#2563EB }
+  .dark .mp-wrap:hover .mp-pill::after  { border-top-color:#fff }
+  .mp-wrap { z-index:1 } .mp-wrap:hover { z-index:100 !important }
+
+  /* ─── THEME ICON SWAP ────────────────────────────────── */
+  #theme-icon-sun  { display:none }  #theme-icon-moon { display:block }
+  .dark #theme-icon-sun { display:block } .dark #theme-icon-moon { display:none }
+
+  /* ─── ANIMATIONS ─────────────────────────────────────── */
+  @keyframes spin { to { transform:rotate(360deg) } }
+  .animate-spin { animation:spin 1s linear infinite }
+  @keyframes none-flash { 0%{opacity:1} 30%{opacity:.3} 100%{opacity:1} }
+  .none-flash { animation:none-flash .4s ease }
+
+  /* ─── DARK MODE SURFACE/CARD OVERRIDES ──────────────────── */
+  .dark .bg-surface { background-color:#111 !important; }
+  .dark .bg-card    { background-color:#111 !important; }
+  .dark .border-border { border-color:#333333 !important; }
+  .dark textarea.bg-surface { background-color:#111 !important; }
+  .dark input.bg-surface { background-color:#111 !important; }
+
+  /* Transparent inputs (combo inputs inside filter panels) */
+  input.bg-transparent, select.bg-transparent, textarea.bg-transparent {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: inherit !important;
+    border-radius: 0 !important;
+  }
+    .dark
+
+    /* ── Checkboxes ── */
+    .dark
+
+    /* ── Checkboxes: square, rounded edges, blue fill + white tick on check ── */
+    .dark
+    
+
+    label { user-select: none; }
+
+    /* Prevent text highlight on labels with checkboxes */
+    label { user-select: none; }
+    /* Remove focus ring on checkboxes */
+    /* Dark mode checkbox background */
+    .dark
+
+    /* ─── REQUIRED FIELD VALIDATION ─────────────────────── */
+    .lp-required-empty,
+    .dark .lp-required-empty,
+    .type-card.lp-required-empty:not(.selected),
+    .dark .type-card.lp-required-empty:not(.selected),
+    html.dark input.lp-required-empty,
+    html.dark select.lp-required-empty,
+    html.dark textarea.lp-required-empty,
+    html.dark div.lp-required-empty {
+      border-color: #ef4444 !important;
+    }
+    .lp-required-empty:focus-within,
+    .dark .lp-required-empty:focus-within {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 2px rgba(239,68,68,0.15) !important;
+    }
+    /* Add border to elements that don't have one (subtype rows, photo area) */
+    .lp-required-empty[style*="border-color"] {
+      border-width: 1.5px;
+      border-style: solid;
+      border-radius: 0.75rem;
+      padding: 4px;
+    }
+
+    /* Combo-wrap inputs: remove global border/bg overrides */
+    .combo-input {
+        background-color: transparent !important;
+        border: none !important;
+        border-bottom: none !important;
+        box-shadow: none !important;
+        color: inherit !important;
+    }
+    .dark .combo-input {
+        background-color: transparent !important;
+        border: none !important;
+        color: #e5e5e5 !important;
+    }
+
+    /* Remove Tailwind forms plugin background-image arrow from all selects */
+    select:not([class*="opacity-0"]) {
+        background-image: none !important;
+    }
+    /* cm-specific-grid selects also need appearance-none */
+    #cm-specific-grid select {
+        -webkit-appearance: none !important;
+        appearance: none !important;
+        background-image: none !important;
+    }
+    /* ALL page selects with custom arrow span - remove native arrow */
+    .relative select {
+        -webkit-appearance: none !important;
+        appearance: none !important;
+        background-image: none !important;
+    }
+
+    /* Combo-wrap text inputs: override global dark/light input styles */
+    input.bg-transparent.border-none {
+        background-color: transparent !important;
+        border: none !important;
+        border-bottom: none !important;
+        box-shadow: none !important;
+    }
+    .dark input.bg-transparent.border-none {
+        background-color: transparent !important;
+        border: none !important;
+        color: #e5e5e5 !important;
+    }
+
+    /* Dark theme: pure black inputs, no blue tint */
+    .dark input.bg-transparent { background: transparent !important; }
+    .dark select { background-color: #000 !important; }
+    .dark .dark\:bg-surface-dark { background-color: #111 !important; }
+
+    /* House underground parking: slides from left, total stretches full when hidden */
+    /* Underground: hidden via width:0, expands with flex transition */
+    .hse-underground-slide {
+        width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        border-left-width: 0 !important;
+        border-right-width: 0 !important;
+        border-top-width: 0 !important;
+        border-bottom-width: 0 !important;
+        margin-right: 0 !important;
+        overflow: hidden;
+        opacity: 0;
+        flex-shrink: 0;
+        flex-grow: 0;
+        transition: width 0.35s ease, padding 0.35s ease, border-width 0.01s 0.35s,
+                    opacity 0.25s ease, margin-right 0.35s ease;
+    }
+    .hse-underground-slide.visible {
+        width: calc(50% - 0.25rem) !important;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+        border-left-width: 1px !important;
+        border-right-width: 1px !important;
+        border-top-width: 1px !important;
+        border-bottom-width: 1px !important;
+        margin-right: 0.5rem !important;
+        opacity: 1;
+        transition: width 0.35s ease, padding 0.35s ease, border-width 0.01s,
+                    opacity 0.25s ease, margin-right 0.35s ease;
+    }
+    #hse-row-total {
+        flex: 1 1 0%;
+        min-width: 0;
+        transition: none;
+    }
+</style>
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f3f4f6; }
+    ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+    .dark ::-webkit-scrollbar-track { background: #000; }
+    .dark ::-webkit-scrollbar-thumb { background: #2c2c2e; }
+    .dark ::-webkit-scrollbar-thumb:hover { background: #3a3a3c; }
+
+    /* Light mode inputs */
+    input:not([class*="bg-transparent"]):not([class*="border-none"]), select, textarea {
+      background-color: #ffffff !important;
+      border-color: #d1d5db !important;
+      color: #111827 !important;
+      border-radius: 12px !important;
+    }
+    /* Dark mode inputs */
+    .dark input:not([class*="bg-transparent"]):not([class*="border-none"]), .dark select, .dark textarea {
+      background-color: #1c1c1e !important;
+      border-color: #2c2c2e !important;
+      color: #ffffff !important;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #2563EB !important;
+      outline: none !important;
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.2) !important;
+    }
+    input[readonly] { color: #6b7280 !important; cursor: default; }
+    .dark input[readonly] { color: #71717a !important; }
+
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    .section-header:hover { background-color: #f3f4f6; }
+    .dark .section-header:hover { background-color: #1c1c1e; }
+    details[open] .expand-icon { transform: rotate(180deg); }
+    .expand-icon { transition: transform 0.2s ease; }
+
+    /* Progress Nav */
+    .progress-line {
+      position: absolute;
+      left: 15px;
+      top: 16px;
+      bottom: 16px;
+      width: 1px;
+      background: #2c2c2e;
+    }
+    .step-dot {
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .progress-step.active .step-dot {
+      background: #2563EB;
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+      color: white;
+    }
+    .progress-step.done .step-dot {
+      background: #2563EB;
+      border-color: #2563EB;
+      color: white;
+    }
+    .progress-step.done .step-label { color: #71717a; }
+
+    /* Calendar */
+    .cal-day { transition: background 0.1s, border-color 0.1s; }
+    .cal-day:not(.past):hover { background: rgba(37,99,235,0.12); border-color: rgba(37,99,235,0.3); }
+    .cal-day.blocked { background: rgba(239,68,68,0.13); border-color: rgba(239,68,68,0.3); color: #f87171; }
+    .cal-day.past { opacity: 0.3; cursor: not-allowed !important; }
+
+    /* Currency toggle */
+    .currency-btn { transition: background 0.15s, color 0.15s; }
+    .currency-btn.active { background: #2563EB; color: white; }
+
+    /* Intent toggle */
+    .intent-btn { transition: background 0.15s, color 0.15s; }
+    .intent-btn.active { background: #2563EB; color: white; }
+
+    /* Type cards — always border-2 to prevent layout shift */
+    .type-card { border-width: 1.5px !important; }
+
+
+    .type-card.selected { border-color: #2563EB !important; background-color: rgba(37,99,235,0.05) !important; }
+
+    /* Intent / sale-rent buttons */
+    .intent-btn.active { background: #2563EB !important; color: white !important; }
+
+    /* Toggle switch */
+    .toggle-track { transition: background 0.2s; }
+    .toggle-thumb { transition: transform 0.2s; }
+
+    /* Rename input in room tab */
+    .room-name-input { background: transparent !important; border: none !important; border-bottom: 1px solid #2563EB !important; border-radius: 0 !important; padding: 0 2px !important; color: inherit !important; font-weight: 700; font-size: 0.875rem; width: 100%; text-align: center; outline: none !important; box-shadow: none !important; }
+    .room-name-input:focus { box-shadow: none !important; }
+
+    /* MapTiler SDK dark theme overrides */
+    .maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right,
+    .maplibregl-ctrl-top-right { display:none; }
+    .maplibregl-ctrl-top-left { display:block; }
+    .maplibregl-ctrl-attrib { display:none!important; }
+    /* Pin styles - matching search page exactly */
+    .mp-wrap { display:flex;flex-direction:column;align-items:center;width:max-content;cursor:pointer; }
+    .mp-wrap.popup-open { visibility:hidden;pointer-events:none; }
+    .mp-pill {
+      position:relative;font-family:inherit;font-size:12px;font-weight:700;
+      padding:5px 11px;border-radius:20px;white-space:nowrap;user-select:none;
+      border:2.5px solid;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,0.18);
+      margin-bottom:11px;transition:background 0.15s,color 0.15s,border-color 0.15s,transform 0.15s;
+      transform-origin:bottom center;
+    }
+    .mp-pill::before,.mp-pill::after {
+      content:'';position:absolute;left:50%;transform:translateX(-50%);
+      width:0;height:0;border-left:solid transparent;border-right:solid transparent;border-top:solid;pointer-events:none;
+    }
+    .mp-pill::before { border-left-width:7px;border-right-width:7px;border-top-width:9px;bottom:-12px;z-index:0; }
+    .mp-pill::after  { border-left-width:5px;border-right-width:5px;border-top-width:7px;bottom:-10px;z-index:1; }
+    /* Dark (default for this page — body has no .dark class, but we match dark bg) */
+    .mp-pill            { background:#2563EB;color:white;border-color:white; }
+    .mp-pill::before    { border-top-color:white; }
+    .mp-pill::after     { border-top-color:#2563EB; }
+    .mp-wrap:hover .mp-pill         { background:white;color:#2563EB;border-color:#2563EB;transform:scale(1.1);box-shadow:0 4px 14px rgba(37,99,235,0.4); }
+    .mp-wrap:hover .mp-pill::before { border-top-color:#2563EB; }
+    .mp-wrap:hover .mp-pill::after  { border-top-color:white; }
+    html.light .mp-pill            { background:white;color:#2563EB;border-color:#2563EB; }
+    html.light .mp-pill::before    { border-top-color:#2563EB; }
+    html.light .mp-pill::after     { border-top-color:white; }
+    html.light .mp-wrap:hover .mp-pill         { background:#2563EB;color:white;border-color:white;transform:scale(1.1); }
+    html.light .mp-wrap:hover .mp-pill::before { border-top-color:white; }
+    html.light .mp-wrap:hover .mp-pill::after  { border-top-color:#2563EB; }
+    .mp-wrap { z-index:1; } .mp-wrap:hover { z-index:100!important; }
+    /* MapTiler popup dark */
+    .maplibregl-popup-content { background:#1c1c1e!important;color:white!important;border-radius:12px!important;border:1px solid #2c2c2e!important;padding:12px 16px!important; }
+    .maplibregl-popup-tip { border-top-color:#1c1c1e!important; }
+    html.light .maplibregl-popup-content { background:white!important;color:#1c1917!important;border:1px solid #d6d3d1!important; }
+    html.light .maplibregl-popup-tip { border-top-color:white!important; }
+    /* Login banner */
+    .login-banner { background:linear-gradient(135deg,rgba(37,99,235,0.1),rgba(37,99,235,0.03));border-bottom:1px solid rgba(37,99,235,0.2); }
+    /* Tier cards */
+    .boost-card { transition:border-color 0.15s,background 0.15s;cursor:pointer;border-width:2px!important; }
+    /* Commission sale */
+    .comm-sale-btn { transition:background 0.15s,color 0.15s; }
+    .comm-sale-btn.active { background:#2563EB;color:white; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .animate-spin { animation: spin 1s linear infinite; }
+  
+</style>
+
+  <style id="lp-filter-css">
+    /* ── Subtype pills (from v78) ── */
+    .ftype-sub { transition:all .15s; padding:4px 12px; border-radius:9999px; font-size:12px; font-weight:500; border:1px solid; display:inline-flex; align-items:center; cursor:pointer; white-space:nowrap; }
+    .ftype-sub.active-sub { border-color:#2563EB!important; background:rgba(37,99,235,0.1)!important; color:#2563EB!important; }
+    .dark .ftype-sub.active-sub { color:#60a5fa!important; border-color:#3b82f6!important; background:rgba(59,130,246,0.15)!important; }
+    .ftype-sub:not(.active-sub) { border-color:#d1d5db!important; color:#6b7280!important; }
+    .dark .ftype-sub:not(.active-sub) { border-color:#374151!important; color:#9ca3af!important; }
+    /* ── Energy buttons ── */
+    .energy-btn { transition:all .2s; font-weight:800; }
+    .energy-btn[data-active="0"] { opacity:.2!important; transform:scale(.88)!important; filter:grayscale(.5); }
+    .energy-btn[data-active="1"] { opacity:1!important; transform:scale(1)!important; filter:none; }
+    /* ── Remove select arrows inside filter panels ── */
+    #lp-filter-apt select, #lp-filter-hse select, #lp-filter-land select, #lp-filter-cm select {
+      -webkit-appearance:none!important; appearance:none!important;
+    }
+    /* ── Filter panel spacing ── */
+    #section-3 .grid.grid-cols-4 { gap: 1.5rem; }
+    /* ── bg-gray-50 in filter panels should be white in light mode ── */
+    .dark #lp-filter-apt .bg-gray-50,
+    .dark #lp-filter-hse .bg-gray-50,
+    .dark #lp-filter-land .bg-gray-50,
+    .dark #lp-filter-cm .bg-gray-50 { background-color: #111; }
+  
+    /* Composition inputs — subtle highlight when filled */
+    #section-2 input:not(:placeholder-shown) {
+      border-color: #d1d5db !important;
+      background-color: #fff !important;
+    }
+    .dark #section-2 input:not(:placeholder-shown) {
+      border-color: #333 !important;
+      background-color: #000 !important;
+    }
+
+    /* LP Section 3 single-input: handled per-panel below */
+
+    /* Type card borders — correct light/dark mode */
+    .type-card:not(.selected) { border-color: #e5e7eb !important; }
+    .dark .type-card:not(.selected) { border-color: #2e2e2e !important; }
+/* LP filter panels: single input — hide second (max) column (but NOT inside terrace wrap) */
+    #lp-filter-apt .flex.gap-2 > div + div,
+    #lp-filter-hse .flex.gap-2 > div + div,
+    #lp-filter-land .flex.gap-2 > div + div { display:none!important; }
+    #apt-terrace-wrap .flex.gap-2 > div + div,
+    #hse-terrace-wrap .flex.gap-2 > div + div { display:block!important; }
+    #lp-filter-apt .flex.gap-2 > div:first-child,
+    #lp-filter-hse .flex.gap-2 > div:first-child,
+    #lp-filter-land .flex.gap-2 > div:first-child { flex:1!important; min-width:0; }
+
+    /* Remove border/bg from transparent combo inputs inside filter panels */
+    #lp-filter-apt input.bg-transparent,
+    #lp-filter-hse input.bg-transparent,
+    #lp-filter-land input.bg-transparent,
+    #lp-filter-cm input.bg-transparent,
+    #section-4 input.bg-transparent,
+    input[class*="bg-transparent"] {
+      background-color: transparent !important;
+      border: none !important;
+      border-width: 0 !important;
+      border-color: transparent !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+    /* Second style block's border-radius on inputs breaks combo styling */
+    #lp-filter-apt input, #lp-filter-hse input,
+    #lp-filter-land input, #lp-filter-cm input {
+      border-radius: 0 !important;
+    }
+    /* Parking counter inputs */
+    #section-4 input[type="text"] {
+      background-color: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Hide SF chips when empty */
+    #lp-sf-chips:empty { display:none; padding:0; }
+    #lp-sf-chips:not(:empty) { padding-top: 0.75rem; padding-bottom: 0.5rem; }
+    /* Remove top line from SF section */
+    #section-5 .overflow-hidden > .flex { border-top: none !important; }
+
+    /* Type card blue hover */
+/* Progress nav — correct colors for both themes */
+    .progress-step .step-label { color: #6b7280; }
+    .progress-step.done .step-label { color: #9ca3af; }
+    .progress-step.active .step-label { color: #111827; font-weight: 600; }
+    .dark .progress-step .step-label { color: #9ca3af; }
+    .dark .progress-step.done .step-label { color: #525252; }
+    .dark .progress-step.active .step-label { color: #f9fafb; font-weight: 600; }
+
+    /* Type card hover — lighter blue, clearly different from selected */
+    .type-card:not(.selected):hover { border-color: #93c5fd !important; background: rgba(219,234,254,0.4) !important; }
+    .dark .type-card:not(.selected):hover { border-color: #1d4ed8 !important; background: rgba(37,99,235,0.08) !important; }
+    .type-card:not(.selected):hover .card-icon { color: #3b82f6 !important; }
+
+
+    /* Selects inside filter panels — match design, not pill shape */
+    #lp-filter-apt select, #lp-filter-hse select,
+    #lp-filter-land select, #lp-filter-cm select {
+      border-radius: 10px !important;
+    }
+</style>
+<style>
+.lc-pill{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:9999px;font-size:12px;font-weight:600;border:1px solid #d1d5db;color:#6b7280;cursor:pointer;transition:all .15s;background:transparent}
+.dark .lc-pill{border-color:#374151;color:#9ca3af}
+.lc-pill:hover{border-color:#9ca3af}
+.dark .lc-pill:hover{border-color:#60a5fa;color:#60a5fa}
+.lc-pill.active{border-color:#2563EB!important;background:rgba(37,99,235,.1)!important;color:#2563EB!important}
+.lc-pill.active .material-symbols-outlined{color:#2563EB!important}
+.lc-card{background:#fff;border:1px solid #e5e7eb;border-radius:.75rem}
+.dark .lc-card{background:#111;border-color:#222}
+.lc-field-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;margin-bottom:6px;display:block}
+.dark .lc-field-label{color:#9ca3af}
+.progress-line{position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:#e5e7eb}
+.dark .progress-line{background:#222}
+.section-num{font-weight:800}
+.lc-confirm-on{border-color:#059669!important;color:#059669!important}
+.lc-confirm-on .material-symbols-outlined{color:#059669!important}
+</style>
+</head>
+<body class="font-body bg-white dark:bg-black text-gray-900 dark:text-[#e5e5e5] transition-colors duration-300 antialiased">
+<div id="lc-gate" class="fixed inset-0 z-[2000] bg-white/80 dark:bg-black/85 backdrop-blur-sm flex items-center justify-center p-6" style="display:none"><div class="lc-card p-8 max-w-md text-center"><div class="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4"><span class="material-symbols-outlined" style="font-size:28px">apartment</span></div><h2 class="text-xl font-bold mb-2"><span data-i18n="lcx.developer_access_required">Developer access required</span></h2><p class="text-sm text-gray-500 dark:text-[#888] mb-6"><span data-i18n="lcx.listing_a_residential_complex_is_avail">Listing a residential complex is available to signed-in developer accounts only.</span></p><div class="flex flex-col gap-2"><a href="login.html" class="px-5 py-2.5 rounded-lg text-sm font-bold bg-primary hover:bg-primary-dark text-white transition"><span data-i18n="sr.signIn">Sign in</span></a><a href="register.html" class="px-5 py-2.5 rounded-lg text-sm font-bold border border-gray-300 dark:border-[#333] text-gray-600 dark:text-[#aaa] hover:border-primary hover:text-primary transition"><span data-i18n="lcx.create_a_developer_account">Create a developer account</span></a><button type="button" onclick="lcDemoDeveloper()" class="text-xs text-gray-400 hover:text-primary mt-2 transition"><span data-i18n="lcx.continue_as_developer_demo">Continue as developer (demo)</span></button></div></div></div>
+<div id="lc-page"><!-- ═══════════════════════════════════════════════ HEADER ═══ -->
+<header class="sticky top-0 z-50 bg-white dark:bg-black border-b border-gray-200 dark:border-[#222] px-6 py-4 flex items-center justify-between">
+  <div class="flex items-center gap-8">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-brand rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </svg>
+      </div>
+      <span class="text-xl font-bold tracking-tight">imobiro<span class="text-brand">.ro</span></span>
+    </div>
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+      <a class="hover:text-white transition-colors" href="#"><span data-i18n="ad.buy">Buy</span></a>
+      <a class="hover:text-white transition-colors" href="#"><span data-i18n="ad.rent">Rent</span></a>
+      <a class="hover:text-white transition-colors" href="#"><span data-i18n="lp.6">Agencies</span></a>
+    </nav>
+  </div>
+  <div class="flex items-center gap-4">
+    <select data-lang-selector onchange="setLang(this.value)" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="hu">Magyar</option><option value="it">Italiano</option><option value="fr">Français</option></select>
+    <button onclick="toggleTheme()" id="theme-toggle-btn" class="p-2 hover:bg-gray-100 dark:hover:bg-[#222] rounded-full transition-colors" title="Toggle light/dark mode">
+      <!-- Moon (dark mode indicator) -->
+      <svg id="theme-icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </svg>
+      <!-- Sun (light mode indicator) -->
+      <svg id="theme-icon-sun" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 100 10A5 5 0 0012 7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </svg>
+    </button>
+    <button class="bg-brand hover:bg-blue-600 text-white px-4 py-2 rounded-custom text-sm font-semibold transition-all"><span data-i18n="lp.7">List Property</span></button>
+    <div class="w-9 h-9 bg-gray-200 dark:bg-zinc-800 rounded-full flex items-center justify-center border border-gray-300 dark:border-[#333]">
+      <span class="text-xs font-bold">JD</span>
+    </div>
+  </div>
+</header>
+<div class="flex gap-10 max-w-[1440px] mx-auto px-6 py-12">
+  <aside class="hidden md:block w-52 shrink-0"><nav class="sticky top-24" id="progress-nav"><p class="text-[10px] font-bold text-gray-400 dark:text-[#888] uppercase tracking-widest mb-3"><span data-i18n="lcx.form_progress">Form progress</span></p><div class="mb-5"><div class="flex items-center justify-between mb-1.5"><span class="text-xs font-bold text-gray-500 dark:text-[#888]" id="completeness-pct">0%</span><span class="text-[10px] text-gray-400 dark:text-[#666]" id="completeness-label"><span data-i18n="lp.9">Not started</span></span></div><div class="w-full h-1.5 bg-gray-200 dark:bg-[#222] rounded-full overflow-hidden"><div id="completeness-bar" class="h-full bg-primary rounded-full transition-all duration-500" style="width:0%"></div></div></div><div class="relative"><div class="progress-line"></div><div class="space-y-0.5" id="progress-steps"></div></div></nav></aside>
+  <main class="flex-1 min-w-0 space-y-14"><div><h1 class="text-3xl font-extrabold text-gray-900 dark:text-white"><span data-i18n="lcx.list_a_residential_complex">List a residential complex</span></h1><p class="text-sm text-gray-500 dark:text-[#888] mt-2"><span data-i18n="lcx.publish_your_development_to_thousands_">Publish your development to thousands of buyers. Fields marked across the steps build your public complex page.</span></p></div>
+    <section data-section="1" data-label="Project basics" id="section-1" class="space-y-5 scroll-mt-28"><div><h2 class="text-2xl font-bold text-gray-900 dark:text-[#e5e5e5]"><span class="section-num text-primary">1</span><span data-i18n="lcx.project_basics">. Project basics</span></h2><p class="text-sm text-gray-500 dark:text-[#888] mt-1"><span data-i18n="lcx.name_developer_and_the_kind_of_homes_o">Name, developer and the kind of homes offered.</span></p></div><div class="lc-card p-6 space-y-6"><div class="flex items-center gap-3 bg-primary/5 border border-primary/20 rounded-xl px-4 py-3"><div id="lc-dev-initials" class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">D</div><div><p class="text-[11px] text-gray-500 dark:text-[#888] uppercase tracking-wide font-semibold"><span data-i18n="lcx.listing_as">Listing as</span></p><p class="text-sm font-bold flex items-center gap-1"><span id="lc-dev-name"><span data-i18n="lcx.your_company">Your company</span></span><span class="material-symbols-outlined text-primary" style="font-size:16px" title="Verified developer account">verified</span></p></div></div><div><label class="lc-field-label"><span data-i18n="lcx.complex_name">Complex name</span></label><input id="lc-name" type="text" placeholder="e.g. Greenfield Residence" class="w-full text-sm" /></div><div><label class="lc-field-label"><span data-i18n="lcx.complex_type">Complex type</span></label><div class="flex flex-wrap gap-2"><button type="button" class="lc-pill" data-group="ctype" data-mode="single" data-val="residential" data-label="Residential"><span data-i18n="lp.36">Residential</span></button><button type="button" class="lc-pill" data-group="ctype" data-mode="single" data-val="mixed" data-label="Mixed-use"><span data-i18n="sr.mixed_use">Mixed-use</span></button><button type="button" class="lc-pill" data-group="ctype" data-mode="single" data-val="gated" data-label="Gated community"><span data-i18n="sr.gated_community">Gated community</span></button><button type="button" class="lc-pill" data-group="ctype" data-mode="single" data-val="highrise" data-label="High-rise"><span data-i18n="sr.high_rise">High-rise</span></button><button type="button" class="lc-pill" data-group="ctype" data-mode="single" data-val="lowrise" data-label="Low-rise"><span data-i18n="sr.low_rise">Low-rise</span></button></div></div><div><label class="lc-field-label"><span data-i18n="lcx.property_kind_in_this_complex">Property kind in this complex</span></label><div class="flex flex-wrap gap-2"><button type="button" class="lc-pill" data-group="kind" data-mode="single" data-val="apt" data-label="Apartments"><span data-i18n="ad.apartments">Apartments</span></button><button type="button" class="lc-pill" data-group="kind" data-mode="single" data-val="house" data-label="Houses"><span data-i18n="ad.houses">Houses</span></button></div><div class="mt-3" id="lc-sub-apt-wrap"><div><label class="lc-field-label"><span data-i18n="lcx.apartment_subtype">Apartment subtype</span></label><div class="flex flex-wrap gap-2" id="lc-sub-apt"><button type="button" class="lc-pill" data-group="subtype" data-mode="multi" data-val="studio" data-label="Studio"><span class="material-symbols-outlined" style="font-size:14px">single_bed</span><span data-i18n="sub.studio">Studio</span></button><button type="button" class="lc-pill" data-group="subtype" data-mode="multi" data-val="penthouse" data-label="Penthouse"><span class="material-symbols-outlined" style="font-size:14px">roofing</span><span data-i18n="lp.26">Penthouse</span></button><button type="button" class="lc-pill" data-group="subtype" data-mode="multi" data-val="loft" data-label="Loft"><span class="material-symbols-outlined" style="font-size:14px">stairs</span><span data-i18n="lp.27">Loft</span></button><button type="button" class="lc-pill" data-group="subtype" data-mode="multi" data-val="maisonette" data-label="Maisonette"><span class="material-symbols-outlined" style="font-size:14px">view_cozy</span><span data-i18n="sr.maisonette">Maisonette</span></button><button type="button" class="lc-pill" data-group="subtype" data-mode="multi" data-val="normal" data-label="Standard"><span class="material-symbols-outlined" style="font-size:14px">apartment</span><span data-i18n="lcx.standard">Standard</span></button></div></div></div><div class="mt-3" id="lc-sub-house-wrap" style="display:none"><div><label class="lc-field-label"><span data-i18n="lcx.house_subtype">House subtype</span></label><div class="flex flex-wrap gap-2" id="lc-sub-house"><button type="button" class="lc-pill" data-group="subtype" data-mode="multi" data-val="individual" data-label="Individual"><span class="material-symbols-outlined" style="font-size:14px">house</span><span data-i18n="lp.32">Individual</span></button><button type="button" class="lc-pill" data-group="subtype" data-mode="multi" data-val="villa" data-label="Villa"><span class="material-symbols-outlined" style="font-size:14px">roofing</span><span data-i18n="lp.35">Villa</span></button><button type="button" class="lc-pill" data-group="subtype" data-mode="multi" data-val="duplex" data-label="Duplex"><span class="material-symbols-outlined" style="font-size:14px">vertical_split</span><span data-i18n="lp.29">Duplex</span></button><button type="button" class="lc-pill" data-group="subtype" data-mode="multi" data-val="rowhouse" data-label="Rowhouse"><span class="material-symbols-outlined" style="font-size:14px">view_stream</span><span data-i18n="sr.rowhouse">Rowhouse</span></button><button type="button" class="lc-pill" data-group="subtype" data-mode="multi" data-val="townhouse" data-label="Townhouse"><span class="material-symbols-outlined" style="font-size:14px">holiday_village</span><span data-i18n="sr.townhouse">Townhouse</span></button></div></div></div><p class="text-[11px] text-gray-400 dark:text-[#666] mt-1"><span data-i18n="lcx.is_this_development_apartments_or_hous">Is this development apartments or houses, and which configurations?</span></p></div></div></section>
+    <section data-section="2" data-label="Location" id="section-2" class="space-y-5 scroll-mt-28"><div><h2 class="text-2xl font-bold text-gray-900 dark:text-[#e5e5e5]"><span class="section-num text-primary">2</span>. Location &amp; nearby</h2><p class="text-sm text-gray-500 dark:text-[#888] mt-1"><span data-i18n="lcx.where_the_development_is_and_what_surr">Where the development is and what surrounds it.</span></p></div><div class="lc-card p-6 space-y-6"><div id="lc-loc-edit" class="space-y-6"><div class="grid grid-cols-1 md:grid-cols-2 gap-5"><div><label class="lc-field-label"><span data-i18n="search.county">County</span></label><select id="lc-county" class="w-full text-sm" onchange="lcUpdateProgress()"><option value=""><span data-i18n="lcx.select_county">Select county…</span></option>
+            <option value=""><span data-i18n="search.allCounties">All counties</span></option><option value="Alba">Alba</option><option value="Arad">Arad</option><option value="Argeș">Argeș</option><option value="Bacău">Bacău</option><option value="Bihor">Bihor</option><option value="Bistrița-Năsăud">Bistrița-Năsăud</option><option value="Botoșani">Botoșani</option><option value="Brăila">Brăila</option><option value="Brașov">Brașov</option><option value="București">București</option><option value="Buzău">Buzău</option><option value="Călărași">Călărași</option><option value="Cluj">Cluj</option><option value="Constanța">Constanța</option><option value="Covasna">Covasna</option><option value="Dâmbovița">Dâmbovița</option><option value="Dolj">Dolj</option><option value="Galați">Galați</option><option value="Giurgiu">Giurgiu</option><option value="Gorj">Gorj</option><option value="Harghita">Harghita</option><option value="Hunedoara">Hunedoara</option><option value="Ialomița">Ialomița</option><option value="Iași">Iași</option><option value="Ilfov">Ilfov</option><option value="Maramureș">Maramureș</option><option value="Mehedinți">Mehedinți</option><option value="Mureș">Mureș</option><option value="Neamț">Neamț</option><option value="Olt">Olt</option><option value="Prahova">Prahova</option><option value="Sălaj">Sălaj</option><option value="Satu Mare">Satu Mare</option><option value="Sibiu">Sibiu</option><option value="Suceava">Suceava</option><option value="Teleorman">Teleorman</option><option value="Timiș">Timiș</option><option value="Tulcea">Tulcea</option><option value="Vâlcea">Vâlcea</option><option value="Vaslui">Vaslui</option><option value="Vrancea">Vrancea</option>
+          </select></div><div><label class="lc-field-label"><span data-i18n="lcx.city_town">City / town</span></label><input id="lc-city" type="text" placeholder="e.g. Bucharest" class="w-full text-sm" /></div></div><div><label class="lc-field-label"><span data-i18n="contact.address">Address</span></label><input id="lc-address" type="text" placeholder="Street, number, sector / area" class="w-full text-sm" /><button type="button" onclick="lcGeocode()" class="mt-2 text-xs font-semibold text-primary flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:16px">my_location</span><span data-i18n="lcx.find_address_on_map">Find address on map</span></button><p class="text-[11px] text-gray-400 dark:text-[#666] mt-1">Type the address, then place &amp; confirm the exact spot on the map.</p></div><div><label class="lc-field-label"><span data-i18n="lcx.confirm_location_on_map">Confirm location on map</span></label><div id="lc-map-notice" class="hidden items-center gap-3 bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-3 text-xs text-amber-600 mb-2"><span class="material-symbols-outlined" style="font-size:18px">key</span><span>Add a <a href="https://cloud.maptiler.com/account/keys/" target="_blank" class="underline font-bold">MapTiler key</a> <span data-i18n="lcx.to_use_the_map">to use the map:</span></span><input id="lc-map-key" placeholder="Paste API key…" class="flex-1 text-xs" style="height:32px"/><button type="button" onclick="lcSaveMapKey()" class="bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg"><span data-i18n="pd.save">Save</span></button></div><div id="lc-map" class="w-full h-72 rounded-xl border border-gray-200 dark:border-[#222] overflow-hidden"></div><div class="grid grid-cols-2 gap-3 mt-2"><div><label class="lc-field-label"><span data-i18n="lcx.latitude">Latitude</span></label><input id="lc-lat" type="text" placeholder="e.g. 44.4426" class="w-full text-sm" oninput="lcManualLatLng()"/></div><div><label class="lc-field-label"><span data-i18n="lcx.longitude">Longitude</span></label><input id="lc-lng" type="text" placeholder="e.g. 26.1006" class="w-full text-sm" oninput="lcManualLatLng()"/></div></div><div class="flex items-center justify-between gap-3 mt-2 flex-wrap"><span id="lc-loc-readout" class="text-xs text-gray-400 dark:text-[#666] flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:15px">location_off</span><span data-i18n="lcx.no_pin_placed_yet">No pin placed yet</span></span><button type="button" id="lc-confirm-loc" onclick="lcConfirmLocation()" class="text-xs font-bold px-3 py-1.5 rounded-lg border border-gray-300 dark:border-[#333] text-gray-500 dark:text-[#888] transition flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:15px">check_circle</span><span data-i18n="lcx.confirm_location">Confirm location</span></button></div><p class="text-[11px] text-gray-400 dark:text-[#666] mt-1"><span data-i18n="lcx.click_the_map_or_drag_the_pin_to_adjus">Click the map or drag the pin to adjust, then confirm.</span></p></div></div><div id="lc-loc-summary" style="display:none" class="flex items-center justify-between gap-3 bg-green-500/5 border border-green-500/30 rounded-xl px-4 py-3"><div class="flex items-start gap-3"><span class="material-symbols-outlined text-green-600" style="font-size:20px">check_circle</span><div><p class="text-[11px] font-semibold uppercase tracking-wide text-green-600"><span data-i18n="lcx.location_confirmed">Location confirmed</span></p><p class="text-sm font-bold" id="lc-summary-addr">—</p><p class="text-[11px] text-gray-400 dark:text-[#666] mt-0.5" id="lc-summary-coords"></p></div></div><button type="button" onclick="lcEditLocation()" class="text-xs font-semibold text-primary flex items-center gap-1 shrink-0"><span class="material-symbols-outlined" style="font-size:15px">edit</span><span data-i18n="ad.edit">Edit</span></button></div><div><label class="lc-field-label"><span data-i18n="lcx.highlight_nearby_amenities">Highlight nearby amenities</span></label><p class="text-[11px] text-gray-400 dark:text-[#666] -mt-1 mb-2"><span data-i18n="lcx.tell_buyers_what_matters_around_the_co">Tell buyers what matters around the complex — schools, transport, parks, shopping…</span></p><div id="lc-poi-list" class="space-y-2"></div><button type="button" onclick="lcAddPoi()" class="mt-2 text-xs font-semibold text-primary flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:16px">add</span><span data-i18n="lcx.add_nearby_amenity">Add nearby amenity</span></button></div></div></section>
+    <section data-section="3" data-label="Timeline" id="section-3" class="space-y-5 scroll-mt-28"><div><h2 class="text-2xl font-bold text-gray-900 dark:text-[#e5e5e5]"><span class="section-num text-primary">3</span>. Status &amp; timeline</h2><p class="text-sm text-gray-500 dark:text-[#888] mt-1"><span data-i18n="lcx.construction_stage_handover_and_projec">Construction stage, handover and project size.</span></p></div><div class="lc-card p-6 space-y-6"><div><label class="lc-field-label"><span data-i18n="lcx.construction_status">Construction status</span></label><div class="flex flex-wrap gap-2"><button type="button" class="lc-pill" data-group="status" data-mode="single" data-val="planned" data-label="Planned"><span data-i18n="dvd.planned">Planned</span></button><button type="button" class="lc-pill" data-group="status" data-mode="single" data-val="construction" data-label="Under construction"><span data-i18n="lcx.under_construction">Under construction</span></button><button type="button" class="lc-pill" data-group="status" data-mode="single" data-val="completed" data-label="Completed"><span data-i18n="dv.completed">Completed</span></button></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-5"><div><label class="lc-field-label"><span data-i18n="lcx.handover_quarter">Handover quarter</span></label><select id="lc-handover-q" class="w-full text-sm" ><option value="">—</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></div><div><label class="lc-field-label"><span data-i18n="lcx.handover_year">Handover year</span></label><select id="lc-handover-y" class="w-full text-sm" ><option value="">—</option><option>2024</option><option>2025</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option></select></div></div><div><label class="lc-field-label"><span data-i18n="lcx.construction_progress">Construction progress (%)</span></label><input id="lc-progress" type="text" placeholder="0–100" class="w-full text-sm" onkeypress="return /[0-9]/.test(event.key)"/></div><div class="grid grid-cols-2 md:grid-cols-4 gap-5"><div><label class="lc-field-label"><span data-i18n="lcx.total_units">Total units</span></label><input id="lc-units" type="text" placeholder="e.g. 420" class="w-full text-sm" /></div><div><label class="lc-field-label"><span data-i18n="lcx.available_units">Available units</span></label><input id="lc-available" type="text" placeholder="e.g. 87" class="w-full text-sm" /></div><div><label class="lc-field-label"><span data-i18n="lcx.floors">Floors</span></label><input id="lc-floors" type="text" placeholder="e.g. 10" class="w-full text-sm" /></div><div><label class="lc-field-label"><span data-i18n="lcx.buildings_phases">Buildings / phases</span></label><input id="lc-buildings" type="text" placeholder="e.g. 3" class="w-full text-sm" /></div></div></div></section>
+    <section data-section="4" data-label="Unit types" id="section-4" class="space-y-5 scroll-mt-28"><div><h2 class="text-2xl font-bold text-gray-900 dark:text-[#e5e5e5]"><span class="section-num text-primary">4</span><span data-i18n="lcx.unit_types">. Unit types</span></h2><p class="text-sm text-gray-500 dark:text-[#888] mt-1"><span data-i18n="lcx.each_unit_configuration_available_in_t">Each unit configuration available in the complex.</span></p></div><div class="lc-card p-6 space-y-6"><div class="hidden md:grid grid-cols-9 gap-2 text-[10px] font-bold uppercase tracking-wide text-gray-400 dark:text-[#666] px-3"><span class="col-span-2"><span data-i18n="lcx.type_label">Type label</span></span><span class="text-center"><span data-i18n="ad.rooms">Rooms</span></span><span class="text-center"><span data-i18n="lp.21">Baths</span></span><span class="text-center"><span data-i18n="lcx.m_from">m² from</span></span><span class="text-center"><span data-i18n="lcx.m_to">m² to</span></span><span class="text-center"><span data-i18n="lcx.from">€ from</span></span><span class="text-center"><span data-i18n="lcx.to">€ to</span></span><span class="text-center"><span data-i18n="lcx.units_avail">Units / Avail.</span></span></div><div id="lc-unit-list" class="space-y-2"></div><button type="button" onclick="lcAddUnit()" class="text-xs font-semibold text-primary flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:16px">add</span><span data-i18n="lcx.add_unit_type">Add unit type</span></button><div id="lc-derived" class="text-xs text-gray-500 dark:text-[#888] bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#222] rounded-xl px-4 py-3"></div></div></section>
+    <section data-section="5" data-label="Pricing" id="section-5" class="space-y-5 scroll-mt-28"><div><h2 class="text-2xl font-bold text-gray-900 dark:text-[#e5e5e5]"><span class="section-num text-primary">5</span>. Pricing &amp; offers</h2><p class="text-sm text-gray-500 dark:text-[#888] mt-1"><span data-i18n="lcx.price_range_m_vat_and_buyer_options">Price range, €/m², VAT and buyer options.</span></p></div><div class="lc-card p-6 space-y-6"><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div><label class="lc-field-label"><span data-i18n="lcx.price_from">Price from (€)</span></label><input id="lc-price-min" type="text" placeholder="e.g. 89000" class="w-full text-sm" /></div><div><label class="lc-field-label"><span data-i18n="lcx.price_to">Price to (€)</span></label><input id="lc-price-max" type="text" placeholder="e.g. 320000" class="w-full text-sm" /></div><div><label class="lc-field-label"><span data-i18n="lcx.price_per_m">Price per m² (€)</span></label><input id="lc-ppsm" type="text" placeholder="e.g. 2300" class="w-full text-sm" /></div></div><button type="button" onclick="lcUseDerived()" class="text-xs font-semibold text-primary flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:16px">calculate</span><span data-i18n="lcx.auto_fill_from_unit_types">Auto-fill from unit types</span></button><div><label class="lc-field-label"><span data-i18n="lcx.vat_rate">VAT rate</span></label><div class="flex flex-wrap gap-2"><button type="button" class="lc-pill" data-group="vat" data-mode="single" data-val="5" data-label="VAT 5%">VAT 5%</button><button type="button" class="lc-pill" data-group="vat" data-mode="single" data-val="9" data-label="VAT 9%"><span data-i18n="cx.vat9">VAT 9%</span></button><button type="button" class="lc-pill" data-group="vat" data-mode="single" data-val="19" data-label="VAT 19%">VAT 19%</button></div></div><div><label class="lc-field-label"><span data-i18n="lcx.buyer_options_offers">Buyer options & offers</span></label><div class="flex flex-wrap gap-2"><button type="button" class="lc-pill" data-group="offer" data-mode="multi" data-val="installments" data-label="Developer installments"><span class="material-symbols-outlined" style="font-size:14px">payments</span><span data-i18n="lcx.developer_installments">Developer installments</span></button><button type="button" class="lc-pill" data-group="offer" data-mode="multi" data-val="mortgage" data-label="Mortgage accepted"><span class="material-symbols-outlined" style="font-size:14px">account_balance</span><span data-i18n="sr.mortgage_accepted">Mortgage accepted</span></button><button type="button" class="lc-pill" data-group="offer" data-mode="multi" data-val="nouacasa" data-label="Noua Casă eligible"><span class="material-symbols-outlined" style="font-size:14px">home_work</span><span data-i18n="lcx.noua_cas_eligible">Noua Casă eligible</span></button><button type="button" class="lc-pill" data-group="offer" data-mode="multi" data-val="parkingincl" data-label="Parking included"><span class="material-symbols-outlined" style="font-size:14px">local_parking</span><span data-i18n="sr.parking_included">Parking included</span></button><button type="button" class="lc-pill" data-group="offer" data-mode="multi" data-val="storageincl" data-label="Storage included"><span class="material-symbols-outlined" style="font-size:14px">inventory_2</span><span data-i18n="lp.422">Storage included</span></button><button type="button" class="lc-pill" data-group="offer" data-mode="multi" data-val="promo" data-label="Promotion / discount"><span class="material-symbols-outlined" style="font-size:14px">sell</span><span data-i18n="sr.promotion_discount">Promotion / discount</span></button><button type="button" class="lc-pill" data-group="offer" data-mode="multi" data-val="movein" data-label="Move-in ready"><span class="material-symbols-outlined" style="font-size:14px">login</span><span data-i18n="cx.moveIn">Move-in ready</span></button></div></div></div></section>
+    <section data-section="6" data-label="Energy" id="section-6" class="space-y-5 scroll-mt-28"><div><h2 class="text-2xl font-bold text-gray-900 dark:text-[#e5e5e5]"><span class="section-num text-primary">6</span>. Energy &amp; finishes</h2><p class="text-sm text-gray-500 dark:text-[#888] mt-1"><span data-i18n="lcx.energy_class_delivery_standard_and_tec">Energy class, delivery standard and technical specs.</span></p></div><div class="lc-card p-6 space-y-6"><div><label class="lc-field-label"><span data-i18n="pd.energyClassLc">Energy class</span></label><div class="flex flex-wrap gap-2"><button type="button" class="lc-pill" data-group="energy" data-mode="single" data-val="A+" data-label="A+">A+</button><button type="button" class="lc-pill" data-group="energy" data-mode="single" data-val="A" data-label="A">A</button><button type="button" class="lc-pill" data-group="energy" data-mode="single" data-val="B" data-label="B">B</button><button type="button" class="lc-pill" data-group="energy" data-mode="single" data-val="C" data-label="C">C</button><button type="button" class="lc-pill" data-group="energy" data-mode="single" data-val="D" data-label="D">D</button></div></div><div><label class="lc-field-label"><span data-i18n="lcx.finishes_delivery_standard">Finishes / delivery standard</span></label><div class="flex flex-wrap gap-2"><button type="button" class="lc-pill" data-group="finish" data-mode="multi" data-val="gray" data-label="Gray structure"><span data-i18n="cx.fin_gray">Gray structure</span></button><button type="button" class="lc-pill" data-group="finish" data-mode="multi" data-val="semi" data-label="Semi-finished"><span data-i18n="lp.79">Semi-finished</span></button><button type="button" class="lc-pill" data-group="finish" data-mode="multi" data-val="turnkey" data-label="Turnkey"><span data-i18n="lp.78">Turnkey</span></button><button type="button" class="lc-pill" data-group="finish" data-mode="multi" data-val="furnished" data-label="Furnished"><span data-i18n="ad.furnished">Furnished</span></button></div></div><div><label class="lc-field-label"><span data-i18n="lcx.building_material">Building material</span></label><div class="flex flex-wrap gap-2"><button type="button" class="lc-pill" data-group="material" data-mode="multi" data-val="bca" data-label="BCA">BCA</button><button type="button" class="lc-pill" data-group="material" data-mode="multi" data-val="brick" data-label="Brick"><span data-i18n="lp.60">Brick</span></button><button type="button" class="lc-pill" data-group="material" data-mode="multi" data-val="concrete" data-label="Reinforced concrete"><span data-i18n="lcx.reinforced_concrete">Reinforced concrete</span></button><button type="button" class="lc-pill" data-group="material" data-mode="multi" data-val="wood" data-label="Wood"><span data-i18n="lp.63">Wood</span></button><button type="button" class="lc-pill" data-group="material" data-mode="multi" data-val="mixed" data-label="Mixed"><span data-i18n="lp.64">Mixed</span></button></div></div><div><label class="lc-field-label"><span data-i18n="pd.heating">Heating</span></label><div class="flex flex-wrap gap-2"><button type="button" class="lc-pill" data-group="heating" data-mode="multi" data-val="own_boiler" data-label="Own boiler"><span data-i18n="pd.valOwnBoiler">Own boiler</span></button><button type="button" class="lc-pill" data-group="heating" data-mode="multi" data-val="district" data-label="District heating"><span data-i18n="flt.districtHeating">District heating</span></button><button type="button" class="lc-pill" data-group="heating" data-mode="multi" data-val="electric" data-label="Electric"><span data-i18n="lp.318">Electric</span></button><button type="button" class="lc-pill" data-group="heating" data-mode="multi" data-val="heatpump" data-label="Heat pump"><span data-i18n="lp.88">Heat pump</span></button><button type="button" class="lc-pill" data-group="heating" data-mode="multi" data-val="floor" data-label="Floor heating"><span data-i18n="flt.floorHeating">Floor heating</span></button></div></div></div></section>
+    <section data-section="7" data-label="Amenities" id="section-7" class="space-y-5 scroll-mt-28"><div><h2 class="text-2xl font-bold text-gray-900 dark:text-[#e5e5e5]"><span class="section-num text-primary">7</span>. Amenities &amp; highlights</h2><p class="text-sm text-gray-500 dark:text-[#888] mt-1"><span data-i18n="lcx.shared_facilities_and_standout_selling">Shared facilities and standout selling points.</span></p></div><div class="lc-card p-6 space-y-6"><div><label class="lc-field-label"><span data-i18n="lcx.complex_amenities">Complex amenities</span></label><div class="flex flex-wrap gap-2"><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="pool" data-label="Pool"><span class="material-symbols-outlined" style="font-size:14px">pool</span><span data-i18n="cmp.row_pool">Pool</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="gym" data-label="Gym"><span class="material-symbols-outlined" style="font-size:14px">fitness_center</span><span data-i18n="pd.amGym">Gym</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="playground" data-label="Playground"><span class="material-symbols-outlined" style="font-size:14px">toys</span><span data-i18n="cx.am_playground">Playground</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="parking" data-label="Parking"><span class="material-symbols-outlined" style="font-size:14px">local_parking</span><span data-i18n="lp2.prompt_parking">Parking</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="green_spaces" data-label="Green spaces"><span class="material-symbols-outlined" style="font-size:14px">park</span><span data-i18n="sr.green_spaces">Green spaces</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="security" data-label="Security"><span class="material-symbols-outlined" style="font-size:14px">security</span><span data-i18n="ad.security">Security</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="ev_charging" data-label="EV charging"><span class="material-symbols-outlined" style="font-size:14px">ev_station</span><span data-i18n="pd.amEVCharging">EV charging</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="spa" data-label="Spa"><span class="material-symbols-outlined" style="font-size:14px">spa</span><span data-i18n="sr.spa">Spa</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="sauna" data-label="Sauna"><span class="material-symbols-outlined" style="font-size:14px">whatshot</span><span data-i18n="sr.sauna">Sauna</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="rooftop" data-label="Rooftop"><span class="material-symbols-outlined" style="font-size:14px">deck</span><span data-i18n="sr.rooftop">Rooftop</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="coworking" data-label="Co-working"><span class="material-symbols-outlined" style="font-size:14px">groups</span><span data-i18n="sr.co_working">Co-working</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="concierge" data-label="Concierge"><span class="material-symbols-outlined" style="font-size:14px">concierge</span><span data-i18n="pd.amConcierge">Concierge</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="bike_storage" data-label="Bike storage"><span class="material-symbols-outlined" style="font-size:14px">pedal_bike</span><span data-i18n="sr.bike_storage">Bike storage</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="retail" data-label="Retail"><span class="material-symbols-outlined" style="font-size:14px">storefront</span><span data-i18n="lp.40">Retail</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="smart_building" data-label="Smart building"><span class="material-symbols-outlined" style="font-size:14px">smart_toy</span><span data-i18n="lcx.smart_building">Smart building</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="elevator" data-label="Elevator"><span class="material-symbols-outlined" style="font-size:14px">elevator</span><span data-i18n="pd.amElevator">Elevator</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="school" data-label="School nearby"><span class="material-symbols-outlined" style="font-size:14px">school</span><span data-i18n="lcx.school_nearby">School nearby</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="lake_view" data-label="Lake view"><span class="material-symbols-outlined" style="font-size:14px">water</span><span data-i18n="lcx.lake_view">Lake view</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="beach_access" data-label="Beach access"><span class="material-symbols-outlined" style="font-size:14px">beach_access</span><span data-i18n="lcx.beach_access">Beach access</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="ski_in_out" data-label="Ski in / out"><span class="material-symbols-outlined" style="font-size:14px">downhill_skiing</span><span data-i18n="lcx.ski_in_out">Ski in / out</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="food_court" data-label="Food court"><span class="material-symbols-outlined" style="font-size:14px">restaurant</span><span data-i18n="lcx.food_court">Food court</span></button><button type="button" class="lc-pill" data-group="amenity" data-mode="multi" data-val="loading_bays" data-label="Loading bays"><span class="material-symbols-outlined" style="font-size:14px">forklift</span><span data-i18n="lcx.loading_bays">Loading bays</span></button></div></div><div><label class="lc-field-label"><span data-i18n="lcx.project_highlights">Project highlights</span></label><div id="lc-hl-list" class="space-y-2"></div><button type="button" onclick="lcAddHl()" class="mt-2 text-xs font-semibold text-primary flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:16px">add</span><span data-i18n="lcx.add_highlight">Add highlight</span></button></div></div></section>
+    <section data-section="8" data-label="Media" id="section-8" class="space-y-5 scroll-mt-28"><div><h2 class="text-2xl font-bold text-gray-900 dark:text-[#e5e5e5]"><span class="section-num text-primary">8</span><span data-i18n="lcx.media">. Media</span></h2><p class="text-sm text-gray-500 dark:text-[#888] mt-1"><span data-i18n="lcx.logo_gallery_site_plan_and_brochure">Logo, gallery, site plan and brochure.</span></p></div><div class="lc-card p-6 space-y-6"><div><label class="lc-field-label"><span data-i18n="lcx.developer_logo">Developer logo</span></label><label class="cursor-pointer inline-flex"><div id="lc-logo-prev" class="w-24 h-24 rounded-xl border-2 border-dashed border-gray-300 dark:border-[#333] flex items-center justify-center text-gray-400 hover:border-primary hover:text-primary transition overflow-hidden"><span class="material-symbols-outlined">add_photo_alternate</span></div><input type="file" accept="image/*" class="hidden" onchange="lcLogoPick(this)"/></label></div><div><div class="flex items-center justify-between mb-2"><label class="lc-field-label mb-0"><span data-i18n="lcx.gallery_photos">Gallery photos</span></label><span id="lc-gallery-count" class="text-[11px] text-gray-400">0 photos</span></div><div id="lc-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-5"><div><label class="lc-field-label"><span data-i18n="lcx.site_plan_floor_plans">Site plan / floor plans</span></label><label class="cursor-pointer flex items-center gap-2 text-sm rounded-xl border-2 border-dashed border-gray-300 dark:border-[#333] px-4 py-3 text-gray-500 hover:border-primary hover:text-primary transition"><span class="material-symbols-outlined" style="font-size:18px">upload_file</span><span id="lc-siteplan-prev"><span data-i18n="lcx.upload_site_plan">Upload site plan…</span></span><input type="file" accept="image/*,application/pdf" class="hidden" onchange="lcDocPick(this,'lc-siteplan-prev')"/></label></div><div><label class="lc-field-label"><span data-i18n="lcx.brochure_pdf">Brochure (PDF)</span></label><label class="cursor-pointer flex items-center gap-2 text-sm rounded-xl border-2 border-dashed border-gray-300 dark:border-[#333] px-4 py-3 text-gray-500 hover:border-primary hover:text-primary transition"><span class="material-symbols-outlined" style="font-size:18px">picture_as_pdf</span><span id="lc-brochure-prev"><span data-i18n="lcx.upload_brochure">Upload brochure…</span></span><input type="file" accept="application/pdf" class="hidden" onchange="lcDocPick(this,'lc-brochure-prev')"/></label></div></div></div></section>
+    <section data-section="9" data-label="Description" id="section-9" class="space-y-5 scroll-mt-28"><div><h2 class="text-2xl font-bold text-gray-900 dark:text-[#e5e5e5]"><span class="section-num text-primary">9</span><span data-i18n="lcx.description">. Description</span></h2><p class="text-sm text-gray-500 dark:text-[#888] mt-1"><span data-i18n="lcx.the_story_buyers_will_read">The story buyers will read.</span></p></div><div class="lc-card p-6 space-y-6"><div class="flex items-center justify-between"><label class="lc-field-label mb-0"><span data-i18n="lcx.about_the_project">About the project</span></label><button type="button" onclick="lcGenDesc()" class="text-xs font-bold text-primary flex items-center gap-1 border border-primary/40 rounded-lg px-2.5 py-1 hover:bg-primary/5 transition"><span class="material-symbols-outlined" style="font-size:15px">auto_awesome</span><span data-i18n="lcx.generate_with_ai">Generate with AI</span></button></div><textarea id="lc-description" rows="7" placeholder="Describe the development, its concept, location advantages and lifestyle…" class="w-full text-sm" ></textarea><p class="text-[11px] text-gray-400 dark:text-[#666]"><span data-i18n="lcx.minimum_40_characters_ai_uses_the_deta">Minimum ~40 characters. AI uses the details you already entered.</span></p></div></section>
+    <section data-section="10" data-label="Contact" id="section-10" class="space-y-5 scroll-mt-28"><div><h2 class="text-2xl font-bold text-gray-900 dark:text-[#e5e5e5]"><span class="section-num text-primary">10</span>. Contact &amp; publish</h2><p class="text-sm text-gray-500 dark:text-[#888] mt-1"><span data-i18n="lcx.sales_contact_then_review_and_publish">Sales contact, then review and publish.</span></p></div><div class="lc-card p-6 space-y-6"><div class="grid grid-cols-1 md:grid-cols-2 gap-5"><div><label class="lc-field-label"><span data-i18n="lcx.sales_contact_name">Sales contact name</span></label><input id="lc-contact-name" type="text" placeholder="e.g. Sales Office" class="w-full text-sm" /></div><div><label class="lc-field-label"><span data-i18n="ad.phone">Phone</span></label><input id="lc-contact-phone" type="tel" placeholder="+40 …" class="w-full text-sm" /></div><div><label class="lc-field-label"><span data-i18n="pd.email">Email</span></label><input id="lc-contact-email" type="email" placeholder="sales@…" class="w-full text-sm" /></div><div><label class="lc-field-label"><span data-i18n="dvd.website">Website</span></label><input id="lc-website" type="url" placeholder="https://…" class="w-full text-sm" /></div></div><div><label class="lc-field-label"><span data-i18n="lcx.sales_office_address">Sales office address</span></label><input id="lc-sales-office" type="text" placeholder="Showroom / sales office location" class="w-full text-sm" /></div><div class="flex flex-wrap gap-3 pt-2 border-t border-gray-100 dark:border-[#1a1a1a]"><button type="button" onclick="lcSaveDraft()" class="px-5 py-2.5 rounded-lg text-sm font-bold border border-gray-300 dark:border-[#333] text-gray-600 dark:text-[#aaa] hover:border-primary hover:text-primary transition flex items-center gap-1.5"><span class="material-symbols-outlined" style="font-size:18px">save</span><span data-i18n="lcx.save_draft">Save draft</span></button><button type="button" onclick="lcPreview()" class="px-5 py-2.5 rounded-lg text-sm font-bold border-2 border-primary text-primary hover:bg-primary/5 transition flex items-center gap-1.5"><span class="material-symbols-outlined" style="font-size:18px">visibility</span><span data-i18n="lcx.preview">Preview</span></button><button type="button" id="lc-publish" onclick="lcPublish()" class="px-6 py-2.5 rounded-lg text-sm font-bold bg-primary hover:bg-primary-dark text-white transition flex items-center gap-1.5 opacity-50 cursor-not-allowed"><span class="material-symbols-outlined" style="font-size:18px">publish</span><span data-i18n="lcx.publish_complex">Publish complex</span></button></div></div></section>
+  </main></div><footer class="bg-gray-50 dark:bg-black border-t border-gray-200 dark:border-[#222] mt-20">
+  <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-zinc-800 rounded-lg flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+      </div>
+      <span class="text-lg font-bold">imobiro<span class="text-brand">.ro</span></span>
+    </div>
+    <div class="flex gap-8 text-zinc-500 text-sm">
+      <a class="hover:text-white transition-colors" href="#"><span data-i18n="lp.566">Support</span></a>
+      <a class="hover:text-white transition-colors" href="#"><span data-i18n="lp.567">FAQ</span></a>
+      <a class="hover:text-white transition-colors" href="#"><span data-i18n="lp.568">Cookie Settings</span></a>
+      <a class="hover:text-white transition-colors" href="#"><span data-i18n="pd.contactShort">Contact</span></a>
+    </div>
+    <p class="text-zinc-600 text-xs"><span data-i18n="lp.570">© 2025 imobiro.ro. All rights reserved.</span></p>
+  </div>
+</footer></div><div id="lc-preview" class="fixed inset-0 z-[1500] bg-black/50 dark:bg-black/70 items-center justify-center p-4" style="display:none" onclick="if(event.target===this)lcClosePreview()"><div class="lc-card max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 relative"><button onclick="lcClosePreview()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 dark:hover:text-white"><span class="material-symbols-outlined">close</span></button><p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-3"><span data-i18n="lcx.listing_preview">Listing preview</span></p><div id="lc-preview-body"></div></div></div><div id="lc-success" class="fixed inset-0 z-[1600] bg-black/50 dark:bg-black/70 items-center justify-center p-4" style="display:none"><div class="lc-card max-w-sm w-full p-8 text-center"><div class="w-14 h-14 rounded-full bg-green-500/10 text-green-600 flex items-center justify-center mx-auto mb-4"><span class="material-symbols-outlined" style="font-size:30px">check_circle</span></div><h2 class="text-xl font-bold mb-2"><span data-i18n="lcx.submitted_for_review">Submitted for review</span></h2><p class="text-sm text-gray-500 dark:text-[#888] mb-6"><span data-i18n="lcx.your_residential_complex_has_been_sent">Your residential complex has been sent for moderation. You can track it in your developer dashboard.</span></p><div class="flex flex-col gap-2"><a href="account_dashboard_v2.html" class="px-5 py-2.5 rounded-lg text-sm font-bold bg-primary hover:bg-primary-dark text-white transition"><span data-i18n="lcx.go_to_dashboard">Go to dashboard</span></a><button onclick="lcCloseSuccess()" class="text-xs text-gray-400 hover:text-primary transition"><span data-i18n="lcx.keep_editing">Keep editing</span></button></div></div></div><div id="lc-toast" style="transform:translateY(20px);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none" class="fixed bottom-6 right-6 z-[3000] flex items-center gap-3 lc-card px-4 py-3"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:18px">check</span></div><span class="text-sm font-semibold"><span data-i18n="ad.savedTab">Saved</span></span></div>
+<script src="currency.js"></script>
+<script src="cookie-banner.js"></script>
+<script>
+/* ═══════════════════════ LIST COMPLEX — app logic ═══════════════════════ */
+function lcInitTheme(){ if(localStorage.theme==='dark'||(!('theme'in localStorage)&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark');else document.documentElement.classList.remove('dark'); lcSyncMapStyle(); }
+function toggleTheme(){ document.documentElement.classList.toggle('dark'); localStorage.theme=document.documentElement.classList.contains('dark')?'dark':'light'; lcSyncMapStyle(); }
+lcInitTheme();
+
+/* ───────── Developer sign-in gate (mock; no backend yet) ───────── */
+function lcAccount(){ try{ return JSON.parse(localStorage.getItem('imobiro_account')||'null'); }catch(e){ return null; } }
+function lcCheckGate(){
+  var a=lcAccount(), ok=!!(a&&a.signedIn&&a.role==='developer');
+  var gate=document.getElementById('lc-gate'), page=document.getElementById('lc-page');
+  if(gate) gate.style.display=ok?'none':'flex';
+  if(page){ page.style.filter=ok?'':'blur(5px)'; page.style.pointerEvents=ok?'':'none'; page.setAttribute('aria-hidden',ok?'false':'true'); }
+  document.body.style.overflow=ok?'':'hidden';
+  if(ok) lcFillDeveloper();
+  return ok;
+}
+function lcDemoDeveloper(){ localStorage.setItem('imobiro_account',JSON.stringify({signedIn:true,role:'developer',name:'Demo Developer'})); lcCheckGate(); document.body.style.overflow=''; lcToast('lcc.signedDev'); }
+function lcSignOut(){ localStorage.removeItem('imobiro_account'); lcCheckGate(); }
+
+/* ───────── Toast ───────── */
+var _lcToastT;
+function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
+window.addEventListener("imobiro:langchange", function(){ try{ if(typeof lcUpdateProgress==="function") lcUpdateProgress(); }catch(e){} });
+function lcToast(msg){ if(window.t){var _v=window.t(msg); if(_v!==msg) msg=_v;} var t=document.getElementById('lc-toast'); if(!t)return; t.querySelector('span').textContent=msg; t.style.transform='translateY(0)'; t.style.opacity='1'; clearTimeout(_lcToastT); _lcToastT=setTimeout(function(){t.style.transform='translateY(20px)';t.style.opacity='0';},2600); }
+
+/* ───────── Pills (single / multi select) ───────── */
+function lcPillVals(group){ return Array.prototype.map.call(document.querySelectorAll('.lc-pill.active[data-group="'+group+'"]'),function(p){return p.getAttribute('data-val');}); }
+function lcPillVal(group){ var v=lcPillVals(group); return v.length?v[0]:''; }
+document.addEventListener('click',function(e){
+  var pill=e.target.closest&&e.target.closest('.lc-pill'); if(!pill)return;
+  var group=pill.getAttribute('data-group'), mode=pill.getAttribute('data-mode')||'multi';
+  if(mode==='single'){ var on=pill.classList.contains('active'); document.querySelectorAll('.lc-pill[data-group="'+group+'"]').forEach(function(p){p.classList.remove('active');}); if(!on)pill.classList.add('active'); }
+  else pill.classList.toggle('active');
+  if(group==='kind') lcSyncKind();
+  lcRecompute(); lcUpdateProgress();
+});
+function lcSyncKind(){
+  var kind=lcPillVal('kind')||'apt';
+  var aw=document.getElementById('lc-sub-apt-wrap'), hw=document.getElementById('lc-sub-house-wrap');
+  if(aw) aw.style.display=(kind==='house')?'none':'';
+  if(hw) hw.style.display=(kind==='house')?'':'none';
+  // keep only the visible kind's subtype selections active
+  var hidden=(kind==='house')?'#lc-sub-apt':'#lc-sub-house';
+  document.querySelectorAll(hidden+' .lc-pill.active').forEach(function(p){ p.classList.remove('active'); });
+}
+function lcFillDeveloper(){
+  var a=lcAccount(); var name=(a&&a.name)||'Your company';
+  var n=document.getElementById('lc-dev-name'); if(n)n.textContent=name;
+  var ini=document.getElementById('lc-dev-initials'); if(ini)ini.textContent=((name.match(/\b\w/g)||['D']).slice(0,2).join('')).toUpperCase();
+}
+
+/* ───────── Unit Types repeater ───────── */
+function lcUnitRow(d){ d=d||{};
+  return '<div class="lc-unit-row bg-gray-50 dark:bg-[#0d0d0d] border border-gray-200 dark:border-[#222] rounded-xl p-3 space-y-2">'
+   +'<div class="grid grid-cols-2 md:grid-cols-9 gap-2 items-center">'
+   +'<input class="u-label md:col-span-2 text-sm" placeholder="e.g. 2 rooms" value="'+(d.label||'')+'" oninput="lcRecompute();lcUpdateProgress()"/>'
+   +'<input class="u-rooms text-sm text-center" type="text" placeholder="Rooms" value="'+(d.rooms||'')+'" onkeypress="return /[0-9]/.test(event.key)" oninput="lcRecompute()"/>'
+   +'<input class="u-baths text-sm text-center" type="text" placeholder="Baths" value="'+(d.baths||'')+'" onkeypress="return /[0-9]/.test(event.key)" oninput="lcRecompute()"/>'
+   +'<input class="u-sfrom text-sm text-center" type="text" placeholder="m² from" value="'+(d.sfrom||'')+'" oninput="lcRecompute()"/>'
+   +'<input class="u-sto text-sm text-center" type="text" placeholder="m² to" value="'+(d.sto||'')+'" oninput="lcRecompute()"/>'
+   +'<input class="u-pfrom text-sm text-center" type="text" placeholder="€ from" value="'+(d.pfrom||'')+'" oninput="lcRecompute()"/>'
+   +'<input class="u-pto text-sm text-center" type="text" placeholder="€ to" value="'+(d.pto||'')+'" oninput="lcRecompute()"/>'
+   +'<div class="flex items-center gap-2"><input class="u-count text-sm text-center w-full" type="text" placeholder="Units" value="'+(d.count||'')+'" oninput="lcRecompute();lcUpdateProgress()"/>'
+   +'<input class="u-avail text-sm text-center w-full" type="text" placeholder="Avail." value="'+(d.avail||'')+'" oninput="lcRecompute()"/>'
+   +'<button type="button" onclick="this.closest(\'.lc-unit-row\').remove();lcRecompute();lcUpdateProgress()" class="shrink-0 text-gray-400 hover:text-red-500 transition"><span class="material-symbols-outlined" style="font-size:18px">delete</span></button></div>'
+   +'</div>'
+   +'<div class="flex items-center gap-2 flex-wrap pt-1 border-t border-gray-200/70 dark:border-[#1a1a1a]">'
+   +'<span class="text-[10px] font-bold uppercase tracking-wide text-gray-400 dark:text-[#666] mr-1">Photos / plans</span>'
+   +'<div class="lc-unit-photos-grid flex gap-2 flex-wrap"></div>'
+   +'<label class="cursor-pointer inline-flex items-center gap-1 text-[11px] font-semibold text-primary border border-dashed border-gray-300 dark:border-[#333] rounded-lg px-2.5 py-1.5 hover:border-primary transition"><span class="material-symbols-outlined" style="font-size:14px">add_photo_alternate</span>Add photos<input type="file" accept="image/*" multiple class="hidden" onchange="lcUnitPhotoPick(this)"/></label>'
+   +'</div>'
+   +'</div>';
+}
+function lcAddUnit(d){ var l=document.getElementById('lc-unit-list'); l.insertAdjacentHTML('beforeend',lcUnitRow(d)); lcRecompute(); lcUpdateProgress(); }
+function lcUnitPhotoPick(inp){ var row=inp.closest('.lc-unit-row'); if(!row)return; if(!row._photos)row._photos=[]; Array.prototype.forEach.call(inp.files||[],function(f){ row._photos.push(URL.createObjectURL(f)); }); inp.value=''; lcRenderUnitPhotos(row); lcUpdateProgress(); }
+function lcRenderUnitPhotos(row){ var g=row.querySelector('.lc-unit-photos-grid'); if(!g)return; var ph=row._photos||[];
+  g.innerHTML=ph.map(function(u,i){ return '<div class="relative w-12 h-12 rounded-lg overflow-hidden border border-gray-200 dark:border-[#222]"><img src="'+u+'" class="w-full h-full object-cover"/><button type="button" onclick="lcRemoveUnitPhoto(this,'+i+')" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-black/70 text-white flex items-center justify-center"><span class="material-symbols-outlined" style="font-size:10px">close</span></button></div>'; }).join('');
+}
+function lcRemoveUnitPhoto(btn,i){ var row=btn.closest('.lc-unit-row'); if(!row||!row._photos)return; row._photos.splice(i,1); lcRenderUnitPhotos(row); lcUpdateProgress(); }
+function _num(v){ v=(v==null?'':(''+v)).replace(/[^0-9.]/g,''); return v===''?null:parseFloat(v); }
+function lcRecompute(){
+  var rows=document.querySelectorAll('#lc-unit-list .lc-unit-row');
+  var pf=[],pt=[],sf=[],st=[],rm=[],bt=[],cnt=0,av=0,has=false;
+  rows.forEach(function(r){
+    function g(c){ var el=r.querySelector(c); return el?_num(el.value):null; }
+    var a;
+    if((a=g('.u-pfrom'))!=null){pf.push(a);has=true;} if((a=g('.u-pto'))!=null)pt.push(a);
+    if((a=g('.u-sfrom'))!=null)sf.push(a); if((a=g('.u-sto'))!=null)st.push(a);
+    if((a=g('.u-rooms'))!=null)rm.push(a); if((a=g('.u-baths'))!=null)bt.push(a);
+    if((a=g('.u-count'))!=null)cnt+=a; if((a=g('.u-avail'))!=null)av+=a;
+  });
+  var priceMin=pf.length?Math.min.apply(null,pf):null, priceMax=pt.length?Math.max.apply(null,pt):(pf.length?Math.max.apply(null,pf):null);
+  var sMin=sf.length?Math.min.apply(null,sf):null, sMax=st.length?Math.max.apply(null,st):null;
+  var rMin=rm.length?Math.min.apply(null,rm):null, rMax=rm.length?Math.max.apply(null,rm):null;
+  var bMin=bt.length?Math.min.apply(null,bt):null, bMax=bt.length?Math.max.apply(null,bt):null;
+  var ppsm=(priceMin!=null&&sMin)?Math.round(priceMin/sMin):null;
+  function fmt(n){ return n==null?'—':n.toLocaleString('de-DE'); }
+  var d=document.getElementById('lc-derived');
+  if(d) d.innerHTML='<b>'+rows.length+'</b> unit type'+(rows.length!==1?'s':'')+' · price <b>€'+fmt(priceMin)+'–€'+fmt(priceMax)+'</b> · surface <b>'+fmt(sMin)+'–'+fmt(sMax)+' m²</b> · rooms <b>'+(rMin==null?'—':rMin+'–'+rMax)+'</b> · <b>'+cnt+'</b> units ('+av+' available)';
+  window._lcDerived={priceMin:priceMin,priceMax:priceMax,sMin:sMin,sMax:sMax,rMin:rMin,rMax:rMax,bMin:bMin,bMax:bMax,ppsm:ppsm,count:cnt,avail:av};
+}
+function lcUseDerived(){
+  var d=window._lcDerived||{};
+  function set(id,v){ var el=document.getElementById(id); if(el&&v!=null) el.value=v; }
+  set('lc-price-min',d.priceMin); set('lc-price-max',d.priceMax); set('lc-ppsm',d.ppsm);
+  set('lc-units',d.count||''); set('lc-available',d.avail||'');
+  lcToast('lcc.filledFromUnits'); lcUpdateProgress();
+}
+
+/* ───────── Highlights repeater ───────── */
+function lcHlRow(v){ return '<div class="lc-hl-row flex items-center gap-2"><span class="material-symbols-outlined text-primary" style="font-size:18px">check_circle</span><input class="hl-text flex-1 text-sm" placeholder="e.g. Direct lake access" value="'+((v||'').replace(/"/g,"&quot;"))+'" oninput="lcUpdateProgress()"/><button type="button" onclick="this.closest(\'.lc-hl-row\').remove();lcUpdateProgress()" class="text-gray-400 hover:text-red-500 transition"><span class="material-symbols-outlined" style="font-size:18px">delete</span></button></div>'; }
+function lcAddHl(v){ document.getElementById('lc-hl-list').insertAdjacentHTML('beforeend',lcHlRow(v)); }
+
+/* ───────── Nearby POIs repeater ───────── */
+var LC_POI_ICONS={School:'school',Transport:'directions_subway',Shopping:'storefront',Park:'park',Hospital:'local_hospital',Restaurant:'restaurant',Gym:'fitness_center',Airport:'flight',Other:'place'};
+function lcPoiRow(d){ d=d||{};
+  var opts=Object.keys(LC_POI_ICONS).map(function(k){return '<option'+(d.cat===k?' selected':'')+'>'+k+'</option>';}).join('');
+  return '<div class="lc-poi-row grid grid-cols-2 md:grid-cols-4 gap-2 items-center">'
+   +'<input class="poi-name text-sm" placeholder="Place name" value="'+((d.name||'').replace(/"/g,"&quot;"))+'" oninput="lcUpdateProgress()"/>'
+   +'<select class="poi-cat text-sm">'+opts+'</select>'
+   +'<input class="poi-dist text-sm" placeholder="e.g. 350 m / 5 min" value="'+((d.dist||'').replace(/"/g,"&quot;"))+'"/>'
+   +'<button type="button" onclick="this.closest(\'.lc-poi-row\').remove()" class="justify-self-start text-gray-400 hover:text-red-500 transition"><span class="material-symbols-outlined" style="font-size:18px">delete</span></button>'
+   +'</div>';
+}
+function lcAddPoi(d){ document.getElementById('lc-poi-list').insertAdjacentHTML('beforeend',lcPoiRow(d)); }
+
+/* ───────── Media uploads (mock previews) ───────── */
+function lcLogoPick(inp){ var f=inp.files&&inp.files[0]; if(!f)return; var u=URL.createObjectURL(f); document.getElementById('lc-logo-prev').innerHTML='<img src="'+u+'" class="w-full h-full object-cover"/>'; lcUpdateProgress(); }
+var _lcGallery=[];
+function lcGalleryPick(inp){ Array.prototype.forEach.call(inp.files||[],function(f){ _lcGallery.push(URL.createObjectURL(f)); }); inp.value=''; lcRenderGallery(); lcUpdateProgress(); }
+function lcRenderGallery(){ var g=document.getElementById('lc-gallery-grid'); if(!g)return;
+  g.innerHTML=_lcGallery.map(function(u,i){ return '<div class="relative group rounded-xl overflow-hidden border border-gray-200 dark:border-[#222] aspect-[4/3]"><img src="'+u+'" class="w-full h-full object-cover"/>'+(i===0?'<span class="absolute top-1.5 left-1.5 text-[9px] font-bold bg-primary text-white px-1.5 py-0.5 rounded">'+T('lcc.cover','COVER')+'</span>':'')+'<button type="button" onclick="_lcGallery.splice('+i+',1);lcRenderGallery();lcUpdateProgress()" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/60 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition"><span class="material-symbols-outlined" style="font-size:14px">close</span></button></div>'; }).join('')
+   +'<label class="cursor-pointer flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-gray-300 dark:border-[#333] aspect-[4/3] text-gray-400 hover:border-primary hover:text-primary transition"><span class="material-symbols-outlined">add_photo_alternate</span><span class="text-[10px] font-semibold">Add photos</span><input type="file" accept="image/*" multiple class="hidden" onchange="lcGalleryPick(this)"/></label>';
+  var c=document.getElementById('lc-gallery-count'); if(c)c.textContent=_lcGallery.length+' photo'+(_lcGallery.length!==1?'s':'');
+}
+function lcDocPick(inp,prevId){ var f=inp.files&&inp.files[0]; if(!f)return; var p=document.getElementById(prevId); if(p)p.innerHTML='<span class="material-symbols-outlined text-primary" style="font-size:16px">description</span> '+f.name; lcUpdateProgress(); }
+
+/* ───────── AI description (local templated) ───────── */
+function lcGenDesc(){
+  var _ro=(window.getLang&&getLang())==='ro';
+  var name=val('lc-name')||(_ro?'Acest proiect':'This development'), city=val('lc-city')||val('lc-county')||(_ro?'o zonă căutată':'a sought-after area');
+  var typeMap=_ro?{residential:'un ansamblu rezidențial',mixed:'o dezvoltare mixtă',gated:'o comunitate rezidențială închisă',highrise:'o dezvoltare cu blocuri înalte',lowrise:'un proiect rezidențial cu regim mic de înălțime'}:{residential:'residential complex',mixed:'mixed-use development',gated:'gated community',highrise:'high-rise development',lowrise:'low-rise residential project'};
+  var type=typeMap[lcPillVal('ctype')]||(_ro?'o dezvoltare rezidențială':'residential development');
+  var statusMap=_ro?{planned:'în faza de planificare',construction:'în construcție',completed:'finalizat și gata'}:{planned:'currently in planning',construction:'under construction',completed:'completed and ready'};
+  var status=statusMap[lcPillVal('status')]||'';
+  var d=window._lcDerived||{}; var amen=lcPillVals('amenity').slice(0,4).map(lcAmenityLabel);
+  var hov=(val('lc-handover-q')?val('lc-handover-q')+' ':'')+(val('lc-handover-y')||'');
+  var parts=[];
+  if(_ro){
+  parts.push(name+' se află în '+city+' și este '+type+(status?', '+status:'')+'.');
+  if(d.count) parts.push('Proiectul oferă '+d.count+' unități'+(d.sMin?' cu suprafețe între '+d.sMin+' și '+d.sMax+' m²':'')+(d.priceMin?', cu prețuri începând de la €'+d.priceMin.toLocaleString('de-DE'):'')+'.');
+  if(amen.length) parts.push('Rezidenții se bucură de '+amen.join(', ').toLowerCase()+' și altele.');
+  if(hov.trim()) parts.push('Predarea este programată pentru '+hov.trim()+'.');
+  parts.push('Proiectat pentru un trai modern, '+name+' îmbină finisaje de calitate cu o locație bine conectată.');
+  } else {
+  parts.push(name+' is a '+type+' located in '+city+(status?', '+status:'')+'.');
+  if(d.count) parts.push('The project offers '+d.count+' units'+(d.sMin?' ranging from '+d.sMin+' to '+d.sMax+' m²':'')+(d.priceMin?', with prices starting at €'+d.priceMin.toLocaleString('de-DE'):'')+'.');
+  if(amen.length) parts.push('Residents enjoy '+amen.join(', ').toLowerCase()+' and more.');
+  if(hov.trim()) parts.push('Handover is scheduled for '+hov.trim()+'.');
+  parts.push('Designed for modern living, '+name+' combines quality finishes with a well-connected location.');
+  }
+  document.getElementById('lc-description').value=parts.join(' '); lcUpdateProgress(); lcToast('lcc.descGenerated');
+}
+function lcAmenityLabel(v){ var el=document.querySelector('.lc-pill[data-group="amenity"][data-val="'+v+'"]'); return el?el.getAttribute('data-label')||el.textContent.trim():v; }
+
+/* ───────── Map (MapTiler) pin picker ───────── */
+var _lcMap,_lcMarker,_lcLocConfirmed=false;
+function lcSyncMapStyle(){ if(_lcMap&&typeof maptilersdk!=='undefined'){ try{ _lcMap.setStyle(document.documentElement.classList.contains('dark')?maptilersdk.MapStyle.STREETS.DARK:maptilersdk.MapStyle.STREETS);}catch(e){} } }
+function lcInitMap(){
+  var key=localStorage.getItem('imobiro_maptiler_key')||'';
+  var el=document.getElementById('lc-map'); if(!el||typeof maptilersdk==='undefined')return;
+  if(!key||key==='YOUR_MAPTILER_API_KEY_HERE'){ var n=document.getElementById('lc-map-notice'); if(n)n.classList.remove('hidden'); el.classList.add('hidden'); return; }
+  try{
+    maptilersdk.config.apiKey=key;
+    _lcMap=new maptilersdk.Map({container:el,style:document.documentElement.classList.contains('dark')?maptilersdk.MapStyle.STREETS.DARK:maptilersdk.MapStyle.STREETS,center:[26.1,44.44],zoom:11});
+    _lcMap.on('click',function(e){ lcSetPin(e.lngLat.lat,e.lngLat.lng,true); });
+  }catch(e){}
+}
+function _lcMakeMarker(la,ln){
+  if(!(_lcMap&&typeof maptilersdk!=='undefined'))return;
+  if(!_lcMarker){ _lcMarker=new maptilersdk.Marker({color:'#2563EB',draggable:true}).setLngLat([ln,la]).addTo(_lcMap);
+    _lcMarker.on('dragend',function(){ var ll=_lcMarker.getLngLat(); document.getElementById('lc-lat').value=ll.lat.toFixed(6); document.getElementById('lc-lng').value=ll.lng.toFixed(6); _lcLocConfirmed=false; lcUpdateLocReadout(); lcUpdateProgress(); }); }
+  else _lcMarker.setLngLat([ln,la]);
+}
+function lcSetPin(lat,lng,fromMap){
+  document.getElementById('lc-lat').value=(+lat).toFixed(6); document.getElementById('lc-lng').value=(+lng).toFixed(6);
+  _lcMakeMarker(+lat,+lng);
+  if(_lcMap&&!fromMap&&typeof maptilersdk!=='undefined'){ try{_lcMap.flyTo({center:[+lng,+lat],zoom:14});}catch(e){} }
+  _lcLocConfirmed=false; lcUpdateLocReadout(); lcUpdateProgress();
+}
+function lcManualLatLng(){
+  var la=parseFloat(val('lc-lat')), ln=parseFloat(val('lc-lng')); _lcLocConfirmed=false;
+  if(!isNaN(la)&&!isNaN(ln)){ _lcMakeMarker(la,ln); if(_lcMap){ try{_lcMap.flyTo({center:[ln,la],zoom:13});}catch(e){} } }
+  lcUpdateLocReadout(); lcUpdateProgress();
+}
+function lcUpdateLocReadout(){
+  var r=document.getElementById('lc-loc-readout'), b=document.getElementById('lc-confirm-loc');
+  var lat=val('lc-lat'), lng=val('lc-lng');
+  if(b) b.classList.toggle('lc-confirm-on',_lcLocConfirmed);
+  if(!r) return;
+  if(_lcLocConfirmed){ r.style.color='#059669'; r.innerHTML='<span class="material-symbols-outlined" style="font-size:15px">check_circle</span> Location confirmed ('+lat+', '+lng+')'; if(b)b.innerHTML='<span class="material-symbols-outlined" style="font-size:15px">check_circle</span>Confirmed'; }
+  else if(lat&&lng){ r.style.color=''; r.innerHTML='<span class="material-symbols-outlined" style="font-size:15px">location_on</span> Pin at '+lat+', '+lng+' — confirm when correct'; if(b)b.innerHTML='<span class="material-symbols-outlined" style="font-size:15px">check_circle</span>Confirm location'; }
+  else { r.style.color=''; r.innerHTML='<span class="material-symbols-outlined" style="font-size:15px">location_off</span> No pin placed yet'; if(b)b.innerHTML='<span class="material-symbols-outlined" style="font-size:15px">check_circle</span>Confirm location'; }
+}
+function lcCollapseLocation(){
+  var ed=document.getElementById('lc-loc-edit'), sm=document.getElementById('lc-loc-summary');
+  var addr=[val('lc-address'),val('lc-city'),val('lc-county')].filter(Boolean).join(', ')||'Pinned location';
+  var sa=document.getElementById('lc-summary-addr'); if(sa)sa.textContent=addr;
+  var sc=document.getElementById('lc-summary-coords'); if(sc)sc.textContent=(val('lc-lat')&&val('lc-lng'))?('Lat '+val('lc-lat')+', Lng '+val('lc-lng')):'';
+  if(ed)ed.style.display='none'; if(sm)sm.style.display='';
+}
+function lcEditLocation(){ var ed=document.getElementById('lc-loc-edit'), sm=document.getElementById('lc-loc-summary'); if(ed)ed.style.display=''; if(sm)sm.style.display='none'; setTimeout(function(){ try{ if(_lcMap&&_lcMap.resize)_lcMap.resize(); }catch(e){} },60); }
+function lcConfirmLocation(){ if(!val('lc-lat')||!val('lc-lng')){ lcToast('lcc.placePin'); return; } _lcLocConfirmed=true; lcUpdateLocReadout(); lcUpdateProgress(); lcCollapseLocation(); lcToast('lcx.location_confirmed'); }
+function lcGeocode(){
+  var key=localStorage.getItem('imobiro_maptiler_key')||'';
+  var q=[val('lc-address'),val('lc-city'),val('lc-county'),'Romania'].filter(Boolean).join(', ');
+  if(!q){ lcToast('lcc.enterAddress'); return; }
+  if(!key||key==='YOUR_MAPTILER_API_KEY_HERE'){ var n=document.getElementById('lc-map-notice'); if(n){n.classList.remove('hidden');n.style.display='flex';} lcToast('lcc.addMapKey'); return; }
+  fetch('https://api.maptiler.com/geocoding/'+encodeURIComponent(q)+'.json?key='+encodeURIComponent(key)+'&country=ro&limit=1')
+   .then(function(r){return r.json();})
+   .then(function(d){ if(d&&d.features&&d.features.length){ var c=d.features[0].center; lcSetPin(c[1],c[0],false); lcToast('lcc.located'); } else lcToast('lcc.addrNotFound'); })
+   .catch(function(){ lcToast('lcc.geocoderFail'); });
+}
+function lcSaveMapKey(){ var k=(document.getElementById('lc-map-key')||{}).value||''; if(k.trim()){ localStorage.setItem('imobiro_maptiler_key',k.trim()); location.reload(); } }
+
+/* ───────── Helpers ───────── */
+function val(id){ var el=document.getElementById(id); return el?(el.value||'').trim():''; }
+
+/* ───────── Progress steps + completeness ───────── */
+function lcBuildSteps(){
+  var steps=document.querySelectorAll('main [data-section]'); var nav=document.getElementById('progress-steps'); if(!nav)return;
+  nav.innerHTML='';
+  steps.forEach(function(s,i){
+    var label=s.getAttribute('data-label')||('Step '+(i+1));
+    var a=document.createElement('a'); a.href='#'+s.id; a.className='progress-step flex items-center gap-2.5 py-2 cursor-pointer';
+    a.setAttribute('data-goto',s.id);
+    a.innerHTML='<span class="step-dot w-6 h-6 shrink-0 rounded-full border border-gray-300 dark:border-[#333] text-[10px] font-bold flex items-center justify-center text-gray-500 dark:text-[#888] bg-white dark:bg-[#111] relative z-10">'+(i+1)+'</span><span class="step-label text-xs">'+label+'</span>';
+    a.addEventListener('click',function(ev){ ev.preventDefault(); var t=document.getElementById(s.id); if(t)t.scrollIntoView({behavior:'smooth',block:'start'}); });
+    nav.appendChild(a);
+  });
+  // scrollspy
+  var obs=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ var id=en.target.id; document.querySelectorAll('.progress-step').forEach(function(p){ p.classList.toggle('active',p.getAttribute('data-goto')===id); }); } }); },{rootMargin:'-30% 0px -60% 0px'});
+  steps.forEach(function(s){ obs.observe(s); });
+}
+var LC_REQUIRED=[
+  {sec:'section-1',check:function(){return val('lc-name')&&lcPillVal('ctype');}},
+  {sec:'section-2',check:function(){return val('lc-county')&&val('lc-city')&&_lcLocConfirmed;}},
+  {sec:'section-3',check:function(){return lcPillVal('status')&&(val('lc-units')||(window._lcDerived&&window._lcDerived.count));}},
+  {sec:'section-4',check:function(){return document.querySelectorAll('#lc-unit-list .lc-unit-row').length>0&&(window._lcDerived&&window._lcDerived.priceMin!=null);}},
+  {sec:'section-5',check:function(){return val('lc-price-min')&&val('lc-price-max');}},
+  {sec:'section-6',check:function(){return lcPillVal('energy')&&lcPillVals('finish').length;}},
+  {sec:'section-7',check:function(){return lcPillVals('amenity').length>=1;}},
+  {sec:'section-8',check:function(){return _lcGallery.length>=1;}},
+  {sec:'section-9',check:function(){return val('lc-description').length>=40;}},
+  {sec:'section-10',check:function(){return val('lc-contact-name')&&(val('lc-contact-phone')||val('lc-contact-email'));}}
+];
+function lcUpdateProgress(){
+  var done=0;
+  LC_REQUIRED.forEach(function(r){ var ok=false; try{ok=!!r.check();}catch(e){} if(ok)done++;
+    var step=document.querySelector('.progress-step[data-goto="'+r.sec+'"]'); if(step)step.classList.toggle('done',ok);
+  });
+  var pct=Math.round(done/LC_REQUIRED.length*100);
+  var bar=document.getElementById('completeness-bar'), p=document.getElementById('completeness-pct'), l=document.getElementById('completeness-label');
+  if(bar)bar.style.width=pct+'%'; if(p)p.textContent=pct+'%';
+  if(l)l.textContent=pct===0?T('lcc.notStarted','Not started'):pct<100?T('lcc.inProgress','In progress'):T('lcc.readyPublish','Ready to publish');
+  var pub=document.getElementById('lc-publish'); if(pub){ pub.disabled=pct<100; pub.classList.toggle('opacity-50',pct<100); pub.classList.toggle('cursor-not-allowed',pct<100); }
+  return pct;
+}
+
+/* ───────── Collect / Draft / Preview / Publish ───────── */
+function lcCollect(){
+  var units=[]; document.querySelectorAll('#lc-unit-list .lc-unit-row').forEach(function(r){ function g(c){var e=r.querySelector(c);return e?e.value.trim():'';}
+    units.push({label:g('.u-label'),rooms:g('.u-rooms'),baths:g('.u-baths'),sfrom:g('.u-sfrom'),sto:g('.u-sto'),pfrom:g('.u-pfrom'),pto:g('.u-pto'),count:g('.u-count'),avail:g('.u-avail'),photos:(r._photos||[]).length}); });
+  var highlights=[]; document.querySelectorAll('#lc-hl-list .hl-text').forEach(function(i){ if(i.value.trim())highlights.push(i.value.trim()); });
+  var pois=[]; document.querySelectorAll('#lc-poi-list .lc-poi-row').forEach(function(r){ var n=r.querySelector('.poi-name').value.trim(); if(n)pois.push({name:n,cat:r.querySelector('.poi-cat').value,dist:r.querySelector('.poi-dist').value.trim()}); });
+  return {
+    name:val('lc-name'),developer:(lcAccount()&&lcAccount().name)||'',verified:!!(lcAccount()&&lcAccount().role==='developer'),
+    ctype:lcPillVal('ctype'),kind:lcPillVal('kind'),subtypes:lcPillVals('subtype'),
+    county:val('lc-county'),city:val('lc-city'),address:val('lc-address'),lat:val('lc-lat'),lng:val('lc-lng'),locationConfirmed:_lcLocConfirmed,pois:pois,
+    status:lcPillVal('status'),handoverQ:val('lc-handover-q'),handoverY:val('lc-handover-y'),progress:val('lc-progress'),
+    units:val('lc-units'),available:val('lc-available'),floors:val('lc-floors'),buildings:val('lc-buildings'),
+    unitTypes:units,priceMin:val('lc-price-min'),priceMax:val('lc-price-max'),ppsm:val('lc-ppsm'),
+    vat:lcPillVal('vat'),offers:lcPillVals('offer'),
+    energy:lcPillVal('energy'),finishes:lcPillVals('finish'),material:lcPillVals('material'),heating:lcPillVals('heating'),
+    amenities:lcPillVals('amenity'),highlights:highlights,
+    gallery:_lcGallery.length,description:val('lc-description'),
+    contactName:val('lc-contact-name'),contactPhone:val('lc-contact-phone'),contactEmail:val('lc-contact-email'),salesOffice:val('lc-sales-office'),website:val('lc-website')
+  };
+}
+function lcSaveDraft(){ try{ localStorage.setItem('imobiro_complex_draft',JSON.stringify(lcCollect())); lcToast('lcc.draftSaved'); }catch(e){ lcToast('lcc.draftSaveFail'); } }
+function lcLoadDraft(){
+  var d; try{ d=JSON.parse(localStorage.getItem('imobiro_complex_draft')||'null'); }catch(e){ d=null; } if(!d)return;
+  function set(id,v){ var el=document.getElementById(id); if(el&&v!=null)el.value=v; }
+  set('lc-name',d.name);set('lc-county',d.county);set('lc-city',d.city);set('lc-address',d.address);
+  set('lc-lat',d.lat);set('lc-lng',d.lng);set('lc-progress',d.progress);set('lc-units',d.units);set('lc-available',d.available);
+  set('lc-floors',d.floors);set('lc-buildings',d.buildings);set('lc-price-min',d.priceMin);set('lc-price-max',d.priceMax);set('lc-ppsm',d.ppsm);
+  set('lc-handover-q',d.handoverQ);set('lc-handover-y',d.handoverY);set('lc-description',d.description);
+  set('lc-contact-name',d.contactName);set('lc-contact-phone',d.contactPhone);set('lc-contact-email',d.contactEmail);set('lc-sales-office',d.salesOffice);set('lc-website',d.website);
+  function pills(group,vals){ (vals||[]).forEach(function(v){ var el=document.querySelector('.lc-pill[data-group="'+group+'"][data-val="'+v+'"]'); if(el)el.classList.add('active'); }); }
+  pills('ctype',[d.ctype]);pills('kind',[d.kind]);pills('status',[d.status]);pills('vat',[d.vat]);pills('energy',[d.energy]);
+  pills('subtype',d.subtypes);pills('offer',d.offers);pills('finish',d.finishes);pills('material',d.material);pills('heating',d.heating);pills('amenity',d.amenities);
+  lcSyncKind();
+  if((d.unitTypes||[]).length){ document.getElementById('lc-unit-list').innerHTML=''; d.unitTypes.forEach(lcAddUnit); }
+  if((d.highlights||[]).length){ document.getElementById('lc-hl-list').innerHTML=''; d.highlights.forEach(lcAddHl); }
+  if((d.pois||[]).length){ document.getElementById('lc-poi-list').innerHTML=''; d.pois.forEach(lcAddPoi); }
+  if(d.lat&&d.lng){ lcSetPin(d.lat,d.lng); if(d.locationConfirmed){ _lcLocConfirmed=true; lcUpdateLocReadout(); lcCollapseLocation(); } }
+  lcToast('lcc.draftRestored');
+}
+function lcPreview(){
+  var c=lcCollect(); var box=document.getElementById('lc-preview-body');
+  function row(k,v){ return v?'<div class="flex justify-between gap-4 py-1.5 border-b border-gray-100 dark:border-[#1a1a1a]"><span class="text-gray-500 dark:text-[#888]">'+k+'</span><span class="font-semibold text-right">'+v+'</span></div>':''; }
+  var typeMap={residential:'Residential',mixed:'Mixed-use',gated:'Gated community',highrise:'High-rise',lowrise:'Low-rise'};
+  var html='<div class="text-lg font-bold mb-1">'+(c.name||'Untitled complex')+(c.verified?' <span class="material-symbols-outlined text-primary align-middle" style="font-size:18px">verified</span>':'')+'</div>'
+   +'<div class="text-sm text-gray-500 dark:text-[#888] mb-4">'+[c.address,c.city,c.county].filter(Boolean).join(', ')+'</div>'
+   +'<div class="text-sm">'
+   +row('Developer',c.developer)+row('Type',typeMap[c.ctype])+row('Status',c.status)
+   +row('Handover',(c.handoverQ+' '+c.handoverY).trim())+row('Progress',c.progress?c.progress+'%':'')
+   +row('Units',c.units+(c.available?' ('+c.available+' available)':''))+row('Floors',c.floors)
+   +row('Price range',(c.priceMin||c.priceMax)?'€'+c.priceMin+' – €'+c.priceMax:'')+row('Price / m²',c.ppsm?'€'+c.ppsm:'')
+   +row('Energy class',c.energy)+row('Finishes',(c.finishes||[]).join(', '))
+   +row('Unit types',(c.unitTypes||[]).length)+row('Amenities',(c.amenities||[]).length)+row('Highlights',(c.highlights||[]).length)
+   +row('Photos',c.gallery)+row('Nearby places',(c.pois||[]).length)
+   +row('Offers',(c.offers||[]).join(', '))+row('Contact',c.contactName)
+   +'</div>';
+  if(c.description) html+='<div class="mt-4 text-sm text-gray-600 dark:text-[#aaa] leading-relaxed">'+c.description+'</div>';
+  box.innerHTML=html;
+  document.getElementById('lc-preview').style.display='flex';
+}
+function lcClosePreview(){ document.getElementById('lc-preview').style.display='none'; }
+function lcPublish(){
+  var pct=lcUpdateProgress(); if(pct<100){ lcToast('lcc.completeSteps'); var miss=LC_REQUIRED.find(function(r){try{return !r.check();}catch(e){return true;}}); if(miss){var t=document.getElementById(miss.sec);if(t)t.scrollIntoView({behavior:'smooth'});} return; }
+  try{ localStorage.setItem('imobiro_complex_draft',JSON.stringify(lcCollect())); }catch(e){}
+  lcToast('lcc.submitted');
+  var ok=document.getElementById('lc-success'); if(ok)ok.style.display='flex';
+}
+function lcCloseSuccess(){ var s=document.getElementById('lc-success'); if(s)s.style.display='none'; }
+
+/* ───────── Init ───────── */
+document.addEventListener('DOMContentLoaded',function(){
+  lcCheckGate();
+  lcBuildSteps();
+  lcSyncKind();
+  // seed one unit row + one POI + one highlight to guide the user
+  if(!document.querySelectorAll('#lc-unit-list .lc-unit-row').length) lcAddUnit({});
+  if(!document.querySelectorAll('#lc-hl-list .lc-hl-row').length) lcAddHl('');
+  if(!document.querySelectorAll('#lc-poi-list .lc-poi-row').length) lcAddPoi({});
+  lcInitMap();
+  lcUpdateLocReadout();
+  lcLoadDraft();
+  // recompute + progress on any input
+  document.querySelector('main').addEventListener('input',function(){ lcUpdateProgress(); });
+  lcRecompute(); lcUpdateProgress();
+});
+
+</script>
+<script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+</body></html>
