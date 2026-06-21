@@ -1,0 +1,28 @@
+{
+  "name": "imobiro-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Imobiro.ro — native iOS/Android app wrapper (Capacitor) for the mobile web app.",
+  "scripts": {
+    "build:www": "bash build-www.sh",
+    "sync": "npm run build:www && npx cap sync",
+    "open:ios": "npx cap open ios",
+    "open:android": "npx cap open android",
+    "run:ios": "npm run sync && npx cap run ios",
+    "run:android": "npm run sync && npx cap run android",
+    "assets": "npx @capacitor/assets generate --iconBackgroundColor '#2563EB' --splashBackgroundColor '#000000'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2",
+    "@capacitor/keyboard": "^6.0.2",
+    "@capacitor/splash-screen": "^6.0.2",
+    "@capacitor/status-bar": "^6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.1.2"
+  }
+}

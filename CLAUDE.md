@@ -26,7 +26,7 @@ Latest version of each page (highest version number or no suffix = current):
 - Homepage: HOMEPAGE_v100.html
 - Search page: search_page_v100.html
 - Agency detail: agency_detail_v2.html
-- List property: list_property_v72.html
+- List property: list_property_v100.html
 - Account dashboard: account_dashboard_v2.html (in progress)
 
 ## Pages Status

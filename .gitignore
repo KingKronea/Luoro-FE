@@ -4,3 +4,18 @@ node_modules/
 .env
 .env.*
 Thumbs.db
+
+# Capacitor — generated webDir + native build output
+# (the ios/ and android/ PROJECT folders themselves ARE committed; only their
+#  build artifacts and the synced copy of www/ are ignored)
+www/
+ios/App/Pods/
+ios/App/App/public/
+ios/DerivedData/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/app/release/
+*.keystore
+*.xcuserstate
