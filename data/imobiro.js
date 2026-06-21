@@ -66,7 +66,14 @@
         status:p.status, bathrooms:p.bathrooms, energyClass:p.energyClass,
         yearBuilt:p.yearBuilt, pricePerSqm:p.pricePerSqm,
         floor:p.floor, totalFloors:p.totalFloors, balcony:p.balcony,
-        parking:p.parking, lotSize:p.lotSize, garden:p.garden, elevator:p.elevator
+        parking:p.parking, lotSize:p.lotSize, garden:p.garden, elevator:p.elevator,
+        // Fields the search-page filters rely on (county, orientation, build, extras)
+        county:p.county, orientation:p.orientation, construction:p.construction,
+        heating:p.heating, ac:p.ac, storage:p.storage, pool:p.pool,
+        // Trust/transparency layer (trust.js) + "date posted" on cards
+        listedDate:p.listedDate, commission:p.commission, owner:p.owner, verified:p.verified,
+        // Pet-friendly (honour real field; else deterministic ~66% for the mock)
+        petFriendly: (p.petFriendly != null ? p.petFriendly : ((p.id * 5) % 3 !== 0))
       };
     }),
 

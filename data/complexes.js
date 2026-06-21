@@ -45,7 +45,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 117000,
         "priceTo": 173000,
         "surfaceRange": "35–52 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1560448075-cbc16bb4af8e?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "2 Rooms",
@@ -53,7 +57,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 180000,
         "priceTo": 250000,
         "surfaceRange": "54–75 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "3 Rooms",
@@ -61,7 +69,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 260000,
         "priceTo": 350000,
         "surfaceRange": "78–105 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "4 Rooms",
@@ -69,7 +81,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 367000,
         "priceTo": 500000,
         "surfaceRange": "110–150 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80"
+        ]
       }
     ],
     "photos": [
@@ -106,7 +122,21 @@ window.ImobiroData.complexes = [
         "name": "Supermarket",
         "dist": "50m"
       }
-    ]
+    ],
+    "energyClass": "A+",
+    "verified": true,
+    "finishes": [
+      "turnkey",
+      "furnished"
+    ],
+    "vat9": true,
+    "nouacasa": true,
+    "installments": false,
+    "mortgage": true,
+    "parkingIncl": true,
+    "storageIncl": true,
+    "promo": false,
+    "moveIn": true
   },
   {
     "id": "c2",
@@ -147,7 +177,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 107000,
         "priceTo": 159000,
         "surfaceRange": "35–52 m²",
-        "available": 34
+        "available": 34,
+        "photos": [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "2 Rooms",
@@ -155,7 +189,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 166000,
         "priceTo": 230000,
         "surfaceRange": "54–75 m²",
-        "available": 29
+        "available": 29,
+        "photos": [
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "3 Rooms",
@@ -163,7 +201,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 239000,
         "priceTo": 322000,
         "surfaceRange": "78–105 m²",
-        "available": 39
+        "available": 39,
+        "photos": [
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1560448075-cbc16bb4af8e?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "4 Rooms",
@@ -171,7 +213,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 337000,
         "priceTo": 460000,
         "surfaceRange": "110–150 m²",
-        "available": 8
+        "available": 8,
+        "photos": [
+          "https://images.unsplash.com/photo-1560448075-cbc16bb4af8e?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80"
+        ]
       }
     ],
     "photos": [
@@ -208,7 +254,22 @@ window.ImobiroData.complexes = [
         "name": "Metro Station",
         "dist": "800m"
       }
-    ]
+    ],
+    "energyClass": "A+",
+    "verified": true,
+    "finishes": [
+      "gray",
+      "semi",
+      "turnkey"
+    ],
+    "vat9": true,
+    "nouacasa": true,
+    "installments": true,
+    "mortgage": true,
+    "parkingIncl": true,
+    "storageIncl": false,
+    "promo": true,
+    "moveIn": false
   },
   {
     "id": "c3",
@@ -247,7 +308,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 124000,
         "priceTo": 184000,
         "surfaceRange": "35–52 m²",
-        "available": 58
+        "available": 58,
+        "photos": [
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "2 Rooms",
@@ -255,7 +320,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 191000,
         "priceTo": 265000,
         "surfaceRange": "54–75 m²",
-        "available": 125
+        "available": 125,
+        "photos": [
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "3 Rooms",
@@ -263,7 +332,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 275000,
         "priceTo": 371000,
         "surfaceRange": "78–105 m²",
-        "available": 57
+        "available": 57,
+        "photos": [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "4 Rooms",
@@ -271,7 +344,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 388000,
         "priceTo": 529000,
         "surfaceRange": "110–150 m²",
-        "available": 14
+        "available": 14,
+        "photos": [
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80"
+        ]
       }
     ],
     "photos": [
@@ -308,7 +385,22 @@ window.ImobiroData.complexes = [
         "name": "Park",
         "dist": "300m"
       }
-    ]
+    ],
+    "energyClass": "A+",
+    "verified": true,
+    "finishes": [
+      "gray",
+      "semi",
+      "turnkey"
+    ],
+    "vat9": true,
+    "nouacasa": true,
+    "installments": true,
+    "mortgage": true,
+    "parkingIncl": false,
+    "storageIncl": true,
+    "promo": true,
+    "moveIn": false
   },
   {
     "id": "c4",
@@ -347,7 +439,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 107000,
         "priceTo": 159000,
         "surfaceRange": "35–52 m²",
-        "available": 20
+        "available": 20,
+        "photos": [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1560448075-cbc16bb4af8e?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "2 Rooms",
@@ -355,7 +451,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 165000,
         "priceTo": 229000,
         "surfaceRange": "54–75 m²",
-        "available": 36
+        "available": 36,
+        "photos": [
+          "https://images.unsplash.com/photo-1560448075-cbc16bb4af8e?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "3 Rooms",
@@ -363,7 +463,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 238000,
         "priceTo": 321000,
         "surfaceRange": "78–105 m²",
-        "available": 19
+        "available": 19,
+        "photos": [
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "4 Rooms",
@@ -371,7 +475,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 336000,
         "priceTo": 458000,
         "surfaceRange": "110–150 m²",
-        "available": 7
+        "available": 7,
+        "photos": [
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80"
+        ]
       }
     ],
     "photos": [
@@ -414,7 +522,22 @@ window.ImobiroData.complexes = [
         "name": "Restaurants",
         "dist": "800m"
       }
-    ]
+    ],
+    "energyClass": "A+",
+    "verified": true,
+    "finishes": [
+      "gray",
+      "semi",
+      "turnkey"
+    ],
+    "vat9": true,
+    "nouacasa": true,
+    "installments": true,
+    "mortgage": true,
+    "parkingIncl": true,
+    "storageIncl": false,
+    "promo": true,
+    "moveIn": false
   },
   {
     "id": "c5",
@@ -453,7 +576,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 74000,
         "priceTo": 110000,
         "surfaceRange": "35–52 m²",
-        "available": 150
+        "available": 150,
+        "photos": [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "2 Rooms",
@@ -461,7 +588,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 114000,
         "priceTo": 158000,
         "surfaceRange": "54–75 m²",
-        "available": 240
+        "available": 240,
+        "photos": [
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "3 Rooms",
@@ -469,7 +600,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 164000,
         "priceTo": 221000,
         "surfaceRange": "78–105 m²",
-        "available": 150
+        "available": 150,
+        "photos": [
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "4 Rooms",
@@ -477,7 +612,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 232000,
         "priceTo": 316000,
         "surfaceRange": "110–150 m²",
-        "available": 60
+        "available": 60,
+        "photos": [
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80"
+        ]
       }
     ],
     "photos": [
@@ -508,7 +647,21 @@ window.ImobiroData.complexes = [
         "name": "Bus Stop",
         "dist": "800m"
       }
-    ]
+    ],
+    "energyClass": "B",
+    "verified": true,
+    "finishes": [
+      "gray",
+      "semi"
+    ],
+    "vat9": true,
+    "nouacasa": true,
+    "installments": true,
+    "mortgage": false,
+    "parkingIncl": true,
+    "storageIncl": true,
+    "promo": true,
+    "moveIn": false
   },
   {
     "id": "c6",
@@ -548,7 +701,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 97000,
         "priceTo": 144000,
         "surfaceRange": "35–52 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "2 Rooms",
@@ -556,7 +713,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 149000,
         "priceTo": 207000,
         "surfaceRange": "54–75 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "3 Rooms",
@@ -564,7 +725,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 216000,
         "priceTo": 290000,
         "surfaceRange": "78–105 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "4 Rooms",
@@ -572,7 +737,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 304000,
         "priceTo": 415000,
         "surfaceRange": "110–150 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80"
+        ]
       }
     ],
     "photos": [
@@ -615,7 +784,21 @@ window.ImobiroData.complexes = [
         "name": "School",
         "dist": "500m"
       }
-    ]
+    ],
+    "energyClass": "A",
+    "verified": true,
+    "finishes": [
+      "turnkey",
+      "furnished"
+    ],
+    "vat9": true,
+    "nouacasa": true,
+    "installments": false,
+    "mortgage": true,
+    "parkingIncl": true,
+    "storageIncl": false,
+    "promo": false,
+    "moveIn": true
   },
   {
     "id": "c7",
@@ -657,7 +840,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 110000,
         "priceTo": 164000,
         "surfaceRange": "35–52 m²",
-        "available": 68
+        "available": 68,
+        "photos": [
+          "https://images.unsplash.com/photo-1560448075-cbc16bb4af8e?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "2 Rooms",
@@ -665,7 +852,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 170000,
         "priceTo": 236000,
         "surfaceRange": "54–75 m²",
-        "available": 254
+        "available": 254,
+        "photos": [
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "3 Rooms",
@@ -673,7 +864,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 246000,
         "priceTo": 331000,
         "surfaceRange": "78–105 m²",
-        "available": 124
+        "available": 124,
+        "photos": [
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "4 Rooms",
@@ -681,7 +876,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 347000,
         "priceTo": 473000,
         "surfaceRange": "110–150 m²",
-        "available": 25
+        "available": 25,
+        "photos": [
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80"
+        ]
       }
     ],
     "photos": [
@@ -724,7 +923,22 @@ window.ImobiroData.complexes = [
         "name": "Park",
         "dist": "200m"
       }
-    ]
+    ],
+    "energyClass": "A+",
+    "verified": false,
+    "finishes": [
+      "gray",
+      "semi",
+      "turnkey"
+    ],
+    "vat9": true,
+    "nouacasa": true,
+    "installments": true,
+    "mortgage": true,
+    "parkingIncl": true,
+    "storageIncl": true,
+    "promo": true,
+    "moveIn": false
   },
   {
     "id": "c8",
@@ -766,7 +980,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 96000,
         "priceTo": 142000,
         "surfaceRange": "35–52 m²",
-        "available": 30
+        "available": 30,
+        "photos": [
+          "https://images.unsplash.com/photo-1560448075-cbc16bb4af8e?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "2 Rooms",
@@ -774,7 +992,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 147000,
         "priceTo": 205000,
         "surfaceRange": "54–75 m²",
-        "available": 48
+        "available": 48,
+        "photos": [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "3 Rooms",
@@ -782,7 +1004,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 213000,
         "priceTo": 287000,
         "surfaceRange": "78–105 m²",
-        "available": 30
+        "available": 30,
+        "photos": [
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "4 Rooms",
@@ -790,7 +1016,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 300000,
         "priceTo": 409000,
         "surfaceRange": "110–150 m²",
-        "available": 12
+        "available": 12,
+        "photos": [
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80"
+        ]
       }
     ],
     "photos": [
@@ -833,7 +1063,21 @@ window.ImobiroData.complexes = [
         "name": "Metro Station",
         "dist": "500m"
       }
-    ]
+    ],
+    "energyClass": "A",
+    "verified": false,
+    "finishes": [
+      "gray",
+      "semi"
+    ],
+    "vat9": true,
+    "nouacasa": true,
+    "installments": true,
+    "mortgage": true,
+    "parkingIncl": true,
+    "storageIncl": false,
+    "promo": true,
+    "moveIn": false
   },
   {
     "id": "c9",
@@ -873,7 +1117,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 66000,
         "priceTo": 98000,
         "surfaceRange": "35–52 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "2 Rooms",
@@ -881,7 +1129,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 102000,
         "priceTo": 141000,
         "surfaceRange": "54–75 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "3 Rooms",
@@ -889,7 +1141,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 147000,
         "priceTo": 198000,
         "surfaceRange": "78–105 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "4 Rooms",
@@ -897,7 +1153,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 207000,
         "priceTo": 283000,
         "surfaceRange": "110–150 m²",
-        "available": 0
+        "available": 0,
+        "photos": [
+          "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80"
+        ]
       }
     ],
     "photos": [
@@ -940,7 +1200,21 @@ window.ImobiroData.complexes = [
         "name": "Restaurants",
         "dist": "50m"
       }
-    ]
+    ],
+    "energyClass": "B",
+    "verified": false,
+    "finishes": [
+      "turnkey",
+      "furnished"
+    ],
+    "vat9": true,
+    "nouacasa": true,
+    "installments": false,
+    "mortgage": true,
+    "parkingIncl": true,
+    "storageIncl": true,
+    "promo": false,
+    "moveIn": true
   },
   {
     "id": "c10",
@@ -979,7 +1253,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 51000,
         "priceTo": 75000,
         "surfaceRange": "35–52 m²",
-        "available": 50
+        "available": 50,
+        "photos": [
+          "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "2 Rooms",
@@ -987,7 +1265,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 78000,
         "priceTo": 109000,
         "surfaceRange": "54–75 m²",
-        "available": 110
+        "available": 110,
+        "photos": [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "3 Rooms",
@@ -995,7 +1277,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 113000,
         "priceTo": 152000,
         "surfaceRange": "78–105 m²",
-        "available": 66
+        "available": 66,
+        "photos": [
+          "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&h=800&fit=crop&q=80"
+        ]
       },
       {
         "label": "4 Rooms",
@@ -1003,7 +1289,11 @@ window.ImobiroData.complexes = [
         "priceFrom": 159000,
         "priceTo": 217000,
         "surfaceRange": "110–150 m²",
-        "available": 23
+        "available": 23,
+        "photos": [
+          "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200&h=800&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=800&fit=crop&q=80"
+        ]
       }
     ],
     "photos": [
@@ -1040,6 +1330,21 @@ window.ImobiroData.complexes = [
         "name": "Shopping Mall",
         "dist": "150m"
       }
-    ]
+    ],
+    "energyClass": "C",
+    "verified": true,
+    "finishes": [
+      "gray",
+      "semi",
+      "turnkey"
+    ],
+    "vat9": true,
+    "nouacasa": true,
+    "installments": true,
+    "mortgage": false,
+    "parkingIncl": true,
+    "storageIncl": false,
+    "promo": true,
+    "moveIn": false
   }
 ];

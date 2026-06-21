@@ -284,18 +284,38 @@ for i in range(N_CX):
         pois.append({"type":poi["type"],"icon":poi["icon"],"name":poi["name"],
                      "dist":f"{random.choice([50,100,150,200,300,400,500,800])}m"})
     cx_type = random.choice(["Residential","Residential","Mixed"])
+    amen = random.sample(CX_AMENITIES, k=random.randint(5,8))
+    # per-unit-type photos (developers upload renders/plans per configuration)
+    for j,u in enumerate(unitTypes):
+        u["photos"] = [photo_url(ph[j % len(ph)],600,400), photo_url(ph[(j+1) % len(ph)],600,400)]
+    energyClass = random.choice(["A+","A","A","B","B","C"])
+    verified    = random.random() < 0.7
+    if status=="completed":   finishes=["turnkey","furnished"]
+    elif status=="planned":   finishes=["gray","semi"]
+    else:                     finishes=["gray","semi","turnkey"]
+    offers = {
+        "vat9":        priceMin < 140000,
+        "nouacasa":    priceMin < 140000,
+        "installments": status != "completed",
+        "mortgage":    random.random() < 0.85,
+        "parkingIncl": any("arking" in a.lower() for a in amen) or random.random() < 0.5,
+        "storageIncl": random.random() < 0.5,
+        "promo":       total_avail > units*0.15,
+        "moveIn":      status == "completed",
+    }
     complexes.append({
         "id": f"c{i+1}", "devId": dev["id"], "devName": dev["name"],
         "devInitials": dev["initials"], "devColorIdx": dev["colorIdx"],
         "name": nm, "location": f"{hood}, {city}", "city": city,
         "status": status, "type": cx_type,
+        "energyClass": energyClass, "verified": verified, "finishes": finishes,
         "units": units, "available": total_avail,
         "priceMin": priceMin, "priceMax": priceMax, "pricePerSqm": ppsqm,
         "deliveryDate": f"Q{dq} {dy}", "floors": random.randint(4,18),
         "surfaceMin": UNIT_DEFS[0][1], "surfaceMax": UNIT_DEFS[-1][2], "progress": progress,
         "lat": round(cfg["lat"]+random.uniform(-0.03,0.03),4),
         "lng": round(cfg["lng"]+random.uniform(-0.03,0.03),4),
-        "amenities": random.sample(CX_AMENITIES, k=random.randint(5,8)),
+        "amenities": amen,
         "unitTypes": unitTypes,
         "photos": [photo_url(p,1200,800) for p in ph],
         "photo": photo_url(ph[0],800,500),
@@ -304,6 +324,7 @@ for i in range(N_CX):
                        f"Delivery: Q{dq} {dy}.",
         "highlights": random.sample(CX_HIGHLIGHTS, k=4),
         "pois": pois,
+        **offers,
     })
 
 # back-fill developer headline stats from their actual complexes
