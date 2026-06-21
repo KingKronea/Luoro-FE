@@ -14,13 +14,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
 <!-- Shared mock database -->
-<script src="data/properties.js"></script>
-<script src="data/agencies.js"></script>
-<script src="data/agents.js"></script>
-<script src="data/developers.js"></script>
-<script src="data/complexes.js"></script>
-<script src="data/reviews.js"></script>
-<script src="data/imobiro.js"></script>
+<script>document.write('<scr'+'ipt src="data/properties.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agencies.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agents.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -747,6 +747,94 @@ tailwind.config = {
   html.dark #buffer-row input[type=range] {
     background: linear-gradient(to right, #2563EB var(--val,0%), #374151 var(--val,0%));
   }
+
+/* complex filter + pills + view toggle */
+.cx-tog.cx-active{border-color:#2563EB!important;color:#2563EB!important;background:rgba(37,99,235,.05)!important}
+.cx-type-btn{color:#6b7280;cursor:pointer}.cx-type-btn.cx-type-active{background:white;color:#2563EB;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.dark .cx-type-btn{color:#9ca3af}.dark .cx-type-btn.cx-type-active{background:#2563EB;color:white;box-shadow:none}
+.cx-tog.cx-active .material-symbols-outlined{color:#2563EB!important}
+.dark .cx-tog.cx-active{border-color:#2563EB!important;color:#2563EB!important;background:rgba(37,99,235,.05)!important}
+.dark .cx-tog.cx-active .material-symbols-outlined{color:#2563EB!important}
+.cxseg-btn{flex:1;padding:8px;border-radius:8px;font-size:13px;font-weight:700;color:#6b7280;transition:all .15s;cursor:pointer}
+.dark .cxseg-btn{color:#9ca3af}
+.cxseg-btn.cxseg-on{background:#fff;color:#2563EB;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.dark .cxseg-btn.cxseg-on{background:#2563EB;color:#fff;box-shadow:none}
+    .cx-pill {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: Inter, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 20px;
+        white-space: nowrap;
+        padding: 5px 10px;
+        border: 2.5px solid;
+        line-height: 1.3;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+        margin-bottom: 11px;
+        position: relative;
+        cursor: pointer;
+        transition: background 0.15s, color 0.15s, border-color 0.15s,
+                    transform 0.15s, box-shadow 0.15s;
+        transform-origin: bottom center;
+    }
+    /* Arrow tip — same geometry as mp-pill */
+    .cx-pill::before, .cx-pill::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0; height: 0;
+        border-left: solid transparent;
+        border-right: solid transparent;
+        border-top: solid;
+        pointer-events: none;
+    }
+    .cx-pill::before { border-left-width:7px; border-right-width:7px; border-top-width:9px; bottom:-12px; z-index:0; }
+    .cx-pill::after  { border-left-width:5px; border-right-width:5px; border-top-width:7px; bottom:-10px; z-index:1; }
+
+    /* cx-pill-label: hidden, slides out on hover — overflow:hidden clips text only */
+    .cx-pill-label {
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        font-size: 11px;
+        font-weight: 800;
+        margin-left: 0;
+        transition: max-width 0.28s ease, margin-left 0.25s ease;
+        display: block;
+    }
+    .cx-wrap:hover .cx-pill-label,
+    .cx-wrap.popup-open .cx-pill-label {
+        max-width: 200px;
+        margin-left: 5px;
+    }
+
+    /* Light mode — white bg, blue border (resting); inverts on hover */
+    html:not(.dark) .cx-pill            { background: white; color: #2563EB; border-color: #2563EB; }
+    html:not(.dark) .cx-pill::before    { border-top-color: #2563EB; }
+    html:not(.dark) .cx-pill::after     { border-top-color: white; }
+    html:not(.dark) .cx-wrap:hover .cx-pill,
+    html:not(.dark) .cx-wrap.popup-open .cx-pill  { background: #2563EB; color: white; border-color: white; transform: scale(1.08); box-shadow: 0 4px 14px rgba(37,99,235,0.35); }
+    html:not(.dark) .cx-wrap:hover .cx-pill::before,
+    html:not(.dark) .cx-wrap.popup-open .cx-pill::before { border-top-color: white; }
+    html:not(.dark) .cx-wrap:hover .cx-pill::after,
+    html:not(.dark) .cx-wrap.popup-open .cx-pill::after  { border-top-color: #2563EB; }
+
+    /* Dark mode — blue bg, white border (resting); inverts on hover */
+    html.dark .cx-pill            { background: #2563EB; color: white; border-color: white; }
+    html.dark .cx-pill::before    { border-top-color: white; }
+    html.dark .cx-pill::after     { border-top-color: #2563EB; }
+    html.dark .cx-wrap:hover .cx-pill,
+    html.dark .cx-wrap.popup-open .cx-pill  { background: white; color: #2563EB; border-color: #2563EB; transform: scale(1.08); box-shadow: 0 4px 14px rgba(37,99,235,0.4); }
+    html.dark .cx-wrap:hover .cx-pill::before,
+    html.dark .cx-wrap.popup-open .cx-pill::before { border-top-color: #2563EB; }
+    html.dark .cx-wrap:hover .cx-pill::after,
+    html.dark .cx-wrap.popup-open .cx-pill::after  { border-top-color: white; }
+
+    .cx-wrap { z-index: 2; }
+    .cx-wrap:hover { z-index: 100 !important; }
 </style>
 </head>
 
@@ -782,7 +870,9 @@ tailwind.config = {
 ════════════════════════════════════════════════════════════════════ -->
 <main class="pt-14" style="padding-bottom: calc(108px + env(safe-area-inset-bottom));">
   <!-- Property cards list -->
+  <div class="px-4 pt-3"><div class="flex bg-gray-100 dark:bg-[#1a1a1a] rounded-lg p-1 border border-gray-200 dark:border-gray-800"><button id="cx-tab-props" class="cxseg-btn cxseg-on" onclick="setComplexView(false)">Properties</button><button id="cx-tab-cx" class="cxseg-btn" onclick="setComplexView(true)">Complexes</button></div></div>
   <div id="cards-list" class="px-4 pt-4 pb-4 space-y-4"></div>
+  <div id="complexes-list" class="px-4 pt-4 pb-4 space-y-4" style="display:none"></div>
 </main>
 
 <!-- ═══════════════════════════════════════════════════════════════════
@@ -4172,7 +4262,7 @@ document.addEventListener('DOMContentLoaded', () => {
   var urlParams = new URLSearchParams(window.location.search);
   var _pType = urlParams.get('type'), _pMode = urlParams.get('mode');
   if (_pMode === 'rent' && typeof switchMode === 'function') switchMode('rent');
-  if (_pType && _pType !== 'any' && typeof switchFilterType === 'function') {
+  if (_pType && _pType !== 'any' && _pType !== 'complex' && typeof switchFilterType === 'function') {
     switchFilterType(_pType);
     var _dd = document.getElementById('filter-type-dropdown');
     if (_dd) _dd.value = _pType;
@@ -4235,5 +4325,516 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 </div>
 </div>
+<!-- ===== COMPLEX FILTER POPUP (mobile search, parity) ===== -->
+<div id="cx-filter-popup" class="fixed inset-x-0 bottom-0 z-[660] bg-black/40 dark:bg-black/60 items-center justify-center p-3" style="display:none;top:56px" onclick="if(event.target===this)closeComplexFilters()">
+<div class="bg-white dark:bg-racing-black w-full max-w-[94vw] rounded-[12px] shadow-2xl border border-gray-200 dark:border-gray-800 flex flex-col h-[85vh] max-h-[85vh] text-gray-900 dark:text-white" onclick="event.stopPropagation()">
+  <div class="shrink-0 bg-white dark:bg-racing-black px-4 py-2.5 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between rounded-t-[12px]"><div class="flex bg-gray-100 dark:bg-gray-900 rounded-lg p-1 border border-gray-200 dark:border-gray-700"><button class="cx-type-btn cx-type-active px-4 py-2 rounded-md text-sm font-bold transition" data-type="apt" onclick="cxSelectPropType(this,'apt')">Apartments</button><button class="cx-type-btn px-4 py-2 rounded-md text-sm font-bold transition" data-type="house" onclick="cxSelectPropType(this,'house')">Houses</button></div><button onclick="closeComplexFilters()" class="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 transition"><span class="material-symbols-outlined" style="font-size:18px">close</span></button></div>
+  <div class="flex-1 overflow-y-auto">
+  <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-100 dark:divide-gray-800"><div class="p-5 space-y-4"><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">County</label><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary bg-gray-50 dark:bg-surface-dark h-[42px] items-center relative"><span class="material-symbols-outlined text-gray-400 pl-2.5 shrink-0" style="font-size:16px">map</span><select id="cx-county" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm py-0 px-2 focus:ring-0 focus:outline-none appearance-none cursor-pointer">
+            <option value="">All counties</option><option value="Alba">Alba</option><option value="Arad">Arad</option><option value="Argeș">Argeș</option><option value="Bacău">Bacău</option><option value="Bihor">Bihor</option><option value="Bistrița-Năsăud">Bistrița-Năsăud</option><option value="Botoșani">Botoșani</option><option value="Brăila">Brăila</option><option value="Brașov">Brașov</option><option value="București">București</option><option value="Buzău">Buzău</option><option value="Călărași">Călărași</option><option value="Cluj">Cluj</option><option value="Constanța">Constanța</option><option value="Covasna">Covasna</option><option value="Dâmbovița">Dâmbovița</option><option value="Dolj">Dolj</option><option value="Galați">Galați</option><option value="Giurgiu">Giurgiu</option><option value="Gorj">Gorj</option><option value="Harghita">Harghita</option><option value="Hunedoara">Hunedoara</option><option value="Ialomița">Ialomița</option><option value="Iași">Iași</option><option value="Ilfov">Ilfov</option><option value="Maramureș">Maramureș</option><option value="Mehedinți">Mehedinți</option><option value="Mureș">Mureș</option><option value="Neamț">Neamț</option><option value="Olt">Olt</option><option value="Prahova">Prahova</option><option value="Sălaj">Sălaj</option><option value="Satu Mare">Satu Mare</option><option value="Sibiu">Sibiu</option><option value="Suceava">Suceava</option><option value="Teleorman">Teleorman</option><option value="Timiș">Timiș</option><option value="Tulcea">Tulcea</option><option value="Vâlcea">Vâlcea</option><option value="Vaslui">Vaslui</option><option value="Vrancea">Vrancea</option>
+          </select><span class="material-symbols-outlined text-gray-400 pr-2.5 shrink-0 pointer-events-none" style="font-size:16px">expand_more</span></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Location</label><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><span class="material-symbols-outlined text-gray-400 pl-2.5 shrink-0" style="font-size:16px">location_on</span><input id="cx-location" type="text" placeholder="City, area..." class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm py-0 px-2 focus:ring-0 focus:outline-none" onkeydown="if(event.key==='Enter')applyComplexFilters()"/></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Developer</label><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-developer" type="text" placeholder="Developer name..." class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm py-0 px-3 focus:ring-0 focus:outline-none"/></div></div><label class="flex items-center gap-2 text-[11px] text-gray-600 dark:text-gray-400 cursor-pointer select-none"><input type="checkbox" id="cx-verified-dev" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-900 text-primary focus:ring-0 cursor-pointer" style="accent-color:#2563EB"/>Verified developer only</label><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Complex Type</label><div class="flex flex-wrap gap-1.5" id="cx-ctype-btns"><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="ctype" data-val="residential">Residential</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="ctype" data-val="mixed">Mixed-use</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="ctype" data-val="gated">Gated community</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="ctype" data-val="highrise">High-rise</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="ctype" data-val="lowrise">Low-rise</button></div></div></div><div class="p-5 space-y-4"><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Construction Status</label><div class="flex flex-wrap gap-1.5" id="cx-status-btns"><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="status" data-val="planned">Planned</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="status" data-val="construction">Under Construction</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="status" data-val="completed">Completed</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Handover</label><div class="flex flex-wrap gap-1.5" id="cx-deliv-btns"><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="delivery" data-val="ready">Ready now</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="delivery" data-val="2024">2024</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="delivery" data-val="2025">2025</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="delivery" data-val="2026">2026</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="delivery" data-val="2027">2027+</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Construction Progress</label><div class="flex flex-wrap gap-1.5" id="cx-progress-btns"><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="progress" data-val="25">25%+</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="progress" data-val="50">50%+</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="progress" data-val="80">80%+</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Energy Class</label><div class="flex flex-wrap gap-1.5" id="cx-energy-btns"><button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy" data-val="A+">A+</button><button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy" data-val="A">A</button><button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy" data-val="B">B</button><button class="cx-tog w-9 h-9 rounded-lg text-xs font-bold border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="energy" data-val="C">C</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Total Units</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-units-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-units-min',this.value)"><option value="">–</option><option value="50">50</option><option value="100">100</option><option value="150">150</option><option value="200">200</option><option value="300">300</option><option value="500">500</option><option value="750">750</option><option value="1000">1.000</option><option value="1500">1.500</option><option value="2000">2.000</option><option value="3000">3.000</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-units-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-units-max',this.value)"><option value="">–</option><option value="50">50</option><option value="100">100</option><option value="150">150</option><option value="200">200</option><option value="300">300</option><option value="500">500</option><option value="750">750</option><option value="1000">1.000</option><option value="1500">1.500</option><option value="2000">2.000</option><option value="3000">3.000</option></select></div></div></div></div><label class="flex items-center gap-2 text-[11px] text-gray-600 dark:text-gray-400 cursor-pointer select-none"><input type="checkbox" id="cx-available-only" class="w-4 h-4 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-900 text-primary focus:ring-0 cursor-pointer" style="accent-color:#2563EB"/>Available units only</label></div><div class="p-5 space-y-4"><div id="cx-sub-apt"><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Apartment Subtype</label><div class="flex flex-wrap gap-1.5"><button class="ftype-sub active-sub" onclick="cxSelectSub(this)">Any</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">single_bed</span>Studio</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">roofing</span>Penthouse</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">stairs</span>Loft</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">view_cozy</span>Maisonette</button></div></div><div id="cx-sub-house" hidden><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">House Subtype</label><div class="flex flex-wrap gap-1.5"><button class="ftype-sub active-sub" onclick="cxSelectSub(this)">Any</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">house</span>Individual</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">roofing</span>Villa</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">vertical_split</span>Duplex</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">view_stream</span>Rowhouse</button><button class="ftype-sub" onclick="cxSelectSub(this)" style="display:inline-flex;align-items:center;gap:5px"><span class="material-symbols-outlined" style="font-size:14px">holiday_village</span>Townhouse</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Rooms</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-rooms-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-rooms-min',this.value)"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-rooms-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-rooms-max',this.value)"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></div></div></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Bathrooms</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-baths-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-baths-min',this.value)"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-baths-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-baths-max',this.value)"><option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div></div></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Usable Area</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-area-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-area-min',this.value)"><option value="">–</option><option value="20">20 m²</option><option value="30">30 m²</option><option value="40">40 m²</option><option value="50">50 m²</option><option value="60">60 m²</option><option value="70">70 m²</option><option value="80">80 m²</option><option value="90">90 m²</option><option value="100">100 m²</option><option value="120">120 m²</option><option value="150">150 m²</option><option value="180">180 m²</option><option value="200">200 m²</option><option value="250">250 m²</option><option value="300">300 m²</option><option value="400">400 m²</option><option value="500">500 m²</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-area-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-area-max',this.value)"><option value="">–</option><option value="20">20 m²</option><option value="30">30 m²</option><option value="40">40 m²</option><option value="50">50 m²</option><option value="60">60 m²</option><option value="70">70 m²</option><option value="80">80 m²</option><option value="90">90 m²</option><option value="100">100 m²</option><option value="120">120 m²</option><option value="150">150 m²</option><option value="180">180 m²</option><option value="200">200 m²</option><option value="250">250 m²</option><option value="300">300 m²</option><option value="400">400 m²</option><option value="500">500 m²</option></select></div></div></div></div><div id="cx-floor-section"><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Floor</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-floor-min" type="text" placeholder="Ground" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-floor-min',this.value)"><option value="">–</option><option value="0">Ground</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-floor-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-floor-max',this.value)"><option value="">–</option><option value="0">Ground</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option></select></div></div></div></div></div><div class="p-5 space-y-4"><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Price Range</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-price-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-price-min',this.value)"><option value="">–</option><option value="50000">€50.000</option><option value="75000">€75.000</option><option value="100000">€100.000</option><option value="125000">€125.000</option><option value="150000">€150.000</option><option value="200000">€200.000</option><option value="250000">€250.000</option><option value="300000">€300.000</option><option value="400000">€400.000</option><option value="500000">€500.000</option><option value="750000">€750.000</option><option value="1000000">€1.000.000</option><option value="1500000">€1.500.000</option><option value="2000000">€2.000.000</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-price-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-price-max',this.value)"><option value="">–</option><option value="50000">€50.000</option><option value="75000">€75.000</option><option value="100000">€100.000</option><option value="125000">€125.000</option><option value="150000">€150.000</option><option value="200000">€200.000</option><option value="250000">€250.000</option><option value="300000">€300.000</option><option value="400000">€400.000</option><option value="500000">€500.000</option><option value="750000">€750.000</option><option value="1000000">€1.000.000</option><option value="1500000">€1.500.000</option><option value="2000000">€2.000.000</option></select></div></div></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Price per m²</label><div class="flex gap-2"><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-ppsm-min" type="text" placeholder="Min" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-ppsm-min',this.value)"><option value="">–</option><option value="1000">€1.000</option><option value="1250">€1.250</option><option value="1500">€1.500</option><option value="1750">€1.750</option><option value="2000">€2.000</option><option value="2500">€2.500</option><option value="3000">€3.000</option><option value="3500">€3.500</option><option value="4000">€4.000</option><option value="5000">€5.000</option></select></div></div><div class="flex w-full border border-gray-300 dark:border-input-border rounded-[10px] overflow-hidden focus-within:border-primary transition-colors bg-gray-50 dark:bg-surface-dark h-[42px] items-center"><input id="cx-ppsm-max" type="text" placeholder="Max" class="w-full min-w-0 bg-transparent border-none text-gray-900 dark:text-white text-sm text-center py-0 px-2 focus:ring-0 focus:outline-none" onkeypress="return /[0-9.]/.test(event.key)" onkeydown="if(event.key==='Enter'){formatComboInput(this);this.blur();}"/><div class="relative flex items-center bg-gray-100 dark:bg-black/30 border-l border-gray-300 dark:border-input-border px-2 flex-shrink-0 self-stretch"><span class="material-symbols-outlined text-gray-400 text-sm pointer-events-none">expand_more</span><select class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="comboSelect('cx-ppsm-max',this.value)"><option value="">–</option><option value="1000">€1.000</option><option value="1250">€1.250</option><option value="1500">€1.500</option><option value="1750">€1.750</option><option value="2000">€2.000</option><option value="2500">€2.500</option><option value="3000">€3.000</option><option value="3500">€3.500</option><option value="4000">€4.000</option><option value="5000">€5.000</option></select></div></div></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Finishes</label><div class="flex flex-wrap gap-1.5" id="cx-finish-btns"><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish" data-val="gray">Gray structure</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish" data-val="semi">Semi-finished</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish" data-val="turnkey">Turnkey</button><button class="cx-tog px-3 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="finish" data-val="furnished">Furnished</button></div></div><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Complex Amenities</label><div class="flex flex-wrap gap-1.5" id="cx-amenity-btns"><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="pool"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">pool</span>Pool</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="gym"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">fitness_center</span>Gym</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="playground"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">toys</span>Playground</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="parking"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">local_parking</span>Parking</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="green"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">park</span>Green spaces</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="security"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">security</span>Security</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="ev"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">ev_station</span>EV charging</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="spa"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">spa</span>Spa</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="sauna"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">whatshot</span>Sauna</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="rooftop"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">deck</span>Rooftop</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="coworking"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">groups</span>Co-working</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="concierge"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">concierge</span>Concierge</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="bike"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">pedal_bike</span>Bike storage</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="retail"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">storefront</span>Retail</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="amenity" data-val="smart"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">smart_toy</span>Smart home</button></div></div></div></div>
+  <div class="px-5 py-4 border-t border-gray-100 dark:border-gray-800"><div><label class="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Buyer & Offer</label><div class="flex flex-wrap gap-1.5" id="cx-offer-btns"><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="vat9"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">percent</span>VAT 9%</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="installments"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">payments</span>Installments</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="mortgage"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">account_balance</span>Mortgage accepted</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="nouacasa"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">home_work</span>Noua Casă</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="parkingincl"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">local_parking</span>Parking included</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="storageincl"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">inventory_2</span>Storage included</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="promo"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">sell</span>Promotion / discount</button><button class="cx-tog px-2.5 py-1.5 rounded-full text-[11px] font-medium border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary dark:hover:border-primary hover:text-primary dark:hover:text-primary transition" data-group="offer" data-val="movein"><span class="material-symbols-outlined mr-0.5" style="font-size:12px">login</span>Move-in ready</button></div></div></div>
+  </div>
+  <div class="shrink-0 bg-white dark:bg-racing-black px-5 py-3 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between rounded-b-[12px]"><button onclick="resetComplexFilters()" class="text-xs font-semibold text-gray-500 hover:text-primary transition flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:14px">restart_alt</span>Reset</button><div class="flex items-center gap-3"><span id="cx-filter-count" class="text-xs font-medium text-gray-500 dark:text-gray-400"></span><button onclick="applyComplexFilters()" class="bg-primary hover:bg-primary-dark text-white px-5 py-2 rounded-lg text-sm font-bold transition flex items-center gap-1.5"><span class="material-symbols-outlined" style="font-size:15px">check</span>Apply</button></div></div>
+</div></div>
+<script>
+var _complexViewActive=false,_cxFilters={},_cxPage=1,_cxPerPage=20,_cxBoundsFilter=null;
+var COMPLEXES = [
+    {
+        id:'c1', name:'Greenfield Residence', developer:'Opus Land',
+        address:'Sectorul 1, Bucharest', zone:'North Bucharest',
+        photo:'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop&q=80',
+        photos:['https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1560448075-cbc16bb4af8e?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop&q=80'],
+        priceFrom:'€89,000', priceTo:'€320,000',
+        units: 420, available: 87, delivery:'Q4 2025',
+        types:['Studio','1BR','2BR','3BR','Penthouse'],
+        amenities:['Pool','Gym','Parking','Park','24h Security','EV Charging'],
+        energyClass:'A', areaFrom:35, areaTo:150, bathsFrom:1, bathsTo:3, parking:'Underground',
+        description:'A premium gated community with lush green spaces, underground parking and resort-style amenities in the heart of northern Bucharest.',
+        lat:44.4823, lng:26.0750
+    },
+    {
+        id:'c2', name:'One Floreasca City', developer:'One United', developerId:2,
+        address:'Floreasca, Bucharest', zone:'Floreasca',
+        photo:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&h=400&fit=crop&q=80',
+        photos:['https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop&q=80'],
+        priceFrom:'€145,000', priceTo:'€890,000',
+        units: 310, available: 42, delivery:'Delivered',
+        types:['1BR','2BR','3BR','4BR','Penthouse'],
+        amenities:['Concierge','Spa','Rooftop','Underground Parking','Smart Home'],
+        energyClass:'A+', areaFrom:65, areaTo:250, bathsFrom:1, bathsTo:4, parking:'Underground',
+        description:'Award-winning luxury complex with panoramic Floreasca lake views and curated retail on the ground floor.',
+        lat:44.4638, lng:26.1020
+    },
+    {
+        id:'c3', name:'Nordului Towers', developer:'Impact Developer', developerId:4,
+        address:'Pipera, Ilfov', zone:'Pipera',
+        photo:'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&h=400&fit=crop&q=80',
+        photos:['https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&h=400&fit=crop&q=80'],
+        priceFrom:'€72,000', priceTo:'€215,000',
+        units: 680, available: 203, delivery:'Q2 2026',
+        types:['Studio','1BR','2BR','3BR'],
+        amenities:['Playground','Gym','Parking','Green Space','24h Security'],
+        energyClass:'A', areaFrom:32, areaTo:120, bathsFrom:1, bathsTo:2, parking:'Outdoor',
+        description:'Family-oriented development close to major tech campuses with excellent school proximity and transport links.',
+        lat:44.5012, lng:26.0901
+    },
+    {
+        id:'c4', name:'Cosmopolis', developer:'Alesonor',
+        address:'Ștefăneștii de Jos, Ilfov', zone:'North of Bucharest',
+        photo:'https://images.unsplash.com/photo-1560448075-cbc16bb4af8e?w=600&h=400&fit=crop&q=80',
+        photos:['https://images.unsplash.com/photo-1560448075-cbc16bb4af8e?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&h=400&fit=crop&q=80'],
+        priceFrom:'€55,000', priceTo:'€180,000',
+        units:2800, available:340, delivery:'Ongoing',
+        types:['Studio','1BR','2BR','3BR','House','Villa'],
+        amenities:['Pool','School','Mall','Park','Medical Center','Sports Courts'],
+        energyClass:'B', areaFrom:35, areaTo:200, bathsFrom:1, bathsTo:4, parking:'Outdoor',
+        description:'One of Romania\'s largest residential communities — a self-contained mini-city with every amenity within walking distance.',
+        lat:44.5311, lng:26.0612
+    },
+    {
+        id:'c5', name:'Belvedere Residences', developer:'Immofinanz',
+        address:'Pipera, Bucharest', zone:'Pipera',
+        photo:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop&q=80',
+        photos:['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop&q=80'],
+        priceFrom:'€98,000', priceTo:'€280,000',
+        units:520, available:115, delivery:'Q1 2026',
+        types:['1BR','2BR','3BR'],
+        amenities:['Gym','Pool','Coworking','Parking','Green Courtyard'],
+        energyClass:'A', areaFrom:55, areaTo:130, bathsFrom:1, bathsTo:3, parking:'Underground',
+        description:'Modern complex with private green courtyard, co-working spaces and a community-first design philosophy.',
+        lat:44.4920, lng:26.1055
+    },
+    {
+        id:'c6', name:'Victoriei 109', developer:'Portland Trust',
+        address:'Sector 1, Bucharest', zone:'City Center',
+        photo:'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop&q=80',
+        photos:['https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop&q=80'],
+        priceFrom:'€185,000', priceTo:'€650,000',
+        units:95, available:18, delivery:'Delivered',
+        types:['1BR','2BR','3BR','Penthouse'],
+        amenities:['Concierge','Rooftop Terrace','Valet Parking','Smart Access'],
+        energyClass:'A+', areaFrom:70, areaTo:280, bathsFrom:1, bathsTo:4, parking:'Underground',
+        description:'Boutique luxury residence steps from Piața Victoriei, with only 95 exclusive apartments and bespoke finishes throughout.',
+        lat:44.4521, lng:26.0837
+    },
+    {
+        id:'c7', name:'Greenfield Lake', developer:'Cordia', developerId:7,
+        address:'Chitila, Ilfov', zone:'West Bucharest',
+        photo:'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&h=400&fit=crop&q=80',
+        photos:['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop&q=80'],
+        priceFrom:'€61,000', priceTo:'€160,000',
+        units:1200, available:278, delivery:'Q3 2026',
+        types:['Studio','1BR','2BR','3BR'],
+        amenities:['Lake View','Park','Playground','Parking','Sports Area'],
+        energyClass:'A', areaFrom:32, areaTo:110, bathsFrom:1, bathsTo:2, parking:'Outdoor',
+        description:'Lakeside community with nature trails, children\'s play areas and easy motorway access — ideal for young families.',
+        lat:44.4812, lng:25.9980
+    },
+    {
+        id:'c8', name:'Avrig 35', developer:'Matei Investments',
+        address:'Sector 2, Bucharest', zone:'Inner City',
+        photo:'https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=600&h=400&fit=crop&q=80',
+        photos:['https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop&q=80','https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop&q=80'],
+        priceFrom:'€79,000', priceTo:'€190,000',
+        units:210, available:54, delivery:'Q2 2025',
+        types:['Studio','1BR','2BR'],
+        amenities:['Bike Storage','EV Charging','Rooftop Garden','Underground Parking'],
+        energyClass:'A+', areaFrom:38, areaTo:95, bathsFrom:1, bathsTo:2, parking:'Underground',
+        description:'Urban infill project in a vibrant inner-city neighbourhood with rooftop garden and sustainability focus.',
+        lat:44.4498, lng:26.1123
+    }
+];
+
+
+// ── Augment complex objects with derived fields used by the rich filter ──
+(function enrichComplexes(){
+  if (typeof COMPLEXES === 'undefined') return;
+  var TYPE_BY_ID = {c1:'gated',c2:'highrise',c3:'highrise',c4:'mixed',c5:'residential',c6:'lowrise',c7:'gated',c8:'residential'};
+  var ROOMS = {'studio':1,'1br':1,'2br':2,'3br':3,'4br':4,'5br':5,'penthouse':4,'house':4,'villa':5};
+  function priceNum(s){ return parseInt((''+(s||'')).replace(/[^0-9]/g,''))||0; }
+  COMPLEXES.forEach(function(cx, i){
+    var d = (''+(cx.delivery||'')).toLowerCase();
+    var ym = (''+(cx.delivery||'')).match(/\d{4}/); var year = ym ? parseInt(ym[0]) : null;
+    if (d.indexOf('deliver')>=0)      cx.status = 'completed';
+    else if (d.indexOf('ongoing')>=0) cx.status = 'construction';
+    else if (year!=null && year<=2025) cx.status = 'construction';
+    else                              cx.status = (i%4===0 ? 'planned' : 'construction');
+    cx.progress = cx.status==='completed' ? 100 : (cx.status==='construction' ? (45 + (i*11)%50) : (5 + (i*7)%20));
+    cx.type = TYPE_BY_ID[cx.id] || 'residential';
+    cx.pricePerSqm = cx.pricePerSqm || (cx.areaFrom ? Math.round(priceNum(cx.priceFrom)/cx.areaFrom) : 0);
+    cx.verified = (i % 3 !== 2); // ~2/3 verified
+    // rooms range from unit types
+    var rf=99, rt=0;
+    (cx.types||[]).forEach(function(t){ var r=ROOMS[(''+t).toLowerCase()]; if(r!=null){ if(r<rf)rf=r; if(r>rt)rt=r; } });
+    if(rt===0){ rf=1; rt=4; }
+    cx.roomsFrom=rf; cx.roomsTo=rt;
+    cx.floors = cx.floors || (6 + (i*5)%14);
+    // finishes by stage
+    cx.finishes = cx.status==='completed' ? ['turnkey','furnished'] : (cx.status==='construction' ? ['gray','semi','turnkey'] : ['gray','semi']);
+    // buyer / offer flags (synthetic but varied so filters return results)
+    var pf = priceNum(cx.priceFrom);
+    cx.vat9        = pf < 140000;                         // reduced-VAT eligible band
+    cx.nouacasa    = pf < 140000;
+    cx.installments= cx.status !== 'completed';           // developer installments pre-delivery
+    cx.mortgage    = (i % 5 !== 0);                       // most accept mortgage
+    cx.parkingIncl = /underground/i.test(''+(cx.parking||''));
+    cx.storageIncl = (i % 2 === 0);
+    cx.promo       = (cx.available||0) > 50;              // promos when stock is high
+    cx.moveIn      = cx.status === 'completed';
+  });
+})();
+
+var _cxMarkerWrappers=[];
+function addComplexMarkers(map) {
+    _cxMarkerWrappers=[];
+    COMPLEXES.forEach(function(cx) {
+        var wrapper=document.createElement('div');
+        wrapper.className='mp-wrap cx-wrap';
+
+        // Compact icon-only pill (same structure as price pill)
+        var pill=document.createElement('div');
+        pill.className='cx-pill';
+        pill.innerHTML='<span class="material-symbols-outlined" style="font-size:15px;line-height:1;flex-shrink:0">apartment</span><span class="cx-pill-label">'+cx.name+'</span>';
+        wrapper.appendChild(pill);
+
+        var popupHTML=
+            '<div class="pp-card" style="font-family:Inter,sans-serif;width:230px;margin:-12px -16px -15px;overflow:hidden;border-radius:8px">'+
+            '<div style="height:110px;overflow:hidden"><img src="'+cx.photo+'" style="width:100%;height:100%;object-fit:cover;display:block"/></div>'+
+            '<div style="padding:10px 12px 12px">'+
+            '<div style="font-size:15px;font-weight:800;color:#2563EB;margin-bottom:2px">'+cx.priceFrom+(cx.pricePerSqm?' <span style="font-size:10px;font-weight:600;color:#6b7280">· ≈€'+cx.pricePerSqm.toLocaleString('de-DE')+'/m²</span>':'')+'</div>'+
+            '<div style="font-weight:700;font-size:12px;margin-bottom:2px">'+cx.name+'</div>'+
+            '<div style="font-size:10px;color:#6b7280;margin-bottom:6px;display:flex;align-items:center;gap:3px"><span class="material-symbols-outlined" style="font-size:11px">location_on</span>'+cx.address+'</div>'+
+            '<div style="font-size:10px;color:#374151;margin-bottom:8px">'+cx.units+' units &middot; '+cx.available+' available &middot; '+cx.delivery+'</div>'+
+            '<div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px">'+
+            cx.amenities.slice(0,3).map(function(a){return '<span style="background:#f3f4f6;color:#374151;border-radius:5px;font-size:9px;padding:2px 6px;font-weight:500">'+a+'</span>';}).join('')+
+            '</div>'+
+            '<a href="complex_detail_v1.html?id='+cx.id+'" style="display:block;background:#2563EB;color:white;text-align:center;padding:7px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none">View Complex &rarr;</a>'+
+            '</div></div>';
+
+        var popup=new maptilersdk.Popup({offset:0,closeButton:true,maxWidth:'262px',className:'property-popup'}).setHTML(popupHTML);
+        popup.on('open',  function(){wrapper.classList.add('popup-open');});
+        popup.on('close', function(){wrapper.classList.remove('popup-open');});
+
+        _cxMarkerWrappers.push({id:cx.id,wrapper:wrapper,onMap:false});
+        var mkr = new maptilersdk.Marker({element:wrapper,anchor:'bottom'})
+            .setLngLat([cx.lng,cx.lat])
+            .setPopup(popup);
+        // Do NOT call .addTo(map) here — markers are off-map until Complexes button toggled
+        _cxMarkerWrappers[_cxMarkerWrappers.length-1].marker = mkr;
+    });
+}
+
+function showComplexMarkers() {
+    // In the zoomed-out county/admin view only the county badges should show —
+    // keep complex pins hidden there (and re-hide them after pans/moveend).
+    var adminView = (typeof _adminViewActive !== 'undefined' && _adminViewActive)
+                 || (window._map && window._map.getZoom() < 8);
+    _cxMarkerWrappers.forEach(function(o) {
+        if(o.marker && !o.onMap) { o.marker.addTo(window._map); o.onMap=true; }
+        if (adminView) { o.wrapper.style.visibility='hidden'; return; }
+        var cx=COMPLEXES.find(function(x){return x.id===o.id;});
+        o.wrapper.style.visibility=cx&&cxPassesFilters(cx)?'':'hidden';
+    });
+}
+function hideComplexMarkers() {
+    _cxMarkerWrappers.forEach(function(o) {
+        if(o.marker && o.onMap) { o.marker.remove(); o.onMap=false; }
+    });
+}
+function renderComplexMarkers() { showComplexMarkers(); }
+function openComplexFilters()  { var p=document.getElementById('cx-filter-popup'); if(p) p.style.display='flex'; updateCxFilterCount(); }
+function closeComplexFilters() { var p=document.getElementById('cx-filter-popup'); if(p) p.style.display='none'; }
+
+// Property-type tab (Apartments / Houses) inside the complex filter popup
+function cxSelectPropType(btn, type) {
+    document.querySelectorAll('#cx-filter-popup .cx-type-btn').forEach(function(b){ b.classList.remove('cx-type-active'); });
+    if(btn) btn.classList.add('cx-type-active');
+    var apt=document.getElementById('cx-sub-apt'), house=document.getElementById('cx-sub-house'), floor=document.getElementById('cx-floor-section');
+    if(apt){ apt.hidden=(type!=='apt'); apt.style.display=(type==='apt')?'':'none'; }
+    if(house){ house.hidden=(type!=='house'); house.style.display=(type==='house')?'':'none'; }
+    if(floor){ floor.hidden=(type!=='apt'); floor.style.display=(type==='apt')?'':'none'; }
+    if(typeof updateCxFilterCount==='function') updateCxFilterCount();
+}
+// Subtype multi-select ("Any" clears the others)
+function cxSelectSub(btn) {
+    var container=btn.parentElement, isAny=btn.textContent.trim()==='Any';
+    if(isAny){ container.querySelectorAll('.ftype-sub').forEach(function(b){ b.classList.remove('active-sub'); }); btn.classList.add('active-sub'); }
+    else { var anyBtn=container.querySelector('.ftype-sub:first-child'); if(anyBtn) anyBtn.classList.remove('active-sub'); btn.classList.toggle('active-sub');
+        if(!container.querySelector('.ftype-sub.active-sub') && anyBtn) anyBtn.classList.add('active-sub'); }
+    if(typeof updateCxFilterCount==='function') updateCxFilterCount();
+}
+function cxFormatWithUnit(inp){
+    var id=inp.id||'', v=inp.value.replace(/[€m²\s]/g,'').trim(); if(!v) return;
+    var num=v.replace(/\./g,''); if(!num||isNaN(num)) return;
+    var formatted=Number(num).toLocaleString('de-DE');
+    if(id.indexOf('price')!==-1||id.indexOf('ppsm')!==-1) inp.value='€ '+formatted;
+    else if(id.indexOf('area')!==-1) inp.value=formatted+' m²';
+    else if(id.indexOf('floor')!==-1 && num==='0') inp.value='Ground';
+}
+
+// Capture the entire complex-filter popup state into a plain object
+function cxSnapshot(){
+    var s={};
+    var pt=document.querySelector('#cx-filter-popup .cx-type-btn.cx-type-active');
+    s.proptype = pt ? (pt.getAttribute('data-type')||'apt') : 'apt';
+    var subC = s.proptype==='house' ? document.getElementById('cx-sub-house') : document.getElementById('cx-sub-apt');
+    var subs=[];
+    if(subC){ subC.querySelectorAll('.ftype-sub.active-sub').forEach(function(b){ var c=b.cloneNode(true); var ic=c.querySelector('.material-symbols-outlined'); if(ic)ic.remove(); var t=c.textContent.trim(); if(t&&t!=='Any')subs.push(t); }); }
+    if(subs.length) s.subtypes=subs;
+    function val(id){ var el=document.getElementById(id); return el?(el.value||'').toString().trim():''; }
+    function num(id){ var raw=val(id); if(/ground/i.test(raw)) return '0'; return raw.replace(/[^0-9.]/g,''); }
+    var dev=val('cx-developer'); if(dev) s.developer=dev;
+    var loc=val('cx-location');  if(loc) s.location=loc;
+    var cty=val('cx-county');    if(cty) s.county=cty;
+    [['cx-price-min','priceMin'],['cx-price-max','priceMax'],['cx-ppsm-min','ppsmMin'],['cx-ppsm-max','ppsmMax'],
+     ['cx-area-min','areaMin'],['cx-area-max','areaMax'],['cx-rooms-min','roomsMin'],['cx-rooms-max','roomsMax'],
+     ['cx-baths-min','bathsMin'],['cx-baths-max','bathsMax'],['cx-floor-min','floorMin'],['cx-floor-max','floorMax'],
+     ['cx-units-min','unitsMin'],['cx-units-max','unitsMax']
+    ].forEach(function(p){ var v=num(p[0]); if(v!=='') s[p[1]]=v; });
+    var vd=document.getElementById('cx-verified-dev');   if(vd&&vd.checked) s.verifiedDev=1;
+    var ao=document.getElementById('cx-available-only');  if(ao&&ao.checked) s.availableOnly=1;
+    ['ctype','status','delivery','progress','energy','finish','amenity','offer'].forEach(function(g){
+        var vals=[];
+        document.querySelectorAll('#cx-filter-popup .cx-tog.cx-active[data-group="'+g+'"]').forEach(function(b){ vals.push(b.getAttribute('data-val')||b.textContent.trim()); });
+        if(vals.length) s[g]=vals;
+    });
+    return s;
+}
+
+// ── Matching predicate (pure: complex object × filter object) ──
+function _cxNum(v){ v=(v==null?'':(''+v)).replace(/[^0-9.]/g,''); return v===''?null:parseFloat(v); }
+function _cxPriceNum(s){ return parseInt((''+(s||'')).replace(/[^0-9]/g,''))||0; }
+function _cxDeliveryYear(cx){ var d=(''+(cx.delivery||'')).toLowerCase(); if(d.indexOf('deliver')>=0) return {ready:true,year:null}; var m=(''+(cx.delivery||'')).match(/\d{4}/); return {ready:false, year:m?parseInt(m[0]):null}; }
+var _CX_AMEN_KW={pool:['pool'],gym:['gym','fitness'],playground:['playground','play'],parking:['parking'],green:['green','park'],security:['security','guard','surveillance','smart access'],ev:['ev charging','ev','charging'],spa:['spa'],sauna:['sauna'],rooftop:['rooftop','roof'],coworking:['cowork','co-work'],concierge:['concierge','valet'],bike:['bike'],retail:['retail','mall','shop','store'],smart:['smart']};
+function _cxHasAmenity(cx, token){ var kws=_CX_AMEN_KW[token]||[token]; return (cx.amenities||[]).some(function(a){ a=(''+a).toLowerCase(); return kws.some(function(k){return a.indexOf(k)>=0;}); }); }
+var _CX_OFFER_FIELD={vat9:'vat9',installments:'installments',mortgage:'mortgage',nouacasa:'nouacasa',parkingincl:'parkingIncl',storageincl:'storageIncl',promo:'promo',movein:'moveIn'};
+function cxMatch(cx, f){
+    f=f||{};
+    var hasHouse=(cx.types||[]).some(function(t){ t=(''+t).toLowerCase(); return (t.indexOf('house')>=0 && t.indexOf('penthouse')<0) || t.indexOf('villa')>=0 || t.indexOf('duplex')>=0 || t.indexOf('town')>=0; });
+    if(f.proptype==='house' && !hasHouse) return false;
+    if(f.developer && (''+(cx.developer||'')).toLowerCase().indexOf((''+f.developer).toLowerCase())<0) return false;
+    if(f.verifiedDev && !cx.verified) return false;
+    if(f.county){ var hay=((cx.address||'')+' '+(cx.zone||'')+' '+(cx.city||'')).toLowerCase(); if(hay.indexOf((''+f.county).toLowerCase())<0) return false; }
+    if(f.location){ var hay2=((cx.address||'')+' '+(cx.zone||'')+' '+(cx.name||'')+' '+(cx.city||'')).toLowerCase(); if(hay2.indexOf((''+f.location).toLowerCase())<0) return false; }
+    if(f.ctype && f.ctype.length){ if(f.ctype.indexOf((''+(cx.type||'')).toLowerCase())<0) return false; }
+    var uMin=_cxNum(f.unitsMin), uMax=_cxNum(f.unitsMax);
+    if(uMin!=null && (cx.units||0)<uMin) return false;
+    if(uMax!=null && (cx.units||0)>uMax) return false;
+    if(f.availableOnly && !((cx.available||0)>0)) return false;
+    if(f.status && f.status.length){ if(f.status.indexOf(cx.status)<0) return false; }
+    if(f.delivery && f.delivery.length){ var dy=_cxDeliveryYear(cx), ok=false;
+        f.delivery.forEach(function(tok){ if(tok==='ready'){ if(dy.ready) ok=true; } else if(tok==='2027'){ if(dy.year!=null && dy.year>=2027) ok=true; } else { if(dy.year!=null && (''+dy.year)===tok) ok=true; } });
+        if(!ok) return false; }
+    if(f.progress && f.progress.length){ var minP=Math.min.apply(null,f.progress.map(Number)); if((cx.progress||0)<minP) return false; }
+    if(f.energy && f.energy.length){ if(f.energy.indexOf(cx.energyClass)<0) return false; }
+    var rMin=_cxNum(f.roomsMin), rMax=_cxNum(f.roomsMax);
+    if(rMin!=null && (cx.roomsTo!=null?cx.roomsTo:99)<rMin) return false;
+    if(rMax!=null && (cx.roomsFrom!=null?cx.roomsFrom:0)>rMax) return false;
+    var bMin=_cxNum(f.bathsMin), bMax=_cxNum(f.bathsMax);
+    if(bMin!=null && (cx.bathsTo!=null?cx.bathsTo:99)<bMin) return false;
+    if(bMax!=null && (cx.bathsFrom!=null?cx.bathsFrom:0)>bMax) return false;
+    var aMin=_cxNum(f.areaMin), aMax=_cxNum(f.areaMax);
+    if(aMin!=null && (cx.areaTo!=null?cx.areaTo:99999)<aMin) return false;
+    if(aMax!=null && (cx.areaFrom!=null?cx.areaFrom:0)>aMax) return false;
+    var pMin=_cxNum(f.priceMin), pMax=_cxNum(f.priceMax);
+    var pF=_cxPriceNum(cx.priceFrom), pT=_cxPriceNum(cx.priceTo)||pF;
+    if(pMin!=null && pT<pMin) return false;
+    if(pMax!=null && pF>pMax) return false;
+    var ppMin=_cxNum(f.ppsmMin), ppMax=_cxNum(f.ppsmMax);
+    if(ppMin!=null && (cx.pricePerSqm||0)<ppMin) return false;
+    if(ppMax!=null && (cx.pricePerSqm||0)>ppMax) return false;
+    if(f.finish && f.finish.length){ if(!f.finish.some(function(x){return (cx.finishes||[]).indexOf(x)>=0;})) return false; }
+    if(f.amenity && f.amenity.length){ if(!f.amenity.every(function(t){return _cxHasAmenity(cx,t);})) return false; }
+    if(f.offer && f.offer.length){ if(!f.offer.every(function(o){ return !!cx[_CX_OFFER_FIELD[o]||o]; })) return false; }
+    if(f.subtypes && f.subtypes.length){ if(!f.subtypes.some(function(st){ return (cx.types||[]).some(function(t){return (''+t).toLowerCase().indexOf((''+st).toLowerCase())>=0;}); })) return false; }
+    return true;
+}
+
+// Rehydrate the popup DOM from a snapshot object
+function cxRestore(f){
+    if(!f) return;
+    var pType=(f.proptype==='house')?'house':'apt';
+    cxSelectPropType(document.querySelector('#cx-filter-popup .cx-type-btn[data-type="'+pType+'"]'), pType);
+    var subC = pType==='house'?document.getElementById('cx-sub-house'):document.getElementById('cx-sub-apt');
+    if(subC){
+        subC.querySelectorAll('.ftype-sub').forEach(function(b){ b.classList.remove('active-sub'); });
+        (f.subtypes||[]).forEach(function(st){ subC.querySelectorAll('.ftype-sub').forEach(function(b){ var c=b.cloneNode(true); var ic=c.querySelector('.material-symbols-outlined'); if(ic)ic.remove(); if(c.textContent.trim()===st) b.classList.add('active-sub'); }); });
+        if(!subC.querySelector('.ftype-sub.active-sub')){ var a=subC.querySelector('.ftype-sub'); if(a)a.classList.add('active-sub'); }
+    }
+    function setv(id,v){ var el=document.getElementById(id); if(el&&v!=null) el.value=v; }
+    setv('cx-developer',f.developer); setv('cx-location',f.location);
+    if(f.county){ var c=document.getElementById('cx-county'); if(c) c.value=f.county; }
+    setv('cx-price-min',f.priceMin); setv('cx-price-max',f.priceMax); setv('cx-ppsm-min',f.ppsmMin); setv('cx-ppsm-max',f.ppsmMax);
+    setv('cx-area-min',f.areaMin); setv('cx-area-max',f.areaMax); setv('cx-rooms-min',f.roomsMin); setv('cx-rooms-max',f.roomsMax);
+    setv('cx-baths-min',f.bathsMin); setv('cx-baths-max',f.bathsMax); setv('cx-floor-min',f.floorMin); setv('cx-floor-max',f.floorMax);
+    setv('cx-units-min',f.unitsMin); setv('cx-units-max',f.unitsMax);
+    var vd=document.getElementById('cx-verified-dev'); if(vd) vd.checked=!!f.verifiedDev;
+    var ao=document.getElementById('cx-available-only'); if(ao) ao.checked=!!f.availableOnly;
+    document.querySelectorAll('#cx-filter-popup .cx-tog').forEach(function(b){ b.classList.remove('cx-active'); });
+    ['ctype','status','delivery','progress','energy','finish','amenity','offer'].forEach(function(g){
+        (f[g]||[]).forEach(function(v){ var btn=document.querySelector('#cx-filter-popup .cx-tog[data-group="'+g+'"][data-val="'+v+'"]'); if(btn) btn.classList.add('cx-active'); });
+    });
+}
+
+// Clear all popup controls back to defaults
+function cxResetFilters(){
+    document.querySelectorAll('#cx-filter-popup .cx-tog').forEach(function(b){ b.classList.remove('cx-active'); });
+    document.querySelectorAll('#cx-filter-popup .cx-type-btn').forEach(function(b){ b.classList.remove('cx-type-active'); });
+    var aptBtn=document.querySelector('#cx-filter-popup .cx-type-btn[data-type="apt"]'); if(aptBtn) aptBtn.classList.add('cx-type-active');
+    var apt=document.getElementById('cx-sub-apt'); if(apt){ apt.hidden=false; apt.style.display=''; }
+    var house=document.getElementById('cx-sub-house'); if(house){ house.hidden=true; house.style.display='none'; }
+    var floor=document.getElementById('cx-floor-section'); if(floor){ floor.hidden=false; floor.style.display=''; }
+    document.querySelectorAll('#cx-sub-apt .ftype-sub, #cx-sub-house .ftype-sub').forEach(function(b){ b.classList.remove('active-sub'); });
+    document.querySelectorAll('#cx-sub-apt .ftype-sub:first-child, #cx-sub-house .ftype-sub:first-child').forEach(function(b){ b.classList.add('active-sub'); });
+    ['cx-price-min','cx-price-max','cx-ppsm-min','cx-ppsm-max','cx-area-min','cx-area-max','cx-rooms-min','cx-rooms-max','cx-baths-min','cx-baths-max','cx-floor-min','cx-floor-max','cx-units-min','cx-units-max','cx-developer','cx-location'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; });
+    ['cx-verified-dev','cx-available-only'].forEach(function(id){ var c=document.getElementById(id); if(c) c.checked=false; });
+    var cty=document.getElementById('cx-county'); if(cty) cty.selectedIndex=0;
+}
+function resetComplexFilters(){ cxResetFilters(); _cxFilters={}; updateCxFilterCount(); _cxPage=1; if(typeof renderComplexCards==='function')renderComplexCards(); if(typeof renderComplexMarkers==='function')renderComplexMarkers(); }
+
+// Bounds + draw-polygon gate (shared by count + render)
+function _cxBoundsOk(cx){
+    if(_cxBoundsFilter && window._map){ var b=_cxBoundsFilter; if(cx.lng<b.getWest()||cx.lng>b.getEast()||cx.lat<b.getSouth()||cx.lat>b.getNorth()) return false; }
+    if(typeof _drawFinished!=='undefined' && _drawFinished && typeof _drawPoints!=='undefined' && _drawPoints.length>=3){ if(typeof pointInPolygon==='function' && !pointInPolygon([cx.lng,cx.lat],_drawPoints) && (typeof isWithinBuffer!=='function'||!isWithinBuffer(cx.lng,cx.lat))) return false; }
+    return true;
+}
+function cxPassesFilters(cx){ return _cxBoundsOk(cx) && cxMatch(cx, _cxFilters); }
+
+// Live count reflects the CURRENT popup edits (before Apply)
+function updateCxFilterCount(){
+    var live = (document.getElementById('cx-filter-popup')) ? cxSnapshot() : _cxFilters;
+    var n = COMPLEXES.filter(function(cx){ return _cxBoundsOk(cx) && cxMatch(cx, live); }).length;
+    var el=document.getElementById('cx-filter-count');
+    if(el) el.textContent = n + ' complex' + (n!==1?'es':'') + ' match';
+}
+function applyComplexFilters() { _cxFilters=cxSnapshot(); closeComplexFilters(); _cxPage=1; renderComplexCards(); renderComplexMarkers(); if(typeof updateMapStatus==='function') updateMapStatus(); }
+
+// Wire popup interactivity once the DOM exists
+(function cxInitWiring(){
+    function init(){
+        var pop=document.getElementById('cx-filter-popup'); if(!pop) return;
+        pop.querySelectorAll('.cx-tog').forEach(function(btn){ btn.addEventListener('click', function(e){ e.stopPropagation(); this.classList.toggle('cx-active'); updateCxFilterCount(); }); });
+        pop.querySelectorAll('input,select').forEach(function(el){
+            el.addEventListener('change', function(){ updateCxFilterCount(); });
+            if(el.tagName==='INPUT' && el.type==='text'){
+                el.addEventListener('input', function(){ updateCxFilterCount(); });
+                el.addEventListener('blur', function(){ if(typeof formatComboInput==='function')formatComboInput(this); cxFormatWithUnit(this); });
+                el.addEventListener('focus', function(){ var v=this.value.replace(/[€m²\s]/g,'').trim(); if(v&&!isNaN(v.replace(/\./g,'')))this.value=v.replace(/\./g,''); });
+            }
+        });
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+
+
+/* ===== COMPLEX VIEW + FILTER — mobile search (full parity) ===== */
+/* shims for desktop helpers mobile search lacks */
+if(typeof window.parsePrice!=='function'){ window.parsePrice=function(s){ return parseInt((''+(s||'')).replace(/[^0-9]/g,''))||0; }; }
+if(typeof window._currentSort==='undefined'){ window._currentSort='price-asc'; }
+
+/* mobile complex card */
+var _CX_AMEN_ICON_M={Pool:'pool',Gym:'fitness_center',Parking:'local_parking','Underground Parking':'local_parking',Park:'park','24h Security':'security','EV Charging':'ev_station',Concierge:'support_agent',Spa:'spa',Rooftop:'rooftop_dining','Smart Home':'home_iot_device',Playground:'child_care','Green Space':'grass','Bike Storage':'pedal_bike','Lake View':'water'};
+function _cxRoomsRangeM(cx){ var nums=[]; (cx.types||[]).forEach(function(t){ if(t==='Studio')nums.push(1); else { var m=t.match(/^(\d+)BR$/); if(m)nums.push(parseInt(m[1])); } }); if(!nums.length)return null; nums.sort(function(a,b){return a-b;}); var mn=nums[0],mx=nums[nums.length-1]; return mn===mx?(mn+' room'+(mn!==1?'s':'')):(mn+'–'+mx+' rooms'); }
+function cxCardHTML(cx){
+  var deliv = cx.delivery==='Delivered'
+    ? '<span class="absolute top-2 left-2 z-10 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Delivered</span>'
+    : '<span class="absolute top-2 left-2 z-10 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">'+cx.delivery+'</span>';
+  var rr=_cxRoomsRangeM(cx);
+  function chip(icon,txt){ return '<span class="inline-flex items-center gap-1 text-[10px] font-medium bg-gray-100 dark:bg-black px-2 py-1 rounded border border-gray-200 dark:border-gray-800"><span class="material-symbols-outlined text-gray-400" style="font-size:13px">'+icon+'</span>'+txt+'</span>'; }
+  var chips='';
+  if(rr) chips+=chip('bed',rr);
+  if(cx.bathsFrom) chips+=chip('bathtub',(cx.bathsFrom===cx.bathsTo?cx.bathsFrom+' bath'+(cx.bathsFrom!==1?'s':''):cx.bathsFrom+'–'+cx.bathsTo+' baths'));
+  if(cx.areaFrom) chips+=chip('square_foot',cx.areaFrom+'–'+cx.areaTo+' m²');
+  chips+= (cx.available>0?chip('apartment',cx.available+' avail.'):'<span class="inline-flex items-center gap-1 text-[10px] font-medium bg-red-50 dark:bg-black text-red-500 px-2 py-1 rounded border border-red-200 dark:border-red-900">Sold out</span>');
+  if(cx.energyClass) chips+='<span class="inline-flex items-center gap-1 text-[10px] font-medium bg-green-50 dark:bg-black text-green-600 dark:text-green-400 px-2 py-1 rounded border border-green-200 dark:border-green-900"><span class="material-symbols-outlined text-green-500" style="font-size:13px">bolt</span>'+cx.energyClass+'</span>';
+  var offers=[];
+  if(cx.vat9)offers.push(['percent','VAT 9%']); if(cx.installments)offers.push(['payments','Installments']); if(cx.mortgage)offers.push(['account_balance','Mortgage']); if(cx.nouacasa)offers.push(['home_work','Noua Casă']); if(cx.moveIn)offers.push(['login','Move-in ready']); if(cx.promo)offers.push(['sell','Promo']);
+  var offerRow=offers.length?'<div class="flex flex-wrap gap-1.5 mt-2">'+offers.slice(0,4).map(function(o){return '<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full"><span class="material-symbols-outlined" style="font-size:11px">'+o[0]+'</span>'+o[1]+'</span>';}).join('')+'</div>':'';
+  return '<div class="bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden active:border-primary/50 transition" data-cx-id="'+cx.id+'" onclick="showComplexDetail(this.dataset.cxId)">'
+    +'<div class="relative h-44 overflow-hidden">'+deliv+'<img src="'+(cx.photo||(cx.photos&&cx.photos[0])||'')+'" class="w-full h-full object-cover" alt="'+cx.name+'"/></div>'
+    +'<div class="p-4">'
+    +'<div class="flex items-baseline justify-between gap-2"><h3 class="text-base font-bold text-gray-900 dark:text-white truncate">'+cx.name+'</h3></div>'
+    +'<div class="text-primary font-extrabold text-lg mt-0.5">'+cx.priceFrom+' – '+cx.priceTo+'</div>'
+    +(cx.pricePerSqm?'<div class="text-[11px] text-gray-400 dark:text-gray-500">≈ €'+cx.pricePerSqm.toLocaleString('de-DE')+'/m²</div>':'')
+    +'<p class="text-gray-500 dark:text-gray-400 text-xs mt-1.5 flex items-center gap-1 truncate"><span class="material-symbols-outlined" style="font-size:13px">location_on</span>'+cx.address+'</p>'
+    +'<div class="flex flex-wrap gap-1.5 mt-2.5">'+chips+'</div>'
+    +offerRow
+    +'<div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-100 dark:border-gray-800">'
+    +'<span class="text-[11px] text-gray-400 flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:14px">corporate_fare</span>'+(cx.developer||'')+'</span>'
+    +'<span class="text-xs font-bold text-primary flex items-center gap-0.5">View <span class="material-symbols-outlined" style="font-size:15px">arrow_forward</span></span>'
+    +'</div></div></div>';
+}
+function cxPaginationHTML(total,pages){
+  if(pages<=1) return '';
+  var b='';
+  for(var i=1;i<=pages;i++) b+='<button onclick="event.stopPropagation();setCxPage('+i+')" class="w-8 h-8 rounded-lg text-xs font-bold transition '+(i===_cxPage?'bg-primary text-white':'bg-gray-100 dark:bg-[#1a1a1a] text-gray-600 dark:text-gray-400')+'">'+i+'</button>';
+  return '<div class="flex items-center justify-center gap-2 py-4 flex-wrap">'+b+'</div>';
+}
+function renderComplexCards(){
+  var c=document.getElementById('complexes-list'); if(!c) return;
+  var filtered=COMPLEXES.filter(cxPassesFilters);
+  var cs=window._currentSort||'price-asc';
+  filtered.sort(function(a,b){ switch(cs){ case 'price-desc':return parsePrice(b.priceFrom)-parsePrice(a.priceFrom); case 'newest':return b.id>a.id?1:-1; case 'area-asc':return (a.areaFrom||0)-(b.areaFrom||0); case 'area-desc':return (b.areaFrom||0)-(a.areaFrom||0); default:return parsePrice(a.priceFrom)-parsePrice(b.priceFrom);} });
+  var total=filtered.length, perPage=_cxPerPage||20, pages=Math.ceil(total/perPage)||1;
+  if(_cxPage>pages)_cxPage=pages; if(_cxPage<1)_cxPage=1;
+  var paged=filtered.slice((_cxPage-1)*perPage,_cxPage*perPage);
+  c.innerHTML = (paged.length?paged.map(cxCardHTML).join(''):'<div class="text-center text-sm text-gray-400 py-16">No complexes match your filters.</div>') + cxPaginationHTML(total,pages);
+  var hc=document.getElementById('cx-result-count'); if(hc) hc.textContent=total+' complex'+(total!==1?'es':'');
+}
+function setCxPage(p){ var filtered=COMPLEXES.filter(cxPassesFilters); _cxPage=Math.max(1,Math.min(Math.ceil(filtered.length/(_cxPerPage||20))||1,p)); renderComplexCards(); try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){} }
+function showComplexDetail(id){ window.location.href='mobile_complex_detail.html?id='+id; }
+
+/* view toggle (mobile: swap #cards-list ↔ #complexes-list) */
+function setComplexView(on){
+  _complexViewActive=!!on;
+  var pc=document.getElementById('cards-list'), cl=document.getElementById('complexes-list');
+  var tp=document.getElementById('cx-tab-props'), tc=document.getElementById('cx-tab-cx');
+  if(tp) tp.classList.toggle('cxseg-on',!on); if(tc) tc.classList.toggle('cxseg-on',!!on);
+  if(on){
+    if(pc) pc.style.display='none'; if(cl) cl.style.display='';
+    _cxBoundsFilter=null; // mobile is list-first; don't bound-filter complexes
+    if(window._map && typeof maptilersdk!=='undefined'){ try{ if(_cxMarkerWrappers.length===0) addComplexMarkers(window._map); showComplexMarkers(); }catch(e){} }
+    try{ if(typeof _allMarkerWrappers!=='undefined') _allMarkerWrappers.forEach(function(o){ if(o.wrapper) o.wrapper.style.visibility='hidden'; }); }catch(e){}
+    try{ if(typeof _clusterMarkers!=='undefined'){ _clusterMarkers.forEach(function(m){try{m.remove();}catch(e){}}); _clusterMarkers=[]; } }catch(e){}
+    _cxPage=1; renderComplexCards();
+  } else {
+    if(cl) cl.style.display='none'; if(pc) pc.style.display='';
+    try{ hideComplexMarkers(); }catch(e){}
+    try{ if(typeof _allMarkerWrappers!=='undefined') _allMarkerWrappers.forEach(function(o){ if(o.wrapper) o.wrapper.style.visibility=''; }); }catch(e){}
+    try{ if(typeof renderMarkers==='function') renderMarkers(); }catch(e){}
+    try{ if(typeof renderCards==='function') renderCards(); }catch(e){}
+  }
+  try{ if(typeof updateCxFilterCount==='function') updateCxFilterCount(); }catch(e){}
+}
+function toggleComplexView(){ setComplexView(!_complexViewActive); }
+
+/* branch the mobile filter trigger + restore from URL */
+(function cxMobileInit(){
+  function go(){
+    var _tf=window.toggleFilters;
+    window.toggleFilters=function(){ if(_complexViewActive){ openComplexFilters(); return; } if(typeof _tf==='function') return _tf.apply(this,arguments); };
+    // URL restore: ?type=complex(&cxf=…)
+    try{
+      var p=new URLSearchParams(window.location.search);
+      if(p.get('type')==='complex'){
+        var cxData=null;
+        if(p.get('cxf')){ try{ cxData=JSON.parse(decodeURIComponent(escape(atob(p.get('cxf'))))); }catch(e){} }
+        if(!cxData){ cxData={}; ['developer','county','location','priceMin','priceMax','proptype'].forEach(function(k){ if(p.get(k))cxData[k]=p.get(k); }); }
+        setTimeout(function(){
+          setComplexView(true);
+          if(typeof cxRestore==='function') cxRestore(cxData);
+          _cxFilters=cxData||{}; _cxPage=1;
+          renderComplexCards();
+          if(typeof updateCxFilterCount==='function') updateCxFilterCount();
+        }, 400);
+      }
+    }catch(e){}
+  }
+  if(document.readyState==='complete') go(); else window.addEventListener('load', go);
+})();
+
+</script>
 </body>
 </html>

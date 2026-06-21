@@ -8,13 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
 <!-- Shared mock database -->
-<script src="data/properties.js"></script>
-<script src="data/agencies.js"></script>
-<script src="data/agents.js"></script>
-<script src="data/developers.js"></script>
-<script src="data/complexes.js"></script>
-<script src="data/reviews.js"></script>
-<script src="data/imobiro.js"></script>
+<script>document.write('<scr'+'ipt src="data/properties.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agencies.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/agents.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="ugc-translate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -372,8 +373,23 @@ function renderAgentCard(agent) {
 }
 
 // ── Review card ─────────────────────────────────────────────────────────────
+// Translate free-text UGC (reviews, agency bios) to the reader's language with
+// a "Show original" toggle. Reader language: i18n.js (getLang) if present, else
+// the shared `imobiro_lang` preference (mobile has no i18n yet), else 'ro'.
+// Affordance only shows when a real translation exists. Real coverage = MT backend.
+function ugcPara(text, cls, srcLang) {
+  var U = window.IMOBIROUGC;
+  if (!U || text == null) return '<p class="' + cls + '">' + (text || '') + '</p>';
+  var rl; if (window.getLang) { try { rl = getLang(); } catch (e) {} }
+  if (!rl) { try { rl = localStorage.getItem('imobiro_lang') || 'ro'; } catch (e) { rl = 'ro'; } }
+  var t = U.tline({ side: 'in', lang: srcLang || 'en', text: text }, rl);
+  return '<div data-ugc-bubble><p class="' + cls + '" data-ugc-text>' + U.esc(t.display) + '</p>' + (t.toggle || '') + '</div>';
+}
+window.addEventListener('imobiro:langchange', function () { if (typeof currentAgency !== 'undefined' && currentAgency) renderPage(currentAgency); });
+
 function renderReviewCard(review) {
   var displayDate = formatPostedDate(review.date);
+  var textBlock = ugcPara(review.text, 'text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed', review.lang);
   return (
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5">' +
       '<div class="flex items-center justify-between mb-3">' +
@@ -391,7 +407,7 @@ function renderReviewCard(review) {
         '</div>' +
         '<div class="flex items-center gap-0.5">' + renderStars(review.rating, 13) + '</div>' +
       '</div>' +
-      '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">' + review.text + '</p>' +
+      textBlock +
     '</div>'
   );
 }
@@ -451,7 +467,7 @@ function renderOverview(agency) {
         '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">About the Agency</h3>' +
       '</div>' +
       '<div class="p-5 space-y-4">' +
-        '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">' + agency.about + '</p>' +
+        ugcPara(agency.about, 'text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed') +
         '<div>' +
           '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">Specialties</div>' +
           '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
@@ -886,7 +902,7 @@ function renderPage(agency) {
                 '<span class="text-[13px] font-bold text-gray-800 dark:text-gray-200 ml-0.5">' + agency.rating.toFixed(1) + '</span>' +
                 '<span class="text-[12px] text-gray-400 dark:text-gray-500">(' + allReviews.length + ' reviews)</span>' +
               '</div>' +
-              '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed mb-4 max-w-2xl">' + agency.description + '</p>' +
+              ugcPara(agency.description, 'text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed mb-4 max-w-2xl') +
               '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
             '</div>' +
           '</div>' +
