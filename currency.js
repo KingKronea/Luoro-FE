@@ -1,97 +1,123 @@
 /**
- * currency.js — Imobiro.ro live currency converter
- * Source: frankfurter.app (ECB official rates, free, no API key, daily updates)
+ * currency.js — Imobiro.ro live currency converter (PROPERTY prices only)
+ * Source: frankfurter.app (ECB official rates, free, no API key, 6h cache).
+ *
+ * IMPORTANT: this converts LISTING/PROPERTY prices for display only. All prices
+ * are STORED in EUR; subscription/boost/billing prices are ALWAYS shown in EUR
+ * (don't tag those). When the user picks RON/USD we just show a converted number.
  *
  * USAGE:
- * 1. Add class="price-val" to any price <span> that shows a EUR amount
- * 2. Add the navbar wiring (see below)
- * 3. Include: <script src="currency.js"></script>
+ *  1. Tag each property price:  <span class="price-val" data-eur="150000">€150,000</span>
+ *     (data-eur = the EUR number; the engine never re-parses localized text.)
+ *  2. Navbar toggle wiring:
+ *       <span data-currency-label>EUR</span>
+ *       <button data-currency-btn="EUR" onclick="CURRENCY.set('EUR')">EUR <span data-currency-check>…</span></button>
+ *       …RON, USD…
+ *  3. Include: <script src="currency.js"></script>
+ *  4. After rendering cards dynamically, call CURRENCY.renderAll().
  *
- * NAVBAR — replace the currency <details> dropdown with:
- *
- *   <summary ...><span data-currency-label>EUR</span> ...</summary>
- *   <button data-currency-btn="EUR" onclick="CURRENCY.set('EUR')">EUR <span data-currency-check>check</span></button>
- *   <button data-currency-btn="RON" onclick="CURRENCY.set('RON')">RON <span data-currency-check style="display:none">check</span></button>
- *   <button data-currency-btn="USD" onclick="CURRENCY.set('USD')">USD <span data-currency-check style="display:none">check</span></button>
- *
- * PRICES — just add the class, keep the existing text:
- *   <span class="text-primary font-extrabold price-val">€150,000</span>
- *
- * FOR DYNAMIC CARDS — call CURRENCY.format(eurAmount) to get a formatted string,
- * and add class="price-val" + data-eur="VALUE" on the element so re-renders work.
+ * Filter helpers (search page):
+ *   CURRENCY.get()            -> 'EUR'|'RON'|'USD'
+ *   CURRENCY.symbol()         -> '€'|'lei'|'$'
+ *   CURRENCY.rate(cur)        -> FX rate from EUR
+ *   CURRENCY.toEur(amt)       -> active-currency amount -> EUR (for filtering)
+ *   CURRENCY.fromEur(eur)     -> EUR -> active-currency number (unrounded)
+ *   CURRENCY.roundSuggestion(amtActive) -> {eur, niceEur, niceInActive, worth}
+ *   window.addEventListener('imobiro:currencychange', fn)  // fires on set()
  */
 
-const CURRENCY = (() => {
-  const API      = 'https://api.frankfurter.app/latest?from=EUR&to=RON,USD';
-  const CACHE_KEY = 'imobiro_fx';
-  const CURR_KEY  = 'imobiro_currency';
-  const TTL       = 6 * 60 * 60 * 1000; // 6 hours
+window.CURRENCY = (function () {
+  var API       = 'https://api.frankfurter.app/latest?from=EUR&to=RON,USD,GBP';
+  var CACHE_KEY = 'imobiro_fx';
+  var CURR_KEY  = 'imobiro_currency';
+  var TTL       = 6 * 60 * 60 * 1000; // 6h
 
-  let rates  = { EUR: 1, RON: 4.97, USD: 1.09 }; // fallback if offline + no cache
-  let active = localStorage.getItem(CURR_KEY) || 'EUR';
+  var rates  = { EUR: 1, RON: 4.97, USD: 1.09, GBP: 0.84 }; // fallback if offline + no cache
+  var active = localStorage.getItem(CURR_KEY) || 'EUR';
 
-  // ── Fetch rates (cached 6h) ────────────────────────────────────────────────
-  async function fetchRates() {
-    try {
-      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && Date.now() - cached.ts < TTL) { rates = { EUR: 1, ...cached.data }; return; }
-      const json = await (await fetch(API)).json();
-      rates = { EUR: 1, ...json.rates };
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: json.rates }));
-    } catch {
-      try { const c = JSON.parse(localStorage.getItem(CACHE_KEY)); if (c) rates = { EUR: 1, ...c.data }; } catch {}
-    }
+  function fetchRates() {
+    return new Promise(function (resolve) {
+      try {
+        var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (cached && Date.now() - cached.ts < TTL) { rates = { EUR: 1 }; for (var k in cached.data) rates[k] = cached.data[k]; return resolve(); }
+      } catch (e) {}
+      fetch(API).then(function (r) { return r.json(); }).then(function (json) {
+        rates = { EUR: 1 }; for (var k in json.rates) rates[k] = json.rates[k];
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: json.rates })); } catch (e) {}
+        resolve();
+      }).catch(function () {
+        try { var c = JSON.parse(localStorage.getItem(CACHE_KEY)); if (c) { rates = { EUR: 1 }; for (var k in c.data) rates[k] = c.data[k]; } } catch (e) {}
+        resolve();
+      });
+    });
   }
 
-  // ── Parse EUR value from an element (reads displayed text on first call) ───
+  // EUR value of an element: prefer data-eur; else parse the ORIGINAL text once.
   function getEur(el) {
-    if (el.dataset.eur) return parseFloat(el.dataset.eur);
-    // Strip currency symbols, spaces, then remove thousands separators
-    const num = parseInt(el.textContent.replace(/[^0-9]/g, ''), 10);
-    el.dataset.eur = num; // store so future renders always convert from EUR
-    return num;
+    if (el.dataset.eur != null && el.dataset.eur !== '') return parseFloat(el.dataset.eur);
+    var n = parseFloat(String(el.textContent).replace(/[^0-9.]/g, '')); // €150,000 -> 150000
+    if (isNaN(n)) return 0;
+    el.dataset.eur = n;
+    return n;
   }
 
-  // ── Format a EUR amount in the active (or given) currency ─────────────────
+  function symbol(cur) { cur = cur || active; return cur === 'RON' ? 'lei' : cur === 'USD' ? '$' : cur === 'GBP' ? '£' : '€'; }
+  function rate(cur) { return rates[cur || active] || 1; }
+  function fromEur(eur, cur) { return eur * rate(cur); }       // numeric
+  function toEur(amt, cur) { return amt / rate(cur); }         // active amount -> EUR
+
+  // Format a EUR amount in the active (or given) currency, e.g. "150.000 lei".
   function format(eur, cur) {
     cur = cur || active;
-    const val = Math.round(eur * (rates[cur] || 1)).toLocaleString('ro-RO');
-    if (cur === 'RON') return `${val} lei`;
-    if (cur === 'USD') return `$${val}`;
-    return `€${val}`;
+    var val = Math.round(eur * rate(cur)).toLocaleString('ro-RO');
+    if (cur === 'RON') return val + ' lei';
+    if (cur === 'USD') return '$' + val;
+    if (cur === 'GBP') return '£' + val;
+    return '€' + val;
   }
 
-  // ── Re-render all tagged price elements ───────────────────────────────────
+  // Round a EUR amount UP to a clean figure (294,434 -> 300,000; 29,443 -> 30,000).
+  function niceCeilEur(eur) {
+    if (!(eur > 0)) return eur;
+    var step = Math.pow(10, Math.floor(Math.log10(eur)) - 1);
+    return Math.ceil(eur / step) * step;
+  }
+  // Given an amount typed in the ACTIVE currency, suggest a clean EUR round-up.
+  function roundSuggestion(amtActive) {
+    var eur = toEur(amtActive);
+    var niceEur = niceCeilEur(eur);
+    return { eur: eur, niceEur: niceEur, niceInActive: niceEur * rate(active), worth: (niceEur - eur) > Math.max(1, eur * 0.0015) };
+  }
+
   function renderAll() {
-    document.querySelectorAll('.price-val').forEach(el => {
-      const eur = getEur(el);
-      if (eur) el.textContent = format(eur);
+    document.querySelectorAll('.price-val').forEach(function (el) {
+      var eur = getEur(el);
+      if (eur) el.textContent = format(eur) + (el.dataset.suffix || '');
     });
-    document.querySelectorAll('[data-currency-label]').forEach(el => el.textContent = active);
-    document.querySelectorAll('[data-currency-btn]').forEach(btn => {
-      const on = btn.dataset.currencyBtn === active;
+    document.querySelectorAll('[data-currency-label]').forEach(function (el) { el.textContent = active; });
+    document.querySelectorAll('[data-currency-btn]').forEach(function (btn) {
+      var on = btn.dataset.currencyBtn === active;
       btn.style.color = on ? '#2563EB' : '';
-      const chk = btn.querySelector('[data-currency-check]');
+      var chk = btn.querySelector('[data-currency-check]');
       if (chk) chk.style.display = on ? '' : 'none';
     });
   }
 
-  // ── Public: switch currency ────────────────────────────────────────────────
   function set(code) {
     if (!rates[code]) return;
     active = code;
-    localStorage.setItem(CURR_KEY, code);
+    try { localStorage.setItem(CURR_KEY, code); } catch (e) {}
     renderAll();
+    window.dispatchEvent(new CustomEvent('imobiro:currencychange', { detail: { currency: code } }));
   }
 
-  // ── Init ──────────────────────────────────────────────────────────────────
-  async function init() {
-    await fetchRates();
-    if (active !== 'EUR') renderAll(); // re-render if user had non-EUR saved
-  }
-
+  function init() { fetchRates().then(function () { renderAll(); }); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
-  return { set, format, renderAll };
+  return {
+    set: set, format: format, renderAll: renderAll,
+    get: function () { return active; }, symbol: symbol, rate: rate,
+    fromEur: fromEur, toEur: toEur, roundSuggestion: roundSuggestion, niceCeilEur: niceCeilEur
+  };
 })();
