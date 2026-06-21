@@ -225,11 +225,11 @@ function validate() {
   var email = document.getElementById('email').value.trim();
   var pwd   = document.getElementById('password').value;
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    showFieldError('email', 'Please enter a valid email address.');
+    showFieldError('email', T('auth.validEmail','Please enter a valid email address.'));
     ok = false;
   }
   if (!pwd || pwd.length < 6) {
-    showFieldError('password', 'Password must be at least 6 characters.');
+    showFieldError('password', T('auth.pwMin6','Password must be at least 6 characters.'));
     ok = false;
   }
   return ok;
@@ -265,6 +265,7 @@ function socialLogin(provider) {
   }, 1500);
 }
 </script>
+<script>function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }</script>
 <script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

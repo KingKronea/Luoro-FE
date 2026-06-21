@@ -308,7 +308,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
             <p class="text-2xl font-extrabold">37</p>
             <div class="flex items-center gap-1 mt-1"><span class="text-[10px] text-[#059669] font-bold">+3 this month</span></div>
             <div class="mt-2">
-              <div class="flex items-center justify-between text-[10px] text-[#6b7280] dark:text-[#9ca3af] mb-1"><span>37 / 50 slots</span><span class="font-bold">74%</span></div>
+              <div class="flex items-center justify-between text-[10px] text-[#6b7280] dark:text-[#9ca3af] mb-1"><span><span data-i18n="agd.slotsUsage">37 / 50 slots</span></span><span class="font-bold">74%</span></div>
               <div class="slot-bar bg-[#F3F4F6] dark:bg-[#1a1a1a]"><div class="slot-bar-fill bg-[#2563EB]" style="width:74%"></div></div>
             </div>
           </div>
@@ -438,7 +438,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           </div>
           <span class="text-xs font-bold" id="listing-slot-label">37 / 50 used</span>
           <span class="text-xs text-[#6b7280] dark:text-[#9ca3af]">·</span>
-          <span class="text-xs text-[#6b7280] dark:text-[#9ca3af]" id="listing-portfolio-count">48 in portfolio</span>
+          <span class="text-xs text-[#6b7280] dark:text-[#9ca3af]" id="listing-portfolio-count"><span data-i18n="agd.inPortfolio48">48 in portfolio</span></span>
         </div>
 
         <!-- Pool toggle: Active vs Portfolio -->
@@ -606,7 +606,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
         <div class="flex items-center justify-between mb-6">
           <div>
             <h1 class="text-[22px] font-bold"><span data-i18n="agc.agents">Agents</span></h1>
-            <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-0.5">Manage your team — 5 / 5 sub-accounts used</p>
+            <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-0.5"><span data-i18n="agd.manageTeam">Manage your team — 5 / 5 sub-accounts used</span></p>
           </div>
           <button onclick="showInviteAgent()" class="flex items-center gap-2 px-4 py-2 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">
             <span class="material-symbols-outlined text-sm">person_add</span> <span data-i18n="agd.invite_agent">Invite Agent</span>
@@ -848,7 +848,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
         <div class="w-80 shrink-0 border-r border-[#e5e7eb] dark:border-[#222] overflow-y-auto bg-white dark:bg-[#111]">
           <div class="p-4 border-b border-[#e5e7eb] dark:border-[#222]">
             <h2 class="text-base font-bold mb-3"><span data-i18n="ad.messages">Messages</span></h2>
-            <input type="text" placeholder="Search conversations..." class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/>
+            <input type="text" data-i18n-placeholder="ad.searchConvosPh" placeholder="Search conversations..." class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/>
           </div>
           <div id="msg-conversations">
             <!-- JS populated -->
@@ -866,15 +866,10 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
               <button onclick="reassignLead()" class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">swap_horiz</span> <span data-i18n="agd.reassign">Reassign</span></button>
             </div>
           </div>
-          <div class="flex-1 overflow-y-auto p-4 space-y-3" id="msg-chat">
-            <div class="flex justify-start"><div class="msg-bubble-in px-4 py-2 max-w-[70%]"><p class="text-sm">Hello, I'm interested in the Floreasca loft. Is it still available?</p><p class="text-[10px] text-[#9ca3af] mt-1">Jun 5, 10:24</p></div></div>
-            <div class="flex justify-end"><div class="msg-bubble-out px-4 py-2 max-w-[70%]"><p class="text-sm">Yes, the property is available. Would you like to schedule a viewing?</p><p class="text-[10px] text-white/60 mt-1">Jun 5, 10:31</p></div></div>
-            <div class="flex justify-start"><div class="msg-bubble-in px-4 py-2 max-w-[70%]"><p class="text-sm">That would be great! Can we do Saturday morning?</p><p class="text-[10px] text-[#9ca3af] mt-1">Jun 5, 10:45</p></div></div>
-            <div class="flex justify-end"><div class="msg-bubble-out px-4 py-2 max-w-[70%]"><p class="text-sm">Saturday at 10:00 works. I'll send you the exact address. See you then!</p><p class="text-[10px] text-white/60 mt-1">Jun 5, 11:02</p></div></div>
-          </div>
+          <div class="flex-1 overflow-y-auto p-4 space-y-3" id="msg-chat"><!-- populated by renderMsgThread() --></div>
           <div class="p-4 bg-white dark:bg-[#111] border-t border-[#e5e7eb] dark:border-[#222]">
             <div class="flex items-center gap-2">
-              <input type="text" placeholder="Type a message..." class="flex-1 h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/>
+              <input type="text" data-i18n-placeholder="ad.typeMessagePh" placeholder="Type a message..." class="flex-1 h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md focus:border-[#6b7280]"/>
               <button class="h-[42px] px-4 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition"><span data-i18n="agd.send">Send</span></button>
             </div>
           </div>
@@ -932,7 +927,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
               <span class="w-20 sm:w-24 shrink-0"><span data-i18n="agd.stage">Stage</span></span>
               <span class="flex-1"><span data-i18n="agd.volume">Volume</span></span>
               <span class="w-16 shrink-0 text-right"><span data-i18n="lp.102">Count</span></span>
-              <span class="w-12 shrink-0 text-right">% views</span>
+              <span class="w-12 shrink-0 text-right"><span data-i18n="agd.pctViews">% views</span></span>
               <span class="w-14 shrink-0 text-right hidden md:block"><span data-i18n="agd.step_">Step</span></span>
             </div>
             <div class="flex items-center gap-3">
@@ -1058,7 +1053,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
                 <span class="material-symbols-outlined text-sm" style="color:#d97706;font-variation-settings:'FILL' 1">star</span>
                 <span class="material-symbols-outlined text-sm" style="color:#d97706;font-variation-settings:'FILL' 0.5">star_half</span>
               </div>
-              <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-1">23 reviews</p>
+              <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-1"><span data-i18n="agd.reviews23">23 reviews</span></p>
             </div>
             <div class="flex-1 space-y-1.5">
               <div class="flex items-center gap-2"><span class="text-xs w-4">5</span><div class="flex-1 h-2 bg-[#F3F4F6] dark:bg-[#1a1a1a] rounded-full"><div class="h-full bg-[#d97706] rounded-full" style="width:60%"></div></div><span class="text-xs text-[#6b7280] w-6 text-right">14</span></div>
@@ -1196,15 +1191,15 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           <div class="flex items-center justify-between">
             <div>
               <div class="flex items-center gap-2 mb-1">
-                <h3 class="text-base font-bold">Agency Plan — 50 Slots</h3>
+                <h3 class="text-base font-bold" data-i18n="agd.agencyPlan50">Agency Plan — 50 Slots</h3>
                 <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]"><span data-i18n="ad.active">Active</span></span>
               </div>
-              <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">Bucharest region · 6-month bundle (15% off)</p>
+              <p class="text-sm text-[#6b7280] dark:text-[#9ca3af]" data-i18n="agd.planRegionBundle">Bucharest region · 6-month bundle (15% off)</p>
               <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-1"><span data-i18n="agd.renews_on">Renews on</span> <strong class="text-[#111827] dark:text-white">Dec 15, 2026</strong></p>
             </div>
             <div class="text-right">
               <p class="text-2xl font-extrabold text-[#2563EB]">€212.50<span class="text-sm font-normal text-[#6b7280]"><span data-i18n="sr.perMonth">/mo</span></span></p>
-              <p class="text-xs text-[#6b7280]">€250.00 → 15% off = €212.50</p>
+              <p class="text-xs text-[#6b7280]" data-i18n="agd.priceCalc">€250.00 → 15% off = €212.50</p>
             </div>
           </div>
         </div>
@@ -1217,23 +1212,23 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
             <div>
               <label class="text-xs font-medium text-[#6b7280] dark:text-[#9ca3af] block mb-2"><span data-i18n="agd.listing_slots">Listing Slots</span></label>
               <select id="billing-slots" onchange="updateBillingCalc()" class="w-full h-[42px] px-3 text-sm border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md">
-                <option value="20">20 slots</option>
-                <option value="30">30 slots</option>
-                <option value="40">40 slots</option>
-                <option value="50" selected>50 slots</option>
-                <option value="60">60 slots</option>
-                <option value="70">70 slots</option>
-                <option value="80">80 slots</option>
-                <option value="90">90 slots</option>
-                <option value="100">100 slots</option>
-                <option value="150">150 slots</option>
-                <option value="200">200 slots</option>
-                <option value="250">250 slots</option>
-                <option value="300">300 slots</option>
-                <option value="400">400 slots</option>
-                <option value="500">500 slots</option>
-                <option value="750">750 slots</option>
-                <option value="1000">1000+ slots — Contact sales</option>
+                <option value="20" data-i18n="agd.slot_20">20 slots</option>
+                <option value="30" data-i18n="agd.slot_30">30 slots</option>
+                <option value="40" data-i18n="agd.slot_40">40 slots</option>
+                <option value="50" selected data-i18n="agd.slot_50">50 slots</option>
+                <option value="60" data-i18n="agd.slot_60">60 slots</option>
+                <option value="70" data-i18n="agd.slot_70">70 slots</option>
+                <option value="80" data-i18n="agd.slot_80">80 slots</option>
+                <option value="90" data-i18n="agd.slot_90">90 slots</option>
+                <option value="100" data-i18n="agd.slot_100">100 slots</option>
+                <option value="150" data-i18n="agd.slot_150">150 slots</option>
+                <option value="200" data-i18n="agd.slot_200">200 slots</option>
+                <option value="250" data-i18n="agd.slot_250">250 slots</option>
+                <option value="300" data-i18n="agd.slot_300">300 slots</option>
+                <option value="400" data-i18n="agd.slot_400">400 slots</option>
+                <option value="500" data-i18n="agd.slot_500">500 slots</option>
+                <option value="750" data-i18n="agd.slot_750">750 slots</option>
+                <option value="1000" data-i18n="agd.slot_1000">1000+ slots — Contact sales</option>
               </select>
             </div>
             <!-- Region -->
@@ -1374,7 +1369,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 text-center">
             <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1"><span data-i18n="agd.your_discount">Your Discount</span></p>
             <p class="text-3xl font-extrabold">12%</p>
-            <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-1">Based on 50 slots</p>
+            <p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] mt-1"><span data-i18n="agd.basedOn50">Based on 50 slots</span></p>
           </div>
         </div>
 
@@ -1513,7 +1508,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
 (function(){
 
 function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
-window.addEventListener("imobiro:langchange", function(){ try{ if(typeof updateBillingCalc==="function") updateBillingCalc(); }catch(e){} try{ if(typeof renderBoostedList==="function") renderBoostedList(); }catch(e){} try{ if(typeof renderActivityFeed==="function") renderActivityFeed(); }catch(e){} });
+window.addEventListener("imobiro:langchange", function(){ try{updateBillingCalc();}catch(e){} try{renderBoostedList();}catch(e){} try{renderActivityFeed();}catch(e){} try{renderOverviewAgents();}catch(e){} try{renderOverviewLeads();}catch(e){} try{renderOverviewExpiring();}catch(e){} try{renderLeadsList();}catch(e){} try{renderConversations();}catch(e){} try{renderAnalyticsTable();}catch(e){} try{filterAndSortReviews();}catch(e){} });
 // ── DARK MODE ──────────────────────────────────────────────────────
 var _dark = document.documentElement.classList.contains('dark');
 function applyThemeIcon() {
@@ -1694,13 +1689,16 @@ window.updateBillingCalc = function() {
     document.getElementById('billing-original').textContent = '';
     return;
   }
-  var perSlot = PRICING[region][slots] || 5.00;
+  // Read from the single source of truth (data/pricing.js) when present.
+  var _pr = (window.IMOBIRO && IMOBIRO.pricing && IMOBIRO.pricing.agencySlots) || PRICING;
+  var _disc = (window.IMOBIRO && IMOBIRO.pricing && IMOBIRO.pricing.agencyDurationDiscounts) || DISCOUNTS;
+  var perSlot = (_pr[region] || {})[slots] || 5.00;
   var base = slots * perSlot;
-  var discount = DISCOUNTS[duration] || 0;
+  var discount = _disc[duration] || 0;
   var final = base * (1 - discount);
-  document.getElementById('billing-breakdown').textContent = slots + ' ' + T('agdj.slotsWord','slots') + ' × €' + perSlot.toFixed(2) + '/slot = €' + base.toFixed(2) + (discount > 0 ? ' → ' + (discount*100) + '% off' : '');
-  document.getElementById('billing-price').innerHTML = '€' + final.toFixed(2) + '<span class="text-sm font-normal text-[#6b7280]">/mo</span>';
-  document.getElementById('billing-original').textContent = discount > 0 ? '€' + base.toFixed(2) + '/mo' : '';
+  document.getElementById('billing-breakdown').textContent = slots + ' ' + T('agdj.slotsWord','slots') + ' × €' + perSlot.toFixed(2) + '/slot = €' + base.toFixed(2) + (discount > 0 ? ' → ' + (discount*100) + T('agdj.pctOff','% off') : '');
+  document.getElementById('billing-price').innerHTML = '€' + final.toFixed(2) + '<span class="text-sm font-normal text-[#6b7280]">'+T('agdj.perMo','/mo')+'</span>';
+  document.getElementById('billing-original').textContent = discount > 0 ? '€' + base.toFixed(2) + T('agdj.perMo','/mo') : '';
   updateBillingFeatures(slots);
 };
 
@@ -1714,17 +1712,17 @@ function updateBillingFeatures(slots) {
   else { sub=30; boost=30; disc=20; photos=60; }
   features = [
     { icon:'groups', text: sub + ' ' + T('agdj.agentSubAccounts','agent sub-accounts') },
-    { icon:'trending_up', text: boost + ' free Boost credits/mo' },
+    { icon:'trending_up', text: boost + T('agdj.freeBoostCredits',' free Boost credits/mo') },
     { icon:'percent', text: disc + T('agdj.pctBoostDiscount','% Boost discount') },
-    { icon:'photo_camera', text: 'Max ' + photos + ' photos/listing' },
-    { icon:'schedule', text: '60-day listing duration' },
-    { icon:'swap_horiz', text: 'Unlimited rotations' },
-    { icon:'storefront', text: 'Agency profile on /agencies' },
-    { icon:'block', text: 'No competitor ads' },
-    { icon:'analytics', text: 'Full funnel analytics' },
+    { icon:'photo_camera', text: T('agdj.maxPhotos','Max {n} photos/listing').replace('{n}',photos) },
+    { icon:'schedule', text: T('agdj.listingDuration60','60-day listing duration') },
+    { icon:'swap_horiz', text: T('agdj.unlimitedRotations','Unlimited rotations') },
+    { icon:'storefront', text: T('agdj.agencyProfileOn','Agency profile on /agencies') },
+    { icon:'block', text: T('agdj.noCompetitorAds','No competitor ads') },
+    { icon:'analytics', text: T('agdj.fullFunnelAnalytics','Full funnel analytics') },
     { icon:'contact_phone', text: T('agdj.crmTracking','CRM & lead tracking') },
-    { icon:'draw', text: 'Floor planner (unlimited)' },
-    { icon:'verified', text: 'Commission badges' },
+    { icon:'draw', text: T('agdj.floorPlanner','Floor planner (unlimited)') },
+    { icon:'verified', text: T('agdj.commissionBadges','Commission badges') },
   ];
   var el = document.getElementById('billing-features');
   el.innerHTML = features.map(function(f) {
@@ -1747,8 +1745,8 @@ function renderOverviewAgents() {
   el.innerHTML = AGENTS.map(function(a) {
     return '<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition cursor-pointer">'
       + '<div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:' + a.color + '">' + a.initials + '</div>'
-      + '<div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">' + a.name + '</p><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">' + a.listings + ' listings · ' + a.leads + ' leads</p></div>'
-      + '<div class="text-right"><p class="text-sm font-bold">' + a.conv + '%</p><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">conv.</p></div>'
+      + '<div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">' + a.name + '</p><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">' + a.listings + ' ' + T('agdj.listingsWord','listings') + ' · ' + a.leads + ' ' + T('agdj.leadsWord','leads') + '</p></div>'
+      + '<div class="text-right"><p class="text-sm font-bold">' + a.conv + '%</p><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">'+T('agdj.convAbbr','conv.')+'</p></div>'
       + '</div>';
   }).join('');
 }
@@ -1777,7 +1775,7 @@ function renderOverviewLeads() {
     var sc = STATUS_COLORS[l.status];
     return '<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition cursor-pointer">'
       + '<div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">' + l.name + '</p><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af] truncate">' + l.property + ' · ' + l.agent + '</p></div>'
-      + '<span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0" style="background:' + sc.bg + ';color:' + sc.text + '">' + l.status + '</span>'
+      + '<span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0" style="background:' + sc.bg + ';color:' + sc.text + '">' + T('agdj.status_'+l.status, l.status) + '</span>'
       + '<span class="text-[10px] text-[#9ca3af] shrink-0 w-12 text-right">' + l.time + '</span>'
       + '</div>';
   }).join('');
@@ -1797,8 +1795,8 @@ function renderOverviewExpiring() {
     return '<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition cursor-pointer">'
       + '<span class="material-symbols-outlined text-sm ' + urgency + '">schedule</span>'
       + '<div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">' + i.title + '</p><p class="text-[10px] text-[#6b7280] dark:text-[#9ca3af]">' + i.price + '</p></div>'
-      + '<span class="text-xs font-bold ' + urgency + '">' + i.days + 'd left</span>'
-      + '<button class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8] shrink-0">Extend</button>'
+      + '<span class="text-xs font-bold ' + urgency + '">' + i.days + T('agdj.daysLeftSuffix','d left') + '</span>'
+      + '<button class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8] shrink-0">'+T('agdj.extend','Extend')+'</button>'
       + '</div>';
   }).join('');
 }
@@ -1812,7 +1810,7 @@ function renderLeadsList() {
     return '<div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-4 flex items-center gap-4 hover:border-[#2563EB]/50 transition cursor-pointer" data-lead-status="' + l.status + '" data-lead-agent="' + l.agent + '">'
       + '<div class="w-10 h-10 rounded-full bg-[#F3F4F6] dark:bg-[#1a1a1a] flex items-center justify-center text-[#6b7280] font-bold text-sm shrink-0">' + l.name.split(' ').map(function(n){return n[0]}).join('') + '</div>'
       + '<div class="flex-1 min-w-0">'
-      + '<div class="flex items-center gap-2"><p class="text-sm font-bold">' + l.name + '</p><span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background:' + sc.bg + ';color:' + sc.text + '">' + l.status + '</span></div>'
+      + '<div class="flex items-center gap-2"><p class="text-sm font-bold">' + l.name + '</p><span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background:' + sc.bg + ';color:' + sc.text + '">' + T('agdj.status_'+l.status, l.status) + '</span></div>'
       + '<p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-0.5">' + l.property + '</p>'
       + '</div>'
       + '<div class="text-right shrink-0"><p class="text-xs font-medium">' + l.agent + '</p><p class="text-[10px] text-[#9ca3af]">' + l.time + '</p></div>'
@@ -1820,11 +1818,11 @@ function renderLeadsList() {
       + '<button class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">chat</span></button>'
       + '<button class="flex items-center gap-1 px-3 py-1.5 text-xs font-bold border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">swap_horiz</span></button>'
       + '<select class="h-8 px-2 text-[10px] border border-[#d1d5db] dark:border-[#3a3a3a] bg-white dark:bg-[#1a1a1a] rounded-md" onchange="updateLeadStatus(this)">'
-      + '<option' + (l.status==='new'?' selected':'') + '>New</option>'
-      + '<option' + (l.status==='contacted'?' selected':'') + '>Contacted</option>'
-      + '<option' + (l.status==='viewing'?' selected':'') + '>Viewing</option>'
-      + '<option' + (l.status==='negotiating'?' selected':'') + '>Negotiating</option>'
-      + '<option' + (l.status==='closed'?' selected':'') + '>Closed</option>'
+      + '<option' + (l.status==='new'?' selected':'') + '>'+T('agdj.status_new','New')+'</option>'
+      + '<option' + (l.status==='contacted'?' selected':'') + '>'+T('agdj.status_contacted','Contacted')+'</option>'
+      + '<option' + (l.status==='viewing'?' selected':'') + '>'+T('agdj.status_viewing','Viewing')+'</option>'
+      + '<option' + (l.status==='negotiating'?' selected':'') + '>'+T('agdj.status_negotiating','Negotiating')+'</option>'
+      + '<option' + (l.status==='closed'?' selected':'') + '>'+T('agdj.status_closed','Closed')+'</option>'
       + '</select>'
       + '</div>'
       + '</div>';
@@ -1843,11 +1841,11 @@ window.filterLeads = function() {
 };
 
 window.updateLeadStatus = function(sel) {
-  showToast('Status updated to: ' + sel.value);
+  showToast(T('agdj.statusUpdatedTo','Status updated to: ') + sel.value);
 };
 
 window.reassignLead = function() {
-  showToast('Reassign lead — feature coming soon');
+  showToast(T('agdj.reassignSoon','Reassign lead — feature coming soon'));
 };
 
 // ── MESSAGES: CONVERSATIONS ────────────────────────────────────────
@@ -1860,19 +1858,54 @@ var CONVERSATIONS = [
 
 function renderConversations() {
   var el = document.getElementById('msg-conversations');
+  var _rl = window.getLang ? getLang() : 'ro';
+  var _tr = function (s) { return window.IMOBIROUGC ? IMOBIROUGC.translate(s, _rl) : s; };
   el.innerHTML = CONVERSATIONS.map(function(c, i) {
     return '<div class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition' + (i===0 ? ' bg-[#F3F4F6] dark:bg-[#1a1a1a]' : '') + ' border-b border-[#e5e7eb] dark:border-[#222]">'
       + '<div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:' + c.color + '">' + c.initials + '</div>'
       + '<div class="flex-1 min-w-0">'
       + '<div class="flex items-center justify-between"><p class="text-sm font-' + (c.unread?'bold':'medium') + ' truncate">' + c.name + '</p><span class="text-[10px] text-[#9ca3af] shrink-0">' + c.time + '</span></div>'
-      + '<p class="text-xs text-[#6b7280] dark:text-[#9ca3af] truncate">' + c.preview + '</p>'
-      + '<p class="text-[10px] text-[#9ca3af] truncate">' + c.property + ' · ' + c.agent + '</p>'
+      + '<p class="text-xs text-[#6b7280] dark:text-[#9ca3af] truncate">' + _tr(c.preview) + '</p>'
+      + '<p class="text-[10px] text-[#9ca3af] truncate">' + _tr(c.property) + ' · ' + c.agent + '</p>'
       + '</div>'
       + (c.unread ? '<div class="w-2 h-2 rounded-full bg-[#2563EB] shrink-0"></div>' : '')
       + '</div>';
   }).join('');
 }
 renderConversations();
+
+// ── CHAT THREAD (cross-language) ───────────────────────────────────
+// Incoming buyer messages carry the sender's language and are translated
+// to the agent's current UI language with a "Show original" toggle. The
+// agent's own replies stay as written. Swap IMOBIROUGC.setProvider() for
+// the real MT backend at launch.
+var MSG_THREAD = [
+  { side:'in',  lang:'en', time:'Jun 5, 10:24', text:"Hello, I'm interested in the Floreasca loft. Is it still available?" },
+  { side:'out', lang:'ro', time:'Jun 5, 10:31', text:'Da, proprietatea este disponibilă. Doriți să programați o vizionare?' },
+  { side:'in',  lang:'en', time:'Jun 5, 10:45', text:'That would be great! Can we do Saturday morning?' },
+  { side:'out', lang:'ro', time:'Jun 5, 11:02', text:'Sâmbătă la ora 10:00 e bine. Vă trimit adresa exactă. Ne vedem atunci!' }
+];
+function renderMsgThread() {
+  var el = document.getElementById('msg-chat'); if (!el) return;
+  var U = window.IMOBIROUGC, lang = window.getLang ? getLang() : 'ro';
+  el.innerHTML = MSG_THREAD.map(function (m) {
+    if (m.side === 'out') {
+      return '<div class="flex justify-end"><div class="msg-bubble-out px-4 py-2 max-w-[70%]">'
+        + '<p class="text-sm">' + (U ? U.esc(m.text) : m.text) + '</p>'
+        + '<p class="text-[10px] text-white/60 mt-1">' + m.time + '</p></div></div>';
+    }
+    var t = U ? U.tline(m, lang) : { display: m.text, toggle: '' };
+    return '<div class="flex justify-start" data-ugc-bubble><div class="msg-bubble-in px-4 py-2 max-w-[70%]">'
+      + '<p class="text-sm" data-ugc-text>' + (U ? U.esc(t.display) : t.display) + '</p>'
+      + (t.toggle || '')
+      + '<p class="text-[10px] text-[#9ca3af] mt-1">' + m.time + '</p></div></div>';
+  }).join('');
+}
+function _ugcRerenderChat() { renderMsgThread(); renderConversations(); }
+renderMsgThread();
+// ugc-translate.js loads after this inline script; re-render once it's ready.
+window.addEventListener('load', _ugcRerenderChat);
+window.addEventListener('imobiro:langchange', _ugcRerenderChat);
 
 // ── ANALYTICS: AGENT TABLE ─────────────────────────────────────────
 function renderAnalyticsTable() {
@@ -1909,11 +1942,11 @@ function renderReviewCard(r) {
   }
   return '<div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">'
     + '<div class="flex items-center gap-3 mb-3">'
-    + '<div class="flex-1"><div class="flex items-center gap-2"><span class="text-sm font-bold">' + r.author + '</span>' + (r.verified ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Verified</span>' : '') + '</div><p class="text-xs text-[#6b7280] dark:text-[#9ca3af]">' + r.date + ' · Agent: ' + r.agent + '</p></div>'
+    + '<div class="flex-1"><div class="flex items-center gap-2"><span class="text-sm font-bold">' + r.author + '</span>' + (r.verified ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">'+T('agdj.verified','Verified')+'</span>' : '') + '</div><p class="text-xs text-[#6b7280] dark:text-[#9ca3af]">' + r.date + ' · ' + T('agdj.agentColon','Agent: ') + r.agent + '</p></div>'
     + '<div class="flex items-center gap-0.5">' + stars + '</div>'
     + '</div>'
     + '<p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">' + r.text + '</p>'
-    + '<div class="mt-3 flex items-center gap-2"><button class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]">Reply</button></div>'
+    + '<div class="mt-3 flex items-center gap-2"><button class="text-xs font-bold text-[#2563EB] hover:text-[#1d4ed8]">'+T('agdj.reply','Reply')+'</button></div>'
     + '</div>';
 }
 
@@ -2279,6 +2312,7 @@ document.getElementById('analytics-period').addEventListener('change', function(
 <!-- Cookie & Currency (shared utilities) -->
 <script src="cookie-banner.js"></script>
 <script src="currency.js"></script>
+<script>document.write('<scr'+'ipt src="data/pricing.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script src="checkout.js"></script>
 <script>
 // ── Agency billing checkout (test mode) ──────────────────────────
@@ -2304,7 +2338,7 @@ function agencyRenderInvoices(){
     card=document.createElement('div');
     card.id='agency-invoices-card';
     card.className='bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 mt-6';
-    card.innerHTML='<h3 class="text-base font-bold mb-4">Invoices</h3><div id="agency-invoices"></div>';
+    card.innerHTML='<h3 class="text-base font-bold mb-4"><span data-i18n="agd.invoices">Invoices</span></h3><div id="agency-invoices"></div>';
     (sec.firstElementChild||sec).appendChild(card);
   }
   if(window.IMOBIROCheckout) IMOBIROCheckout.renderInvoices('agency-invoices');
@@ -2312,5 +2346,6 @@ function agencyRenderInvoices(){
 document.addEventListener('DOMContentLoaded', agencyRenderInvoices);
 </script>
 <script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="ugc-translate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

@@ -617,7 +617,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         </div>
       </div>
       <div class="flex items-center gap-3 shrink-0">
-        <select data-lang-selector onchange="setLang(this.value)" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none" style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="hu">Magyar</option><option value="it">Italiano</option><option value="fr">Français</option></select>
+        <select data-lang-selector onchange="setLang(this.value)" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none" style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em"><option value="ro" data-i18n="lang.ro">Română</option><option value="en" data-i18n="lang.en">English</option><option value="de" data-i18n="lang.de">Deutsch</option><option value="hu" data-i18n="lang.hu">Magyar</option><option value="it" data-i18n="lang.it">Italiano</option><option value="fr" data-i18n="lang.fr">Français</option></select>
         <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition">
           <span class="material-symbols-outlined dark:hidden">dark_mode</span>
           <span class="material-symbols-outlined hidden dark:block">light_mode</span>
@@ -664,14 +664,14 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         <nav class="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 flex-wrap">
           <a href="#" class="hover:text-primary transition">Imobiro.ro</a>
           <span class="material-symbols-outlined text-sm">chevron_right</span>
-          <a href="#" class="hover:text-primary transition" data-pd="city">Bucharest</a>
+          <a href="#" class="hover:text-primary transition" data-pd="city"><span data-i18n="sr.bucharest">Bucharest</span></a>
           <span class="material-symbols-outlined text-sm">chevron_right</span>
           <a href="#" class="hover:text-primary transition" data-pd="county">Sector 2</a>
           <span class="material-symbols-outlined text-sm">chevron_right</span>
           <span class="text-gray-700 dark:text-gray-300 font-medium" data-pd="neighborhood">Floreasca</span>
         </nav>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(37,99,235,0.1);color:#2563EB;" data-pd="modeLabel">For Sale</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(37,99,235,0.1);color:#2563EB;" data-pd="modeLabel"><span data-i18n="admj.forSale">For Sale</span></span>
           <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(245,158,11,0.1);color:#d97706;" data-i18n="pd.newListing">New listing</span>
           <span class="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1 ml-1">
             <span class="material-symbols-outlined text-sm">visibility</span>243 <span data-i18n="pd.views">views</span>
@@ -812,7 +812,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
           <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2"><span data-i18n="pd.propDetails">Property details</span></h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10">
             <div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.propType">Property type</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Apartment</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.propType">Property type</span><span class="text-sm font-semibold text-gray-900 dark:text-white"><span data-i18n="ad.apartment">Apartment</span></span></div>
               <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.usableAreaLc">Usable area</span><span class="text-sm font-semibold text-gray-900 dark:text-white">85 m²</span></div>
               <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.builtArea">Built area</span><span class="text-sm font-semibold text-gray-900 dark:text-white">96 m²</span></div>
               <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.rooms">Rooms</span><span class="text-sm font-semibold text-gray-900 dark:text-white">3</span></div>
@@ -824,11 +824,11 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
             <div>
               <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.yearBuiltLc">Year built</span><span class="text-sm font-semibold text-gray-900 dark:text-white">2019</span></div>
               <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.energyClassLc">Energy class</span><span class="text-sm font-semibold text-primary">B</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.construction">Construction</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Monolith</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.heating">Heating</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Natural gas</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.hotWater">Hot water</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Own boiler</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.furnished">Furnished</span><span class="text-sm font-semibold text-gray-900 dark:text-white">Semi-furnished</span></div>
-              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.parking">Parking</span><span class="text-sm font-semibold text-gray-900 dark:text-white">1 underground spot</span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.construction">Construction</span><span class="text-sm font-semibold text-gray-900 dark:text-white"><span data-i18n="pd.valMonolith">Monolith</span></span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.heating">Heating</span><span class="text-sm font-semibold text-gray-900 dark:text-white"><span data-i18n="pd.naturalGas">Natural gas</span></span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.hotWater">Hot water</span><span class="text-sm font-semibold text-gray-900 dark:text-white"><span data-i18n="fo.ownBoiler">Own boiler</span></span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.furnished">Furnished</span><span class="text-sm font-semibold text-gray-900 dark:text-white"><span data-i18n="pd.valSemiFurnished">Semi-furnished</span></span></div>
+              <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.parking">Parking</span><span class="text-sm font-semibold text-gray-900 dark:text-white"><span data-i18n="pd.valUndergroundSpot">1 underground spot</span></span></div>
               <div class="spec-row"><span class="text-sm text-gray-500 dark:text-gray-400" data-i18n="pd.listingId">Listing ID</span><span class="text-sm font-semibold text-gray-400">APT-2847</span></div>
             </div>
           </div>
@@ -841,7 +841,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
             <div>
               <p class="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-gray-600 mb-3"><span data-i18n="pd.interior">Interior</span></p>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">floors</span><span data-i18n="pd.amHardwood">Hardwood floors</span></div>
+                <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base"><span data-i18n="cx.floors">floors</span></span><span data-i18n="pd.amHardwood">Hardwood floors</span></div>
                 <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">window</span><span data-i18n="pd.amTripleGlaze">Triple glazing</span></div>
                 <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">ac_unit</span><span data-i18n="pd.amAC">Air conditioning</span></div>
                 <div class="flex items-center gap-2 text-xs font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-black px-3 py-2 rounded-lg border border-gray-200 dark:border-[#1a1a1a]"><span class="material-symbols-outlined text-primary text-base">thermostat</span><span data-i18n="pd.amThermostat">Smart thermostat</span></div>
@@ -1015,7 +1015,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
             <div class="flex gap-2 mb-4">
               <button id="save-btn" onclick="toggleSave()" class="save-action-btn flex-1 flex items-center justify-center gap-1.5 py-2 text-sm font-bold rounded-lg border border-gray-200 dark:border-[#333] text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition">
                 <span class="material-symbols-outlined text-base" id="save-icon">bookmark_border</span>
-                <span id="save-label">Save</span>
+                <span id="save-label"><span data-i18n="pd.save">Save</span></span>
               </button>
               <button onclick="openShare()" class="flex items-center justify-center py-2 px-3 text-sm rounded-lg border border-gray-200 dark:border-[#333] text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition" title="Share">
                 <span class="material-symbols-outlined text-base">ios_share</span>
@@ -1097,7 +1097,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
               <div>
                 <div class="flex justify-between text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">
                   <label><span data-i18n="pd.mortTerm">Term</span></label>
-                  <span id="mort-term-label" class="font-bold text-gray-900 dark:text-white">25 years</span>
+                  <span id="mort-term-label" class="font-bold text-gray-900 dark:text-white">25 <span data-i18n="pd.yearsWord">years</span></span>
                 </div>
                 <input type="range" id="mort-term" min="5" max="30" step="5" value="25" oninput="calcMortgage()"/>
               </div>
@@ -1770,7 +1770,7 @@ function calcMortgage() {
   document.getElementById('mort-price-label').textContent = '€' + price.toLocaleString('en-GB');
   document.getElementById('mort-down-label').textContent  = down + '% · €' + downAmt.toLocaleString('en-GB');
   document.getElementById('mort-rate-label').textContent  = rate + '%';
-  document.getElementById('mort-term-label').textContent  = term + ' years';
+  document.getElementById('mort-term-label').textContent  = term + ' ' + T('pd.yearsWord','years');
   document.getElementById('mort-monthly').textContent     = '€' + Math.round(monthly).toLocaleString('en-GB');
   document.getElementById('mort-loan').textContent        = '€' + loan.toLocaleString('en-GB');
 }

@@ -320,7 +320,7 @@ function setLoading(on) {
   var txt  = document.getElementById('btn-text');
   var spin = document.getElementById('btn-spinner');
   btn.disabled = on;
-  txt.textContent = on ? (window.t ? t('auth.creatingAccount') : 'Creating account…') : (window.t ? t('auth.createAccount') : 'Create Account');
+  txt.textContent = on ? (window.t ? t('auth.creatingAccount') : T('auth.creatingAccount','Creating account…')) : (window.t ? t('auth.createAccount') : 'Create Account');
   spin.classList.toggle('hidden', !on);
 }
 
@@ -333,14 +333,14 @@ function validate() {
   var cp = document.getElementById('confirm-password').value;
   var tc = document.getElementById('terms').checked;
 
-  if (!fn) { showFieldError('first-name', 'First name is required.'); ok = false; }
-  if (!ln) { showFieldError('last-name', 'Last name is required.'); ok = false; }
-  if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { showFieldError('email', 'Please enter a valid email.'); ok = false; }
-  if (!pw || pw.length < 8) { showFieldError('password', 'Password must be at least 8 characters.'); ok = false; }
-  if (pw !== cp) { showFieldError('confirm-password', 'Passwords do not match.'); ok = false; }
+  if (!fn) { showFieldError('first-name', T('auth.firstNameReq','First name is required.')); ok = false; }
+  if (!ln) { showFieldError('last-name', T('auth.lastNameReq','Last name is required.')); ok = false; }
+  if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { showFieldError('email', T('auth.validEmail2','Please enter a valid email.')); ok = false; }
+  if (!pw || pw.length < 8) { showFieldError('password', T('auth.pwMin8','Password must be at least 8 characters.')); ok = false; }
+  if (pw !== cp) { showFieldError('confirm-password', T('auth.pwNoMatch','Passwords do not match.')); ok = false; }
   if (!tc) {
     var te = document.getElementById('terms-error');
-    te.textContent = 'You must agree to the Terms of Service.';
+    te.textContent = T('auth.agreeTerms','You must agree to the Terms of Service.');
     te.classList.remove('hidden');
     ok = false;
   }
@@ -362,6 +362,7 @@ function socialLogin(provider) {
   showBanner('Social login is not yet configured.');
 }
 </script>
+<script>function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }</script>
 <script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

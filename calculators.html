@@ -76,11 +76,11 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
 
   <!-- Tabs -->
   <div class="flex flex-wrap items-center justify-center gap-2 mb-8" id="calc-tabs">
-    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="yield" onclick="switchCalc('yield')"><span class="material-symbols-outlined text-lg">trending_up</span>Rental Yield</button>
-    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="purchase" onclick="switchCalc('purchase')"><span class="material-symbols-outlined text-lg">receipt_long</span>Total Purchase Cost</button>
-    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="monthly" onclick="switchCalc('monthly')"><span class="material-symbols-outlined text-lg">calendar_month</span data-i18n="calc.tab_monthly">Monthly Rental Cost</button>
-    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="renovation" onclick="switchCalc('renovation')"><span class="material-symbols-outlined text-lg">construction</span>Renovation</button>
-    <a class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2 border-[#e5e7eb] dark:border-[#374151] text-[#6b7280]" href="mortgage_calculator.html"><span class="material-symbols-outlined text-lg">account_balance</span data-i18n="calc.tab_mortgage">Mortgage ↗</a>
+    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="yield" onclick="switchCalc('yield')"><span class="material-symbols-outlined text-lg">trending_up</span><span data-i18n="calc.tab_yield">Rental Yield</span></button>
+    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="purchase" onclick="switchCalc('purchase')"><span class="material-symbols-outlined text-lg">receipt_long</span><span data-i18n="calc.tab_purchase">Total Purchase Cost</span></button>
+    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="monthly" onclick="switchCalc('monthly')"><span class="material-symbols-outlined text-lg">calendar_month</span><span data-i18n="calc.tab_monthly">Monthly Rental Cost</span></button>
+    <button class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2" data-tab="renovation" onclick="switchCalc('renovation')"><span class="material-symbols-outlined text-lg">construction</span><span data-i18n="lp.47">Renovation</span></button>
+    <a class="calc-tab px-4 h-10 rounded-lg text-sm font-semibold border flex items-center gap-2 border-[#e5e7eb] dark:border-[#374151] text-[#6b7280]" href="mortgage_calculator.html"><span class="material-symbols-outlined text-lg">account_balance</span><span data-i18n="calc.tab_mortgage">Mortgage ↗</span></a>
   </div>
 
   <!-- ════ YIELD ════ -->
@@ -100,7 +100,7 @@ html.dark input[type=range]::-webkit-slider-thumb { border-color: #111; }
       <div>
         <div class="flex items-center justify-between mb-1.5"><label class="lbl text-[#6b7280] dark:text-[#9ca3af]" data-i18n="calc.y_buycost">Purchase costs (notary, commission…)</label><span class="text-sm font-bold text-primary"><span id="y-buycost-pct">3</span>%</span></div>
         <input type="range" id="y-buycost" min="0" max="10" step="0.5" value="3" class="w-full" oninput="calcYield()"/>
-        <p class="text-[10px] text-[#9ca3af] mt-1">Added to your invested capital. Use the Total Purchase Cost tab for a precise figure.</p>
+        <p class="text-[10px] text-[#9ca3af] mt-1" data-i18n="calc.investedNote">Added to your invested capital. Use the Total Purchase Cost tab for a precise figure.</p>
       </div>
       <div class="border-t border-[#e5e7eb] dark:border-[#222] pt-5 space-y-5">
         <h3 class="text-sm font-bold" data-i18n="calc.y_running">Annual running costs</h3>

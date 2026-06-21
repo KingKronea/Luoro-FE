@@ -191,10 +191,10 @@ tailwind.config = {
         <span class="material-symbols-outlined text-gray-400" style="font-size:16px">language</span>
         <select data-lang-selector onchange="setLang(this.value)" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
           style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em">
-          <option value="ro">Română</option>
-          <option value="en" selected>English</option>
-          <option value="hu">Magyar</option>
-          <option value="de">Deutsch</option>
+          <option value="ro" data-i18n="lang.ro">Română</option>
+          <option value="en" selected data-i18n="lang.en">English</option>
+          <option value="hu" data-i18n="lang.hu">Magyar</option>
+          <option value="de" data-i18n="lang.de">Deutsch</option>
         </select>
       </div>
     </div>
@@ -373,8 +373,21 @@ function renderAgentCard(agent) {
 }
 
 // ── Review card ─────────────────────────────────────────────────────────────
+// Translate free-text UGC (reviews, agency bios) to the reader's language with
+// a "Show original" toggle. The affordance only appears when a real translation
+// exists (English-for-English readers see the original untouched). Full
+// coverage arrives with the MT backend via IMOBIROUGC.setProvider().
+function ugcPara(text, cls, srcLang) {
+  var U = window.IMOBIROUGC;
+  if (!U || text == null) return '<p class="' + cls + '">' + (text || '') + '</p>';
+  var rl = window.getLang ? getLang() : 'ro';
+  var t = U.tline({ side: 'in', lang: srcLang || 'en', text: text }, rl);
+  return '<div data-ugc-bubble><p class="' + cls + '" data-ugc-text>' + U.esc(t.display) + '</p>' + (t.toggle || '') + '</div>';
+}
+
 function renderReviewCard(review) {
   var displayDate = formatPostedDate(review.date);
+  var textBlock = ugcPara(review.text, 'text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed', review.lang);
   return (
     '<div class="bg-white dark:bg-[#111111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5">' +
       '<div class="flex items-center justify-between mb-3">' +
@@ -392,7 +405,7 @@ function renderReviewCard(review) {
         '</div>' +
         '<div class="flex items-center gap-0.5">' + renderStars(review.rating, 13) + '</div>' +
       '</div>' +
-      '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">' + review.text + '</p>' +
+      textBlock +
     '</div>'
   );
 }
@@ -452,7 +465,7 @@ function renderOverview(agency) {
         '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white">' + T('adc.aboutAgency','About the Agency') + '</h3>' +
       '</div>' +
       '<div class="p-5 space-y-4">' +
-        '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed">' + agency.about + '</p>' +
+        ugcPara(agency.about, 'text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed') +
         '<div>' +
           '<div class="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">' + T('ag.specialties','Specialties') + '</div>' +
           '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
@@ -887,7 +900,7 @@ function renderPage(agency) {
                 '<span class="text-[13px] font-bold text-gray-800 dark:text-gray-200 ml-0.5">' + agency.rating.toFixed(1) + '</span>' +
                 '<span class="text-[12px] text-gray-400 dark:text-gray-500">(' + allReviews.length + ' ' + T('ag.reviewsWord','reviews') + ')</span>' +
               '</div>' +
-              '<p class="text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed mb-4 max-w-2xl">' + agency.description + '</p>' +
+              ugcPara(agency.description, 'text-[13px] text-gray-600 dark:text-gray-400 leading-relaxed mb-4 max-w-2xl') +
               '<div class="flex flex-wrap gap-2">' + specPills + '</div>' +
             '</div>' +
           '</div>' +
@@ -961,5 +974,6 @@ function checkTabFromUrl() {
 })();
 </script>
 <script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="ugc-translate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

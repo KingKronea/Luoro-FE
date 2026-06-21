@@ -463,7 +463,7 @@ function renderSingleState() {
   var specs = document.getElementById('single-specs');
   specs.innerHTML = '';
   var rows = [
-    { icon:'bed', v:p.rooms+' rooms' }, { icon:'bathtub', v:p.bathrooms+' bths' },
+    { icon:'bed', v:p.rooms+' '+T('cmp.roomsWord','rooms') }, { icon:'bathtub', v:p.bathrooms+' '+T('cmp.bthsWord','bths') },
     { icon:'square_foot', v:p.area+' m²' }, { icon:'bolt', v:p.energyClass }
   ];
   rows.forEach(function(r){
@@ -601,6 +601,7 @@ var ENERGY_STYLE = {
   'E': { l:'#fee2e2 #dc2626', d:'rgba(220,38,38,.18) #f87171' },
   'F': { l:'#fee2e2 #dc2626', d:'rgba(220,38,38,.18) #f87171' }
 };
+function _cmpTr(v){ if(v==null) return v; var k='cmpval.'+String(v).toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,''); return T(k, String(v)); }
 function fmt(row, val) {
   if (val===null||val===undefined||val==='—'||val==='') return '<span class="text-gray-300 dark:text-gray-700">—</span>';
   var dark=document.documentElement.classList.contains('dark');
@@ -610,19 +611,19 @@ function fmt(row, val) {
     case 'sqm':         return '<span class="font-semibold text-gray-800 dark:text-gray-200">'+Number(val).toLocaleString('ro-RO')+'</span><span class="text-gray-400 text-[11px]"> m²</span>';
     case 'integer':     return '<span class="font-semibold text-gray-800 dark:text-gray-200">'+val+'</span>';
     case 'floor':       return val!==null?'<span class="font-medium text-gray-700 dark:text-gray-300">'+val+'<sup class="text-[10px] text-gray-400 ml-px">'+T('cmp.floorOrd','th')+'</sup> '+T('cmp.floor','floor')+'</span>':'<span class="text-gray-300 dark:text-gray-700">—</span>';
-    case 'text':        return '<span class="text-gray-700 dark:text-gray-300 text-[13px]">'+escHtml(String(val))+'</span>';
+    case 'text':        return '<span class="text-gray-700 dark:text-gray-300 text-[13px]">'+escHtml(_cmpTr(String(val)))+'</span>';
     case 'bool':        return val?'<span class="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 text-[13px] font-semibold"><span class="material-symbols-outlined text-[17px]">check_circle</span>'+T('cmp.yes','Yes')+'</span>':'<span class="flex items-center gap-1.5 text-gray-300 dark:text-gray-600 text-[13px]"><span class="material-symbols-outlined text-[17px]">remove_circle</span>'+T('cmp.no','No')+'</span>';
     case 'status': {
       var sMap={'New':{l:'rgba(245,158,11,.12) #d97706',d:'rgba(245,158,11,.18) #fbbf24'},'Price Drop':{l:'rgba(239,68,68,.10) #dc2626',d:'rgba(239,68,68,.16) #f87171'},'For Rent':{l:'rgba(16,185,129,.10) #059669',d:'rgba(16,185,129,.16) #34d399'},'For Sale':{l:'rgba(37,99,235,.10) #2563EB',d:'rgba(37,99,235,.16) #60a5fa'}};
       var s=sMap[val]||{l:'rgba(107,114,128,.10) #6b7280',d:'rgba(107,114,128,.14) #9ca3af'};
       var p=(dark?s.d:s.l).split(' ');
-      return '<span style="background:'+p[0]+';color:'+p[1]+'" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full">'+escHtml(val)+'</span>';
+      return '<span style="background:'+p[0]+';color:'+p[1]+'" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full">'+escHtml(_cmpTr(val))+'</span>';
     }
     case 'mode': {
       var mMap={'Sale':{l:'rgba(37,99,235,.10) #2563EB',d:'rgba(37,99,235,.16) #60a5fa',ic:'sell'},'Rent':{l:'rgba(16,185,129,.10) #059669',d:'rgba(16,185,129,.16) #34d399',ic:'key'}};
       var m=mMap[val]||{l:'rgba(107,114,128,.10) #6b7280',d:'rgba(107,114,128,.14) #9ca3af',ic:'help'};
       var pm=(dark?m.d:m.l).split(' ');
-      return '<span style="background:'+pm[0]+';color:'+pm[1]+'" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:11px">'+m.ic+'</span>'+escHtml(val)+'</span>';
+      return '<span style="background:'+pm[0]+';color:'+pm[1]+'" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"><span class="material-symbols-outlined" style="font-size:11px">'+m.ic+'</span>'+escHtml(_cmpTr(val))+'</span>';
     }
     case 'furnished': {
       var fMap={'Yes':{ic:'check_circle',cls:'text-emerald-600 dark:text-emerald-400',lb:T('cmp.furnished','Furnished')},'No':{ic:'cancel',cls:'text-gray-400 dark:text-gray-600',lb:T('cmp.unfurnished','Unfurnished')},'Partial':{ic:'indeterminate_check_box',cls:'text-amber-500 dark:text-amber-400',lb:T('cmp.semiFurnished','Semi-furnished')}};
@@ -638,7 +639,7 @@ function fmt(row, val) {
       try{ var d=new Date(val+'T12:00:00'); return '<span class="text-[13px] text-gray-700 dark:text-gray-300">'+d.toLocaleDateString('ro-RO',{day:'2-digit',month:'short',year:'numeric'})+'</span>'; }
       catch(e){ return '<span class="text-[13px] text-gray-700 dark:text-gray-300">'+escHtml(val)+'</span>'; }
     }
-    default: return '<span class="text-gray-700 dark:text-gray-300 text-[13px]">'+escHtml(String(val))+'</span>';
+    default: return '<span class="text-gray-700 dark:text-gray-300 text-[13px]">'+escHtml(_cmpTr(String(val)))+'</span>';
   }
 }
 
@@ -704,7 +705,7 @@ function renderHeaderRow(container) {
 
     // Status badge
     var sbMap={'New':'#d97706','Price Drop':'#dc2626','For Rent':'#059669','For Sale':'#2563EB'};
-    var statusBadge=p.status?'<div class="absolute top-2 left-2 z-10 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wide" style="background:'+(sbMap[p.status]||'#6b7280')+'">'+escHtml(p.status)+'</div>':'';
+    var statusBadge=p.status?'<div class="absolute top-2 left-2 z-10 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wide" style="background:'+(sbMap[p.status]||'#6b7280')+'">'+escHtml(_cmpTr(p.status))+'</div>':'';
 
     // Photo dots
     var dots='';
@@ -732,7 +733,7 @@ function renderHeaderRow(container) {
         (multi?'<button onclick="prevPhoto('+p.id+',event)" class="photo-nav-btn absolute top-1/2 -translate-y-1/2 left-2 z-10" style="width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.45);border:none;outline:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white"><span class="material-symbols-outlined" style="font-size:14px">chevron_left</span></button>':'')+
         (multi?'<button onclick="nextPhoto('+p.id+',event)" class="photo-nav-btn absolute top-1/2 -translate-y-1/2 right-2 z-10" style="width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.45);border:none;outline:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:white"><span class="material-symbols-outlined" style="font-size:14px">chevron_right</span></button>':'')+
         (multi?'<div class="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5 z-10 pointer-events-none" style="pointer-events:all">'+dots+'</div>':'')+
-        '<button onclick="openGallery('+p.id+',0);event.stopPropagation();" title="View all photos" class="absolute bottom-2 right-2 z-10 flex items-center gap-1 bg-black/50 hover:bg-black/75 text-white text-[9px] font-bold px-1.5 py-1 rounded transition" style="pointer-events:all"><span class="material-symbols-outlined" style="font-size:11px">photo_library</span>'+(p.photos.length>1?p.photos.length+' photos':'Photo')+'</button>'+
+        '<button onclick="openGallery('+p.id+',0);event.stopPropagation();" title="View all photos" class="absolute bottom-2 right-2 z-10 flex items-center gap-1 bg-black/50 hover:bg-black/75 text-white text-[9px] font-bold px-1.5 py-1 rounded transition" style="pointer-events:all"><span class="material-symbols-outlined" style="font-size:11px">photo_library</span>'+(p.photos.length>1?p.photos.length+' '+T('cmp.photosWord','photos'):T('cmp.photoWord','Photo'))+'</button>'+
         // Remove button
         '<button onclick="removeProperty('+p.id+');event.stopPropagation();" title="Remove" class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-black/50 hover:bg-red-500/80 flex items-center justify-center text-white transition" style="pointer-events:all"><span class="material-symbols-outlined" style="font-size:15px">close</span></button>'+
       '</div>'+
@@ -746,7 +747,7 @@ function renderHeaderRow(container) {
         '<p class="text-[11px] text-gray-400 dark:text-gray-500 flex items-center gap-0.5"><span class="material-symbols-outlined" style="font-size:11px">location_on</span>'+escHtml(p.address)+'</p>'+
         (p.pricePerSqm?'<p class="text-[11px] text-gray-500 dark:text-gray-400 font-medium">€'+Number(p.pricePerSqm).toLocaleString('ro-RO')+'/m²</p>':'')+
         '<div class="flex gap-1.5 mt-1">'+
-          '<a href="property_detail_v4.html?id='+p.id+'" onclick="event.stopPropagation()" class="flex-1 text-center py-1.5 text-[11px] font-bold text-primary border border-primary rounded-lg hover:bg-primary/5 transition">View Listing</a>'+
+          '<a href="property_detail_v4.html?id='+p.id+'" onclick="event.stopPropagation()" class="flex-1 text-center py-1.5 text-[11px] font-bold text-primary border border-primary rounded-lg hover:bg-primary/5 transition">'+T('cmp.viewListing','View Listing')+'</a>'+
           '<button title="Save" class="flex items-center justify-center px-2 py-1.5 text-gray-400 dark:text-gray-600 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-primary hover:text-primary transition"><span class="material-symbols-outlined" style="font-size:14px">bookmark_border</span></button>'+
         '</div>'+
       '</div>';

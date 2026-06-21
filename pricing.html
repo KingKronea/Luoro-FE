@@ -86,7 +86,7 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
 
     <!-- Normal -->
     <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5 flex flex-col">
-      <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-2">Normal</p>
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-2"><span data-i18n="lp.28">Normal</span></p>
       <p class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-0" data-i18n="price.free">Free</p>
       <p class="text-xs text-[#9ca3af] mb-5" data-i18n="price.forever">forever</p>
       <ul class="space-y-2.5 text-sm text-[#6b7280] dark:text-[#9ca3af] flex-1 mb-6">
@@ -106,7 +106,7 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
         <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Plus</p>
         <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary">plus</span>
       </div>
-      <p class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-0">€4.99</p>
+      <p class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-0" data-price-tier="plus">€4.99</p>
       <p class="text-xs text-[#9ca3af] mb-5" data-i18n="price.perMonth">/ month</p>
       <ul class="space-y-2.5 text-sm text-[#6b7280] dark:text-[#9ca3af] flex-1 mb-6">
         <li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.f.10listings">10 active listings</span></li>
@@ -126,7 +126,7 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
         <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Pro</p>
         <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary">pro</span>
       </div>
-      <p class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-0">€14.99</p>
+      <p class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-0" data-price-tier="pro">€14.99</p>
       <p class="text-xs text-[#9ca3af] mb-5" data-i18n="price.perMonth">/ month</p>
       <ul class="space-y-2.5 text-sm text-[#6b7280] dark:text-[#9ca3af] flex-1 mb-6">
         <li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.f.15listings">15 active listings</span></li>
@@ -142,10 +142,10 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
     <!-- Premium -->
     <div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5 flex flex-col">
       <div class="flex items-center gap-2 mb-2">
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]">Premium</p>
-        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary">verified</span>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af]"><span data-i18n="calc.r_premium">Premium</span></p>
+        <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(37,99,235,0.1)] text-primary" data-i18n="pr.verifiedBadge">verified</span>
       </div>
-      <p class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-0">€29.99</p>
+      <p class="text-[28px] font-extrabold text-gray-900 dark:text-white mb-0" data-price-tier="premium">€29.99</p>
       <p class="text-xs text-[#9ca3af] mb-5" data-i18n="price.perMonth">/ month</p>
       <ul class="space-y-2.5 text-sm text-[#6b7280] dark:text-[#9ca3af] flex-1 mb-6">
         <li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.f.25listings">25 active listings</span></li>
@@ -173,22 +173,22 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
         <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-2 block" data-i18n="price.numSlots">Number of Listing Slots</label>
         <div class="relative">
           <select id="agency-slots" onchange="calcAgency()" class="w-full h-[42px] px-3 bg-white dark:bg-[#1a1a1a] border border-[#d1d5db] dark:border-[#3a3a3a] rounded-[6px] text-sm font-semibold text-gray-900 dark:text-white focus:border-[#6b7280] dark:focus:border-[#737373] focus:outline-none appearance-none pr-8">
-            <option value="20">20 slots</option>
-            <option value="30">30 slots</option>
-            <option value="40">40 slots</option>
-            <option value="50" selected>50 slots</option>
-            <option value="60">60 slots</option>
-            <option value="70">70 slots</option>
-            <option value="80">80 slots</option>
-            <option value="90">90 slots</option>
-            <option value="100">100 slots</option>
-            <option value="150">150 slots</option>
-            <option value="200">200 slots</option>
-            <option value="250">250 slots</option>
-            <option value="300">300 slots</option>
-            <option value="400">400 slots</option>
-            <option value="500">500 slots</option>
-            <option value="750">750 slots</option>
+            <option value="20" data-i18n="agd.slot_20">20 slots</option>
+            <option value="30" data-i18n="agd.slot_30">30 slots</option>
+            <option value="40" data-i18n="agd.slot_40">40 slots</option>
+            <option value="50" selected data-i18n="agd.slot_50">50 slots</option>
+            <option value="60" data-i18n="agd.slot_60">60 slots</option>
+            <option value="70" data-i18n="agd.slot_70">70 slots</option>
+            <option value="80" data-i18n="agd.slot_80">80 slots</option>
+            <option value="90" data-i18n="agd.slot_90">90 slots</option>
+            <option value="100" data-i18n="agd.slot_100">100 slots</option>
+            <option value="150" data-i18n="agd.slot_150">150 slots</option>
+            <option value="200" data-i18n="agd.slot_200">200 slots</option>
+            <option value="250" data-i18n="agd.slot_250">250 slots</option>
+            <option value="300" data-i18n="agd.slot_300">300 slots</option>
+            <option value="400" data-i18n="agd.slot_400">400 slots</option>
+            <option value="500" data-i18n="agd.slot_500">500 slots</option>
+            <option value="750" data-i18n="agd.slot_750">750 slots</option>
             <option value="1000">1,000 slots</option>
           </select>
           <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-[#6b7280] text-sm pointer-events-none">expand_more</span>
@@ -230,14 +230,14 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
       <div class="grid sm:grid-cols-2 gap-3">
         <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.af.60day">60-day listing duration</span></div>
         <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.af.rotations">Unlimited rotations</span></div>
-        <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> No competitor ads</div>
+        <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span><span data-i18n="agdj.noCompetitorAds">No competitor ads</span></div>
         <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.af.teamAnalytics">Full funnel team analytics</span></div>
         <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.af.crm">CRM tools</span></div>
         <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.af.profile">Agency profile page</span></div>
         <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.af.branded">Branded listings</span></div>
         <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.af.reports">Performance reports</span></div>
         <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.af.commission">Commission badges</span></div>
-        <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> Floor planner</div>
+        <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span><span data-i18n="price.f.floorPlanner">Floor planner</span></div>
         <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.af.subAccounts">Sub-accounts (based on slots)</span></div>
         <div class="flex items-start gap-2 text-sm text-[#6b7280] dark:text-[#9ca3af]"><span class="material-symbols-outlined text-primary text-sm mt-0.5">check</span> <span data-i18n="price.af.boostCredits">Free boost credits (based on slots)</span></div>
       </div>
@@ -259,12 +259,12 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
         <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="price.regBucharest">Bucharest</p>
         <div class="flex items-center justify-center gap-4 mt-3">
           <div>
-            <p class="text-lg font-extrabold text-gray-900 dark:text-white">€22</p>
+            <p class="text-lg font-extrabold text-gray-900 dark:text-white" data-price-boost="boost:A">€22</p>
             <p class="text-[10px] text-[#9ca3af]" data-i18n="price.days15">15 days</p>
           </div>
           <div class="w-px h-8 bg-[#e5e7eb] dark:bg-[#333]"></div>
           <div>
-            <p class="text-lg font-extrabold text-gray-900 dark:text-white">€36</p>
+            <p class="text-lg font-extrabold text-gray-900 dark:text-white" data-price-boost="extra:A">€36</p>
             <p class="text-[10px] text-[#9ca3af]" data-i18n="price.days30">30 days</p>
           </div>
         </div>
@@ -273,12 +273,12 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
         <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="price.regMajor">Major Cities</p>
         <div class="flex items-center justify-center gap-4 mt-3">
           <div>
-            <p class="text-lg font-extrabold text-gray-900 dark:text-white">€14</p>
+            <p class="text-lg font-extrabold text-gray-900 dark:text-white" data-price-boost="boost:B">€14</p>
             <p class="text-[10px] text-[#9ca3af]" data-i18n="price.days15">15 days</p>
           </div>
           <div class="w-px h-8 bg-[#e5e7eb] dark:bg-[#333]"></div>
           <div>
-            <p class="text-lg font-extrabold text-gray-900 dark:text-white">€24</p>
+            <p class="text-lg font-extrabold text-gray-900 dark:text-white" data-price-boost="extra:B">€24</p>
             <p class="text-[10px] text-[#9ca3af]" data-i18n="price.days30">30 days</p>
           </div>
         </div>
@@ -287,12 +287,12 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
         <p class="text-[11px] font-semibold uppercase tracking-wider text-[#6b7280] dark:text-[#9ca3af] mb-1" data-i18n="price.regRest">Rest of Romania</p>
         <div class="flex items-center justify-center gap-4 mt-3">
           <div>
-            <p class="text-lg font-extrabold text-gray-900 dark:text-white">€8</p>
+            <p class="text-lg font-extrabold text-gray-900 dark:text-white" data-price-boost="boost:C">€8</p>
             <p class="text-[10px] text-[#9ca3af]" data-i18n="price.days15">15 days</p>
           </div>
           <div class="w-px h-8 bg-[#e5e7eb] dark:bg-[#333]"></div>
           <div>
-            <p class="text-lg font-extrabold text-gray-900 dark:text-white">€14</p>
+            <p class="text-lg font-extrabold text-gray-900 dark:text-white" data-price-boost="extra:C">€14</p>
             <p class="text-[10px] text-[#9ca3af]" data-i18n="price.days30">30 days</p>
           </div>
         </div>
@@ -314,12 +314,12 @@ html.dark ::-webkit-scrollbar-thumb { background: #333; }
           </tr>
         </thead>
         <tbody class="text-[#6b7280] dark:text-[#9ca3af]">
-          <tr class="border-b border-[#e5e7eb] dark:border-[#222]"><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">1</td><td class="px-5 py-3" data-i18n="price.tier1">Studios in smaller cities</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white">€0.49</td></tr>
-          <tr class="border-b border-[#e5e7eb] dark:border-[#222]"><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">2</td><td class="px-5 py-3" data-i18n="price.tier2">2–3 room smaller cities, studios major cities</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white">€0.99</td></tr>
-          <tr class="border-b border-[#e5e7eb] dark:border-[#222]"><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">3</td><td class="px-5 py-3" data-i18n="price.tier3">2–3 room major cities, small apts Bucharest</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white">€1.49</td></tr>
-          <tr class="border-b border-[#e5e7eb] dark:border-[#222]"><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">4</td><td class="px-5 py-3" data-i18n="price.tier4">4+ room major cities, 2–3 room Bucharest</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white">€1.99</td></tr>
-          <tr class="border-b border-[#e5e7eb] dark:border-[#222]"><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">5</td><td class="px-5 py-3" data-i18n="price.tier5">4+ room Bucharest, houses Bucharest</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white">€2.49</td></tr>
-          <tr><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">6</td><td class="px-5 py-3" data-i18n="price.tier6">Villas, penthouses, luxury, premium land</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white">€3.00</td></tr>
+          <tr class="border-b border-[#e5e7eb] dark:border-[#222]"><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">1</td><td class="px-5 py-3" data-i18n="price.tier1">Studios in smaller cities</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white" data-price-ext="1">€0.49</td></tr>
+          <tr class="border-b border-[#e5e7eb] dark:border-[#222]"><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">2</td><td class="px-5 py-3" data-i18n="price.tier2">2–3 room smaller cities, studios major cities</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white" data-price-ext="2">€0.99</td></tr>
+          <tr class="border-b border-[#e5e7eb] dark:border-[#222]"><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">3</td><td class="px-5 py-3" data-i18n="price.tier3">2–3 room major cities, small apts Bucharest</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white" data-price-ext="3">€1.49</td></tr>
+          <tr class="border-b border-[#e5e7eb] dark:border-[#222]"><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">4</td><td class="px-5 py-3" data-i18n="price.tier4">4+ room major cities, 2–3 room Bucharest</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white" data-price-ext="4">€1.99</td></tr>
+          <tr class="border-b border-[#e5e7eb] dark:border-[#222]"><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">5</td><td class="px-5 py-3" data-i18n="price.tier5">4+ room Bucharest, houses Bucharest</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white" data-price-ext="5">€2.49</td></tr>
+          <tr><td class="px-5 py-3 font-medium text-gray-900 dark:text-white">6</td><td class="px-5 py-3" data-i18n="price.tier6">Villas, penthouses, luxury, premium land</td><td class="px-5 py-3 text-right font-bold text-gray-900 dark:text-white" data-price-ext="6">€3.00</td></tr>
         </tbody>
       </table>
     </div>
@@ -412,7 +412,12 @@ function calcAgency() {
 }
 
 calcAgency();
+// Single source of truth: once data/pricing.js is loaded, use its slot matrix.
+document.addEventListener('DOMContentLoaded', function(){
+  if(window.IMOBIRO && IMOBIRO.pricing && IMOBIRO.pricing.agencySlots){ agencyPricing = IMOBIRO.pricing.agencySlots; calcAgency(); }
+});
 </script>
+<script>document.write('<scr'+'ipt src="data/pricing.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script src="checkout.js"></script>
 <script>
 // Wire personal plan CTAs to the (test-mode) checkout

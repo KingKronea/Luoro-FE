@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Imobiro – Admin / Moderator Dashboard</title>
+<title data-i18n="adm.docTitle">Imobiro – Admin / Moderator Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -88,7 +88,7 @@ html.dark .fpill:not(.active) { border-color:#374151; color:#9ca3af; }
     <!-- Global search -->
     <div class="hidden md:flex items-center gap-2 px-3 h-9 rounded-lg border border-[#e5e7eb] dark:border-[#222] bg-[#F3F4F6] dark:bg-[#111] w-64">
       <span class="material-symbols-outlined text-[#6b7280] text-lg">search</span>
-      <input id="global-search" oninput="globalSearch(this.value)" placeholder="Search listings, users, agencies…" class="bg-transparent border-0 outline-none text-sm w-full p-0 focus:ring-0"/>
+      <input id="global-search" oninput="globalSearch(this.value)" data-i18n-placeholder="adm.searchGlobal" placeholder="Search listings, users, agencies…" class="bg-transparent border-0 outline-none text-sm w-full p-0 focus:ring-0"/>
     </div>
     <select data-lang-selector onchange="setLang(this.value)" class="h-9 px-2 pr-7 rounded-lg border border-[#e5e7eb] dark:border-[#222] bg-transparent text-xs text-[#6b7280] dark:text-[#9ca3af] focus:outline-none focus:border-[#2563EB] cursor-pointer appearance-none"><option value="ro">Română</option><option value="en">English</option><option value="de">Deutsch</option><option value="hu">Magyar</option><option value="it">Italiano</option><option value="fr">Français</option></select>
 <button onclick="toggleDark()" class="w-9 h-9 flex items-center justify-center rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition">
@@ -283,7 +283,7 @@ html.dark .fpill:not(.active) { border-color:#374151; color:#9ca3af; }
           <button class="fpill" data-ufilter="flagged" onclick="setUserFilter('flagged')"><span data-i18n="adm.flagged">Flagged</span></button>
           <div class="ml-auto flex items-center gap-2 px-3 h-9 rounded-lg border border-[#e5e7eb] dark:border-[#222] bg-white dark:bg-[#1a1a1a]">
             <span class="material-symbols-outlined text-[#6b7280] text-lg">search</span>
-            <input id="user-search" oninput="renderUsers()" placeholder="Search name / email" class="bg-transparent border-0 outline-none text-sm p-0 focus:ring-0 w-40"/>
+            <input id="user-search" oninput="renderUsers()" data-i18n-placeholder="adm.searchUser" placeholder="Search name / email" class="bg-transparent border-0 outline-none text-sm p-0 focus:ring-0 w-40"/>
           </div>
         </div>
         <div class="mt-5 bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl overflow-hidden">
@@ -371,7 +371,7 @@ html.dark .fpill:not(.active) { border-color:#374151; color:#9ca3af; }
 (function(){
 "use strict";
 function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
-function _admRerender(){ ["renderOverview","renderOverviewCharts","renderModeration","renderApproval","renderDupes","renderStale","renderUsers","renderAgencies"].forEach(function(fn){ try{ if(typeof window[fn]==="function") window[fn](); }catch(e){} }); }
+function _admRerender(){ ["renderOverview","renderOverviewCharts","renderModeration","renderApproval","renderDupes","renderStale","renderUsers","renderAgencies","renderRuleToggles"].forEach(function(fn){ try{ if(typeof window[fn]==="function") window[fn](); }catch(e){} }); }
 window.addEventListener("imobiro:langchange", _admRerender);
 window.addEventListener("load", function(){ setTimeout(_admRerender,0); });
 
@@ -469,11 +469,15 @@ var REPORTS=[];
       id:'R'+(1000+i), propId:p.id, reason:reason, count:count,
       reporter:REPORTERS[i%REPORTERS.length], date:'2026-06-'+String(12-(i%11)).padStart(2,'0'),
       status:st,
-      note:['Listed at €'+p.price+' but the same flat is €40k more everywhere else.','Called the number, said the place was rented two months ago.','These interior photos appear on three other listings.','No answer at the listed phone, address does not match the map pin.','Looks like a copy-paste of another agency\'s ad.'][i%5]
+      noteIdx:(i%5), notePrice:p.price
     });
   });
 })();
 function openReports(){ return REPORTS.filter(function(r){return r.status==='open';}); }
+function _reasonLabel(k){ var r=REASONS.find(function(x){return x.k===k;}); return r?r.label:k; }
+var _NOTE_KEYS=['admj.note_overpriced','admj.note_rented','admj.note_dupePhotos','admj.note_noAnswer','admj.note_copypaste'];
+var _NOTE_EN=['Listed at \u20ac{price} but the same flat is \u20ac40k more everywhere else.','Called the number, said the place was rented two months ago.','These interior photos appear on three other listings.','No answer at the listed phone, address does not match the map pin.','Looks like a copy-paste of another agency\u2019s ad.'];
+function reportNote(r){ var i=r.noteIdx||0; return T(_NOTE_KEYS[i], _NOTE_EN[i]).replace('{price}', r.notePrice); }
 
 // ── APPROVAL QUEUE ──────────────────────────────────────────────────
 var APPROVALS = PROPS.filter(function(p){ return (p.id*13)%7 < 2; }).slice(0,9).map(function(p){
@@ -542,13 +546,13 @@ function thumb(p,size){ size=size||'w-16 h-12'; return '<div class="'+size+' rou
 function propLink(p){ return 'property_detail_v1.html?id='+p.id; }
 
 // ─── OVERVIEW ───
-function renderOverview(){
-  document.getElementById('ov-date').textContent=TODAY.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+window.renderOverview=function(){
+  document.getElementById('ov-date').textContent=TODAY.toLocaleDateString(({ro:'ro-RO',en:'en-GB',de:'de-DE',hu:'hu-HU',it:'it-IT',fr:'fr-FR'})[getLang()]||'ro-RO',{day:'numeric',month:'long',year:'numeric'});
   var kpis=[
-    {label:'Live listings', val:PROPS.length, icon:'home_work', tone:'primary', sub:'+'+APPROVALS.length+' pending'},
-    {label:'Open reports', val:openReports().length, icon:'flag', tone:'danger', sub:'across '+openReports().length+' listings'},
-    {label:'Duplicate groups', val:DUPES.length, icon:'content_copy', tone:'warn', sub:DUPES.filter(function(d){return d.kind==='scam';}).length+' possible scams'},
-    {label:'Stale (90d+)', val:staleList(90).length, icon:'hourglass_bottom', tone:'warn', sub:'need review'},
+    {label:T('admj.liveListings','Live listings'), val:PROPS.length, icon:'home_work', tone:'primary', sub:'+'+APPROVALS.length+' '+T('admj.pendingWord','pending')},
+    {label:T('admj.openReports','Open reports'), val:openReports().length, icon:'flag', tone:'danger', sub:T('admj.acrossWord','across')+' '+openReports().length+' '+T('admj.listingsLc','listings')},
+    {label:T('admj.dupeGroups','Duplicate groups'), val:DUPES.length, icon:'content_copy', tone:'warn', sub:DUPES.filter(function(d){return d.kind==='scam';}).length+' '+T('admj.possibleScamsWord','possible scams')},
+    {label:T('admj.stale90','Stale (90d+)'), val:staleList(90).length, icon:'hourglass_bottom', tone:'warn', sub:T('admj.needReview','need review')},
   ];
   document.getElementById('kpi-grid').innerHTML=kpis.map(function(k){
     var tones={primary:'#2563EB',danger:'#dc2626',warn:'#d97706',ok:'#059669'};
@@ -562,7 +566,7 @@ function renderOverview(){
   // attention queue
   var oq=[];
   openReports().slice(0,4).forEach(function(r){ var p=PROP_BY_ID[r.propId]; oq.push({icon:r.reason.icon,tone:'danger',text:'<b>'+esc(T('admj.reason_'+r.reason.k,r.reason.label))+'</b> · '+esc(p?p.title:('#'+r.propId)),act:'moderation'}); });
-  DUPES.slice(0,2).forEach(function(d){ oq.push({icon:'content_copy',tone:'warn',text:(d.kind==='scam'?'<b>Possible scam</b>':'<b>Duplicate group</b>')+' · '+d.items.length+' listings',act:'duplicates'}); });
+  DUPES.slice(0,2).forEach(function(d){ oq.push({icon:'content_copy',tone:'warn',text:(d.kind==='scam'?'<b>'+esc(T('admj.possibleScam','Possible scam'))+'</b>':'<b>'+esc(T('admj.dupeGroup','Duplicate group'))+'</b>')+' · '+d.items.length+' '+T('admj.listingsLc','listings'),act:'duplicates'}); });
   document.getElementById('ov-queue').innerHTML=oq.map(function(o){
     var tones={danger:'#dc2626',warn:'#d97706'};
     return '<div class="q-row flex items-center gap-3 p-2.5 rounded-lg border border-[#e5e7eb] dark:border-[#222] cursor-pointer" onclick="switchSection(\''+o.act+'\')">'+
@@ -574,9 +578,9 @@ function renderOverview(){
   // recent activity (resolved/dismissed)
   var acts=REPORTS.filter(function(r){return r.status!=='open';}).map(function(r){
     var p=PROP_BY_ID[r.propId];
-    return {ok:r.status==='resolved', text:(r.status==='resolved'?'Removed':'Dismissed report on')+' '+esc(p?p.title:('#'+r.propId)), reason:T('admj.reason_'+r.reason.k,r.reason.label), date:r.date};
+    return {ok:r.status==='resolved', text:(r.status==='resolved'?T('admj.removed','Removed'):T('admj.dismissedReportOn','Dismissed report on'))+' '+esc(p?p.title:('#'+r.propId)), reason:T('admj.reason_'+r.reason.k,r.reason.label), date:r.date};
   });
-  acts.unshift({ok:true,text:'Verified Imodava Estate agency',reason:T('admj.manualVerif','Manual verification'),date:'2026-06-12'});
+  acts.unshift({ok:true,text:T('admj.verifiedAgencyMsg','Verified {name} agency').replace('{name}','Imodava Estate'),reason:T('admj.manualVerif','Manual verification'),date:'2026-06-12'});
   document.getElementById('ov-activity').innerHTML=acts.slice(0,6).map(function(a){
     return '<div class="flex items-start gap-3">'+
       '<span class="material-symbols-outlined text-base mt-0.5" style="color:'+(a.ok?'#059669':'#6b7280')+'">'+(a.ok?'task_alt':'do_not_disturb_on')+'</span>'+
@@ -585,7 +589,7 @@ function renderOverview(){
   }).join('');
   renderOverviewCharts();
 }
-function renderOverviewCharts(){
+window.renderOverviewCharts=function(){
   // line chart — new listings last 14 days (deterministic)
   var el=document.getElementById('chart-listings'); if(!el) return;
   var n=14, vals=[]; for(var i=0;i<n;i++){ vals.push(6+Math.round(hash(i+3)*22)); }
@@ -600,16 +604,16 @@ function renderOverviewCharts(){
   svg+='<path d="'+area+'" fill="rgba(37,99,235,0.10)"/>';
   svg+='<path d="'+line+'" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
   pts.forEach(function(p){ svg+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="#2563EB"/>'; });
-  svg+='<text x="'+pad+'" y="'+(H-6)+'" font-size="10" fill="'+txt+'">14d ago</text>';
-  svg+='<text x="'+(W-pad)+'" y="'+(H-6)+'" font-size="10" fill="'+txt+'" text-anchor="end">today</text>';
+  svg+='<text x="'+pad+'" y="'+(H-6)+'" font-size="10" fill="'+txt+'">'+T('admj.daysAgo14','14d ago')+'</text>';
+  svg+='<text x="'+(W-pad)+'" y="'+(H-6)+'" font-size="10" fill="'+txt+'" text-anchor="end">'+T('admj.todayWord','today')+'</text>';
   svg+='</svg>'; el.innerHTML=svg;
 
   // reasons bars
-  var rc={}; openReports().forEach(function(r){ rc[r.reason.label]=(rc[r.reason.label]||0)+1; });
+  var rc={}; openReports().forEach(function(r){ rc[r.reason.k]=(rc[r.reason.k]||0)+1; });
   var entries=Object.keys(rc).map(function(k){return [k,rc[k]];}).sort(function(a,b){return b[1]-a[1];});
   var rmax=Math.max.apply(null,entries.map(function(e){return e[1];}))||1;
   document.getElementById('chart-reasons').innerHTML=entries.map(function(e){
-    return '<div><div class="flex items-center justify-between text-xs mb-1"><span class="text-[#6b7280] dark:text-[#9ca3af]">'+esc(T(e[0],e[0]))+'</span><span class="font-bold">'+e[1]+'</span></div>'+
+    return '<div><div class="flex items-center justify-between text-xs mb-1"><span class="text-[#6b7280] dark:text-[#9ca3af]">'+esc(T('admj.reason_'+e[0], _reasonLabel(e[0])))+'</span><span class="font-bold">'+e[1]+'</span></div>'+
       '<div class="h-2 rounded-full bg-[#F3F4F6] dark:bg-[#1a1a1a] overflow-hidden"><div class="h-full rounded-full bg-[#2563EB]" style="width:'+(e[1]/rmax*100)+'%"></div></div></div>';
   }).join('') || '<p class="text-sm text-[#6b7280]">'+T('admj.noOpenReports','No open reports.')+'</p>';
 }
@@ -630,11 +634,11 @@ window.renderModeration=function(){
   document.getElementById('mf-open').textContent=openReports().length;
   document.getElementById('nav-reports-count').textContent=openReports().length;
   var c=document.getElementById('mod-list');
-  if(!list.length){ c.innerHTML='<div class="text-center py-16 text-[#6b7280]"><span class="material-symbols-outlined text-4xl">inbox</span><p class="mt-2 text-sm">Nothing here.</p></div>'; return; }
+  if(!list.length){ c.innerHTML='<div class="text-center py-16 text-[#6b7280]"><span class="material-symbols-outlined text-4xl">inbox</span><p class="mt-2 text-sm">'+T('admj.nothingHere','Nothing here.')+'</p></div>'; return; }
   c.innerHTML=list.map(function(r){
-    var p=PROP_BY_ID[r.propId]||{title:'Listing #'+r.propId,price:'—',photo:''};
+    var p=PROP_BY_ID[r.propId]||{title:T('admj.listingHash','Listing #')+r.propId,price:'—',photo:''};
     var sevTone=r.reason.sev>=4?'danger':(r.reason.sev>=3?'warn':'muted');
-    var statusChip=r.status==='open'?badge('Open','danger'):(r.status==='resolved'?badge('Resolved','ok'):badge('Dismissed','muted'));
+    var statusChip=r.status==='open'?badge(T('adm.open','Open'),'danger'):(r.status==='resolved'?badge(T('adm.resolved','Resolved'),'ok'):badge(T('adm.dismissed','Dismissed'),'muted'));
     return '<div class="q-row bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4">'+
       '<div class="flex items-start gap-4">'+
         thumb(p,'w-20 h-16')+
@@ -642,20 +646,20 @@ window.renderModeration=function(){
           '<div class="flex items-center gap-2 flex-wrap">'+
             '<span class="material-symbols-outlined text-lg" style="color:'+(r.reason.sev>=4?'#dc2626':r.reason.sev>=3?'#d97706':'#6b7280')+'">'+r.reason.icon+'</span>'+
             '<span class="font-bold text-sm">'+esc(T('admj.reason_'+r.reason.k,r.reason.label))+'</span>'+
-            badge(r.count+'×'+' report'+(r.count>1?'s':''), sevTone)+statusChip+
+            badge(r.count+'× '+T(r.count>1?'admj.reportsWord':'admj.reportWord', r.count>1?'reports':'report'), sevTone)+statusChip+
           '</div>'+
           '<div class="text-sm mt-1.5"><a href="'+propLink(p)+'" class="font-semibold hover:text-[#2563EB] transition">'+esc(p.title)+'</a> '+
             '<span class="text-[#6b7280] dark:text-[#9ca3af]">· '+esc(p.price)+' · '+esc(agencyName(p.agencyId))+'</span></div>'+
-          '<div class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-1.5 italic">“'+esc(r.note)+'”</div>'+
-          '<div class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-1.5">Reported by '+esc(r.reporter)+' · '+r.date+'</div>'+
+          '<div class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-1.5 italic">“'+esc(reportNote(r))+'”</div>'+
+          '<div class="text-xs text-[#6b7280] dark:text-[#9ca3af] mt-1.5">'+T('admj.reportedBy','Reported by')+' '+esc(r.reporter)+' · '+r.date+'</div>'+
         '</div>'+
       '</div>'+
       (r.status==='open' ? (
       '<div class="flex items-center gap-2 mt-3 pt-3 border-t border-[#e5e7eb] dark:border-[#222] flex-wrap">'+
-        '<button onclick="openReview(\''+r.id+'\')" class="px-3 h-8 rounded-lg border border-[#e5e7eb] dark:border-[#374151] text-xs font-medium hover:border-[#2563EB] hover:text-[#2563EB] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">visibility</span> Review</button>'+
-        '<button onclick="resolveReport(\''+r.id+'\',\'remove\')" class="px-3 h-8 rounded-lg text-xs font-bold bg-[#dc2626] text-white hover:opacity-90 transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">delete</span> Remove listing</button>'+
-        '<button onclick="resolveReport(\''+r.id+'\',\'warn\')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#d97706] text-[#d97706] hover:bg-[rgba(245,158,11,0.1)] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">warning</span> Warn poster</button>'+
-        '<button onclick="resolveReport(\''+r.id+'\',\'dismiss\')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#6b7280] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">do_not_disturb_on</span> Dismiss</button>'+
+        '<button onclick="openReview(\''+r.id+'\')" class="px-3 h-8 rounded-lg border border-[#e5e7eb] dark:border-[#374151] text-xs font-medium hover:border-[#2563EB] hover:text-[#2563EB] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">visibility</span> '+T('admj.reviewBtn','Review')+'</button>'+
+        '<button onclick="resolveReport(\''+r.id+'\',\'remove\')" class="px-3 h-8 rounded-lg text-xs font-bold bg-[#dc2626] text-white hover:opacity-90 transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">delete</span> '+T('admj.removeListing','Remove listing')+'</button>'+
+        '<button onclick="resolveReport(\''+r.id+'\',\'warn\')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#d97706] text-[#d97706] hover:bg-[rgba(245,158,11,0.1)] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">warning</span> '+T('admj.warnPoster','Warn poster')+'</button>'+
+        '<button onclick="resolveReport(\''+r.id+'\',\'dismiss\')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#6b7280] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">do_not_disturb_on</span> '+T('admj.dismiss','Dismiss')+'</button>'+
       '</div>') : '')+
     '</div>';
   }).join('');
@@ -676,23 +680,23 @@ window.openReview=function(rid){
       '<button onclick="closeReview()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center"><span class="material-symbols-outlined text-lg">close</span></button>'+
     '</div>'+
     '<div class="p-5">'+
-      '<div class="flex items-center gap-2 flex-wrap mb-1">'+commissionBadge(p.commission)+(p.verified?badge('Verified owner','ok'):badge('Unverified','muted'))+'</div>'+
-      '<h3 class="text-lg font-bold">'+esc(p.title||'Listing')+'</h3>'+
+      '<div class="flex items-center gap-2 flex-wrap mb-1">'+commissionBadge(p.commission)+(p.verified?badge(T('admj.verifiedOwner','Verified owner'),'ok'):badge(T('admj.unverified','Unverified'),'muted'))+'</div>'+
+      '<h3 class="text-lg font-bold">'+esc(p.title||T('admj.listingWord','Listing'))+'</h3>'+
       '<p class="text-sm text-[#6b7280] dark:text-[#9ca3af]">'+esc(p.address||'')+' · '+esc(p.price||'')+'</p>'+
       '<div class="grid grid-cols-3 gap-2 mt-4 text-center">'+
-        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold" style="color:'+scoreColor(p.score)+'">'+p.score+'%</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">Completeness</div></div>'+
-        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold">'+p.dom+'</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">Days listed</div></div>'+
-        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold">'+others.length+'</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">Reports</div></div>'+
+        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold" style="color:'+scoreColor(p.score)+'">'+p.score+'%</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">'+T('admj.completeness','Completeness')+'</div></div>'+
+        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold">'+p.dom+'</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">'+T('admj.daysListed','Days listed')+'</div></div>'+
+        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold">'+others.length+'</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">'+T('admj.reports','Reports')+'</div></div>'+
       '</div>'+
-      '<div class="mt-4 text-xs font-semibold uppercase tracking-wider text-[#6b7280]">Report history</div>'+
+      '<div class="mt-4 text-xs font-semibold uppercase tracking-wider text-[#6b7280]">'+T('admj.reportHistory','Report history')+'</div>'+
       '<div class="mt-2 space-y-2 max-h-40 overflow-y-auto">'+others.map(function(x){
-        return '<div class="text-sm p-2.5 rounded-lg border border-[#e5e7eb] dark:border-[#222]"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm" style="color:#d97706">'+x.reason.icon+'</span><b>'+esc(x.reason.label)+'</b> <span class="text-xs text-[#6b7280]">· '+x.date+'</span></div><div class="text-[#6b7280] dark:text-[#9ca3af] mt-1 italic">“'+esc(x.note)+'”</div></div>';
+        return '<div class="text-sm p-2.5 rounded-lg border border-[#e5e7eb] dark:border-[#222]"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm" style="color:#d97706">'+x.reason.icon+'</span><b>'+esc(T('admj.reason_'+x.reason.k,x.reason.label))+'</b> <span class="text-xs text-[#6b7280]">· '+x.date+'</span></div><div class="text-[#6b7280] dark:text-[#9ca3af] mt-1 italic">“'+esc(reportNote(x))+'”</div></div>';
       }).join('')+'</div>'+
       '<div class="flex items-center gap-2 mt-5">'+
-        '<button onclick="resolveReport(\''+r.id+'\',\'remove\')" class="flex-1 h-10 rounded-lg text-sm font-bold bg-[#dc2626] text-white hover:opacity-90 transition">Remove listing</button>'+
-        '<button onclick="resolveReport(\''+r.id+'\',\'dismiss\')" class="flex-1 h-10 rounded-lg text-sm font-medium border border-[#e5e7eb] dark:border-[#374151] hover:border-[#6b7280] transition">Dismiss</button>'+
+        '<button onclick="resolveReport(\''+r.id+'\',\'remove\')" class="flex-1 h-10 rounded-lg text-sm font-bold bg-[#dc2626] text-white hover:opacity-90 transition">'+T('admj.removeListing','Remove listing')+'</button>'+
+        '<button onclick="resolveReport(\''+r.id+'\',\'dismiss\')" class="flex-1 h-10 rounded-lg text-sm font-medium border border-[#e5e7eb] dark:border-[#374151] hover:border-[#6b7280] transition">'+T('admj.dismiss','Dismiss')+'</button>'+
       '</div>'+
-      '<a href="'+propLink(p)+'" target="_blank" class="block text-center text-xs text-[#2563EB] mt-3 hover:underline">Open full listing in new tab ↗</a>'+
+      '<a href="'+propLink(p)+'" target="_blank" class="block text-center text-xs text-[#2563EB] mt-3 hover:underline">'+T('admj.openFullListing','Open full listing in new tab ↗')+'</a>'+
     '</div>';
   document.getElementById('review-modal').classList.remove('hidden');
 };
@@ -701,26 +705,26 @@ window.closeReview=function(){ document.getElementById('review-modal').classList
 // ─── APPROVAL ───
 window.renderApproval=function(){
   var c=document.getElementById('approval-list');
-  if(!APPROVALS.length){ c.innerHTML='<div class="text-center py-16 text-[#6b7280]"><span class="material-symbols-outlined text-4xl">task_alt</span><p class="mt-2 text-sm">Queue empty — all caught up.</p></div>'; document.getElementById('nav-approval-count').textContent=0; return; }
+  if(!APPROVALS.length){ c.innerHTML='<div class="text-center py-16 text-[#6b7280]"><span class="material-symbols-outlined text-4xl">task_alt</span><p class="mt-2 text-sm">'+T('admj.queueEmpty','Queue empty — all caught up.')+'</p></div>'; document.getElementById('nav-approval-count').textContent=0; return; }
   c.innerHTML=APPROVALS.map(function(p){
     var missing=[];
     if(p.score<100){ ['photos<4','floor plan','energy class','HOA fee'].forEach(function(){}); }
     return '<div class="q-row bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-4 flex items-start gap-4" id="appr-'+p.id+'">'+
       thumb(p,'w-24 h-20')+
       '<div class="flex-1 min-w-0">'+
-        '<div class="flex items-center gap-2 flex-wrap">'+badge(p.mode==='rent'?'For Rent':'For Sale',p.mode==='rent'?'rent':'sale')+commissionBadge(p.commission)+(p.verified?badge('Verified owner','ok'):'')+'</div>'+
+        '<div class="flex items-center gap-2 flex-wrap">'+badge(p.mode==='rent'?T('admj.forRent','For Rent'):T('admj.forSale','For Sale'),p.mode==='rent'?'rent':'sale')+commissionBadge(p.commission)+(p.verified?badge(T('admj.verifiedOwner','Verified owner'),'ok'):'')+'</div>'+
         '<div class="font-bold text-sm mt-1.5">'+esc(p.title)+'</div>'+
-        '<div class="text-sm text-[#6b7280] dark:text-[#9ca3af]">'+esc(p.price)+' · '+esc(p.address)+' · '+esc(p.owner==='owner'?'Owner-direct':agencyName(p.agencyId))+'</div>'+
+        '<div class="text-sm text-[#6b7280] dark:text-[#9ca3af]">'+esc(p.price)+' · '+esc(p.address)+' · '+esc(p.owner==='owner'?T('admj.ownerDirect','Owner-direct'):agencyName(p.agencyId))+'</div>'+
         '<div class="flex items-center gap-3 mt-2">'+
           '<div class="flex items-center gap-1.5"><div class="w-24 h-1.5 rounded-full bg-[#F3F4F6] dark:bg-[#1a1a1a] overflow-hidden"><div class="h-full rounded-full" style="width:'+p.score+'%;background:'+scoreColor(p.score)+'"></div></div>'+
-            '<span class="text-xs font-bold" style="color:'+scoreColor(p.score)+'">'+p.score+'% complete</span></div>'+
-          '<span class="text-xs text-[#6b7280]">'+(p.photos.length||0)+' photos</span>'+
+            '<span class="text-xs font-bold" style="color:'+scoreColor(p.score)+'">'+p.score+'% '+T('admj.completeSuffix','complete')+'</span></div>'+
+          '<span class="text-xs text-[#6b7280]">'+(p.photos.length||0)+' '+T('admj.photosWord','photos')+'</span>'+
         '</div>'+
       '</div>'+
       '<div class="flex flex-col gap-2 shrink-0">'+
-        '<button onclick="approveListing('+p.id+')" class="px-3 h-8 rounded-lg text-xs font-bold bg-[#2563EB] text-white hover:bg-[#1d4ed8] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">check</span> Approve</button>'+
-        '<button onclick="rejectListing('+p.id+')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#dc2626] hover:text-[#dc2626] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">close</span> Reject</button>'+
-        '<a href="'+propLink(p)+'" target="_blank" class="px-3 h-8 rounded-lg text-xs font-medium text-[#2563EB] hover:underline flex items-center gap-1 justify-center">Preview</a>'+
+        '<button onclick="approveListing('+p.id+')" class="px-3 h-8 rounded-lg text-xs font-bold bg-[#2563EB] text-white hover:bg-[#1d4ed8] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">check</span> '+T('admj.approve','Approve')+'</button>'+
+        '<button onclick="rejectListing('+p.id+')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#dc2626] hover:text-[#dc2626] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">close</span> '+T('admj.reject','Reject')+'</button>'+
+        '<a href="'+propLink(p)+'" target="_blank" class="px-3 h-8 rounded-lg text-xs font-medium text-[#2563EB] hover:underline flex items-center gap-1 justify-center">'+T('admj.preview','Preview')+'</a>'+
       '</div>'+
     '</div>';
   }).join('');
@@ -743,23 +747,23 @@ window.renderDupes=function(){
     return '<div class="bg-white dark:bg-[#111] border rounded-xl p-4 '+(scam?'border-[#dc2626]/40':'border-[#e5e7eb] dark:border-[#222]')+'" id="dupe-'+d.id+'">'+
       '<div class="flex items-center gap-2 mb-3 flex-wrap">'+
         '<span class="material-symbols-outlined text-lg" style="color:'+(scam?'#dc2626':'#d97706')+'">'+(scam?'gpp_bad':'content_copy')+'</span>'+
-        '<span class="font-bold text-sm">'+(scam?'Possible scam':'Same property, '+d.items.length+' listings')+'</span>'+
-        badge(scam?'Same photos · different cities/agencies':'Shared photos / address', scam?'danger':'warn')+
-        '<span class="text-xs text-[#6b7280] ml-auto">Group '+d.id+'</span>'+
+        '<span class="font-bold text-sm">'+(scam?T('admj.possibleScam','Possible scam'):T('admj.samePropertyN','Same property, {n} listings').replace('{n}',d.items.length))+'</span>'+
+        badge(scam?T('admj.samePhotosDiff','Same photos · different cities/agencies'):T('admj.sharedPhotos','Shared photos / address'), scam?'danger':'warn')+
+        '<span class="text-xs text-[#6b7280] ml-auto">'+T('admj.groupWord','Group')+' '+d.id+'</span>'+
       '</div>'+
       '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">'+d.items.map(function(p){
         return '<div class="rounded-lg border border-[#e5e7eb] dark:border-[#222] overflow-hidden">'+
           '<div class="h-24 bg-cover bg-center" style="background-image:url('+JSON.stringify(p.photo||'')+')"></div>'+
           '<div class="p-2.5"><div class="text-sm font-semibold truncate">'+esc(p.title)+'</div>'+
             '<div class="text-xs text-[#6b7280] dark:text-[#9ca3af] truncate">'+esc(p.price)+' · '+esc(p.city||'')+'</div>'+
-            '<div class="text-xs text-[#6b7280] dark:text-[#9ca3af] truncate">'+esc(p.owner==='owner'?'Owner-direct':agencyName(p.agencyId))+'</div>'+
-            '<button onclick="keepListing('+p.id+',\''+d.id+'\')" class="mt-2 w-full h-7 rounded-md text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] hover:border-[#2563EB] hover:text-[#2563EB] transition">Keep this one</button>'+
+            '<div class="text-xs text-[#6b7280] dark:text-[#9ca3af] truncate">'+esc(p.owner==='owner'?T('admj.ownerDirect','Owner-direct'):agencyName(p.agencyId))+'</div>'+
+            '<button onclick="keepListing('+p.id+',\''+d.id+'\')" class="mt-2 w-full h-7 rounded-md text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] hover:border-[#2563EB] hover:text-[#2563EB] transition">'+T('admj.keepThisOne','Keep this one')+'</button>'+
           '</div></div>';
       }).join('')+'</div>'+
       '<div class="flex items-center gap-2 mt-3 pt-3 border-t border-[#e5e7eb] dark:border-[#222] flex-wrap">'+
-        (scam?'<button onclick="resolveDupe(\''+d.id+'\',\'ban\')" class="px-3 h-8 rounded-lg text-xs font-bold bg-[#dc2626] text-white hover:opacity-90 transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">gpp_bad</span> Remove all & ban poster</button>':
-                '<button onclick="resolveDupe(\''+d.id+'\',\'merge\')" class="px-3 h-8 rounded-lg text-xs font-bold bg-[#2563EB] text-white hover:bg-[#1d4ed8] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">merge</span> Merge into one</button>')+
-        '<button onclick="resolveDupe(\''+d.id+'\',\'ignore\')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#6b7280] transition">Not a duplicate</button>'+
+        (scam?'<button onclick="resolveDupe(\''+d.id+'\',\'ban\')" class="px-3 h-8 rounded-lg text-xs font-bold bg-[#dc2626] text-white hover:opacity-90 transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">gpp_bad</span> '+T('admj.removeAllBan','Remove all & ban poster')+'</button>':
+                '<button onclick="resolveDupe(\''+d.id+'\',\'merge\')" class="px-3 h-8 rounded-lg text-xs font-bold bg-[#2563EB] text-white hover:bg-[#1d4ed8] transition flex items-center gap-1"><span class="material-symbols-outlined text-sm">merge</span> '+T('admj.mergeOne','Merge into one')+'</button>')+
+        '<button onclick="resolveDupe(\''+d.id+'\',\'ignore\')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#6b7280] transition">'+T('admj.notDuplicate','Not a duplicate')+'</button>'+
       '</div>'+
     '</div>';
   }).join('');
@@ -775,16 +779,16 @@ window.renderStale=function(){
   var list=staleList(parseInt(_staleFilter,10));
   var c=document.getElementById('stale-list');
   document.getElementById('nav-stale-count').textContent=staleList(90).length;
-  if(!list.length){ c.innerHTML='<div class="text-center py-16 text-[#6b7280]"><span class="material-symbols-outlined text-4xl">eco</span><p class="mt-2 text-sm">No stale listings in this range.</p></div>'; return; }
+  if(!list.length){ c.innerHTML='<div class="text-center py-16 text-[#6b7280]"><span class="material-symbols-outlined text-4xl">eco</span><p class="mt-2 text-sm">'+T('admj.noStaleRange','No stale listings in this range.')+'</p></div>'; return; }
   c.innerHTML=list.map(function(p){
     return '<div class="q-row bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-3.5 flex items-center gap-4" id="stale-'+p.id+'">'+
       thumb(p,'w-16 h-12')+
       '<div class="flex-1 min-w-0"><div class="font-semibold text-sm truncate">'+esc(p.title)+'</div>'+
         '<div class="text-xs text-[#6b7280] dark:text-[#9ca3af] truncate">'+esc(p.price)+' · '+esc(agencyName(p.agencyId))+'</div></div>'+
-      '<div class="text-right shrink-0"><div class="text-sm font-bold" style="color:'+(p.dom>=120?'#dc2626':'#d97706')+'">'+p.dom+' days</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">on market</div></div>'+
+      '<div class="text-right shrink-0"><div class="text-sm font-bold" style="color:'+(p.dom>=120?'#dc2626':'#d97706')+'">'+p.dom+' '+T('admj.daysWord','days')+'</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">'+T('admj.onMarket','on market')+'</div></div>'+
       '<div class="flex items-center gap-2 shrink-0">'+
-        '<button onclick="dimStale('+p.id+')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#d97706] text-[#d97706] hover:bg-[rgba(245,158,11,0.1)] transition">Dim</button>'+
-        '<button onclick="nudgeStale('+p.id+')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#2563EB] hover:text-[#2563EB] transition">Nudge poster</button>'+
+        '<button onclick="dimStale('+p.id+')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#d97706] text-[#d97706] hover:bg-[rgba(245,158,11,0.1)] transition">'+T('admj.dim','Dim')+'</button>'+
+        '<button onclick="nudgeStale('+p.id+')" class="px-3 h-8 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#2563EB] hover:text-[#2563EB] transition">'+T('admj.nudgePoster','Nudge poster')+'</button>'+
       '</div>'+
     '</div>';
   }).join('');
@@ -804,23 +808,23 @@ window.renderUsers=function(){
     if(q && (u.name.toLowerCase().indexOf(q)<0 && u.email.toLowerCase().indexOf(q)<0)) return false;
     return true;
   });
-  var statusChip={active:badge('Active','ok'),flagged:badge('Flagged','warn'),suspended:badge('Suspended','danger')};
+  var statusChip={active:badge(T('admj.active','Active'),'ok'),flagged:badge(T('adm.flagged','Flagged'),'warn'),suspended:badge(T('admj.suspendedBadge','Suspended'),'danger')};
   var tbody=document.getElementById('users-tbody');
-  if(!list.length){ tbody.innerHTML='<tr><td colspan="6" class="text-center py-12 text-sm text-[#6b7280]">No users match.</td></tr>'; return; }
+  if(!list.length){ tbody.innerHTML='<tr><td colspan="6" class="text-center py-12 text-sm text-[#6b7280]">'+T('admj.noUsersMatch','No users match.')+'</td></tr>'; return; }
   tbody.innerHTML=list.map(function(u){
     var color=u.role==='agent'?'#2563EB':'#059669';
     return '<tr class="border-b border-[#e5e7eb] dark:border-[#222] last:border-0 hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition">'+
       '<td class="px-5 py-3"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:'+color+'">'+esc(u.initials)+'</div>'+
         '<div class="min-w-0"><div class="font-semibold truncate">'+esc(u.name)+'</div><div class="text-xs text-[#6b7280] dark:text-[#9ca3af] truncate">'+esc(u.email)+'</div></div></div></td>'+
-      '<td class="px-3 py-3">'+badge(u.role,u.role==='agent'?'primary':'ok')+'</td>'+
+      '<td class="px-3 py-3">'+badge(T('admj.role_'+u.role,u.role),u.role==='agent'?'primary':'ok')+'</td>'+
       '<td class="px-3 py-3 text-[#6b7280] dark:text-[#9ca3af]">'+u.listings+'</td>'+
       '<td class="px-3 py-3">'+(statusChip[u.status]||'')+'</td>'+
       '<td class="px-3 py-3 text-[#6b7280] dark:text-[#9ca3af] whitespace-nowrap">'+u.joined+'</td>'+
       '<td class="px-5 py-3 text-right whitespace-nowrap">'+
         (u.status==='suspended'
-          ? '<button onclick="userAction(\''+u.id+'\',\'restore\')" class="px-2.5 h-7 rounded-md text-xs font-medium border border-[#059669] text-[#059669] hover:bg-[rgba(16,185,129,0.1)] transition">Restore</button>'
-          : '<button onclick="userAction(\''+u.id+'\',\'suspend\')" class="px-2.5 h-7 rounded-md text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#dc2626] hover:text-[#dc2626] transition">Suspend</button>')+
-        ' <button onclick="userAction(\''+u.id+'\',\'message\')" class="px-2.5 h-7 rounded-md text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#2563EB] hover:text-[#2563EB] transition">Message</button>'+
+          ? '<button onclick="userAction(\''+u.id+'\',\'restore\')" class="px-2.5 h-7 rounded-md text-xs font-medium border border-[#059669] text-[#059669] hover:bg-[rgba(16,185,129,0.1)] transition">'+T('admj.restore','Restore')+'</button>'
+          : '<button onclick="userAction(\''+u.id+'\',\'suspend\')" class="px-2.5 h-7 rounded-md text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#dc2626] hover:text-[#dc2626] transition">'+T('admj.suspend','Suspend')+'</button>')+
+        ' <button onclick="userAction(\''+u.id+'\',\'message\')" class="px-2.5 h-7 rounded-md text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#2563EB] hover:text-[#2563EB] transition">'+T('admj.messageBtn','Message')+'</button>'+
       '</td></tr>';
   }).join('');
 };
@@ -828,7 +832,7 @@ window.userAction=function(uid,act){
   var u=USERS.find(function(x){return x.id===uid;}); if(!u) return;
   if(act==='suspend'){ u.status='suspended'; showToast(T('admj.suspendedPre','Suspended ')+u.name,'block'); }
   else if(act==='restore'){ u.status='active'; showToast(T('admj.restoredPre','Restored ')+u.name,'check_circle'); }
-  else { showToast('Opened conversation with '+u.name,'chat_bubble'); return; }
+  else { showToast(T('admj.openedConvWith','Opened conversation with ')+u.name,'chat_bubble'); return; }
   renderUsers();
 };
 
@@ -841,20 +845,20 @@ window.renderAgencies=function(){
     return '<div class="bg-white dark:bg-[#111] border border-[#e5e7eb] dark:border-[#222] rounded-xl p-5" id="ag-'+a.id+'">'+
       '<div class="flex items-start gap-3">'+
         '<div class="w-12 h-12 rounded-xl bg-[#2563EB] flex items-center justify-center text-white font-bold shrink-0">'+esc((a.name||'?').slice(0,2).toUpperCase())+'</div>'+
-        '<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5"><a href="agency_detail_v2.html?id='+a.id+'" class="font-bold truncate hover:text-[#2563EB] transition">'+esc(a.name)+'</a>'+(isVerified?'<span class="material-symbols-outlined text-base text-[#2563EB]" title="Verified">verified</span>':'')+'</div>'+
-          '<div class="text-xs text-[#6b7280] dark:text-[#9ca3af] truncate">'+esc(a.city||a.location||'Romania')+' · '+listings+' listings</div></div>'+
-        '<div id="agbadge-'+a.id+'">'+(isVerified?badge('Verified','ok'):badge('Unverified','muted'))+'</div>'+
+        '<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5"><a href="agency_detail_v2.html?id='+a.id+'" class="font-bold truncate hover:text-[#2563EB] transition">'+esc(a.name)+'</a>'+(isVerified?'<span class="material-symbols-outlined text-base text-[#2563EB]" title="'+esc(T('admj.verified','Verified'))+'">verified</span>':'')+'</div>'+
+          '<div class="text-xs text-[#6b7280] dark:text-[#9ca3af] truncate">'+esc(a.city||a.location||'Romania')+' · '+listings+' '+T('admj.listingsLc','listings')+'</div></div>'+
+        '<div id="agbadge-'+a.id+'">'+(isVerified?badge(T('admj.verified','Verified'),'ok'):badge(T('admj.unverified','Unverified'),'muted'))+'</div>'+
       '</div>'+
       '<div class="grid grid-cols-3 gap-2 mt-4 text-center">'+
-        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold">'+listings+'</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">Listings</div></div>'+
-        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold">'+(a.rating||(3.8+hash(a.id)).toFixed(1)).toString().slice(0,3)+'</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">Rating</div></div>'+
-        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold">'+Math.round(60+hash(a.id*5)*40)+'%</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">Avg. quality</div></div>'+
+        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold">'+listings+'</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">'+T('admj.listingsStat','Listings')+'</div></div>'+
+        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold">'+(a.rating||(3.8+hash(a.id)).toFixed(1)).toString().slice(0,3)+'</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">'+T('admj.rating','Rating')+'</div></div>'+
+        '<div class="rounded-lg bg-[#F3F4F6] dark:bg-[#1a1a1a] p-2"><div class="text-base font-bold">'+Math.round(60+hash(a.id*5)*40)+'%</div><div class="text-[10px] text-[#6b7280] uppercase tracking-wide">'+T('admj.avgQuality','Avg. quality')+'</div></div>'+
       '</div>'+
       '<div class="flex items-center gap-2 mt-4">'+
         (isVerified
-          ? '<button onclick="agencyAction('+a.id+',\'suspend\')" class="flex-1 h-9 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#dc2626] hover:text-[#dc2626] transition">Suspend</button>'
-          : '<button onclick="agencyAction('+a.id+',\'verify\')" class="flex-1 h-9 rounded-lg text-xs font-bold bg-[#2563EB] text-white hover:bg-[#1d4ed8] transition flex items-center justify-center gap-1"><span class="material-symbols-outlined text-sm">verified</span> Verify agency</button>')+
-        '<a href="agency_dashboard.html" class="flex-1 h-9 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#2563EB] hover:text-[#2563EB] transition flex items-center justify-center">View dashboard</a>'+
+          ? '<button onclick="agencyAction('+a.id+',\'suspend\')" class="flex-1 h-9 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#dc2626] hover:text-[#dc2626] transition">'+T('admj.suspend','Suspend')+'</button>'
+          : '<button onclick="agencyAction('+a.id+',\'verify\')" class="flex-1 h-9 rounded-lg text-xs font-bold bg-[#2563EB] text-white hover:bg-[#1d4ed8] transition flex items-center justify-center gap-1"><span class="material-symbols-outlined text-sm">verified</span> '+T('admj.verifyAgency','Verify agency')+'</button>')+
+        '<a href="agency_dashboard.html" class="flex-1 h-9 rounded-lg text-xs font-medium border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] hover:border-[#2563EB] hover:text-[#2563EB] transition flex items-center justify-center">'+T('admj.viewDashboard','View dashboard')+'</a>'+
       '</div></div>';
   }).join('');
 };
@@ -864,21 +868,22 @@ window.agencyAction=function(id,act){
 };
 
 // ─── SETTINGS toggles ───
-(function(){
+window.renderRuleToggles=function(){
   var toggles=[
-    {k:'autoremove', label:'Auto-remove listings with 5+ reports', on:false},
-    {k:'requirefloor', label:'Require floor plan for listings over €150k', on:false},
-    {k:'blockdupe', label:'Block publishing if photos match an existing listing', on:true},
-    {k:'verifyphone', label:'Require phone verification for owner-direct posts', on:true},
+    {k:'autoremove', label:T('admj.autoRemove','Auto-remove listings with 5+ reports'), on:false},
+    {k:'requirefloor', label:T('admj.requireFloorplan','Require floor plan for listings over €150k'), on:false},
+    {k:'blockdupe', label:T('admj.blockDupePhotos','Block publishing if photos match an existing listing'), on:true},
+    {k:'verifyphone', label:T('admj.requirePhone','Require phone verification for owner-direct posts'), on:true},
   ];
   document.getElementById('rule-toggles').innerHTML=toggles.map(function(t){
     return '<label class="flex items-center justify-between gap-4 cursor-pointer">'+
       '<span class="text-sm">'+esc(t.label)+'</span>'+
-      '<span class="relative inline-flex items-center"><input type="checkbox" '+(t.on?'checked':'')+' onchange="showToast(\'Rule updated\',\'tune\')" class="sr-only peer"/>'+
+      '<span class="relative inline-flex items-center"><input type="checkbox" '+(t.on?'checked':'')+' onchange="showToast(\'admj.ruleUpdated\',\'tune\')" class="sr-only peer"/>'+
       '<span class="w-10 h-6 rounded-full bg-[#d1d5db] dark:bg-[#374151] peer-checked:bg-[#2563EB] transition relative after:content-[\'\'] after:absolute after:top-0.5 after:left-0.5 after:w-5 after:h-5 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4"></span></span>'+
     '</label>';
   }).join('');
-})();
+};
+renderRuleToggles();
 
 // ─── GLOBAL SEARCH (jumps to a section) ───
 window.globalSearch=function(v){
