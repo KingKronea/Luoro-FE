@@ -55,7 +55,11 @@ window.CURRENCY = (function () {
   // EUR value of an element: prefer data-eur; else parse the ORIGINAL text once.
   function getEur(el) {
     if (el.dataset.eur != null && el.dataset.eur !== '') return parseFloat(el.dataset.eur);
-    var n = parseFloat(String(el.textContent).replace(/[^0-9.]/g, '')); // €150,000 -> 150000
+    var s = String(el.textContent).replace(/[^0-9.]/g, '');         // strip currency/letters
+    var d = s.split('.');                                            // handle EU dot-thousands
+    if (d.length > 2) s = d.join('');                               // 1.234.567 -> 1234567
+    else if (d.length === 2 && d[1].length === 3) s = d.join('');   // 158.000  -> 158000
+    var n = parseFloat(s);
     if (isNaN(n)) return 0;
     el.dataset.eur = n;
     return n;
@@ -101,6 +105,7 @@ window.CURRENCY = (function () {
       var chk = btn.querySelector('[data-currency-check]');
       if (chk) chk.style.display = on ? '' : 'none';
     });
+    document.querySelectorAll('[data-currency-select]').forEach(function (s) { if (s.value !== active) s.value = active; });
   }
 
   function set(code) {
