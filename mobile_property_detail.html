@@ -17,6 +17,7 @@
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="currency.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/pd-populate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
@@ -432,8 +433,8 @@ html.dark #topnav{ background: rgba(0,0,0,var(--nav-op,0)); border-bottom-color:
     </div>
     <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
       <div style="text-align:right;margin-right:4px;">
-        <div class="go-price-text" data-pd="priceStr" style="font-size:20px;font-weight:900;line-height:1.2;letter-spacing:-0.4px;">€145,000</div>
-        <div class="go-meta-text" data-pd="pricePerSqmStr" style="font-size:12px;">€1,706/m²</div>
+        <div class="go-price-text price-val" data-pd="priceStr" style="font-size:20px;font-weight:900;line-height:1.2;letter-spacing:-0.4px;">€145,000</div>
+        <div class="go-meta-text price-val" data-pd="pricePerSqmStr" style="font-size:12px;">€1,706/m²</div>
       </div>
       <button onclick="toggleSave(this)" class="save-action-btn go-btn-secondary" style="display:flex;align-items:center;gap:4px;height:36px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid;padding:0 12px;">
         <span class="material-symbols-outlined" style="font-size:16px;">bookmark_border</span>Save
@@ -710,7 +711,7 @@ html.dark #topnav{ background: rgba(0,0,0,var(--nav-op,0)); border-bottom-color:
           <span class="text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">Asking Price</span>
           <span class="bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400 px-1.5 py-0.5 rounded text-[9px] font-bold border border-green-200 dark:border-green-500/30">-2% vs last month</span>
         </div>
-        <div class="text-[28px] font-black text-gray-900 dark:text-white tracking-tight leading-none" data-pd="priceStr">€145,000</div>
+        <div class="text-[28px] font-black text-gray-900 dark:text-white tracking-tight leading-none price-val" data-pd="priceStr">€145,000</div>
       </div>
       <span class="text-sm text-gray-400 dark:text-gray-500 shrink-0 pb-0.5" data-pd="pricePerSqmStr">€1,706/m²</span>
     </div>
@@ -917,7 +918,7 @@ html.dark #topnav{ background: rgba(0,0,0,var(--nav-op,0)); border-bottom-color:
           <!-- Price + actions -->
           <div class="section-card">
             <div class="flex items-baseline gap-2 mb-0.5">
-              <span class="text-3xl font-extrabold text-primary" data-pd="priceStr">€145,000</span>
+              <span class="text-3xl font-extrabold text-primary price-val" data-pd="priceStr">€145,000</span>
             </div>
             <p class="text-xs text-gray-400 dark:text-gray-500 mb-4" data-pd="priceMetaLabel">€1,706/m² · 85 m²</p>
             <div class="flex gap-2 mb-4">
@@ -1019,7 +1020,7 @@ html.dark #topnav{ background: rgba(0,0,0,var(--nav-op,0)); border-bottom-color:
 <div id="mobile-bar" class="lg:hidden">
   <div class="flex items-center gap-3">
     <div class="flex-1 min-w-0">
-      <span class="text-xl font-extrabold text-primary" data-pd="priceStr">€145,000</span>
+      <span class="text-xl font-extrabold text-primary price-val" data-pd="priceStr">€145,000</span>
       <span class="text-xs text-gray-400 dark:text-gray-500 ml-1.5" data-pd="pricePerSqmStr">€1,706/m²</span>
     </div>
     <button id="mobile-save-btn" onclick="toggleSave()" class="save-action-btn flex items-center py-2.5 px-3 rounded-lg border border-gray-200 dark:border-[#333] text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition">

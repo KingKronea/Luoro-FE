@@ -16,6 +16,7 @@
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="ugc-translate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="currency.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -119,12 +120,12 @@ tailwind.config = {
         <div class="relative z-50 hidden sm:block">
           <details class="group relative">
             <summary class="list-none cursor-pointer flex items-center gap-1 bg-gray-100 dark:bg-surface-dark px-2 py-1 rounded border border-gray-200 dark:border-gray-700 text-xs font-bold text-gray-700 dark:text-gray-300 hover:border-primary transition select-none">
-              EUR <span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+              <span data-currency-label>EUR</span> <span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
             </summary>
             <div class="absolute top-full right-0 mt-2 w-24 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden flex flex-col py-1 z-50">
-              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium dark:text-gray-300 flex items-center justify-between text-primary">EUR <span class="material-symbols-outlined text-[14px]">check</span></button>
-              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">RON</button>
-              <button class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300">USD</button>
+              <button data-currency-btn="EUR" onclick="CURRENCY.set('EUR');this.closest('details').open=false" class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium dark:text-gray-300 flex items-center justify-between text-primary">EUR <span data-currency-check class="material-symbols-outlined text-[14px]">check</span></button>
+              <button data-currency-btn="RON" onclick="CURRENCY.set('RON');this.closest('details').open=false" class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300 flex items-center justify-between">RON <span data-currency-check style="display:none" class="material-symbols-outlined text-[14px]">check</span></button>
+              <button data-currency-btn="USD" onclick="CURRENCY.set('USD');this.closest('details').open=false" class="px-3 py-2 hover:bg-gray-50 dark:hover:bg-gray-800 text-left text-xs font-medium text-gray-700 dark:text-gray-300 flex items-center justify-between">USD <span data-currency-check style="display:none" class="material-symbols-outlined text-[14px]">check</span></button>
             </div>
           </details>
         </div>
@@ -275,9 +276,11 @@ function renderStars(rating, size) {
   return html;
 }
 
+function _priceNum(listing) { return (typeof listing.price === 'number') ? listing.price : (parseInt(String(listing.price).replace(/[^0-9]/g, ''), 10) || 0); }
 function formatPrice(listing) {
-  if (listing.mode === 'rent') return '€' + listing.price.toLocaleString('en') + '/mo';
-  return '€' + listing.price.toLocaleString('en');
+  var n = _priceNum(listing);
+  var base = window.CURRENCY ? CURRENCY.format(n) : ('€' + n.toLocaleString('en'));
+  return base + (listing.mode === 'rent' ? '/mo' : '');
 }
 
 function parseNumericPrice(listing) {
@@ -324,7 +327,7 @@ function renderListingCard(listing) {
             '<h3 class="text-[14px] font-bold text-gray-900 dark:text-white truncate group-hover:text-primary transition-colors">' + listing.title + '</h3>' +
             '<span class="text-[11px] text-gray-400 dark:text-gray-500 shrink-0">' + formatPostedDate(listing.posted) + '</span>' +
           '</div>' +
-          '<span class="text-primary font-extrabold text-[16px]">' + formatPrice(listing) + '</span>' +
+          '<span class="text-primary font-extrabold text-[16px] price-val" data-eur="' + _priceNum(listing) + '" data-suffix="' + (listing.mode === 'rent' ? '/mo' : '') + '">' + formatPrice(listing) + '</span>' +
           '<p class="text-gray-500 dark:text-gray-400 text-[12px] flex items-center gap-1 mt-1 mb-2">' +
             '<span class="material-symbols-outlined" style="font-size:12px">location_on</span>' + listing.address +
           '</p>' +

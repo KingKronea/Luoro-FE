@@ -18,6 +18,7 @@
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="currency.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -903,6 +904,7 @@ html.dark .ftype-sub:not(.active-sub) { border-color: #374151 !important; color:
   <div class="border-t border-gray-200 dark:border-gray-800 pt-4 flex items-center justify-between">
     <span class="text-[10px] text-gray-400">&copy; 2025 Imobiro.ro</span>
     <div class="flex items-center gap-2">
+      <select data-currency-select onchange="CURRENCY.set(this.value)" title="Currency" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-[10px] text-gray-500 dark:text-gray-400 py-1 px-2 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="EUR">EUR</option><option value="RON">RON</option><option value="USD">USD</option><option value="GBP">GBP</option></select>
       <span class="material-symbols-outlined text-gray-400" style="font-size:14px">language</span>
       <select onchange="setLang(this.value)" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-[10px] text-gray-500 dark:text-gray-400 py-1 px-2 pr-6 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none" style="background-image:url(&quot;data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%239ca3af'%3e%3cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/%3e%3c/svg%3e&quot;);background-repeat:no-repeat;background-position:right 0.3rem center;background-size:0.9em 0.9em">
         <option value="ro">Română</option>
@@ -1854,7 +1856,7 @@ Reset All Filters
       +'<div class="relative h-40 overflow-hidden"><div class="absolute top-2 left-2 z-10 '+b[0]+' text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">'+b[1]+'</div>'
       +'<img alt="'+p.title+'" class="w-full h-full object-cover" src="'+p.photo+'"/></div>'
       +'<div class="p-3"><h3 class="text-sm font-bold text-gray-900 dark:text-white truncate leading-tight">'+p.title+'</h3>'
-      +'<span class="text-primary font-extrabold text-base mt-0.5 block">'+p.price+'</span>'
+      +'<span class="text-primary font-extrabold text-base mt-0.5 block price-val">'+p.price+'</span>'
       +'<p class="text-gray-500 dark:text-gray-400 text-[11px] flex items-center gap-1 mt-1.5 mb-2"><span class="material-symbols-outlined" style="font-size:12px">location_on</span>'+p.address+'</p>'
       +'<div class="flex flex-wrap gap-1">'+chips+'</div></div></a>';
   }

@@ -1560,7 +1560,7 @@ const MAPTILER_API_KEY = 'NpX3aDT6ZEUeVVf0C448';
 
 const state = {
   theme: 'system',
-  currency: 'EUR',
+  currency: (function(){ try { return localStorage.getItem('imobiro_currency') || 'EUR'; } catch(e) { return 'EUR'; } })(),
   sort: 'price-asc',
   ccyRates: { EUR: 1, RON: 4.97, USD: 1.08, GBP: 0.85 },
   ccySymbol: { EUR: '€', RON: 'lei', USD: '$', GBP: '£' },
@@ -1693,6 +1693,7 @@ function toggleCcyDropdown() {
 
 function setCurrency(ccy) {
   state.currency = ccy;
+  try { localStorage.setItem('imobiro_currency', ccy); } catch(e) {}   // sync site-wide currency
   // close dropdown
   document.getElementById('ccy-menu').classList.add('hidden');
   document.getElementById('ccy-chevron').style.transform = '';
