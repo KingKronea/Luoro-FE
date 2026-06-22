@@ -55,7 +55,12 @@ window.CURRENCY = (function () {
   // EUR value of an element: prefer data-eur; else parse the ORIGINAL text once.
   function getEur(el) {
     if (el.dataset.eur != null && el.dataset.eur !== '') return parseFloat(el.dataset.eur);
-    var s = String(el.textContent).replace(/[^0-9.]/g, '');         // strip currency/letters
+    var txt = String(el.textContent);
+    if (el.dataset.suffix == null) {                                 // auto-preserve /m² and /mo
+      if (/\/m²/.test(txt)) el.dataset.suffix = '/m²';
+      else if (/\/mo|\/lun/i.test(txt)) el.dataset.suffix = '/mo';
+    }
+    var s = txt.replace(/[^0-9.]/g, '');                             // strip currency/letters
     var d = s.split('.');                                            // handle EU dot-thousands
     if (d.length > 2) s = d.join('');                               // 1.234.567 -> 1234567
     else if (d.length === 2 && d[1].length === 3) s = d.join('');   // 158.000  -> 158000

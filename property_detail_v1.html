@@ -404,7 +404,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
     </div>
     <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
       <div style="text-align:right;margin-right:4px;">
-        <div class="go-price-text" data-pd="priceStr" style="font-size:20px;font-weight:900;line-height:1.2;letter-spacing:-0.4px;">€145,000</div>
+        <div class="go-price-text price-val" data-pd="priceStr" style="font-size:20px;font-weight:900;line-height:1.2;letter-spacing:-0.4px;">€145,000</div>
         <div class="go-meta-text" data-pd="pricePerSqmStr" style="font-size:12px;">€1,706/m²</div>
       </div>
       <button onclick="toggleSave(this)" class="save-action-btn go-btn-secondary" style="display:flex;align-items:center;gap:4px;height:36px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid;padding:0 12px;">
@@ -617,6 +617,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
         </div>
       </div>
       <div class="flex items-center gap-3 shrink-0">
+        <select data-currency-select onchange="CURRENCY.set(this.value)" title="Currency" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="EUR">EUR</option><option value="RON">RON</option><option value="USD">USD</option><option value="GBP">GBP</option></select>
         <select data-lang-selector onchange="setLang(this.value)" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none" style="background-image:url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%239ca3af%27%3e%3cpath fill-rule=%27evenodd%27 d=%27M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%27 clip-rule=%27evenodd%27/%3e%3c/svg%3e'); background-repeat:no-repeat; background-position:right 0.4rem center; background-size:1em 1em"><option value="ro" data-i18n="lang.ro">Română</option><option value="en" data-i18n="lang.en">English</option><option value="de" data-i18n="lang.de">Deutsch</option><option value="hu" data-i18n="lang.hu">Magyar</option><option value="it" data-i18n="lang.it">Italiano</option><option value="fr" data-i18n="lang.fr">Français</option></select>
         <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition">
           <span class="material-symbols-outlined dark:hidden">dark_mode</span>
@@ -695,7 +696,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
             <span data-i18n="pd.askingPrice" id="ask-price-label">Asking Price</span>
             <span class="bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-400 px-1.5 py-0.5 rounded text-[9px] border border-green-200 dark:border-green-500/30"><span data-i18n="pd.priceVsLastMonth">-2% vs last month</span></span>
           </span>
-          <div class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight" data-pd="priceStr">€145,000</div>
+          <div class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight price-val" data-pd="priceStr">€145,000</div>
           <span class="text-sm text-gray-400 dark:text-gray-500 mt-0.5" data-pd="pricePerSqmStr">€1,706/m²</span>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -1002,7 +1003,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
           <!-- Price + actions -->
           <div class="section-card">
             <div class="flex items-baseline gap-2 mb-0.5">
-              <span class="text-3xl font-extrabold text-primary" data-pd="priceStr">€145,000</span>
+              <span class="text-3xl font-extrabold text-primary price-val" data-pd="priceStr">€145,000</span>
             </div>
             <p class="text-xs text-gray-400 dark:text-gray-500 mb-3" data-pd="priceMetaLabel">€1,706/m² · 85 m²</p>
             <!-- Listing completeness (filled by trust.js) -->
@@ -1126,7 +1127,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
 <div id="mobile-bar" class="lg:hidden">
   <div class="flex items-center gap-3">
     <div class="flex-1 min-w-0">
-      <span class="text-xl font-extrabold text-primary" data-pd="priceStr">€145,000</span>
+      <span class="text-xl font-extrabold text-primary price-val" data-pd="priceStr">€145,000</span>
       <span class="text-xs text-gray-400 dark:text-gray-500 ml-1.5" data-pd="pricePerSqmStr">€1,706/m²</span>
     </div>
     <button id="mobile-save-btn" onclick="toggleSave()" class="save-action-btn flex items-center py-2.5 px-3 rounded-lg border border-gray-200 dark:border-[#333] text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary transition">
@@ -2280,5 +2281,6 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 <script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="currency.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>
