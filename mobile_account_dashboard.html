@@ -19,6 +19,7 @@
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/pricing.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/dash-hydrate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="ugc-translate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
@@ -1258,7 +1259,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 flex flex-col" data-plan="normal">
             <h3 class="text-base font-bold mb-1">Normal</h3>
             <p class="text-xs text-[#9ca3af] mb-3">Get started for free</p>
-            <div class="text-[28px] font-extrabold mb-4">€0<span class="text-sm font-normal text-[#9ca3af]">/mo</span></div>
+            <div class="text-[28px] font-extrabold mb-4" data-price-tier-mo="normal">€0<span class="text-sm font-normal text-[#9ca3af]">/mo</span></div>
             <ul class="space-y-2 mb-5 text-sm text-[#6b7280] dark:text-[#9ca3af] flex-1">
               <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#059669] text-sm">check_circle</span> 2 active listings</li>
               <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#059669] text-sm">check_circle</span> 7 photos / listing</li>
@@ -1274,7 +1275,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 flex flex-col" data-plan="plus">
             <h3 class="text-base font-bold mb-1">Plus</h3>
             <p class="text-xs text-[#9ca3af] mb-3">More listings, fewer ads</p>
-            <div class="text-[28px] font-extrabold mb-4">€9.99<span class="text-sm font-normal text-[#9ca3af]">/mo</span></div>
+            <div class="text-[28px] font-extrabold mb-4" data-price-tier-mo="plus">€4.99<span class="text-sm font-normal text-[#9ca3af]">/mo</span></div>
             <ul class="space-y-2 mb-5 text-sm text-[#6b7280] dark:text-[#9ca3af] flex-1">
               <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#059669] text-sm">check_circle</span> 3 active listings</li>
               <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#059669] text-sm">check_circle</span> 10 photos / listing</li>
@@ -1291,7 +1292,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
             <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#2563EB] text-white text-[10px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">Current Plan</div>
             <h3 class="text-base font-bold mb-1">Pro</h3>
             <p class="text-xs text-[#2563EB] mb-3">Best for active sellers</p>
-            <div class="text-[28px] font-extrabold text-[#2563EB] mb-4">€19.99<span class="text-sm font-normal text-[#9ca3af]">/mo</span></div>
+            <div class="text-[28px] font-extrabold text-[#2563EB] mb-4" data-price-tier-mo="pro">€14.99<span class="text-sm font-normal text-[#9ca3af]">/mo</span></div>
             <ul class="space-y-2 mb-5 text-sm text-[#6b7280] dark:text-[#9ca3af] flex-1">
               <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#059669] text-sm">check_circle</span> 6 active listings</li>
               <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#059669] text-sm">check_circle</span> 1 photo/room, 2/bed & kitchen</li>
@@ -1307,7 +1308,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5 flex flex-col" data-plan="premium">
             <h3 class="text-base font-bold mb-1">Premium</h3>
             <p class="text-xs text-[#9ca3af] mb-3">The full experience</p>
-            <div class="text-[28px] font-extrabold mb-4">€39.99<span class="text-sm font-normal text-[#9ca3af]">/mo</span></div>
+            <div class="text-[28px] font-extrabold mb-4" data-price-tier-mo="premium">€29.99<span class="text-sm font-normal text-[#9ca3af]">/mo</span></div>
             <ul class="space-y-2 mb-5 text-sm text-[#6b7280] dark:text-[#9ca3af] flex-1">
               <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#059669] text-sm">check_circle</span> Unlimited listings</li>
               <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#059669] text-sm">check_circle</span> 2 photos/room, 3/bed & kitchen</li>

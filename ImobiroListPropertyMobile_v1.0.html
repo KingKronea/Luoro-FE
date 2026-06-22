@@ -2214,6 +2214,14 @@ var BOOST_EXTENSIONS = {
   house:   { A: 2.49, B: 1.99, C: 1.49 },
   luxury:  { A: 3.00, B: 2.49, C: 1.99 }   // penthouses, villas
 };
+// Centralize: once data/pricing.js is loaded, point these at the single source
+// so a price change there propagates here. (Boost step is reached well after load.)
+document.addEventListener('DOMContentLoaded', function(){
+  var P = window.IMOBIRO && IMOBIRO.pricing; if(!P) return;
+  if(P.boosts) BOOST_PRICES = P.boosts;
+  if(P.boostRegions) BOOST_REGIONS = P.boostRegions;
+  if(P.boostExtensions) BOOST_EXTENSIONS = P.boostExtensions;
+});
 
 function _getBoostRegion() {
   // Try to detect city from location input
@@ -4986,5 +4994,7 @@ input[type="checkbox"]:checked{background-color:#2563EB!important;background-ima
   setTimeout(function(){ mobSyncBar(); mobActive(); }, 400);
 })();
 </script>
+<!-- Single source of truth for all prices (boost amounts read lazily at modal-open) -->
+<script>document.write('<scr'+'ipt src="data/pricing.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

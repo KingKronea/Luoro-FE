@@ -19,6 +19,7 @@
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/pricing.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/dash-hydrate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="ugc-translate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <!-- Charts are pure SVG — no library needed -->
@@ -1706,9 +1707,12 @@ window.updateBillingCalc = function() {
     document.getElementById('billing-original').textContent = '';
     return;
   }
-  var perSlot = PRICING[region][slots] || 5.00;
+  // Read from the single source of truth (data/pricing.js) when present.
+  var _pr = (window.IMOBIRO && IMOBIRO.pricing && IMOBIRO.pricing.agencySlots) || PRICING;
+  var _disc = (window.IMOBIRO && IMOBIRO.pricing && IMOBIRO.pricing.agencyDurationDiscounts) || DISCOUNTS;
+  var perSlot = (_pr[region] || {})[slots] || 5.00;
   var base = slots * perSlot;
-  var discount = DISCOUNTS[duration] || 0;
+  var discount = _disc[duration] || 0;
   var final = base * (1 - discount);
   document.getElementById('billing-breakdown').textContent = slots + ' slots × €' + perSlot.toFixed(2) + '/slot = €' + base.toFixed(2) + (discount > 0 ? ' → ' + (discount*100) + '% off' : '');
   document.getElementById('billing-price').innerHTML = '€' + final.toFixed(2) + '<span class="text-sm font-normal text-[#6b7280]">/mo</span>';
