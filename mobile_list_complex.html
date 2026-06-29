@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>List Your Property V12 | imobiro.ro</title>
+  <title>List Your Property V12 | luoro.ro</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -636,12 +636,7 @@
 <header class="sticky top-0 z-50 bg-white dark:bg-black border-b border-gray-200 dark:border-[#222] px-6 py-4 flex items-center justify-between">
   <div class="flex items-center gap-8">
     <div class="flex items-center gap-2">
-      <div class="w-8 h-8 bg-brand rounded-lg flex items-center justify-center">
-        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
-        </svg>
-      </div>
-      <span class="text-xl font-bold tracking-tight">imobiro<span class="text-brand">.ro</span></span>
+      <a href="mobile_homepage_v2.html"><span class="text-xl font-bold tracking-tight">Luoro<span class="text-brand">.ro</span></span></a>
     </div>
     <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
       <a class="hover:text-white transition-colors" href="#">Buy</a>
@@ -684,10 +679,7 @@
   </main></div><footer class="bg-gray-50 dark:bg-black border-t border-gray-200 dark:border-[#222] mt-20">
   <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
     <div class="flex items-center gap-2">
-      <div class="w-8 h-8 bg-zinc-800 rounded-lg flex items-center justify-center">
-        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
-      </div>
-      <span class="text-lg font-bold">imobiro<span class="text-brand">.ro</span></span>
+      <span class="text-lg font-bold">Luoro<span class="text-brand">.ro</span></span>
     </div>
     <div class="flex gap-8 text-zinc-500 text-sm">
       <a class="hover:text-white transition-colors" href="#">Support</a>
@@ -695,7 +687,7 @@
       <a class="hover:text-white transition-colors" href="#">Cookie Settings</a>
       <a class="hover:text-white transition-colors" href="#">Contact</a>
     </div>
-    <p class="text-zinc-600 text-xs">© 2025 imobiro.ro. All rights reserved.</p>
+    <p class="text-zinc-600 text-xs">© 2025 luoro.ro. All rights reserved.</p>
   </div>
 </footer></div><div id="lc-preview" class="fixed inset-0 z-[1500] bg-black/50 dark:bg-black/70 items-center justify-center p-4" style="display:none" onclick="if(event.target===this)lcClosePreview()"><div class="lc-card max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 relative"><button onclick="lcClosePreview()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 dark:hover:text-white"><span class="material-symbols-outlined">close</span></button><p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-3">Listing preview</p><div id="lc-preview-body"></div></div></div><div id="lc-success" class="fixed inset-0 z-[1600] bg-black/50 dark:bg-black/70 items-center justify-center p-4" style="display:none"><div class="lc-card max-w-sm w-full p-8 text-center"><div class="w-14 h-14 rounded-full bg-green-500/10 text-green-600 flex items-center justify-center mx-auto mb-4"><span class="material-symbols-outlined" style="font-size:30px">check_circle</span></div><h2 class="text-xl font-bold mb-2">Submitted for review</h2><p class="text-sm text-gray-500 dark:text-[#888] mb-6">Your residential complex has been sent for moderation. You can track it in your developer dashboard.</p><div class="flex flex-col gap-2"><a href="mobile_account_dashboard.html" class="px-5 py-2.5 rounded-lg text-sm font-bold bg-primary hover:bg-primary-dark text-white transition">Go to dashboard</a><button onclick="lcCloseSuccess()" class="text-xs text-gray-400 hover:text-primary transition">Keep editing</button></div></div></div><div id="lc-toast" style="transform:translateY(20px);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none" class="fixed bottom-6 right-6 z-[3000] flex items-center gap-3 lc-card px-4 py-3"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:18px">check</span></div><span class="text-sm font-semibold">Saved</span></div>
 <script src="currency.js"></script>
@@ -707,7 +699,7 @@ function toggleTheme(){ document.documentElement.classList.toggle('dark'); local
 lcInitTheme();
 
 /* ───────── Developer sign-in gate (mock; no backend yet) ───────── */
-function lcAccount(){ try{ return JSON.parse(localStorage.getItem('imobiro_account')||'null'); }catch(e){ return null; } }
+function lcAccount(){ try{ return JSON.parse(localStorage.getItem('luoro_account')||'null'); }catch(e){ return null; } }
 function lcCheckGate(){
   var a=lcAccount(), ok=!!(a&&a.signedIn&&a.role==='developer');
   var gate=document.getElementById('lc-gate'), page=document.getElementById('lc-page');
@@ -717,8 +709,8 @@ function lcCheckGate(){
   if(ok) lcFillDeveloper();
   return ok;
 }
-function lcDemoDeveloper(){ localStorage.setItem('imobiro_account',JSON.stringify({signedIn:true,role:'developer',name:'Demo Developer'})); lcCheckGate(); document.body.style.overflow=''; lcToast('Signed in as developer (demo)'); }
-function lcSignOut(){ localStorage.removeItem('imobiro_account'); lcCheckGate(); }
+function lcDemoDeveloper(){ localStorage.setItem('luoro_account',JSON.stringify({signedIn:true,role:'developer',name:'Demo Developer'})); lcCheckGate(); document.body.style.overflow=''; lcToast('Signed in as developer (demo)'); }
+function lcSignOut(){ localStorage.removeItem('luoro_account'); lcCheckGate(); }
 
 /* ───────── Toast ───────── */
 var _lcToastT;
@@ -859,7 +851,7 @@ function lcAmenityLabel(v){ var el=document.querySelector('.lc-pill[data-group="
 var _lcMap,_lcMarker,_lcLocConfirmed=false;
 function lcSyncMapStyle(){ if(_lcMap&&typeof maptilersdk!=='undefined'){ try{ _lcMap.setStyle(document.documentElement.classList.contains('dark')?maptilersdk.MapStyle.STREETS.DARK:maptilersdk.MapStyle.STREETS);}catch(e){} } }
 function lcInitMap(){
-  var key=localStorage.getItem('imobiro_maptiler_key')||'';
+  var key=localStorage.getItem('luoro_maptiler_key')||'';
   var el=document.getElementById('lc-map'); if(!el||typeof maptilersdk==='undefined')return;
   if(!key||key==='YOUR_MAPTILER_API_KEY_HERE'){ var n=document.getElementById('lc-map-notice'); if(n)n.classList.remove('hidden'); el.classList.add('hidden'); return; }
   try{
@@ -904,7 +896,7 @@ function lcCollapseLocation(){
 function lcEditLocation(){ var ed=document.getElementById('lc-loc-edit'), sm=document.getElementById('lc-loc-summary'); if(ed)ed.style.display=''; if(sm)sm.style.display='none'; setTimeout(function(){ try{ if(_lcMap&&_lcMap.resize)_lcMap.resize(); }catch(e){} },60); }
 function lcConfirmLocation(){ if(!val('lc-lat')||!val('lc-lng')){ lcToast('Place a pin on the map first'); return; } _lcLocConfirmed=true; lcUpdateLocReadout(); lcUpdateProgress(); lcCollapseLocation(); lcToast('Location confirmed'); }
 function lcGeocode(){
-  var key=localStorage.getItem('imobiro_maptiler_key')||'';
+  var key=localStorage.getItem('luoro_maptiler_key')||'';
   var q=[val('lc-address'),val('lc-city'),val('lc-county'),'Romania'].filter(Boolean).join(', ');
   if(!q){ lcToast('Enter an address or city first'); return; }
   if(!key||key==='YOUR_MAPTILER_API_KEY_HERE'){ var n=document.getElementById('lc-map-notice'); if(n){n.classList.remove('hidden');n.style.display='flex';} lcToast('Add a MapTiler key to use the map'); return; }
@@ -913,7 +905,7 @@ function lcGeocode(){
    .then(function(d){ if(d&&d.features&&d.features.length){ var c=d.features[0].center; lcSetPin(c[1],c[0],false); lcToast('Located — drag the pin to fine-tune'); } else lcToast('Address not found — click the map to place the pin'); })
    .catch(function(){ lcToast('Could not reach geocoder — click the map instead'); });
 }
-function lcSaveMapKey(){ var k=(document.getElementById('lc-map-key')||{}).value||''; if(k.trim()){ localStorage.setItem('imobiro_maptiler_key',k.trim()); location.reload(); } }
+function lcSaveMapKey(){ var k=(document.getElementById('lc-map-key')||{}).value||''; if(k.trim()){ localStorage.setItem('luoro_maptiler_key',k.trim()); location.reload(); } }
 
 /* ───────── Helpers ───────── */
 function val(id){ var el=document.getElementById(id); return el?(el.value||'').trim():''; }
@@ -979,9 +971,9 @@ function lcCollect(){
     contactName:val('lc-contact-name'),contactPhone:val('lc-contact-phone'),contactEmail:val('lc-contact-email'),salesOffice:val('lc-sales-office'),website:val('lc-website')
   };
 }
-function lcSaveDraft(){ try{ localStorage.setItem('imobiro_complex_draft',JSON.stringify(lcCollect())); lcToast('Draft saved'); }catch(e){ lcToast('Could not save draft'); } }
+function lcSaveDraft(){ try{ localStorage.setItem('luoro_complex_draft',JSON.stringify(lcCollect())); lcToast('Draft saved'); }catch(e){ lcToast('Could not save draft'); } }
 function lcLoadDraft(){
-  var d; try{ d=JSON.parse(localStorage.getItem('imobiro_complex_draft')||'null'); }catch(e){ d=null; } if(!d)return;
+  var d; try{ d=JSON.parse(localStorage.getItem('luoro_complex_draft')||'null'); }catch(e){ d=null; } if(!d)return;
   function set(id,v){ var el=document.getElementById(id); if(el&&v!=null)el.value=v; }
   set('lc-name',d.name);set('lc-county',d.county);set('lc-city',d.city);set('lc-address',d.address);
   set('lc-lat',d.lat);set('lc-lng',d.lng);set('lc-progress',d.progress);set('lc-units',d.units);set('lc-available',d.available);
@@ -1021,7 +1013,7 @@ function lcPreview(){
 function lcClosePreview(){ document.getElementById('lc-preview').style.display='none'; }
 function lcPublish(){
   var pct=lcUpdateProgress(); if(pct<100){ lcToast('Complete all required steps first'); var miss=LC_REQUIRED.find(function(r){try{return !r.check();}catch(e){return true;}}); if(miss){var t=document.getElementById(miss.sec);if(t)t.scrollIntoView({behavior:'smooth'});} return; }
-  try{ localStorage.setItem('imobiro_complex_draft',JSON.stringify(lcCollect())); }catch(e){}
+  try{ localStorage.setItem('luoro_complex_draft',JSON.stringify(lcCollect())); }catch(e){}
   lcToast('Complex submitted for review ✓');
   var ok=document.getElementById('lc-success'); if(ok)ok.style.display='flex';
 }

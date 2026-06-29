@@ -4,7 +4,7 @@
    MapTiler, …). Used by complex_detail_v1 (Leaflet). property_detail_v1 keeps its own
    older inline copy — could be migrated here later for DRYness.
    Categories: transport · education · shopping · medical · restaurant · bank · park · parking */
-window.IMOBIRO_NEARBY = (function () {
+window.LUORO_NEARBY = (function () {
   var CATS = {
     transport:  { icon:'directions_bus',  label:'Transport' },
     education:  { icon:'school',           label:'Education' },

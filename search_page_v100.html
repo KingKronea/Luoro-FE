@@ -3,7 +3,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Imobiro - Search Results</title>
+<title>Luoro - Search Results</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
@@ -22,7 +22,7 @@
 <script>document.write('<scr'+'ipt src="data/pois.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="poi-search.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="map-overlays.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script src="data/imobiro.js?v=20260613a"></script>
+<script src="data/luoro.js?v=20260613a"></script>
 <script>document.write('<scr'+'ipt src="trust.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <style>
     #map { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
@@ -753,8 +753,8 @@
         // In a real website, this list would come from your database.
         // Each property needs a lng (longitude) and lat (latitude) coordinate.
         // softgen.ai will replace this array with a real API call later.
-        // ---- DATA: now sourced from the shared mock database (via data/imobiro.js) ----
-        const PROPERTIES = (window.IMOBIRO && IMOBIRO.searchView) ? IMOBIRO.searchView : [];
+        // ---- DATA: now sourced from the shared mock database (via data/luoro.js) ----
+        const PROPERTIES = (window.LUORO && LUORO.searchView) ? LUORO.searchView : [];
 
         // Build one result-list card from a property record (apartment | house).
         function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
@@ -763,7 +763,7 @@
             try { if(typeof renderComplexCards==="function") renderComplexCards(); } catch(e){}
             try { if(typeof updateSearchTypeLabel==="function") updateSearchTypeLabel(); } catch(e){}
         }
-        window.addEventListener("imobiro:langchange", _srRebuildCards);
+        window.addEventListener("luoro:langchange", _srRebuildCards);
         window.addEventListener("load", function(){ setTimeout(_srRebuildCards, 0); });
         function buildCardHTML(p) {
             var chip = function(icon, txt) {
@@ -785,8 +785,8 @@
             else if (p.status === 'Price Drop') badge = '<div class="absolute top-2 left-2 z-10 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">'+T('ad.priceDrop','Price Drop')+'</div>';
             var safeTitle = (p.title || '').replace(/'/g, "\\'");
             // Trust & transparency signals (commission, verified owner, owner-direct) + days on market
-            var _t = window.IMOBIROTrust ? IMOBIROTrust.derive(p) : null;
-            var trustBadges = _t ? '<div class="flex flex-wrap items-center gap-1.5 mt-1.5">' + IMOBIROTrust.badgesHTML(_t) + '</div>' : '';
+            var _t = window.LUOROTrust ? LUOROTrust.derive(p) : null;
+            var trustBadges = _t ? '<div class="flex flex-wrap items-center gap-1.5 mt-1.5">' + LUOROTrust.badgesHTML(_t) + '</div>' : '';
             var domMeta = (_t && _t.dom != null) ? '<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">schedule</span>' + _t.dom + T('sr.domSuffix','d on market')+'</span>' : '';
             return '' +
 '<div class="group bg-white dark:bg-surface-dark rounded-xl border border-gray-200 dark:border-gray-800 overflow-visible hover:border-primary/50 transition-all duration-300 flex flex-col sm:flex-row shadow-sm hover:shadow-lg hover:shadow-primary/5" data-prop-id="' + p.id + '">' +
@@ -3270,8 +3270,8 @@
         }
         function _propPassesTransparency(prop, transp) {
             if (!transp || !transp.length) return true;
-            if (!window.IMOBIROTrust) return true;
-            var t = IMOBIROTrust.derive(prop);
+            if (!window.LUOROTrust) return true;
+            var t = LUOROTrust.derive(prop);
             for (var i = 0; i < transp.length; i++) {
                 var v = transp[i];
                 if (v === 'owner'    && t.owner !== 'owner') return false;
@@ -3283,7 +3283,7 @@
         }
 
         // ══ SIMPLE / ADVANCED filter detail + transparency relocation ══════
-        var _DETAIL_KEY = 'imobiro_filter_detail';
+        var _DETAIL_KEY = 'luoro_filter_detail';
         var _filterDetail = 'simple';
         try { _filterDetail = localStorage.getItem(_DETAIL_KEY) || 'simple'; } catch(e){}
         var _SIMPLE_HIDE = {
@@ -3414,8 +3414,8 @@
         // ══════════════════════════════════════════════════════════════════
         //  SAVED SEARCHES · LOGIN GATE · SIMILARITY DETECTION · COMPARE
         // ══════════════════════════════════════════════════════════════════
-        var _SS_KEY = 'imobiro_saved_searches';
-        var _AUTH_KEY = 'imobiro_logged_in';
+        var _SS_KEY = 'luoro_saved_searches';
+        var _AUTH_KEY = 'luoro_logged_in';
         function _isLoggedIn(){ try { return localStorage.getItem(_AUTH_KEY) === '1'; } catch(e){ return false; } }
         function _setLoggedIn(v){ try { localStorage.setItem(_AUTH_KEY, v ? '1' : '0'); } catch(e){} }
         function getSavedSearches(){ try { return JSON.parse(localStorage.getItem(_SS_KEY) || '[]'); } catch(e){ return []; } }
@@ -3533,21 +3533,21 @@
 
         // ══ MODAL INFRASTRUCTURE (injected, avoids static-HTML fragility) ══
         function _ensureModalRoot(){
-            var r=document.getElementById('imobiro-modal-root');
-            if(!r){ r=document.createElement('div'); r.id='imobiro-modal-root'; document.body.appendChild(r); }
+            var r=document.getElementById('luoro-modal-root');
+            if(!r){ r=document.createElement('div'); r.id='luoro-modal-root'; document.body.appendChild(r); }
             return r;
         }
         function _openModal(html){
             var r=_ensureModalRoot();
             var wrap=document.createElement('div');
-            wrap.className='imobiro-modal fixed inset-0 z-[2000] flex items-center justify-center p-4';
+            wrap.className='luoro-modal fixed inset-0 z-[2000] flex items-center justify-center p-4';
             wrap.innerHTML='<div class="absolute inset-0 bg-black/50" data-close="1"></div>'+html;
             r.appendChild(wrap);
             wrap.addEventListener('click', function(e){ if(e.target.getAttribute('data-close')) _closeModal(wrap); });
             return wrap;
         }
         function _closeModal(el){ if(el&&el.parentNode) el.parentNode.removeChild(el); }
-        window._imobiroCloseModals=function(){ var r=document.getElementById('imobiro-modal-root'); if(r) r.innerHTML=''; };
+        window._luoroCloseModals=function(){ var r=document.getElementById('luoro-modal-root'); if(r) r.innerHTML=''; };
 
         var _card='relative bg-white dark:bg-[#111] border border-gray-200 dark:border-gray-800 rounded-2xl w-full max-w-md p-6 shadow-2xl';
         var _btnPrimary='px-4 py-2.5 rounded-lg bg-primary text-white text-sm font-bold hover:bg-primary-dark transition';
@@ -3653,7 +3653,7 @@
               '</div>'+
             '</div>';
             var wrap=_openModal(html);
-            wrap.querySelector('#_cmp-load').addEventListener('click', function(){ _loadSavedSearch(saved); window._imobiroCloseModals(); });
+            wrap.querySelector('#_cmp-load').addEventListener('click', function(){ _loadSavedSearch(saved); window._luoroCloseModals(); });
             setTimeout(function(){ _renderCompareMap(curDesc, saved); }, 60);
         }
         function _renderCompareMap(curDesc, saved){
@@ -5964,7 +5964,7 @@ function toggleComplexView() {
             history.replaceState(null, '', url.replace(window.location.origin, ''));
 
             if (navigator.share) {
-                navigator.share({ title: 'Imobiro Search', url: url }).catch(function(){});
+                navigator.share({ title: 'Luoro Search', url: url }).catch(function(){});
             } else if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(url).then(function() {
                     showShareToast();
@@ -6248,9 +6248,9 @@ function toggleComplexView() {
             var modeName = MODE_RO[mode] || 'de vânzare';
             var location = q || 'România';
 
-            var title = typeName + ' ' + modeName + ' în ' + location + ' | Imobiro.ro';
+            var title = typeName + ' ' + modeName + ' în ' + location + ' | Luoro.ro';
             var desc = 'Caută ' + typeName.toLowerCase() + ' ' + modeName + ' în ' + location +
-                ' pe Imobiro.ro — filtre avansate, hartă interactivă, alerte de preț.';
+                ' pe Luoro.ro — filtre avansate, hartă interactivă, alerte de preț.';
 
             document.title = title;
             var metaDesc = document.querySelector('meta[name="description"]');
@@ -6345,7 +6345,7 @@ function toggleComplexView() {
 
   function initAll(){ refreshPriceCombos(); ['apt','hs','ld'].forEach(setupNudge); ['apt','hs','ld'].forEach(updateNudge); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initAll); else initAll();
-  window.addEventListener('imobiro:currencychange',function(e){
+  window.addEventListener('luoro:currencychange',function(e){
     var newCur=(e.detail&&e.detail.currency)||_cur();
     convertInputs(newCur); _lastCur=newCur; refreshPriceCombos(); ['apt','hs','ld'].forEach(updateNudge);
   });
@@ -6355,9 +6355,8 @@ function toggleComplexView() {
 <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 h-full">
 <div class="flex justify-between h-full items-center gap-4">
 <div class="flex items-center gap-8 shrink-0">
-<div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.location.href='HOMEPAGE_v100.html'" title="Imobiro.ro — Home">
-<span class="material-symbols-outlined text-primary text-3xl">home</span>
-<span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+<div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.location.href='HOMEPAGE_v100.html'" title="Luoro.ro — Home">
+<span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Luoro<span class="text-primary">.ro</span></span>
 </div>
 <div class="hidden xl:flex items-center space-x-6">
 <a id="header-buy-tab" class="text-gray-900 dark:text-white font-bold border-b-2 border-primary h-16 flex items-center px-1 cursor-pointer" onclick="switchMode('buy')"><span data-i18n="ad.buy">Buy</span></a>
@@ -7153,3 +7152,4 @@ function toggleComplexView() {
     window.addEventListener('blur', hide);
 })();
 </script>
+<script src="cookie-banner.js"></script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Imobiro – My Account</title>
+<title>Luoro – My Account</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.css"/>
 <script src="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.umd.min.js"></script>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<script src="data/rentals.js?v=20260626"></script>
 <!-- Shared mock database + dashboard card hydrator -->
 <script>document.write('<scr'+'ipt src="data/properties.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/agencies.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
@@ -18,7 +19,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/luoro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/dash-hydrate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
@@ -157,8 +158,8 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
 
 <!-- ─── NAVBAR ──────────────────────────────────────────────────────── -->
 <nav class="fixed top-0 left-0 right-0 h-16 z-50 bg-white dark:bg-black border-b border-[#e5e7eb] dark:border-[#222] flex items-center px-4 sm:px-6 lg:px-8 gap-4">
-  <a href="#" class="flex items-center gap-1 shrink-0">
-    <span class="text-xl font-extrabold text-[#111827] dark:text-white">Imobiro<span class="text-[#2563EB]">.</span></span>
+  <a href="HOMEPAGE_v100.html" class="flex items-center gap-1 shrink-0">
+    <span class="text-xl font-extrabold text-[#111827] dark:text-white">Luoro<span class="text-[#2563EB]">.ro</span></span>
   </a>
   <div class="hidden lg:flex items-center gap-1 ml-4">
     <a href="#" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]"><span data-i18n="ad.buy">Buy</span></a>
@@ -170,8 +171,8 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
     <button onclick="toggleDark()" class="w-9 h-9 flex items-center justify-center rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition">
       <span class="material-symbols-outlined text-[#6b7280] dark:text-[#9ca3af] text-xl" id="theme-icon">light_mode</span>
     </button>
-    <a href="#" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm font-bold bg-[#2563EB] text-white rounded-lg hover:bg-[#1d4ed8] transition">
-      <span class="material-symbols-outlined text-sm">add</span> Post Listing
+    <a href="list_property_v100.html" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm font-bold bg-[#2563EB] text-white rounded-lg hover:bg-[#1d4ed8] transition">
+      <span class="material-symbols-outlined text-sm">add</span> <span data-i18n="agd.post_listing">Post Listing</span>
     </a>
     <div class="relative" id="user-menu-wrap">
       <button onclick="toggleUserMenu()" class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition">
@@ -213,6 +214,11 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
         <span class="material-symbols-outlined nav-icon text-xl shrink-0">home_work</span>
         <span class="flex-1"><span data-i18n="ad.myListings">My Listings</span></span>
         <span class="text-[10px] font-semibold bg-[#2563EB] text-white px-1.5 py-0.5 rounded-full">5</span>
+      </div>
+      <div class="nav-item" id="nav-rentals" onclick="switchSection('rentals')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">key</span>
+        <span class="flex-1"><span data-i18n="rent.title">Rentals</span></span>
+        <span id="nav-rentals-count" class="text-[10px] font-semibold bg-[#F3F4F6] dark:bg-[#1a1a1a] text-[#6b7280] dark:text-[#9ca3af] px-1.5 py-0.5 rounded-full">0</span>
       </div>
       <div class="nav-item" id="nav-saved" onclick="switchSection('saved')">
         <span class="material-symbols-outlined nav-icon text-xl shrink-0">bookmark</span>
@@ -1139,7 +1145,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           </div>
           <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
             <h3 class="text-sm font-bold mb-1"><span data-i18n="ad.accountType">Account Type</span></h3>
-            <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mb-4"><span data-i18n="ad.identifiedHow">How should you be identified on Imobiro?</span></p>
+            <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mb-4"><span data-i18n="ad.identifiedHow">How should you be identified on Luoro?</span></p>
             <div class="flex items-center gap-3">
               <button class="flex-1 py-2.5 border-2 border-[#2563EB] bg-[rgba(37,99,235,0.05)] text-[#2563EB] text-sm font-bold rounded-lg"><span data-i18n="ad.privateOwner">Private Owner</span></button>
               <button class="flex-1 py-2.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-sm font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span data-i18n="ad.realEstateAgent">Real Estate Agent</span></button>
@@ -1587,6 +1593,11 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
       </div>
     </div><!-- /section-wallet -->
 
+    <!-- ═══════════ RENTALS (landlord rent/tenant management) ═══════════ -->
+    <div id="section-rentals" style="display:none;overflow-y:auto;height:100%;">
+      <div class="px-6 py-5 max-w-6xl mx-auto" id="rentals-root"></div>
+    </div><!-- /section-rentals -->
+
   </main>
 </div><!-- /dashboard shell -->
 
@@ -1673,6 +1684,21 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
   </div>
 </div>
 
+<!-- ─── RENTAL MODAL (add/edit property · tenant · lease) ─────────────── -->
+<div id="rent-modal-overlay" style="display:none;" class="fixed inset-0 bg-black/50 z-[80] flex items-center justify-center p-4" onclick="if(event.target===this)closeRentModal()">
+  <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] w-full max-w-md max-h-[90vh] overflow-y-auto">
+    <div class="px-5 py-4 border-b border-[#e5e7eb] dark:border-[#222] flex items-center justify-between">
+      <h2 class="text-base font-bold" id="rent-modal-title">Add</h2>
+      <button onclick="closeRentModal()" class="w-8 h-8 flex items-center justify-center rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition"><span class="material-symbols-outlined text-sm text-[#6b7280]">close</span></button>
+    </div>
+    <div class="p-5 space-y-4" id="rent-modal-body"></div>
+    <div class="px-5 py-4 border-t border-[#e5e7eb] dark:border-[#222] flex items-center gap-3">
+      <button onclick="saveRentForm()" class="flex-1 py-2.5 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">Save</button>
+      <button onclick="closeRentModal()" class="px-4 py-2.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-sm font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <!-- ─── TOAST ────────────────────────────────────────────────────────── -->
 <div id="toast" style="display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:90;" class="flex items-center gap-2 px-4 py-2.5 bg-[#111827] dark:bg-white text-white dark:text-[#111827] text-sm font-medium rounded-full">
   <span class="material-symbols-outlined text-sm" id="toast-icon">check_circle</span>
@@ -1686,14 +1712,14 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
 function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
 
 // ── DARK MODE ────────────────────────────────────────────────────
-var _dark = localStorage.getItem('imobiro-dark') !== 'false';
+var _dark = localStorage.getItem('luoro-dark') !== 'false';
 document.documentElement.classList.toggle('dark', _dark);
 updateThemeIcon();
 
 function toggleDark() {
   _dark = !_dark;
   document.documentElement.classList.toggle('dark', _dark);
-  localStorage.setItem('imobiro-dark', _dark);
+  localStorage.setItem('luoro-dark', _dark);
   updateThemeIcon();
   ['listings','saved','searches'].forEach(function(s) {
     if (_maps[s]) {
@@ -1896,14 +1922,14 @@ window.selectBundle = selectBundle;
 
 // ── CHECKOUT WIRING (test mode) ──────────────────────────────────
 function acctPay(){
-  if(typeof IMOBIROCheckout==='undefined'){ if(typeof showToast==='function') showToast('ad.toastCheckoutUnavail'); return; }
+  if(typeof LUOROCheckout==='undefined'){ if(typeof showToast==='function') showToast('ad.toastCheckoutUnavail'); return; }
   var btn=window._acctActiveBundle || document.querySelector('.bundle-opt');
   var months=window._acctBundleMonths || 1;
   var perEl=btn?btn.querySelector('[data-bundle-price]'):null;
   var perMo=perEl?(parseFloat(perEl.textContent.replace(/[^0-9.]/g,''))||0):14.99;
   var total=perMo*months;
-  IMOBIROCheckout.open({
-    title:T('ad.checkoutProTitle','Imobiro Pro — {m}-month plan').replace('{m}',months),
+  LUOROCheckout.open({
+    title:T('ad.checkoutProTitle','Luoro Pro — {m}-month plan').replace('{m}',months),
     subtitle: months+' × €'+perMo.toFixed(2)+'/mo',
     lineItems:[{label:(months>1?T('ad.checkoutProLineN','Pro plan — {m} months'):T('ad.checkoutProLine1','Pro plan — {m} month')).replace('{m}',months), amount: total}],
     meta:{kind:'subscription', months:months},
@@ -1918,18 +1944,18 @@ function acctInvoiceRow(inv){
     '<td class="px-5 py-3.5 text-sm font-medium">'+(inv.title||T('ad.paymentWord','Payment'))+'</td>'+
     '<td class="px-5 py-3.5 text-sm font-bold">'+amt+'</td>'+
     '<td class="px-5 py-3.5"><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Paid</span></td>'+
-    '<td class="px-5 py-3.5 text-right"><button onclick=\'IMOBIROCheckout.downloadReceipt('+JSON.stringify(JSON.stringify(inv))+')\' class="text-xs font-bold text-[#2563EB]"><span class="material-symbols-outlined text-sm">download</span></button></td>';
+    '<td class="px-5 py-3.5 text-right"><button onclick=\'LUOROCheckout.downloadReceipt('+JSON.stringify(JSON.stringify(inv))+')\' class="text-xs font-bold text-[#2563EB]"><span class="material-symbols-outlined text-sm">download</span></button></td>';
   return tr;
 }
 function acctRenderStoredInvoices(){
-  var tb=document.getElementById('acct-invoices-body'); if(!tb || typeof IMOBIROCheckout==='undefined') return;
+  var tb=document.getElementById('acct-invoices-body'); if(!tb || typeof LUOROCheckout==='undefined') return;
   tb.querySelectorAll('tr[data-dyn]').forEach(function(r){ r.remove(); });
-  IMOBIROCheckout.getInvoices().slice().reverse().forEach(function(inv){ tb.insertBefore(acctInvoiceRow(inv), tb.firstChild); });
+  LUOROCheckout.getInvoices().slice().reverse().forEach(function(inv){ tb.insertBefore(acctInvoiceRow(inv), tb.firstChild); });
 }
 document.addEventListener('DOMContentLoaded', acctRenderStoredInvoices);
 
 // ── SECTION SWITCHING ────────────────────────────────────────────
-var _sections = ['listings','saved','recent','searches','messages','notifications','settings','subscription','billing','wallet'];
+var _sections = ['listings','rentals','saved','recent','searches','messages','notifications','settings','subscription','billing','wallet'];
 var _flexSections = { listings:true, saved:true, messages:true };
 
 function switchSection(name) {
@@ -1956,7 +1982,7 @@ function switchSection(name) {
 window.switchSection = switchSection;
 
 // ── RECENTLY VIEWED (localStorage, shared with property detail) ──────
-var RV_KEY = 'imobiro_recently_viewed';
+var RV_KEY = 'luoro_recently_viewed';
 function getRecentlyViewed() { try { return JSON.parse(localStorage.getItem(RV_KEY) || '[]'); } catch(e){ return []; } }
 function timeAgo(ts) {
   var s = Math.floor((Date.now() - ts) / 1000);
@@ -2285,7 +2311,7 @@ function _favScore(cand, fav) {
 }
 function renderFavouriteAlerts() {
   var host = document.getElementById('smart-fav-list'); if (!host) return;
-  var allProps = (window.ImobiroData && window.ImobiroData.properties) || [];
+  var allProps = (window.LuoroData && window.LuoroData.properties) || [];
   var favIds = _dashFavIds();
   var favs = allProps.filter(function(p){ return favIds.indexOf(p.id) >= 0; });
   var emptyBox = '<div class="text-sm text-[#6b7280] dark:text-[#9ca3af] p-4 bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222]">';
@@ -2331,7 +2357,7 @@ function _favCardHTML(p) {
   '</div>';
 }
 function toggleFavAlert(chk) {
-  try { localStorage.setItem('imobiro_fav_alert', chk.checked ? '1' : '0'); } catch(e){}
+  try { localStorage.setItem('luoro_fav_alert', chk.checked ? '1' : '0'); } catch(e){}
   if (typeof showToast === 'function') showToast(chk.checked ? 'ad.toastAlertsOn' : 'ad.toastAlertsOff');
 }
 window.renderFavouriteAlerts = renderFavouriteAlerts;
@@ -2399,7 +2425,7 @@ window.toggleAlert = toggleAlert;
 // messages (side:'in') are translated to the reader's current language with
 // a "Translated from X · Show original" toggle; the owner's own replies
 // (side:'out') stay as written. This is the front-end of the cross-language
-// chat — swap IMOBIROUGC.setProvider() for the real MT backend at launch.
+// chat — swap LUOROUGC.setProvider() for the real MT backend at launch.
 var _convData = {
   1: { name:'Mihai Popescu', listing:'Modern Loft in Floreasca', avatar:'https://randomuser.me/api/portraits/men/32.jpg',
        messages: [
@@ -2430,7 +2456,7 @@ function _readerLang() { return window.getLang ? window.getLang() : 'ro'; }
 function _renderThread(id) {
   var d = _convData[id]; if (!d) return;
   var el = document.getElementById('msg-thread'); if (!el) return;
-  var U = window.IMOBIROUGC, lang = _readerLang();
+  var U = window.LUOROUGC, lang = _readerLang();
   el.innerHTML = (d.messages || []).map(function (m) {
     if (m.side === 'out') {
       var ot = U ? U.esc(m.text) : m.text;
@@ -2458,7 +2484,7 @@ function openConversation(id) {
   conv.style.display = 'flex';
   document.getElementById('conv-avatar').src = d.avatar;
   document.getElementById('conv-name').textContent = d.name;
-  var U = window.IMOBIROUGC;
+  var U = window.LUOROUGC;
   document.getElementById('conv-listing').textContent = U ? U.translate(d.listing, _readerLang()) : d.listing;
   _renderThread(id);
 }
@@ -2481,7 +2507,7 @@ function _sendCurrentMessage() {
   if (input) input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); _sendCurrentMessage(); } });
 })();
 // Re-translate the open thread when the user switches language.
-window.addEventListener('imobiro:langchange', function () { if (_openConvId != null) openConversation(_openConvId); });
+window.addEventListener('luoro:langchange', function () { if (_openConvId != null) openConversation(_openConvId); });
 
 // ── SETTINGS TABS ─────────────────────────────────────────────────
 var _stabs = ['profile','security','notifications','privacy','preferences'];
@@ -2567,14 +2593,19 @@ function _i18nRerenderDash(){
   try { if (typeof acctRenderStoredInvoices==='function') acctRenderStoredInvoices(); } catch(e){}
   try { var _np=document.getElementById('notif-prefs'); if(_np && _np.children.length){ _np.innerHTML=''; renderNotifPrefs(); } } catch(e){}
 }
-window.addEventListener('imobiro:langchange', _i18nRerenderDash);
+window.addEventListener('luoro:langchange', _i18nRerenderDash);
 window.addEventListener('load', _i18nRerenderDash);
+
+// ════════════ RENTALS — landlord rent / tenant management (v1.0.0) ════════════
+// ── rent/tenant module → externalised to rent-module.js (shared with mobile + agency) ──
 
 })();
 </script>
 <script>document.write('<scr'+'ipt src="data/pricing.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script src="checkout.js"></script>
 <script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="rent-module.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="ugc-translate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>

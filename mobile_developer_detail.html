@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Developer Profile | Imobiro.ro</title>
+<title>Developer Profile | Luoro.ro</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
@@ -14,7 +14,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/luoro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -99,8 +99,7 @@ tailwind.config = {
     <div class="flex justify-between h-full items-center gap-4">
       <div class="flex items-center gap-8 shrink-0">
         <a href="mobile_homepage_v2.html" class="flex-shrink-0 flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary text-3xl">home</span>
-          <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+          <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Luoro<span class="text-primary">.ro</span></span>
         </a>
         <div class="hidden xl:flex items-center space-x-6">
           <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
@@ -110,7 +109,7 @@ tailwind.config = {
         </div>
       </div>
       <div class="flex items-center gap-3 shrink-0">
-        <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition" href="#">
+        <a class="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary transition" href="LuoroListPropertyMobile_v1.0.html">
           <span class="material-symbols-outlined" style="font-size:20px">add_circle</span>List Property
         </a>
         <div class="relative z-50 hidden sm:block">
@@ -146,8 +145,7 @@ tailwind.config = {
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
       <div class="col-span-2 md:col-span-1">
         <div class="flex items-center gap-2 mb-4">
-          <span class="material-symbols-outlined text-primary" style="font-size:22px">home</span>
-          <span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro</span>
+          <span class="font-bold text-lg text-gray-900 dark:text-white">Luoro</span>
         </div>
         <p class="text-gray-500 dark:text-gray-400 text-sm mb-5">Find your dream property with our extensive listings.</p>
         <div class="flex gap-3">
@@ -177,12 +175,12 @@ tailwind.config = {
         <h4 class="font-bold text-gray-900 dark:text-white mb-3 text-sm">Contact Us</h4>
         <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
           <li>Str. Proprietarilor 1</li><li>Bucharest, Romania</li>
-          <li>info@imobiro.ro</li><li>+40 123 456 789</li>
+          <li>info@luoro.ro</li><li>+40 123 456 789</li>
         </ul>
       </div>
     </div>
     <div class="border-t border-gray-200 dark:border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <span class="text-xs text-gray-400">&copy; 2025 Imobiro.ro. All rights reserved.</span>
+      <span class="text-xs text-gray-400">&copy; 2025 Luoro.ro. All rights reserved.</span>
       <div class="flex items-center gap-2">
         <span class="material-symbols-outlined text-gray-400" style="font-size:16px">language</span>
         <select class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-xs text-gray-500 dark:text-gray-400 py-1.5 px-2 pr-7 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer appearance-none"
@@ -212,13 +210,13 @@ var AVATAR_COLORS = [
   { bg:'#7c3aed',text:'#ffffff' }, { bg:'#d97706',text:'#ffffff' }
 ];
 
-var DEVELOPERS = (window.IMOBIRO ? IMOBIRO.developers : []);
+var DEVELOPERS = (window.LUORO ? LUORO.developers : []);
 
 // ── Mock projects per developer ───────────────────────────────────────────────
 // Fields: id, name, location, status, type, units, available, priceMin, priceMax,
 //         deliveryDate, floors, surfaceMin, surfaceMax, progress (0-100),
 //         amenities[], unitTypes[{label,count,priceFrom,surfaceRange}], photo
-var PROJECTS = (window.IMOBIRO ? IMOBIRO.projectsByDeveloper : {});
+var PROJECTS = (window.LUORO ? LUORO.projectsByDeveloper : {});
 
 // ── State ─────────────────────────────────────────────────────────────────────
 var currentDev  = null;
@@ -699,7 +697,7 @@ function renderSidebar(dev, projects) {
         '<a href="mobile_developers.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
           '<span class="material-symbols-outlined" style="font-size:16px">group</span>All Developers' +
         '</a>' +
-        '<a href="ImobiroSearchMobile_v4.1.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
+        '<a href="LuoroSearchMobile_v4.1.html" class="flex items-center gap-2 w-full border border-[#e5e7eb] dark:border-[#374151] text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary text-[13px] font-medium py-2 px-3 rounded-lg transition">' +
           '<span class="material-symbols-outlined" style="font-size:16px">search</span>Search Properties' +
         '</a>' +
       '</div>' +
@@ -797,7 +795,7 @@ function renderPage(dev) {
     '</div>';
 
   applyDarkThemePills();
-  document.title = dev.name + ' | Imobiro.ro';
+  document.title = dev.name + ' | Luoro.ro';
 }
 
 function heroStat(val, label) {
@@ -848,5 +846,6 @@ function applyDarkThemePills() {
   renderPage(currentDev);
 })();
 </script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>

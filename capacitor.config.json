@@ -1,6 +1,6 @@
 {
-  "appId": "ro.imobiro.app",
-  "appName": "Imobiro",
+  "appId": "ro.luoro.app",
+  "appName": "Luoro",
   "webDir": "www",
   "backgroundColor": "#000000",
   "plugins": {

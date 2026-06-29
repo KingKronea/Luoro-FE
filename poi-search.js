@@ -2,8 +2,8 @@
 var _poiMarkers=[], _poiActiveCats={}, _poiAnchor=null;
 function addPoiMarkers(map){
   if(!map || typeof maptilersdk==='undefined' || _poiMarkers.length) return;
-  var cats=window.IMOBIRO_POI_CATS||{};
-  (window.IMOBIRO_POIS||[]).forEach(function(poi){
+  var cats=window.LUORO_POI_CATS||{};
+  (window.LUORO_POIS||[]).forEach(function(poi){
     var m=cats[poi.cat]||{icon:'place',color:'#6b7280'};
     var el=document.createElement('div');
     el.style.cssText='width:24px;height:24px;border-radius:50%;background:'+m.color+';border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);display:none;align-items:center;justify-content:center;cursor:pointer';
@@ -45,7 +45,7 @@ function togglePoiPanel(){
   var btn=document.getElementById('poi-btn'); if(btn) btn.classList.toggle('text-primary',show);
 }
 function _buildPoiPanel(){
-  var cats=window.IMOBIRO_POI_CATS||{};
+  var cats=window.LUORO_POI_CATS||{};
   var chips=Object.keys(cats).map(function(k){ var m=cats[k]; return '<button onclick="togglePoiCat(\''+k+'\',this)" class="poi-chip" style="--c:'+m.color+'"><span class="material-symbols-outlined" style="font-size:14px">'+m.icon+'</span>'+m.label+'</button>'; }).join('');
   var p=document.createElement('div'); p.id='poi-panel';
   p.className='absolute z-30 bg-white dark:bg-surface-dark rounded-xl shadow-2xl border border-gray-200 dark:border-gray-800 p-3 w-64';
@@ -104,7 +104,7 @@ function enterCommuteClick(){ _commuteClickMode=true; if(window._map) window._ma
 function _onCommuteMapClick(e){ if(!_commuteClickMode) return; _commuteClickMode=false; if(window._map) window._map.getCanvas().style.cursor=''; setCommuteDest(e.lngLat.lng, e.lngLat.lat, 'Pinned destination'); }
 function geocodeCommute(){
   var q=((document.getElementById('commute-addr')||{}).value||'').trim(); if(!q) return;
-  var key=localStorage.getItem('imobiro_maptiler_key')||'', cc=document.getElementById('commute-count');
+  var key=localStorage.getItem('luoro_maptiler_key')||'', cc=document.getElementById('commute-count');
   if(!key||key==='YOUR_MAPTILER_API_KEY_HERE'){ if(cc)cc.textContent='Add a MapTiler key to geocode, or click the map.'; return; }
   fetch('https://api.maptiler.com/geocoding/'+encodeURIComponent(q)+'.json?key='+encodeURIComponent(key)+'&country=ro&limit=1').then(function(r){return r.json();}).then(function(d){ if(d&&d.features&&d.features.length){ var c=d.features[0].center; setCommuteDest(c[0],c[1], d.features[0].place_name||q); } else if(cc){ cc.textContent='Address not found — click the map instead.'; } }).catch(function(){ if(cc)cc.textContent='Geocoder unreachable — click the map.'; });
 }

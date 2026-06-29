@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"/>
 <meta name="theme-color" content="#000000"/>
-<title>Imobiro — Find Your Dream Property</title>
+<title>Luoro — Find Your Dream Property</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"/>
@@ -17,7 +17,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/luoro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="currency.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
@@ -619,9 +619,8 @@ html.dark .ftype-sub:not(.active-sub) { border-color: #374151 !important; color:
      HEADER — 56px, logo left, icons right
 ════════════════════════════════════════════════════════════════════ -->
 <header id="hp-header" class="fixed top-0 inset-x-0 z-[100] bg-white dark:bg-black border-b border-gray-200 dark:border-gray-900 h-14 flex items-center px-4 gap-0">
-  <div class="flex items-center gap-1.5 shrink-0">
-    <span class="material-symbols-outlined text-primary" style="font-size:22px">home</span>
-    <span class="font-extrabold text-lg text-gray-900 dark:text-white tracking-tight" id="hp-logo-text">Imobiro</span>
+  <div class="flex items-center gap-1.5 shrink-0 cursor-pointer" onclick="location.href='mobile_homepage_v2.html'">
+    <span class="font-extrabold text-lg text-gray-900 dark:text-white tracking-tight" id="hp-logo-text">Luoro<span class="text-primary">.ro</span></span>
   </div>
   <!-- Search pill — hidden until search card scrolls out of view -->
   <div class="header-search" id="hdr-search">
@@ -754,7 +753,7 @@ html.dark .ftype-sub:not(.active-sub) { border-color: #374151 !important; color:
       <h2 class="text-xl font-extrabold text-gray-900 dark:text-white">Newly Listed</h2>
       <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Latest additions to our portfolio</p>
     </div>
-    <a class="text-primary text-xs font-semibold flex items-center gap-0.5" href="ImobiroSearchMobile_v4.1.html">View All <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span></a>
+    <a class="text-primary text-xs font-semibold flex items-center gap-0.5" href="LuoroSearchMobile_v4.1.html">View All <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span></a>
   </div>
 
   <div id="mhome-newly" class="flex gap-3 overflow-x-auto no-scrollbar snap-x" style="padding-left: calc((100vw - 280px) / 2); padding-right: calc((100vw - 280px) / 2);"><!-- rendered from shared DB --></div>
@@ -766,28 +765,28 @@ html.dark .ftype-sub:not(.active-sub) { border-color: #374151 !important; color:
 <div class="px-4 mb-8">
   <h2 class="text-xl font-extrabold text-gray-900 dark:text-white mb-4">Browse by Type</h2>
   <div class="grid grid-cols-2 gap-3">
-    <a class="relative rounded-xl overflow-hidden h-28 block" href="ImobiroSearchMobile_v4.1.html?type=apartment">
+    <a class="relative rounded-xl overflow-hidden h-28 block" href="LuoroSearchMobile_v4.1.html?type=apartment">
       <img alt="Apartments" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9-cTLDmA7X6CEE0ONzgcfz-ohHbvLaQ9x-6BIOrWct_ddnD4J3xLVcoZcgXoYjqnxx0rABO_y2IYmsHtEoU6KmVUX6G5vlMHhRkWDGRWwyutP0POIHpfecm1h930kfrVM0wlWRv4Ro71QLqlnlIMwrqLDNw6yusnJRcgl2qzejSWeYr-NktnIoLCIJZ1_E7yKATKsjxW7HdO1FUfg0T6QDvN2tNxZMt3uPiMPr2Isd0vesZsUK5bhpD2lGv-qcxhsoMKwQIS2nWk"/>
       <div class="absolute inset-0 bg-black/45 flex flex-col items-center justify-center">
         <span class="material-symbols-outlined text-xl text-white mb-0.5">apartment</span>
         <h3 class="text-xs font-bold text-white">Apartments</h3>
       </div>
     </a>
-    <a class="relative rounded-xl overflow-hidden h-28 block" href="ImobiroSearchMobile_v4.1.html?type=house">
+    <a class="relative rounded-xl overflow-hidden h-28 block" href="LuoroSearchMobile_v4.1.html?type=house">
       <img alt="Houses" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhkpvqJ1L4tL73qVlPZ_ZO_ViZFCi6SPrXCmkdzZefrjDFAeQ6ZOR46uOPla3sk7-SakvtqJd7CNOMTn4BHAvTxMOo9812PnCXaSV-OtHUe3zPbwOAjYgnx0Ke77-zCqTkWm5Y9LZv_ulKjN7tdCsjxH0yQp-ccTH_rW7aRurUGlEmrkDHCNngMzoFWB-Sov2neo6_ppY0fcoTH2eBscOc8pGktaW4KGpqTFA6JyOM0KTdx7kC_uGDBXwET2ouwPQMgc61_ZNfIGM"/>
       <div class="absolute inset-0 bg-black/45 flex flex-col items-center justify-center">
         <span class="material-symbols-outlined text-xl text-white mb-0.5">house</span>
         <h3 class="text-xs font-bold text-white">Houses</h3>
       </div>
     </a>
-    <a class="relative rounded-xl overflow-hidden h-28 block" href="ImobiroSearchMobile_v4.1.html?type=land">
+    <a class="relative rounded-xl overflow-hidden h-28 block" href="LuoroSearchMobile_v4.1.html?type=land">
       <img alt="Land" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCAOO5GRDbPpG1mZEuqLQr_Ltp8IwG30IK3AGUgdz9LQlP1ug0LmBPUH6RpN_IT1hmHg3xxU9RZdawm3y0UKgDZGrP9o6K8f_1O0GiV_r796quvwpEjw2YfnS-EdvW0-VhoILl1_U2FVsw6EWpGXt2eflfzPMMmththAJz2y754e1YPNYZ2D-_JBbbVwRM8ASN5P60jv6g-uYq2htsmbaE1YBfblpFKDW--rynBfuIN-VGdzmsbZrVMiyKrvPkMPdWIpArc4eSTw4"/>
       <div class="absolute inset-0 bg-black/45 flex flex-col items-center justify-center">
         <span class="material-symbols-outlined text-xl text-white mb-0.5">terrain</span>
         <h3 class="text-xs font-bold text-white">Land</h3>
       </div>
     </a>
-    <a class="relative rounded-xl overflow-hidden h-28 block" href="ImobiroSearchMobile_v4.1.html?type=commercial">
+    <a class="relative rounded-xl overflow-hidden h-28 block" href="LuoroSearchMobile_v4.1.html?type=commercial">
       <img alt="Commercial" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAUylrbLMw2JT3OQWGlV7aVEJ5RAmg4km-nx1IuBbMzDnxxbPzeYJkr7Hubfs1K2mDhIQLKPsYhyL-GFu-H-9FyyIulTLoVq-FTQBaIeuW6kwx5aJX_-5LS9WBIF9gFc7IdkIE2VT2eH4z0cpSjRATWmKo0qbuXRhxx0BWol8EBA93iJyPgZqRRJEbjtkuKyR28hZ5gcwKXZoHq0QV-WpZVbmnCbZZkrmTY0eG8wdip-wdMDSAtPMMmw-NKJXXHQ_wHzq6H58JEKA"/>
       <div class="absolute inset-0 bg-black/45 flex flex-col items-center justify-center">
         <span class="material-symbols-outlined text-xl text-white mb-0.5">storefront</span>
@@ -802,7 +801,7 @@ html.dark .ftype-sub:not(.active-sub) { border-color: #374151 !important; color:
 ════════════════════════════════════════════════════════════════════ -->
 <div class="bg-gray-50 dark:bg-surface-dark border-y border-gray-200 dark:border-gray-800 py-10 px-4">
   <div class="text-center mb-6">
-    <h2 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2">Create Your Imobiro Account</h2>
+    <h2 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2">Create Your Luoro Account</h2>
     <p class="text-sm text-gray-500 dark:text-gray-400">Join thousands who have enhanced their property search.</p>
   </div>
   <div class="space-y-4 mb-8">
@@ -848,7 +847,7 @@ html.dark .ftype-sub:not(.active-sub) { border-color: #374151 !important; color:
 <div class="px-4 py-8">
   <div class="bg-white dark:bg-surface-dark rounded-2xl p-5 border border-gray-200 dark:border-gray-800 flex items-center gap-4">
     <div class="flex-1">
-      <p class="text-primary font-bold uppercase tracking-wider text-[10px] mb-1">Imobiro Mobile App</p>
+      <p class="text-primary font-bold uppercase tracking-wider text-[10px] mb-1">Luoro Mobile App</p>
       <h3 class="text-base font-extrabold text-gray-900 dark:text-white mb-1.5">Find your property on the go!</h3>
       <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Real-time alerts, map-based search. Coming soon.</p>
       <div class="flex gap-2">
@@ -867,8 +866,7 @@ html.dark .ftype-sub:not(.active-sub) { border-color: #374151 !important; color:
 ════════════════════════════════════════════════════════════════════ -->
 <footer class="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 pt-8 pb-6 px-4">
   <div class="flex items-center gap-2 mb-4">
-    <span class="material-symbols-outlined text-primary" style="font-size:20px">home</span>
-    <span class="font-bold text-base text-gray-900 dark:text-white">Imobiro</span>
+    <span class="font-bold text-base text-gray-900 dark:text-white">Luoro</span>
   </div>
   <p class="text-xs text-gray-500 dark:text-gray-400 mb-5">Find your dream property with our extensive listings.</p>
 
@@ -876,8 +874,8 @@ html.dark .ftype-sub:not(.active-sub) { border-color: #374151 !important; color:
     <div>
       <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-xs">Quick Links</h4>
       <ul class="space-y-1.5 text-xs text-gray-500 dark:text-gray-400">
-        <li><a class="active:text-primary" href="mobile_homepage.html">Home</a></li>
-        <li><a class="active:text-primary" href="ImobiroSearchMobile_v4.1.html">Properties</a></li>
+        <li><a class="active:text-primary" href="mobile_homepage_v2.html">Home</a></li>
+        <li><a class="active:text-primary" href="LuoroSearchMobile_v4.1.html">Properties</a></li>
         <li><a class="active:text-primary" href="agencies.html">Agents</a></li>
         <li><a class="active:text-primary" href="mobile_blog.html">Blog</a></li>
       </ul>
@@ -885,10 +883,10 @@ html.dark .ftype-sub:not(.active-sub) { border-color: #374151 !important; color:
     <div>
       <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-xs">Property Types</h4>
       <ul class="space-y-1.5 text-xs text-gray-500 dark:text-gray-400">
-        <li><a class="active:text-primary" href="ImobiroSearchMobile_v4.1.html?type=apartment">Apartments</a></li>
-        <li><a class="active:text-primary" href="ImobiroSearchMobile_v4.1.html?type=house">Houses</a></li>
-        <li><a class="active:text-primary" href="ImobiroSearchMobile_v4.1.html?type=commercial">Commercial</a></li>
-        <li><a class="active:text-primary" href="ImobiroSearchMobile_v4.1.html?type=land">Land</a></li>
+        <li><a class="active:text-primary" href="LuoroSearchMobile_v4.1.html?type=apartment">Apartments</a></li>
+        <li><a class="active:text-primary" href="LuoroSearchMobile_v4.1.html?type=house">Houses</a></li>
+        <li><a class="active:text-primary" href="LuoroSearchMobile_v4.1.html?type=commercial">Commercial</a></li>
+        <li><a class="active:text-primary" href="LuoroSearchMobile_v4.1.html?type=land">Land</a></li>
       </ul>
     </div>
   </div>
@@ -897,12 +895,12 @@ html.dark .ftype-sub:not(.active-sub) { border-color: #374151 !important; color:
     <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-xs">Contact Us</h4>
     <ul class="space-y-1 text-xs text-gray-500 dark:text-gray-400">
       <li>Str. Proprietarilor 1, București</li>
-      <li>info@imobiro.ro · +40 123 456 789</li>
+      <li>info@luoro.ro · +40 123 456 789</li>
     </ul>
   </div>
 
   <div class="border-t border-gray-200 dark:border-gray-800 pt-4 flex items-center justify-between">
-    <span class="text-[10px] text-gray-400">&copy; 2025 Imobiro.ro</span>
+    <span class="text-[10px] text-gray-400">&copy; 2025 Luoro.ro</span>
     <div class="flex items-center gap-2">
       <select data-currency-select onchange="CURRENCY.set(this.value)" title="Currency" class="bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg text-[10px] text-gray-500 dark:text-gray-400 py-1 px-2 focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer"><option value="EUR">EUR</option><option value="RON">RON</option><option value="USD">USD</option><option value="GBP">GBP</option></select>
       <span class="material-symbols-outlined text-gray-400" style="font-size:14px">language</span>
@@ -1181,13 +1179,13 @@ Reset All Filters
     <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">home</span>
     <span class="nav-label">Home</span>
   </button>
-  <button class="nav-btn" onclick="window.location.href='ImobiroSearchMobile_v4.1.html'" aria-label="Search">
+  <button class="nav-btn" onclick="window.location.href='LuoroSearchMobile_v4.1.html'" aria-label="Search">
     <span class="material-symbols-outlined">search</span>
     <span class="nav-label">Search</span>
   </button>
   <!-- Centerpiece: List Property -->
   <div class="flex-1 flex items-center justify-center">
-    <button class="list-fab" onclick="window.location.href='ImobiroListPropertyMobile_v1.0.html'" aria-label="List property">
+    <button class="list-fab" onclick="window.location.href='LuoroListPropertyMobile_v1.0.html'" aria-label="List property">
       <span class="material-symbols-outlined" style="font-size:26px">add</span>
     </button>
   </div>
@@ -1243,7 +1241,7 @@ Reset All Filters
     </a>
     <a href="mobile_about.html" class="flex items-center gap-3 py-3">
       <span class="material-symbols-outlined text-gray-500 dark:text-gray-400" style="font-size:20px">info</span>
-      <span class="text-sm font-medium text-gray-700 dark:text-gray-300">About Imobiro</span>
+      <span class="text-sm font-medium text-gray-700 dark:text-gray-300">About Luoro</span>
     </a>
   </div>
 </div>
@@ -1266,8 +1264,8 @@ Reset All Filters
   var themeIcon = document.getElementById('theme-icon');
 
   function applyTheme() {
-    var dark = localStorage.getItem('imobiro_dark') === '1' ||
-      (!localStorage.getItem('imobiro_dark') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var dark = localStorage.getItem('luoro_dark') === '1' ||
+      (!localStorage.getItem('luoro_dark') && window.matchMedia('(prefers-color-scheme: dark)').matches);
     html.classList.toggle('dark', dark);
     if (themeIcon) themeIcon.textContent = dark ? 'light_mode' : 'dark_mode';
   }
@@ -1275,7 +1273,7 @@ Reset All Filters
 
   window.toggleDarkMode = function() {
     var isDark = html.classList.contains('dark');
-    localStorage.setItem('imobiro_dark', isDark ? '0' : '1');
+    localStorage.setItem('luoro_dark', isDark ? '0' : '1');
     applyTheme();
   };
 
@@ -1356,7 +1354,7 @@ Reset All Filters
   /* ── Search ───────────────────────────────────────────────────────── */
   window.doSearch = function() {
     var loc = document.getElementById('hp-location').value.trim();
-    var url = 'ImobiroSearchMobile_v4.1.html';
+    var url = 'LuoroSearchMobile_v4.1.html';
     var params = [];
     if (currentTab === 'rent') params.push('mode=rent');
     if (loc) params.push('location=' + encodeURIComponent(loc));
@@ -1746,7 +1744,7 @@ Reset All Filters
     if (sfChecked.length) state['sf'] = sfChecked;
 
     // Build URL
-    var url = 'ImobiroSearchMobile_v4.1.html';
+    var url = 'LuoroSearchMobile_v4.1.html';
     var params = [];
     if (_filterType !== 'any') params.push('type=' + _filterType);
     if (_filterMode === 'rent') params.push('mode=rent');
@@ -1861,8 +1859,8 @@ Reset All Filters
       +'<div class="flex flex-wrap gap-1">'+chips+'</div></div></a>';
   }
   function render(){
-    var el=document.getElementById('mhome-newly'); if(!el||!window.IMOBIRO)return;
-    var P=IMOBIRO.searchView, step=Math.max(1,Math.floor(P.length/8)), items=[];
+    var el=document.getElementById('mhome-newly'); if(!el||!window.LUORO)return;
+    var P=LUORO.searchView, step=Math.max(1,Math.floor(P.length/8)), items=[];
     for(var k=0;k<8;k++){ var it=P[k*step]; if(it)items.push(it); }
     el.innerHTML=items.map(buildCard).join('');
   }
@@ -1871,7 +1869,7 @@ Reset All Filters
 </script>
 <script src="cookie-banner.js"></script>
 
-<!-- ════════ IMPORTED SEARCH FILTER POPUP (identical to ImobiroSearchMobile) ════════ -->
+<!-- ════════ IMPORTED SEARCH FILTER POPUP (identical to LuoroSearchMobile) ════════ -->
 <script id="imported-search-filters">
 (function(){
   // ── State globals (isolated to this module) ──
@@ -2023,7 +2021,7 @@ Reset All Filters
     if(t && t!=='any') params.push('type='+encodeURIComponent(t));
     if(m==='rent') params.push('mode=rent');
     params.push('filters=1');
-    window.location.href='ImobiroSearchMobile_v4.1.html?'+params.join('&');
+    window.location.href='LuoroSearchMobile_v4.1.html?'+params.join('&');
   }
 
   // ── Imported popup interaction functions (verbatim from search) ──
@@ -2872,7 +2870,7 @@ function cxApplyFilters(){ closeCxFilter(); if(typeof doSearch==='function') doS
           var enc=cxSerialize(snap); if(enc)p.set('cxf',enc);
         }catch(e){}
         var cn=(document.getElementById('hp-complex-name')||{}).value||''; if(cn.trim())p.set('complexName',cn.trim());
-        window.location.href='ImobiroSearchMobile_v4.1.html?'+p.toString(); return;
+        window.location.href='LuoroSearchMobile_v4.1.html?'+p.toString(); return;
       }
       if(typeof _ds==='function') return _ds.apply(this,arguments);
     };

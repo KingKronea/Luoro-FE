@@ -1,5 +1,5 @@
 /**
- * cookie-banner.js — Imobiro.ro GDPR cookie consent
+ * cookie-banner.js — Luoro.ro GDPR cookie consent
  *
  * USAGE: Add one line before </body> on every page:
  *   <script src="cookie-banner.js"></script>
@@ -7,12 +7,12 @@
  * Features: granular category toggles, dark-mode aware (pure CSS),
  * slide-up animation, never shows again once a choice is made.
  *
- * localStorage key: 'imobiro_cookie_consent'
+ * localStorage key: 'luoro_cookie_consent'
  * Format: { accepted: true, prefs: { functional, analytics, marketing }, ts }
  */
 
 (function () {
-  const KEY = 'imobiro_cookie_consent';
+  const KEY = 'luoro_cookie_consent';
 
   // Already decided — do nothing
   try {
@@ -158,7 +158,7 @@
   banner.innerHTML = `
     <span id="ck-icon" class="material-symbols-outlined">cookie</span>
     <div id="ck-body">
-      <strong>Imobiro.ro uses cookies</strong>
+      <strong>Luoro.ro uses cookies</strong>
       <p>Essential cookies keep the site working. Optional cookies improve your experience and show relevant listings.
         See our <a href="privacy.html">Privacy Policy</a> and <a href="gdpr.html">Cookie Policy</a>.</p>
     </div>

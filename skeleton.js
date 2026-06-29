@@ -15,7 +15,7 @@
  *   <div id="cards-list-scroll" data-skeleton="horizontal:8"> …
  *   <div id="home-newly-grid"   data-skeleton="vertical:6">  …
  * or programmatic:
- *   IMOBIRO.skeleton.overlay('cards-list-scroll', 8, 'horizontal');
+ *   LUORO.skeleton.overlay('cards-list-scroll', 8, 'horizontal');
  * ============================================================ */
 (function (global) {
   var MIN_MS = 1000;
@@ -81,8 +81,8 @@
     });
   }
 
-  global.IMOBIRO = global.IMOBIRO || {};
-  global.IMOBIRO.skeleton = { MIN_MS: MIN_MS, overlay: overlay, cards: cards };
+  global.LUORO = global.LUORO || {};
+  global.LUORO.skeleton = { MIN_MS: MIN_MS, overlay: overlay, cards: cards };
 
   // Run AFTER the page's own render listeners (this script is included last),
   // so the overlay covers freshly-rendered real cards.

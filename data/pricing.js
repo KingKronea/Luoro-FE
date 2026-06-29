@@ -8,18 +8,18 @@
  *       <span data-price-boost="extra:A"></span>     -> "€36"
  *       <span data-price-ext="3"></span>             -> "€1.49"
  *   - Calculators read the raw maps at calc-time:
- *       IMOBIRO.pricing.agencySlots[region][slots]
- *       IMOBIRO.pricing.boosts.extra.A
+ *       LUORO.pricing.agencySlots[region][slots]
+ *       LUORO.pricing.boosts.extra.A
  *
- * ⚠️ LOAD ORDER: include AFTER data/imobiro.js (that file does
- *    `window.IMOBIRO = {…}` which would otherwise wipe .pricing).
+ * ⚠️ LOAD ORDER: include AFTER data/luoro.js (that file does
+ *    `window.LUORO = {…}` which would otherwise wipe .pricing).
  * ============================================================ */
 (function (global) {
   var P = {
     currency: 'EUR',
     vatRate: 0.19,                 // Romania VAT
     vatLabel: 'VAT (19%)',
-    promos: { IMOBIRO10: 0.10, LAUNCH20: 0.20, WELCOME15: 0.15 },
+    promos: { LUORO10: 0.10, LAUNCH20: 0.20, WELCOME15: 0.15 },
 
     // ── User subscription tiers (monthly, EUR). free => "Free". ──
     // ⚠️ user plans to rework these slightly — change them here only.
@@ -108,9 +108,9 @@
     }
   };
 
-  global.IMOBIRO = global.IMOBIRO || {};
-  global.IMOBIRO.pricing = P;
-  global.IMOBIROPRICING = P;
+  global.LUORO = global.LUORO || {};
+  global.LUORO.pricing = P;
+  global.LUOROPRICING = P;
 
   global.addEventListener('DOMContentLoaded', function () { try { P.fillDom(document); } catch (e) {} });
 })(typeof window !== 'undefined' ? window : this);

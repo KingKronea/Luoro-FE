@@ -1,18 +1,18 @@
 /* ============================================================
- * imobiro — DATA ACCESS LAYER  ("the doorway")
+ * luoro — DATA ACCESS LAYER  ("the doorway")
  *
- * Every page talks to window.IMOBIRO, never to the raw data.
+ * Every page talks to window.LUORO, never to the raw data.
  * Today the data comes from the fake per-type files
  *   (data/properties.js, agencies.js, agents.js, developers.js,
- *    data/complexes.js, reviews.js)  →  window.ImobiroData
+ *    data/complexes.js, reviews.js)  →  window.LuoroData
  *
  * ▶ TO GO LIVE: this is the ONLY file you change. Replace the line
- *   `var DATA = global.ImobiroData ...` below with data fetched from
+ *   `var DATA = global.LuoroData ...` below with data fetched from
  *   your real backend (Firestore / API) and keep the same method
  *   names. The 25+ pages keep working unchanged.
  * ============================================================ */
 (function (global) {
-  var DATA = global.ImobiroData || {};
+  var DATA = global.LuoroData || {};
   // Defensive defaults so a page that forgot to include a file still loads.
   var DB = {
     properties:  DATA.properties  || [],
@@ -30,7 +30,7 @@
   var P  = byId(DB.properties), AG = byId(DB.agencies), AGT = byId(DB.agents),
       DV = byId(DB.developers), CX = byId(DB.complexes);
 
-  var IMOBIRO = {
+  var LUORO = {
     raw: DB,
     properties: DB.properties,
     agencies:   DB.agencies,
@@ -98,7 +98,7 @@
       return o;
     })(),
 
-    /* ImobiroSearchMobile `properties` (numeric price, coords:[lng,lat], badge, extras) */
+    /* LuoroSearchMobile `properties` (numeric price, coords:[lng,lat], badge, extras) */
     mobileSearchView: DB.properties.map(function (p){
       var badge = p.status === 'New' ? {type:'new', label:'New'}
                 : p.status === 'Price Drop' ? {type:'drop', label:'Price Drop'}
@@ -137,7 +137,7 @@
     fmt: fmt
   };
 
-  global.IMOBIRO = IMOBIRO;
+  global.LUORO = LUORO;
   /* Back-compat globals some pages reference directly */
-  if (!global.PROPERTIES_DATA) global.PROPERTIES_DATA = IMOBIRO.searchView;
+  if (!global.PROPERTIES_DATA) global.PROPERTIES_DATA = LUORO.searchView;
 })(typeof window !== 'undefined' ? window : this);

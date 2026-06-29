@@ -27,13 +27,13 @@
   function qp(name) { return new URLSearchParams(location.search).get(name); }
 
   function run() {
-    if (!window.IMOBIRO) return;
+    if (!window.LUORO) return;
     var id = parseInt(qp('id'), 10);
-    var p = IMOBIRO.propertyById(id) || IMOBIRO.properties[0];
+    var p = LUORO.propertyById(id) || LUORO.properties[0];
     if (!p) return;
 
-    var agent  = IMOBIRO.agentById(p.agentId)   || {};
-    var agency = IMOBIRO.agencyById(p.agencyId) || {};
+    var agent  = LUORO.agentById(p.agentId)   || {};
+    var agency = LUORO.agencyById(p.agencyId) || {};
 
     var derived = {
       priceStr:      p.priceStr,
@@ -112,9 +112,9 @@
     // --- similar listings (same horizontal card style as the page) ---
     var sim = document.querySelector('[data-pd-similar]');
     if (sim) {
-      var others = IMOBIRO.properties.filter(function (x) { return x.id !== p.id && x.city === p.city; });
+      var others = LUORO.properties.filter(function (x) { return x.id !== p.id && x.city === p.city; });
       if (others.length < 4) {
-        others = others.concat(IMOBIRO.properties.filter(function (x) {
+        others = others.concat(LUORO.properties.filter(function (x) {
           return x.id !== p.id && others.indexOf(x) < 0;
         }));
       }
@@ -151,7 +151,7 @@
     }
 
     // --- page title + "Open in Maps" link ---
-    document.title = p.title + ', ' + p.city + ' — Imobiro';
+    document.title = p.title + ', ' + p.city + ' — Luoro';
     var mapsLink = document.getElementById('pd-maps-link');
     if (mapsLink) mapsLink.href = 'https://www.google.com/maps?q=' + p.lat + ',' + p.lng;
 

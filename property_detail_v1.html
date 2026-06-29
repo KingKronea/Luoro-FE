@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>3-Room Apartment, Floreasca, Bucharest — Imobiro</title>
+<title>3-Room Apartment, Floreasca, Bucharest — Luoro</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdn.maptiler.com/maptiler-sdk-js/latest/maptiler-sdk.css"/>
@@ -16,7 +16,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script src="data/imobiro.js?v=20260613a"></script>
+<script src="data/luoro.js?v=20260613a"></script>
 <script>document.write('<scr'+'ipt src="data/pd-populate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="trust.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script src="pd-insights.js"></script>
@@ -545,7 +545,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
       </button>
     </div>
     <div class="flex items-center gap-2 bg-gray-100 dark:bg-[#1a1a1a] rounded-lg px-3 py-2.5 mb-4">
-      <span class="text-xs text-gray-600 dark:text-gray-400 flex-1 truncate" id="share-url-text">https://imobiro.ro/property/floreasca-3-camere-apt-2847</span>
+      <span class="text-xs text-gray-600 dark:text-gray-400 flex-1 truncate" id="share-url-text">https://luoro.ro/property/floreasca-3-camere-apt-2847</span>
       <button onclick="copyShareLink()" id="copy-btn" class="text-xs font-bold text-primary hover:text-primary-dark transition shrink-0"><span data-i18n="pd.copy">Copy</span></button>
     </div>
     <div class="grid grid-cols-3 gap-3">
@@ -607,8 +607,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
     <div class="flex justify-between h-full items-center gap-4">
       <div class="flex items-center gap-8 shrink-0">
         <a href="#" class="flex-shrink-0 flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary text-3xl">home</span>
-          <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+          <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Luoro<span class="text-primary">.ro</span></span>
         </a>
         <div class="hidden xl:flex items-center space-x-6">
           <a href="#" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium transition h-16 flex items-center px-1" data-i18n="nav.buy">Buy</a>
@@ -639,7 +638,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
               <a href="#" class="profile-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300">
                 <span class="material-symbols-outlined text-gray-400 text-[18px]">bookmark</span> <span data-i18n="pd.menuSaved">Saved Listings</span>
               </a>
-              <a href="#" class="profile-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300">
+              <a href="list_property_v100.html" class="profile-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300">
                 <span class="material-symbols-outlined text-gray-400 text-[18px]">add_home</span> <span data-i18n="nav.listProperty">List Property</span>
               </a>
               <div class="border-t border-gray-100 dark:border-gray-800 my-1"></div>
@@ -663,7 +662,7 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
       <!-- Left: breadcrumb + badges + title + address -->
       <div class="space-y-2 min-w-0">
         <nav class="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 flex-wrap">
-          <a href="#" class="hover:text-primary transition">Imobiro.ro</a>
+          <a href="#" class="hover:text-primary transition">Luoro.ro</a>
           <span class="material-symbols-outlined text-sm">chevron_right</span>
           <a href="#" class="hover:text-primary transition" data-pd="city"><span data-i18n="sr.bucharest">Bucharest</span></a>
           <span class="material-symbols-outlined text-sm">chevron_right</span>
@@ -1145,14 +1144,14 @@ html.dark .profile-item:hover { background: rgba(255,255,255,0.06); }
 function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
 // ── THEME ───────────────────────────────────────────────────────────
 (function() {
-  var t = localStorage.getItem('imobiro-theme');
+  var t = localStorage.getItem('luoro-theme');
   var dark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
   if (dark) document.documentElement.classList.add('dark');
 })();
 
 function toggleTheme() {
   var d = document.documentElement.classList.toggle('dark');
-  localStorage.setItem('imobiro-theme', d ? 'dark' : 'light');
+  localStorage.setItem('luoro-theme', d ? 'dark' : 'light');
   var style = d ? maptilersdk.MapStyle.STREETS.DARK : maptilersdk.MapStyle.STREETS;
   if (window._propMap)        window._propMap.setStyle(style);
   if (window._galleryMiniMap) window._galleryMiniMap.setStyle(style);
@@ -1191,7 +1190,7 @@ document.addEventListener('click', function(e) {
 
   // Coordinates come from the shared DB based on ?id (falls back to the original demo location).
   var _pdId = parseInt(new URLSearchParams(location.search).get('id'), 10);
-  var _pdProp = (window.IMOBIRO && IMOBIRO.propertyById(_pdId)) || null;
+  var _pdProp = (window.LUORO && LUORO.propertyById(_pdId)) || null;
   var PROP_LNG = _pdProp ? _pdProp.lng : 26.1021, PROP_LAT = _pdProp ? _pdProp.lat : 44.4601;
   var CATS = ['transport','education','shopping','medical','restaurant','bank','park','parking'];
 
@@ -1631,7 +1630,7 @@ document.addEventListener('click', function(e) {
 // ── GALLERY / LIGHTBOX ──────────────────────────────────────────────
 var PHOTOS = (function(){
   var _id = parseInt(new URLSearchParams(location.search).get('id'),10);
-  var _p = window.IMOBIRO && IMOBIRO.propertyById(_id);
+  var _p = window.LUORO && LUORO.propertyById(_id);
   if (_p && _p.photos && _p.photos.length)
     return _p.photos.map(function(u){ return u.replace(/w=\\d+&h=\\d+/, 'w=1400&h=900'); });
   return [
@@ -1919,7 +1918,7 @@ function initMap() {
   var dk = document.documentElement.classList.contains('dark');
   // This listing's coordinates from the shared DB (PROP_LNG/LAT are scoped to the POI module).
   var _mId = parseInt(new URLSearchParams(location.search).get('id'), 10);
-  var _mP = (window.IMOBIRO && IMOBIRO.propertyById(_mId)) || null;
+  var _mP = (window.LUORO && LUORO.propertyById(_mId)) || null;
   var MLNG = _mP ? _mP.lng : 26.1021, MLAT = _mP ? _mP.lat : 44.4601;
   window._PD_HOME = [MLNG, MLAT];   // this listing's coords, exposed for the commute calculator
   maptilersdk.config.apiKey = 'NpX3aDT6ZEUeVVf0C448';
@@ -2081,7 +2080,7 @@ document.addEventListener('DOMContentLoaded', function() {
 (function() {
   if (new URLSearchParams(window.location.search).get('preview') !== '1') return;
   var raw;
-  try { raw = sessionStorage.getItem('imobiro_listing_preview'); } catch(e) { return; }
+  try { raw = sessionStorage.getItem('luoro_listing_preview'); } catch(e) { return; }
   if (!raw) return;
   var d;
   try { d = JSON.parse(raw); } catch(e) { return; }
@@ -2103,7 +2102,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Title
   var h1 = document.querySelector('h1');
   if (h1) h1.textContent = d.title || T('pd.untitledListing','Untitled Listing');
-  document.title = (d.title || 'Preview') + ' — Imobiro Preview';
+  document.title = (d.title || 'Preview') + ' — Luoro Preview';
 
   // Address (span inside the div right after h1)
   var addrDiv = h1?.nextElementSibling;
@@ -2273,14 +2272,15 @@ document.addEventListener('DOMContentLoaded', function() {
 (function(){
   function rerender(){
     try { if (window.pdPopulate) window.pdPopulate(); } catch(e){}
-    try { if (window.IMOBIROInsights && window.PD_PROPERTY) window.IMOBIROInsights.run(window.PD_PROPERTY); } catch(e){}
+    try { if (window.LUOROInsights && window.PD_PROPERTY) window.LUOROInsights.run(window.PD_PROPERTY); } catch(e){}
     try { if (typeof calcMortgage === "function") calcMortgage(); } catch(e){}
   }
-  window.addEventListener("imobiro:langchange", rerender);
+  window.addEventListener("luoro:langchange", rerender);
   window.addEventListener("load", rerender);
 })();
 </script>
 <script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="currency.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@ mkdir -p www
 # App entry + mobile pages (the app surface)
 cp index.html www/
 cp mobile_*.html www/ 2>/dev/null || true
-cp Imobiro*Mobile*.html www/ 2>/dev/null || true
+cp Luoro*Mobile*.html www/ 2>/dev/null || true
 
 # Shared front-end scripts (i18n, ugc-translate, currency, checkout, maps, …)
 cp ./*.js www/ 2>/dev/null || true

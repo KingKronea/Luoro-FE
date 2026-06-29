@@ -1,5 +1,5 @@
 /**
- * currency.js — Imobiro.ro live currency converter (PROPERTY prices only)
+ * currency.js — Luoro.ro live currency converter (PROPERTY prices only)
  * Source: frankfurter.app (ECB official rates, free, no API key, 6h cache).
  *
  * IMPORTANT: this converts LISTING/PROPERTY prices for display only. All prices
@@ -23,13 +23,13 @@
  *   CURRENCY.toEur(amt)       -> active-currency amount -> EUR (for filtering)
  *   CURRENCY.fromEur(eur)     -> EUR -> active-currency number (unrounded)
  *   CURRENCY.roundSuggestion(amtActive) -> {eur, niceEur, niceInActive, worth}
- *   window.addEventListener('imobiro:currencychange', fn)  // fires on set()
+ *   window.addEventListener('luoro:currencychange', fn)  // fires on set()
  */
 
 window.CURRENCY = (function () {
   var API       = 'https://api.frankfurter.app/latest?from=EUR&to=RON,USD,GBP';
-  var CACHE_KEY = 'imobiro_fx';
-  var CURR_KEY  = 'imobiro_currency';
+  var CACHE_KEY = 'luoro_fx';
+  var CURR_KEY  = 'luoro_currency';
   var TTL       = 6 * 60 * 60 * 1000; // 6h
 
   var rates  = { EUR: 1, RON: 4.97, USD: 1.09, GBP: 0.84 }; // fallback if offline + no cache
@@ -118,7 +118,7 @@ window.CURRENCY = (function () {
     active = code;
     try { localStorage.setItem(CURR_KEY, code); } catch (e) {}
     renderAll();
-    window.dispatchEvent(new CustomEvent('imobiro:currencychange', { detail: { currency: code } }));
+    window.dispatchEvent(new CustomEvent('luoro:currencychange', { detail: { currency: code } }));
   }
 
   function init() { fetchRates().then(function () { renderAll(); }); }

@@ -19,7 +19,7 @@
  *   4. provider(text, toLang, fromLang)    (machine translation)
  *   5. localStorage cache of provider results
  *
- * PRODUCTION: replace `_provider` via IMOBIROUGC.setProvider(fn) with a
+ * PRODUCTION: replace `_provider` via LUOROUGC.setProvider(fn) with a
  * call to your MT backend. The right pattern is translate-AT-PUBLISH:
  * when a listing is saved, MT it once and store {title_en, title_ro, …}
  * in the DB, then serve the field for the chosen language. For CHAT,
@@ -31,12 +31,12 @@
  *   - JS-built content (card builders): wrap the value -> tr(p.title)
  *   - Static mock content in HTML: add data-ugc -> <h3 data-ugc>Loft in X</h3>
  *     (auto-translated on load + language switch; source lang auto-detected)
- *   - Chat bubbles: IMOBIROUGC.tline(msg, readerLang) -> {display,toggle,…}
+ *   - Chat bubbles: LUOROUGC.tline(msg, readerLang) -> {display,toggle,…}
  * ============================================================ */
 (function () {
   'use strict';
 
-  var CACHE_KEY = 'imobiro_ugc_cache_v2';
+  var CACHE_KEY = 'luoro_ugc_cache_v2';
   var _cache = {};
   try { _cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch (e) {}
   function _saveCache() { try { localStorage.setItem(CACHE_KEY, JSON.stringify(_cache)); } catch (e) {} }
@@ -46,11 +46,11 @@
 
   // Reader language. Prefers i18n.js (window.getLang); on pages without i18n
   // (e.g. the mobile pages, pending the mobile i18n port) falls back to the
-  // shared `imobiro_lang` preference, then 'ro'. So translation works with or
+  // shared `luoro_lang` preference, then 'ro'. So translation works with or
   // without the i18n layer present.
   function _curLang() {
     if (window.getLang) { try { return window.getLang(); } catch (e) {} }
-    try { return localStorage.getItem('imobiro_lang') || 'ro'; } catch (e) { return 'ro'; }
+    try { return localStorage.getItem('luoro_lang') || 'ro'; } catch (e) { return 'ro'; }
   }
 
   // ── HTML escaping helpers (content + attributes) ──
@@ -169,12 +169,12 @@
       de: 'Sie haben uns geholfen, schnell die perfekte Wohnung zu finden. Sehr empfehlenswert.' },
 
     // ---- Agency bios (demo, agency 1) ----
-    { en: 'Imobiro Pro is a Bucharest-based agency with a strong local portfolio, helping buyers, sellers, and investors across the region.',
-      ro: 'Imobiro Pro este o agenție din București cu un portofoliu local solid, care ajută cumpărători, vânzători și investitori din întreaga regiune.',
-      de: 'Imobiro Pro ist eine in Bukarest ansässige Agentur mit einem starken lokalen Portfolio, die Käufer, Verkäufer und Investoren in der gesamten Region unterstützt.' },
-    { en: "Founded in 2014, Imobiro Pro has grown into one of Bucharest's trusted real estate agencies. The team handles residential and investment properties across the region, combining deep local market knowledge with a client-first approach to help buyers, sellers, landlords, and investors reach their goals.",
-      ro: 'Fondată în 2014, Imobiro Pro a devenit una dintre agențiile imobiliare de încredere din București. Echipa gestionează proprietăți rezidențiale și de investiții din întreaga regiune, combinând o cunoaștere profundă a pieței locale cu o abordare orientată către client, pentru a ajuta cumpărători, vânzători, proprietari și investitori să își atingă obiectivele.',
-      de: 'Imobiro Pro wurde 2014 gegründet und hat sich zu einer der vertrauenswürdigen Immobilienagenturen Bukarests entwickelt. Das Team betreut Wohn- und Anlageimmobilien in der gesamten Region und verbindet fundierte Kenntnisse des lokalen Marktes mit einem kundenorientierten Ansatz, um Käufern, Verkäufern, Vermietern und Investoren beim Erreichen ihrer Ziele zu helfen.' }
+    { en: 'Luoro Pro is a Bucharest-based agency with a strong local portfolio, helping buyers, sellers, and investors across the region.',
+      ro: 'Luoro Pro este o agenție din București cu un portofoliu local solid, care ajută cumpărători, vânzători și investitori din întreaga regiune.',
+      de: 'Luoro Pro ist eine in Bukarest ansässige Agentur mit einem starken lokalen Portfolio, die Käufer, Verkäufer und Investoren in der gesamten Region unterstützt.' },
+    { en: "Founded in 2014, Luoro Pro has grown into one of Bucharest's trusted real estate agencies. The team handles residential and investment properties across the region, combining deep local market knowledge with a client-first approach to help buyers, sellers, landlords, and investors reach their goals.",
+      ro: 'Fondată în 2014, Luoro Pro a devenit una dintre agențiile imobiliare de încredere din București. Echipa gestionează proprietăți rezidențiale și de investiții din întreaga regiune, combinând o cunoaștere profundă a pieței locale cu o abordare orientată către client, pentru a ajuta cumpărători, vânzători, proprietari și investitori să își atingă obiectivele.',
+      de: 'Luoro Pro wurde 2014 gegründet und hat sich zu einer der vertrauenswürdigen Immobilienagenturen Bukarests entwickelt. Das Team betreut Wohn- und Anlageimmobilien in der gesamten Region und verbindet fundierte Kenntnisse des lokalen Marktes mit einem kundenorientierten Ansatz, um Käufern, Verkäufern, Vermietern und Investoren beim Erreichen ihrer Ziele zu helfen.' }
   ];
 
   // Reverse index: _index[lang][normKey] = rowIndex
@@ -325,7 +325,7 @@
     });
   }
 
-  window.IMOBIROUGC = {
+  window.LUOROUGC = {
     translate: translate,
     translateRoot: translateRoot,
     tline: tline,
@@ -345,6 +345,6 @@
   // Render-time convenience used inside card builders.
   window.tr = translate;
 
-  window.addEventListener('imobiro:langchange', function () { try { translateRoot(document); } catch (e) {} });
+  window.addEventListener('luoro:langchange', function () { try { translateRoot(document); } catch (e) {} });
   window.addEventListener('load', function () { try { translateRoot(document); } catch (e) {} });
 })();

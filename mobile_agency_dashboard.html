@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Imobiro – Agency Dashboard</title>
+<title>Luoro – Agency Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -18,7 +18,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/luoro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/pricing.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/dash-hydrate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="ugc-translate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
@@ -178,19 +178,19 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
 <!-- ─── NAVBAR ──────────────────────────────────────────────────────── -->
 <nav class="fixed top-0 left-0 right-0 h-16 z-50 bg-white dark:bg-black border-b border-[#e5e7eb] dark:border-[#222] flex items-center px-4 sm:px-6 lg:px-8 gap-4">
   <a href="mobile_homepage_v2.html" class="flex items-center gap-1 shrink-0">
-    <span class="text-xl font-extrabold text-[#111827] dark:text-white">Imobiro<span class="text-[#2563EB]">.</span></span>
+    <span class="text-xl font-extrabold text-[#111827] dark:text-white">Luoro<span class="text-[#2563EB]">.ro</span></span>
   </a>
   <div class="hidden lg:flex items-center gap-1 ml-4">
-    <a href="ImobiroSearchMobile_v4.1.html" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]">Buy</a>
-    <a href="ImobiroSearchMobile_v4.1.html" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]">Rent</a>
-    <a href="ImobiroSearchMobile_v4.1.html" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]">New Developments</a>
+    <a href="LuoroSearchMobile_v4.1.html" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]">Buy</a>
+    <a href="LuoroSearchMobile_v4.1.html" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]">Rent</a>
+    <a href="LuoroSearchMobile_v4.1.html" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]">New Developments</a>
   </div>
   <div class="flex items-center gap-2 ml-auto">
     <button onclick="toggleDark()" class="w-9 h-9 flex items-center justify-center rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition">
       <span class="material-symbols-outlined text-[#6b7280] dark:text-[#9ca3af] text-xl" id="theme-icon">light_mode</span>
     </button>
-    <a href="ImobiroListPropertyMobile_v1.0.html" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm font-bold bg-[#2563EB] text-white rounded-lg hover:bg-[#1d4ed8] transition">
-      <span class="material-symbols-outlined text-sm">add</span> Post Listing
+    <a href="LuoroListPropertyMobile_v1.0.html" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm font-bold bg-[#2563EB] text-white rounded-lg hover:bg-[#1d4ed8] transition">
+      <span class="material-symbols-outlined text-sm">add</span> <span data-i18n="agd.post_listing">Post Listing</span>
     </a>
     <div class="relative" id="user-menu-wrap">
       <button onclick="toggleUserMenu()" class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition">
@@ -415,7 +415,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
             <h3 class="text-base font-bold mb-4">Quick Actions</h3>
             <div class="flex flex-col gap-2">
-              <a href="ImobiroListPropertyMobile_v1.0.html" class="flex items-center gap-2 px-4 py-2.5 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition"><span class="material-symbols-outlined text-sm">add</span> Add Listing</a>
+              <a href="LuoroListPropertyMobile_v1.0.html" class="flex items-center gap-2 px-4 py-2.5 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition"><span class="material-symbols-outlined text-sm">add</span> Add Listing</a>
               <button onclick="switchSection('agents');showInviteAgent()" class="flex items-center gap-2 px-4 py-2.5 border border-[#2563EB] text-[#2563EB] text-sm font-bold rounded-lg hover:bg-[#2563EB] hover:text-white transition"><span class="material-symbols-outlined text-sm">person_add</span> Invite Agent</button>
               <button onclick="switchSection('listings');filterPool('portfolio')" class="flex items-center gap-2 px-4 py-2.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] dark:text-[#9ca3af] text-sm font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">swap_horiz</span> Rotate Listings</button>
               <button onclick="switchSection('profile')" class="flex items-center gap-2 px-4 py-2.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] dark:text-[#9ca3af] text-sm font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition"><span class="material-symbols-outlined text-sm">edit</span> Edit Profile</button>
@@ -443,7 +443,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
             <h1 class="text-[22px] font-bold">Listings</h1>
             <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-0.5">Manage active and portfolio listings</p>
           </div>
-          <a href="ImobiroListPropertyMobile_v1.0.html" class="flex items-center gap-2 px-4 py-2 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">
+          <a href="LuoroListPropertyMobile_v1.0.html" class="flex items-center gap-2 px-4 py-2 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">
             <span class="material-symbols-outlined text-sm">add</span> Add Listing
           </a>
         </div>
@@ -1708,8 +1708,8 @@ window.updateBillingCalc = function() {
     return;
   }
   // Read from the single source of truth (data/pricing.js) when present.
-  var _pr = (window.IMOBIRO && IMOBIRO.pricing && IMOBIRO.pricing.agencySlots) || PRICING;
-  var _disc = (window.IMOBIRO && IMOBIRO.pricing && IMOBIRO.pricing.agencyDurationDiscounts) || DISCOUNTS;
+  var _pr = (window.LUORO && LUORO.pricing && LUORO.pricing.agencySlots) || PRICING;
+  var _disc = (window.LUORO && LUORO.pricing && LUORO.pricing.agencyDurationDiscounts) || DISCOUNTS;
   var perSlot = (_pr[region] || {})[slots] || 5.00;
   var base = slots * perSlot;
   var discount = _disc[duration] || 0;
@@ -1877,7 +1877,7 @@ var CONVERSATIONS = [
 function renderConversations() {
   var el = document.getElementById('msg-conversations');
   var _rl = (typeof _ugcLang === 'function') ? _ugcLang() : 'ro';
-  var _tr = function (s) { return window.IMOBIROUGC ? IMOBIROUGC.translate(s, _rl) : s; };
+  var _tr = function (s) { return window.LUOROUGC ? LUOROUGC.translate(s, _rl) : s; };
   el.innerHTML = CONVERSATIONS.map(function(c, i) {
     return '<div onclick="openAgencyChat()" class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition' + (i===0 ? ' bg-[#F3F4F6] dark:bg-[#1a1a1a]' : '') + ' border-b border-[#e5e7eb] dark:border-[#222]">'
       + '<div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:' + c.color + '">' + c.initials + '</div>'
@@ -1893,10 +1893,10 @@ function renderConversations() {
 renderConversations();
 
 // Reader language: i18n.js (getLang) when present, else the shared
-// `imobiro_lang` preference (mobile has no i18n yet), else 'ro'.
+// `luoro_lang` preference (mobile has no i18n yet), else 'ro'.
 function _ugcLang() {
   if (window.getLang) { try { return getLang(); } catch (e) {} }
-  try { return localStorage.getItem('imobiro_lang') || 'ro'; } catch (e) { return 'ro'; }
+  try { return localStorage.getItem('luoro_lang') || 'ro'; } catch (e) { return 'ro'; }
 }
 
 // ── CHAT THREAD (cross-language; ported from desktop) ──────────────
@@ -1908,7 +1908,7 @@ var MSG_THREAD = [
 ];
 function renderMsgThread() {
   var el = document.getElementById('msg-chat'); if (!el) return;
-  var U = window.IMOBIROUGC, lang = _ugcLang();
+  var U = window.LUOROUGC, lang = _ugcLang();
   el.innerHTML = MSG_THREAD.map(function (m) {
     if (m.side === 'out') {
       return '<div class="flex justify-end"><div class="msg-bubble-out px-4 py-2 max-w-[70%]">'
@@ -1926,7 +1926,7 @@ function _ugcRerenderChat() { renderMsgThread(); renderConversations(); }
 renderMsgThread();
 // ugc-translate.js loads after this inline script; re-render once it's ready.
 window.addEventListener('load', _ugcRerenderChat);
-window.addEventListener('imobiro:langchange', _ugcRerenderChat);
+window.addEventListener('luoro:langchange', _ugcRerenderChat);
 
 // Mobile single-pane: tap a conversation -> show the chat full-width; back -> list.
 function openAgencyChat() {

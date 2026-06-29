@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Complex Detail | Imobiro.ro</title>
+<title>Complex Detail | Luoro.ro</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
@@ -16,7 +16,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/luoro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="nearby.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config={darkMode:"class",theme:{extend:{colors:{
@@ -87,9 +87,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 <nav class="fixed w-full z-[100] top-0 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 h-16 transition-colors duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
     <div class="flex items-center gap-8">
-      <a href="HOMEPAGE_v14.html" class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary text-3xl">home</span>
-        <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+      <a href="HOMEPAGE_v100.html" class="flex items-center gap-2">
+        <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Luoro<span class="text-primary">.ro</span></span>
       </a>
       <div class="hidden xl:flex items-center space-x-6">
         <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#" data-i18n="nav.buy">Buy</a>
@@ -161,7 +160,7 @@ var AMENITY_META = {
   ev_charging:{icon:'ev_station',label:'EV Charging'}
 };
 
-var COMPLEXES = (window.IMOBIRO ? IMOBIRO.complexes : []);
+var COMPLEXES = (window.LUORO ? LUORO.complexes : []);
 
 // Add remaining complexes as stubs for routing
 var COMPLEX_STUBS = {};
@@ -295,7 +294,7 @@ function submitContact(e) {
 
 // ─── RENDER PAGE ──────────────────────────────────────────────────────────────
 function renderPage(cx) {
-  document.title = cx.name + ' | Imobiro.ro';
+  document.title = cx.name + ' | Luoro.ro';
   var sc   = statusColor(cx.status);
   var devColor = getDevColor(cx.devColorIdx || 0);
   var photos = cx.photos || [];
@@ -555,7 +554,7 @@ function renderPage(cx) {
   document.getElementById('page-root').innerHTML = (
     // Breadcrumb
     '<nav class="flex items-center gap-1.5 text-xs text-gray-400 mb-4">' +
-      '<a href="HOMEPAGE_v14.html" class="hover:text-primary transition">' + T('footer.home','Home') + '</a>' +
+      '<a href="HOMEPAGE_v100.html" class="hover:text-primary transition">' + T('footer.home','Home') + '</a>' +
       '<span class="material-symbols-outlined text-[14px]">chevron_right</span>' +
       '<a href="developers_v1.html" class="hover:text-primary transition">' + T('nav.developers','Developers') + '</a>' +
       '<span class="material-symbols-outlined text-[14px]">chevron_right</span>' +
@@ -629,10 +628,10 @@ function renderPage(cx) {
 
     // "What's nearby" — upgrade the static cx.pois list to REAL nearest places (live OSM)
     // + drop POI markers on the map. Silently keeps the static fallback if Overpass is unreachable.
-    if (window.IMOBIRO_NEARBY) {
-      IMOBIRO_NEARBY.fetchNearby(lat, lng, function (list) {
+    if (window.LUORO_NEARBY) {
+      LUORO_NEARBY.fetchNearby(lat, lng, function (list) {
         if (!list || !list.length) return;                 // keep the static cx.pois fallback
-        var picks = IMOBIRO_NEARBY.nearestPerCat(list, 6);
+        var picks = LUORO_NEARBY.nearestPerCat(list, 6);
         var host = document.getElementById('cx-nearby-list');
         if (host) host.innerHTML = picks.map(function (p) {
           return '<div class="poi-row">' +
@@ -646,7 +645,7 @@ function renderPage(cx) {
         picks.forEach(function (p) {
           L.circleMarker([p.lat, p.lng], { radius:5, fillColor:'#2563EB', color:'#ffffff', weight:2, fillOpacity:0.9 })
             .addTo(map)
-            .bindPopup('<b>' + p.name + '</b><br>' + (IMOBIRO_NEARBY.CATS[p.cat] ? IMOBIRO_NEARBY.CATS[p.cat].label : p.cat) + ' · ' + p.dist);
+            .bindPopup('<b>' + p.name + '</b><br>' + (LUORO_NEARBY.CATS[p.cat] ? LUORO_NEARBY.CATS[p.cat].label : p.cat) + ' · ' + p.dist);
         });
       });
     }
@@ -673,10 +672,11 @@ function stat(icon, val, label) {
   var id = new URLSearchParams(window.location.search).get('id') || 'n2';
   currentComplex = getComplex(id);
   renderPage(currentComplex);
-  window.addEventListener('imobiro:langchange', function(){ if(currentComplex) renderPage(currentComplex); });
+  window.addEventListener('luoro:langchange', function(){ if(currentComplex) renderPage(currentComplex); });
   window.addEventListener('load', function(){ if(currentComplex) renderPage(currentComplex); });
 })();
 </script>
 <script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>

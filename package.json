@@ -1,8 +1,8 @@
 {
-  "name": "imobiro-app",
+  "name": "luoro-app",
   "version": "1.0.0",
   "private": true,
-  "description": "Imobiro.ro — native iOS/Android app wrapper (Capacitor) for the mobile web app.",
+  "description": "Luoro.ro — native iOS/Android app wrapper (Capacitor) for the mobile web app.",
   "scripts": {
     "build:www": "bash build-www.sh",
     "sync": "npm run build:www && npx cap sync",

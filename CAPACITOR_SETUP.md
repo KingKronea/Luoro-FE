@@ -1,7 +1,7 @@
-# Imobiro — Native App (Capacitor) Setup & Submit Guide
+# Luoro — Native App (Capacitor) Setup & Submit Guide
 
-> Wraps the existing **mobile web pages** (`mobile_*.html`, `ImobiroSearchMobile…`,
-> `ImobiroListPropertyMobile…`) into a real iOS + Android app for the App Store and
+> Wraps the existing **mobile web pages** (`mobile_*.html`, `LuoroSearchMobile…`,
+> `LuoroListPropertyMobile…`) into a real iOS + Android app for the App Store and
 > Google Play. No rewrite — Capacitor loads your HTML/JS/CSS inside a native shell.
 >
 > **What's already scaffolded in the repo:**
@@ -94,7 +94,7 @@ These make it feel like an app, not a website in a box:
 
 ## 6. Build & submit
 
-**iOS** (in Xcode): set Signing team + a unique bundle id (`ro.imobiro.app`), bump
+**iOS** (in Xcode): set Signing team + a unique bundle id (`ro.luoro.app`), bump
 version/build, **Product ▸ Archive**, then **Distribute App → App Store Connect**.
 Fill out the listing in App Store Connect and submit for review.
 
@@ -116,7 +116,7 @@ Play Console, complete the listing + data-safety form, roll out.
 - [ ] **Remove `server.url`** from `capacitor.config.json` for store builds.
 - [ ] **Privacy / GDPR:** link your existing `mobile_privacy` / `mobile_gdpr` pages;
       fill App Privacy (iOS) + Data Safety (Android).
-- [ ] **Deep links** (optional): Universal Links / App Links so `imobiro.ro/...` opens
+- [ ] **Deep links** (optional): Universal Links / App Links so `luoro.ro/...` opens
       the app.
 
 ---

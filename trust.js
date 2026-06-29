@@ -1,5 +1,5 @@
 /* ============================================================
- * trust.js — Imobiro Trust & Transparency layer (the competitive wedge)
+ * trust.js — Luoro Trust & Transparency layer (the competitive wedge)
  *
  * Derives and renders the trust signals buyers care about, from a
  * property record. Kept deterministic so the SAME property shows the
@@ -21,7 +21,7 @@
  *   <span data-trust="score"></span>        → just the % number
  *
  * On a property-detail page it auto-fills when pd-populate.js fires the
- * `pd:ready` event. Elsewhere call IMOBIROTrust.fill(propertyRecord).
+ * `pd:ready` event. Elsewhere call LUOROTrust.fill(propertyRecord).
  *
  * ▶ TO GO LIVE: replace the derive*() heuristics below with the real
  *   fields once the backend stores commission/verification/score.
@@ -104,7 +104,7 @@
   }
   function verifiedBadge(verified) {
     if (!verified) return '';
-    return '<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(37,99,235,0.1);color:#2563EB;" title="'+T('tr.verifiedOwnerT','Owner identity / phone verified by Imobiro.')+'"><span class="material-symbols-outlined" style="font-size:13px">gpp_good</span>'+T('tr.verifiedOwner','Proprietar verificat')+'</span>';
+    return '<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background:rgba(37,99,235,0.1);color:#2563EB;" title="'+T('tr.verifiedOwnerT','Owner identity / phone verified by Luoro.')+'"><span class="material-symbols-outlined" style="font-size:13px">gpp_good</span>'+T('tr.verifiedOwner','Proprietar verificat')+'</span>';
   }
   function ownerBadge(owner) {
     if (owner === 'owner')
@@ -149,7 +149,7 @@
     return t;
   }
 
-  global.IMOBIROTrust = {
+  global.LUOROTrust = {
     derive: derive, fill: fill,
     badgesHTML: badgesHTML, completenessHTML: completenessHTML,
     commissionBadge: commissionBadge, verifiedBadge: verifiedBadge,

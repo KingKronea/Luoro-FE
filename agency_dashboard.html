@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Imobiro – Agency Dashboard</title>
+<title>Luoro – Agency Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -18,7 +18,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/luoro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/dash-hydrate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <!-- Charts are pure SVG — no library needed -->
 <script>
@@ -159,7 +159,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
 <!-- ─── NAVBAR ──────────────────────────────────────────────────────── -->
 <nav class="fixed top-0 left-0 right-0 h-16 z-50 bg-white dark:bg-black border-b border-[#e5e7eb] dark:border-[#222] flex items-center px-4 sm:px-6 lg:px-8 gap-4">
   <a href="HOMEPAGE_v100.html" class="flex items-center gap-1 shrink-0">
-    <span class="text-xl font-extrabold text-[#111827] dark:text-white">Imobiro<span class="text-[#2563EB]">.</span></span>
+    <span class="text-xl font-extrabold text-[#111827] dark:text-white">Luoro<span class="text-[#2563EB]">.ro</span></span>
   </a>
   <div class="hidden lg:flex items-center gap-1 ml-4">
     <a href="search_page_v100.html" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]"><span data-i18n="ad.buy">Buy</span></a>
@@ -229,6 +229,11 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
         <span class="flex-1"><span data-i18n="ag.listings">Listings</span></span>
         <span class="text-[10px] font-semibold bg-[#2563EB] text-white px-1.5 py-0.5 rounded-full" id="nav-listing-count">37</span>
       </div>
+      <div class="nav-item" id="nav-rentals" onclick="switchSection('rentals')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">key</span>
+        <span class="flex-1"><span data-i18n="rent.title">Rentals</span></span>
+        <span id="nav-rentals-count" class="text-[10px] font-semibold bg-[#F3F4F6] dark:bg-[#1a1a1a] text-[#6b7280] dark:text-[#9ca3af] px-1.5 py-0.5 rounded-full">0</span>
+      </div>
       <div class="nav-item" id="nav-agents" onclick="switchSection('agents')">
         <span class="material-symbols-outlined nav-icon text-xl shrink-0">groups</span>
         <span class="flex-1"><span data-i18n="agc.agents">Agents</span></span>
@@ -284,6 +289,10 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
   <main class="flex-1 overflow-hidden min-w-0" id="main-content">
 
     <!-- ═══════════ OVERVIEW ═══════════ -->
+    <!-- ═══════════ RENTALS (property management) ═══════════ -->
+    <div id="section-rentals" style="display:none;" class="overflow-y-auto h-full">
+      <div class="px-6 py-5 max-w-6xl mx-auto" id="rentals-root"></div>
+    </div>
     <div id="section-overview" class="overflow-y-auto h-full">
       <div class="p-6">
         <!-- Header -->
@@ -1508,7 +1517,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
 (function(){
 
 function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }
-window.addEventListener("imobiro:langchange", function(){ try{updateBillingCalc();}catch(e){} try{renderBoostedList();}catch(e){} try{renderActivityFeed();}catch(e){} try{renderOverviewAgents();}catch(e){} try{renderOverviewLeads();}catch(e){} try{renderOverviewExpiring();}catch(e){} try{renderLeadsList();}catch(e){} try{renderConversations();}catch(e){} try{renderAnalyticsTable();}catch(e){} try{filterAndSortReviews();}catch(e){} });
+window.addEventListener("luoro:langchange", function(){ try{updateBillingCalc();}catch(e){} try{renderBoostedList();}catch(e){} try{renderActivityFeed();}catch(e){} try{renderOverviewAgents();}catch(e){} try{renderOverviewLeads();}catch(e){} try{renderOverviewExpiring();}catch(e){} try{renderLeadsList();}catch(e){} try{renderConversations();}catch(e){} try{renderAnalyticsTable();}catch(e){} try{filterAndSortReviews();}catch(e){} });
 // ── DARK MODE ──────────────────────────────────────────────────────
 var _dark = document.documentElement.classList.contains('dark');
 function applyThemeIcon() {
@@ -1537,7 +1546,7 @@ document.addEventListener('click', function(e) {
 });
 
 // ── SECTION SWITCHING ──────────────────────────────────────────────
-var _sections = ['overview','listings','agents','leads','messages','analytics','reviews','profile','billing','boosts','settings'];
+var _sections = ['overview','listings','rentals','agents','leads','messages','analytics','reviews','profile','billing','boosts','settings'];
 var _flexSections = { listings:true, messages:true };
 
 window.switchSection = function(name) {
@@ -1690,8 +1699,8 @@ window.updateBillingCalc = function() {
     return;
   }
   // Read from the single source of truth (data/pricing.js) when present.
-  var _pr = (window.IMOBIRO && IMOBIRO.pricing && IMOBIRO.pricing.agencySlots) || PRICING;
-  var _disc = (window.IMOBIRO && IMOBIRO.pricing && IMOBIRO.pricing.agencyDurationDiscounts) || DISCOUNTS;
+  var _pr = (window.LUORO && LUORO.pricing && LUORO.pricing.agencySlots) || PRICING;
+  var _disc = (window.LUORO && LUORO.pricing && LUORO.pricing.agencyDurationDiscounts) || DISCOUNTS;
   var perSlot = (_pr[region] || {})[slots] || 5.00;
   var base = slots * perSlot;
   var discount = _disc[duration] || 0;
@@ -1859,7 +1868,7 @@ var CONVERSATIONS = [
 function renderConversations() {
   var el = document.getElementById('msg-conversations');
   var _rl = window.getLang ? getLang() : 'ro';
-  var _tr = function (s) { return window.IMOBIROUGC ? IMOBIROUGC.translate(s, _rl) : s; };
+  var _tr = function (s) { return window.LUOROUGC ? LUOROUGC.translate(s, _rl) : s; };
   el.innerHTML = CONVERSATIONS.map(function(c, i) {
     return '<div class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-[#F3F4F6] dark:hover:bg-[#1a1a1a] transition' + (i===0 ? ' bg-[#F3F4F6] dark:bg-[#1a1a1a]' : '') + ' border-b border-[#e5e7eb] dark:border-[#222]">'
       + '<div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:' + c.color + '">' + c.initials + '</div>'
@@ -1877,7 +1886,7 @@ renderConversations();
 // ── CHAT THREAD (cross-language) ───────────────────────────────────
 // Incoming buyer messages carry the sender's language and are translated
 // to the agent's current UI language with a "Show original" toggle. The
-// agent's own replies stay as written. Swap IMOBIROUGC.setProvider() for
+// agent's own replies stay as written. Swap LUOROUGC.setProvider() for
 // the real MT backend at launch.
 var MSG_THREAD = [
   { side:'in',  lang:'en', time:'Jun 5, 10:24', text:"Hello, I'm interested in the Floreasca loft. Is it still available?" },
@@ -1887,7 +1896,7 @@ var MSG_THREAD = [
 ];
 function renderMsgThread() {
   var el = document.getElementById('msg-chat'); if (!el) return;
-  var U = window.IMOBIROUGC, lang = window.getLang ? getLang() : 'ro';
+  var U = window.LUOROUGC, lang = window.getLang ? getLang() : 'ro';
   el.innerHTML = MSG_THREAD.map(function (m) {
     if (m.side === 'out') {
       return '<div class="flex justify-end"><div class="msg-bubble-out px-4 py-2 max-w-[70%]">'
@@ -1905,7 +1914,7 @@ function _ugcRerenderChat() { renderMsgThread(); renderConversations(); }
 renderMsgThread();
 // ugc-translate.js loads after this inline script; re-render once it's ready.
 window.addEventListener('load', _ugcRerenderChat);
-window.addEventListener('imobiro:langchange', _ugcRerenderChat);
+window.addEventListener('luoro:langchange', _ugcRerenderChat);
 
 // ── ANALYTICS: AGENT TABLE ─────────────────────────────────────────
 function renderAnalyticsTable() {
@@ -2317,12 +2326,12 @@ document.getElementById('analytics-period').addEventListener('change', function(
 <script>
 // ── Agency billing checkout (test mode) ──────────────────────────
 function agencyPay(){
-  if(typeof IMOBIROCheckout==='undefined') return;
+  if(typeof LUOROCheckout==='undefined') return;
   var priceEl=document.getElementById('billing-price');
   var amt=priceEl?(parseFloat(priceEl.textContent.replace(/[^0-9.]/g,''))||0):0;
   var slots=(document.getElementById('billing-slots')||{}).value||'';
   var bd=(document.getElementById('billing-breakdown')||{}).textContent||'';
-  IMOBIROCheckout.open({
+  LUOROCheckout.open({
     title:'Agency plan — '+slots+' slots',
     subtitle: bd,
     lineItems:[{label:'Agency subscription ('+slots+' slots)', amount:amt}],
@@ -2341,11 +2350,27 @@ function agencyRenderInvoices(){
     card.innerHTML='<h3 class="text-base font-bold mb-4"><span data-i18n="agd.invoices">Invoices</span></h3><div id="agency-invoices"></div>';
     (sec.firstElementChild||sec).appendChild(card);
   }
-  if(window.IMOBIROCheckout) IMOBIROCheckout.renderInvoices('agency-invoices');
+  if(window.LUOROCheckout) LUOROCheckout.renderInvoices('agency-invoices');
 }
 document.addEventListener('DOMContentLoaded', agencyRenderInvoices);
 </script>
 <script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="ugc-translate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<!-- ─── RENTAL MODAL (add/edit property · tenant · lease) ─────────────── -->
+<div id="rent-modal-overlay" style="display:none;" class="fixed inset-0 bg-black/50 z-[80] flex items-center justify-center p-4" onclick="if(event.target===this)closeRentModal()">
+  <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] w-full max-w-md max-h-[90vh] overflow-y-auto">
+    <div class="px-5 py-4 border-b border-[#e5e7eb] dark:border-[#222] flex items-center justify-between">
+      <h2 class="text-base font-bold" id="rent-modal-title">Add</h2>
+      <button onclick="closeRentModal()" class="w-8 h-8 flex items-center justify-center rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition"><span class="material-symbols-outlined text-sm text-[#6b7280]">close</span></button>
+    </div>
+    <div class="p-5 space-y-4" id="rent-modal-body"></div>
+    <div class="px-5 py-4 border-t border-[#e5e7eb] dark:border-[#222] flex items-center gap-3">
+      <button onclick="saveRentForm()" class="flex-1 py-2.5 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">Save</button>
+      <button onclick="closeRentModal()" class="px-4 py-2.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-sm font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition">Cancel</button>
+    </div>
+  </div>
+</div>
+<script>document.write('<scr'+'ipt src="data/rentals.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="rent-module.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 </body>
 </html>

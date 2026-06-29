@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Complex Detail | Imobiro.ro</title>
+<title>Complex Detail | Luoro.ro</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
@@ -16,7 +16,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/luoro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config={darkMode:"class",theme:{extend:{colors:{
   primary:"#2563EB","primary-dark":"#1d4ed8",
@@ -95,8 +95,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
     <div class="flex items-center gap-8">
       <a href="mobile_homepage_v2.html" class="flex items-center gap-2">
-        <span class="material-symbols-outlined text-primary text-3xl">home</span>
-        <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+        <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Luoro<span class="text-primary">.ro</span></span>
       </a>
       <div class="hidden xl:flex items-center space-x-6">
         <a class="text-gray-700 dark:text-gray-300 hover:text-primary font-medium transition h-16 flex items-center px-1" href="#">Buy</a>
@@ -167,7 +166,7 @@ var AMENITY_META = {
   ev_charging:{icon:'ev_station',label:'EV Charging'}
 };
 
-var COMPLEXES = (window.IMOBIRO ? IMOBIRO.complexes : []);
+var COMPLEXES = (window.LUORO ? LUORO.complexes : []);
 
 // Add remaining complexes as stubs for routing
 var COMPLEX_STUBS = {};
@@ -294,7 +293,7 @@ function submitContact(e) {
 
 // ─── RENDER PAGE ──────────────────────────────────────────────────────────────
 function renderPage(cx) {
-  document.title = cx.name + ' | Imobiro.ro';
+  document.title = cx.name + ' | Luoro.ro';
   var sc   = statusColor(cx.status);
   var devColor = getDevColor(cx.devColorIdx || 0);
   var photos = cx.photos || [];
@@ -631,5 +630,6 @@ function stat(icon, val, label) {
   renderPage(currentComplex);
 })();
 </script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>

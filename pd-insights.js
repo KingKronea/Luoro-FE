@@ -1,7 +1,7 @@
 /* ============================================================
  * pd-insights.js — Market insights for the property detail page.
  * Listens for the `pd:ready` event (dispatched by pd-populate.js)
- * and fills, all from the shared IMOBIRO mock DB:
+ * and fills, all from the shared LUORO mock DB:
  *   • Price/m² vs. neighbourhood median indicator
  *   • Comparable listings mini-report ("N comparables, €X–€Y")
  *   • Seller/agent history (listings, avg days, rating)
@@ -26,7 +26,7 @@
   }
 
   // ── Recently viewed (shared key across pages) ─────────────────────
-  var RV_KEY = 'imobiro_recently_viewed';
+  var RV_KEY = 'luoro_recently_viewed';
   function recordView(p) {
     try {
       var list = JSON.parse(localStorage.getItem(RV_KEY) || '[]');
@@ -39,8 +39,8 @@
   }
 
   function run(p) {
-    if (!p || !global.IMOBIRO) return;
-    var IM = global.IMOBIRO;
+    if (!p || !global.LUORO) return;
+    var IM = global.LUORO;
     var all = IM.properties || [];
     recordView(p);
 
@@ -182,6 +182,6 @@
   document.addEventListener('pd:ready', function (e) { run(e.detail); });
   if (global.PD_PROPERTY) run(global.PD_PROPERTY);
   // expose for manual refresh / other pages
-  global.IMOBIROInsights = { run: run, recordView: recordView, RV_KEY: RV_KEY };
+  global.LUOROInsights = { run: run, recordView: recordView, RV_KEY: RV_KEY };
 
 })(typeof window !== 'undefined' ? window : this);

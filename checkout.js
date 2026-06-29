@@ -1,5 +1,5 @@
 /* ============================================================
- * checkout.js — Imobiro mock checkout + billing (TEST MODE)
+ * checkout.js — Luoro mock checkout + billing (TEST MODE)
  *
  * No backend yet, so this simulates Stripe test mode entirely
  * client-side: a Stripe-style card form, test cards, promo codes,
@@ -8,7 +8,7 @@
  * _process() body for a real Stripe PaymentIntent/Checkout call.
  *
  * USAGE (any page, after including this script):
- *   IMOBIROCheckout.open({
+ *   LUOROCheckout.open({
  *     title: 'Gold listing — 30 days',
  *     subtitle: 'Bucharest',
  *     lineItems: [{label:'Gold tier (30 days)', amount: 49}],
@@ -16,20 +16,20 @@
  *     meta: { kind:'tier', ... },
  *     onSuccess: function(invoice){ ... }
  *   });
- *   IMOBIROCheckout.getInvoices() -> [invoice,...]   (newest first)
- *   IMOBIROCheckout.renderInvoices(elOrId)           (fills a table)
+ *   LUOROCheckout.getInvoices() -> [invoice,...]   (newest first)
+ *   LUOROCheckout.renderInvoices(elOrId)           (fills a table)
  *
  * Test cards:  4242 4242 4242 4242 = success ·
  *              4000 0000 0000 0002 = declined
  * ============================================================ */
 (function (global) {
   "use strict";
-  var INV_KEY = 'imobiro_invoices';
-  var PM_KEY  = 'imobiro_payment_method';
+  var INV_KEY = 'luoro_invoices';
+  var PM_KEY  = 'luoro_payment_method';
   // VAT + promo codes come from the single source of truth (data/pricing.js)
   // when it's loaded on the page; these are safe fallbacks if it isn't.
-  function _vat(){ return (window.IMOBIRO && IMOBIRO.pricing && typeof IMOBIRO.pricing.vatRate === 'number') ? IMOBIRO.pricing.vatRate : 0.19; }
-  function _promos(){ return (window.IMOBIRO && IMOBIRO.pricing && IMOBIRO.pricing.promos) || { 'IMOBIRO10': 0.10, 'LAUNCH20': 0.20, 'WELCOME15': 0.15 }; }
+  function _vat(){ return (window.LUORO && LUORO.pricing && typeof LUORO.pricing.vatRate === 'number') ? LUORO.pricing.vatRate : 0.19; }
+  function _promos(){ return (window.LUORO && LUORO.pricing && LUORO.pricing.promos) || { 'LUORO10': 0.10, 'LAUNCH20': 0.20, 'WELCOME15': 0.15 }; }
 
   function eur(n){ return '€' + (Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -55,8 +55,8 @@
   function fmtExp(v){ v=digits(v).slice(0,4); if(v.length>=3) return v.slice(0,2)+'/'+v.slice(2); return v; }
 
   // ── modal root ─────────────────────────────────────────────────────
-  function root(){ var r=document.getElementById('imobiro-checkout-root'); if(!r){ r=document.createElement('div'); r.id='imobiro-checkout-root'; document.body.appendChild(r); } return r; }
-  function close(){ var r=document.getElementById('imobiro-checkout-root'); if(r) r.innerHTML=''; }
+  function root(){ var r=document.getElementById('luoro-checkout-root'); if(!r){ r=document.createElement('div'); r.id='luoro-checkout-root'; document.body.appendChild(r); } return r; }
+  function close(){ var r=document.getElementById('luoro-checkout-root'); if(r) r.innerHTML=''; }
 
   var card='relative bg-white dark:bg-[#111] border border-gray-200 dark:border-[#222] rounded-2xl w-full max-w-md shadow-2xl';
   var inputCls='w-full h-[42px] px-3 rounded-lg border border-gray-300 dark:border-[#3a3a3a] bg-gray-50 dark:bg-[#1a1a1a] text-sm text-gray-900 dark:text-white focus:outline-none focus:border-[#2563EB]';
@@ -211,7 +211,7 @@
   }
 
   function receiptText(inv){
-    var lines=['IMOBIRO.RO — RECEIPT (TEST)','='.repeat(40),'Invoice: '+inv.id,'Date: '+inv.date,'',inv.title+(inv.subtitle?(' — '+inv.subtitle):''),'-'.repeat(40)];
+    var lines=['LUORO.RO — RECEIPT (TEST)','='.repeat(40),'Invoice: '+inv.id,'Date: '+inv.date,'',inv.title+(inv.subtitle?(' — '+inv.subtitle):''),'-'.repeat(40)];
     inv.lineItems.forEach(function(i){ lines.push(i.label+'   '+eur(i.amount)); });
     lines.push('-'.repeat(40),'Subtotal: '+eur(inv.subtotal),'VAT (19%): '+eur(inv.vat),'TOTAL: '+eur(inv.total),'','Paid with '+inv.brand+' ****'+inv.last4,'Status: PAID','','Thank you! This is a test-mode receipt.');
     return lines.join('\n');
@@ -236,11 +236,11 @@
         '<td class="py-3 pr-3">'+esc(inv.title)+'</td>'+
         '<td class="py-3 pr-3 text-right font-bold whitespace-nowrap">'+eur(inv.total)+'</td>'+
         '<td class="py-3 pr-3"><span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[rgba(16,185,129,0.1)] text-[#059669]">Paid</span></td>'+
-        '<td class="py-3 text-right"><button onclick=\'IMOBIROCheckout.downloadReceipt('+JSON.stringify(JSON.stringify(inv))+')\' class="text-[#2563EB] hover:underline text-xs font-semibold">Download</button></td>'+
+        '<td class="py-3 text-right"><button onclick=\'LUOROCheckout.downloadReceipt('+JSON.stringify(JSON.stringify(inv))+')\' class="text-[#2563EB] hover:underline text-xs font-semibold">Download</button></td>'+
       '</tr>'; }).join('')+'</tbody></table></div>';
   }
 
-  global.IMOBIROCheckout = {
+  global.LUOROCheckout = {
     open: open, close: close, getInvoices: getInvoices, renderInvoices: renderInvoices,
     getPaymentMethod: getPM, setPaymentMethod: setPM,
     downloadReceipt: function(jsonStr){ try{ downloadReceipt(typeof jsonStr==='string'?JSON.parse(jsonStr):jsonStr); }catch(e){} }

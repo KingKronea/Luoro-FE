@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Create Account — Imobiro.ro</title>
+<title>Create Account — Luoro.ro</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
@@ -74,9 +74,8 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
 <!-- NAVBAR -->
 <nav class="fixed w-full z-[100] top-0 bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800 h-16 transition-colors duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
-    <a href="HOMEPAGE_v14.html" class="flex items-center gap-2">
-      <span class="material-symbols-outlined text-primary text-3xl">home</span>
-      <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+    <a href="HOMEPAGE_v100.html" class="flex items-center gap-2">
+      <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Luoro<span class="text-primary">.ro</span></span>
     </a>
     <div class="flex items-center gap-3">
       <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition">
@@ -94,8 +93,7 @@ tailwind.config={darkMode:"class",theme:{extend:{colors:{
   <div class="auth-card">
 
     <div class="flex items-center gap-2 mb-8">
-      <span class="material-symbols-outlined text-primary" style="font-size:28px">home</span>
-      <span class="font-bold text-lg text-gray-900 dark:text-white">Imobiro<span class="text-primary">.ro</span></span>
+      <span class="font-bold text-lg text-gray-900 dark:text-white">Luoro<span class="text-primary">.ro</span></span>
     </div>
 
     <h1 class="text-[22px] font-bold text-gray-900 dark:text-white mb-1" data-i18n="auth.registerTitle">Create your account</h1>
@@ -364,5 +362,6 @@ function socialLogin(provider) {
 </script>
 <script>function T(k,fb){ if(!window.t) return fb; var v=window.t(k); return v===k?fb:v; }</script>
 <script>document.write('<scr'+'ipt src="i18n.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>

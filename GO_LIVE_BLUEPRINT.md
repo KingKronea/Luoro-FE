@@ -1,6 +1,6 @@
-# Imobiro.ro — Go-Live Backend Blueprint
+# Luoro.ro — Go-Live Backend Blueprint
 
-> **What this is:** the architecture + terminology map for taking Imobiro from a
+> **What this is:** the architecture + terminology map for taking Luoro from a
 > mock (static HTML + localStorage) to a live product with a real database,
 > accounts, photo uploads, chat, and payments. Written against the *actual*
 > code in this repo, not generic advice.
@@ -18,10 +18,10 @@ single places you swap mock for real, and the ~30 pages keep working:
 
 | # | Seam (file) | Today (mock) | Swap to |
 |---|-------------|--------------|---------|
-| 1 | [`data/imobiro.js`](data/imobiro.js) | reads `window.ImobiroData` (fake JS files) | fetch from your DB/API, **keep the method names** |
+| 1 | [`data/luoro.js`](data/luoro.js) | reads `window.LuoroData` (fake JS files) | fetch from your DB/API, **keep the method names** |
 | 2 | [`checkout.js`](checkout.js) `_process()` | simulated Stripe test mode in the browser | real Stripe PaymentIntent/Checkout |
-| 3 | [`ugc-translate.js`](ugc-translate.js) `IMOBIROUGC.setProvider()` | curated demo phrases | real machine-translation API |
-| 4 | `imobiro_account` (localStorage) | fake "logged in" flag | real auth (sessions/JWT) |
+| 3 | [`ugc-translate.js`](ugc-translate.js) `LUOROUGC.setProvider()` | curated demo phrases | real machine-translation API |
+| 4 | `luoro_account` (localStorage) | fake "logged in" flag | real auth (sessions/JWT) |
 
 "Going live" = standing up a backend behind seam #1, real auth behind #4, file
 storage for photos, realtime for chat, and Stripe behind #2. That's it
@@ -91,9 +91,9 @@ Why Supabase fits *this* project specifically:
 
 ## 3. The four swap points — exactly what changes
 
-### Seam 1 — `data/imobiro.js` (the data doorway)
+### Seam 1 — `data/luoro.js` (the data doorway)
 Its own header says: *"TO GO LIVE: this is the ONLY file you change."* Today the
-top is `var DATA = global.ImobiroData`. You replace the source of `DATA` with
+top is `var DATA = global.LuoroData`. You replace the source of `DATA` with
 data from Supabase, and **keep every method name** (`propertyById`,
 `listingsByAgency`, `searchView`, `reviewsMap`, …). Two migration styles:
 - **Lift-and-shift:** on page load, fetch the rows you need from Supabase, build the same `DB` object, done. Minimal change, keeps all pages working immediately.
@@ -103,14 +103,14 @@ data from Supabase, and **keep every method name** (`propertyById`,
 Today it fakes Stripe entirely client-side (test cards, 19% VAT, promo codes,
 invoices in localStorage). Replace the body of `_process()` with a call to a
 server endpoint that creates a real **Stripe PaymentIntent / Checkout Session**.
-Keep `IMOBIROCheckout.open({...})` signature → every page that calls it (pricing,
+Keep `LUOROCheckout.open({...})` signature → every page that calls it (pricing,
 boosts, agency billing) keeps working. See §10.
 
-### Seam 3 — `ugc-translate.js` `IMOBIROUGC.setProvider(fn)`
+### Seam 3 — `ugc-translate.js` `LUOROUGC.setProvider(fn)`
 You just built the cross-language chat/UGC front-end. `setProvider` is where the
 real machine-translation backend plugs in. See §9.
 
-### Seam 4 — `imobiro_account` (auth)
+### Seam 4 — `luoro_account` (auth)
 Replace the localStorage "logged in" flag with a real session from Supabase Auth.
 The login/register/forgot/reset **pages already exist** — they just need wiring to
 real calls. See §7.
@@ -140,14 +140,14 @@ Your mock entities (`data/_generate.py`) map almost 1:1 to tables. `→` = forei
 | `conversations` | a chat thread between two users about a listing | static chat HTML |
 | `messages` | id, conversation_id→, sender_user_id→, **lang**, body, created_at | the demo message arrays |
 | `message_translations` | message_id→, lang, body — **cache** of MT output | (new; §9) |
-| `favorites` | user_id→, listing_id→ | `imobiro_fav_alert`, saved props |
+| `favorites` | user_id→, listing_id→ | `luoro_fav_alert`, saved props |
 | `saved_searches` | user_id→, filters(jsonb), alert_enabled | account "saved searches" |
 | `leads` | agency CRM: user→, listing→, agent→, status(new/contacted/…) | agency dashboard mock |
 | `subscriptions` | user/agency→, tier, slots, status, stripe_subscription_id, period_end | account/agency plans |
 | `boosts` | listing_id→, tier, starts_at, ends_at, stripe_payment_id | listing boosts |
-| `invoices` | user→, amount, vat, lines(jsonb), stripe_invoice_id, pdf_url, created_at | `imobiro_invoices` |
-| `payment_methods` | user→, stripe_pm_id, brand, last4, exp | `imobiro_payment_method` |
-| `listing_drafts` | user→, payload(jsonb), updated_at | `imobiro_complex_draft`, list-property "save draft" |
+| `invoices` | user→, amount, vat, lines(jsonb), stripe_invoice_id, pdf_url, created_at | `luoro_invoices` |
+| `payment_methods` | user→, stripe_pm_id, brand, last4, exp | `luoro_payment_method` |
+| `listing_drafts` | user→, payload(jsonb), updated_at | `luoro_complex_draft`, list-property "save draft" |
 | `notifications` | user→, type, body, read, created_at | account notifications |
 | `reports` | listing/review→, reporter→, reason, status | "report listing" + moderation |
 
@@ -157,28 +157,28 @@ Your mock entities (`data/_generate.py`) map almost 1:1 to tables. `→` = forei
 
 | localStorage key | Today | Live destination |
 |------------------|-------|------------------|
-| `imobiro_account` | fake login | **Auth** (Supabase session) + `users` |
-| `imobiro_invoices` | invoice list | `invoices` table (+ Stripe) |
-| `imobiro_payment_method` | saved card | `payment_methods` (+ Stripe; never store raw card data) |
-| `imobiro_complex_draft` | list-complex draft | `listing_drafts` |
-| `imobiro_fav_alert` | favorites/alert | `favorites` / `saved_searches` |
+| `luoro_account` | fake login | **Auth** (Supabase session) + `users` |
+| `luoro_invoices` | invoice list | `invoices` table (+ Stripe) |
+| `luoro_payment_method` | saved card | `payment_methods` (+ Stripe; never store raw card data) |
+| `luoro_complex_draft` | list-complex draft | `listing_drafts` |
+| `luoro_fav_alert` | favorites/alert | `favorites` / `saved_searches` |
 | `_compareItems`, `_compareReturnUrl`, `_compareMapState` | compare tray | **stays client-side** (optionally sync to `users` so it follows the account) |
-| `imobiro_maptiler_key` | map API key | **server/env** as a *domain-restricted* key — see §12 |
-| `imobiro_lang` | UI language | stays client (mirror to `users.lang` so it syncs across devices) |
-| `imobiro-theme` / `imobiro-dark` / `imobiro_dark` / `theme` | dark mode | stays client *(note: 4 different keys exist — consolidate to one)* |
+| `luoro_maptiler_key` | map API key | **server/env** as a *domain-restricted* key — see §12 |
+| `luoro_lang` | UI language | stays client (mirror to `users.lang` so it syncs across devices) |
+| `luoro-theme` / `luoro-dark` / `luoro_dark` / `theme` | dark mode | stays client *(note: 4 different keys exist — consolidate to one)* |
 | currency cache (frankfurter) | FX rates | stays client (fine) |
-| `imobiro_ugc_cache_v2` | translation cache | stays client; server also caches in `message_translations` |
-| `imobiro_cookie_consent` | GDPR consent | stays client **but keep it** — it's your consent record (§13) |
+| `luoro_ugc_cache_v2` | translation cache | stays client; server also caches in `message_translations` |
+| `luoro_cookie_consent` | GDPR consent | stays client **but keep it** — it's your consent record (§13) |
 
 ---
 
-## 6. Auth (replace `imobiro_account`)
+## 6. Auth (replace `luoro_account`)
 
 **Roles** (authorization): `visitor` · `user` (buyer/renter) · `agent` · `agency_owner` · `developer` · `admin` · `moderator`. Store on `users.role`; gate the dashboards by it (admin/mod = web-only by design, per your roadmap).
 
 **Flows** — the **UI already exists** (`login.html`, `register.html`, `forgot_password.html`, `reset_password.html`). Wire each form submit to Supabase Auth:
 - register → `signUp` (email confirm), create `users` row with role.
-- login → `signInWithPassword` → session replaces the `imobiro_account` flag.
+- login → `signInWithPassword` → session replaces the `luoro_account` flag.
 - forgot/reset → Supabase password-recovery emails.
 - add social login later (Google) — one function call.
 
@@ -199,7 +199,7 @@ Floor plans and complex unit-type renders use the same bucket, different `kind`.
 
 ## 8. Search (the filters → real queries)
 
-`IMOBIRO.searchView` already enumerates every field the filters use (county,
+`LUORO.searchView` already enumerates every field the filters use (county,
 orientation, construction, heating, extras, price, rooms, area, mode, type…).
 Each becomes a SQL `WHERE` clause. Specifics:
 - **Map "search as I move"** → PostGIS: `WHERE geog && ST_MakeEnvelope(:w,:s,:e,:n)` on the listing's point. Fast with a GiST index.
@@ -216,7 +216,7 @@ You just built the front-end (`ugc-translate.js` + the dashboard threads). Backe
 1. **Store**: `conversations` + `messages`, each message with `lang` (sender's language) and original `body`. **Never** translate-and-overwrite — keep the original.
 2. **Realtime**: Supabase Realtime (or WebSocket) pushes new messages to the other party live. Replaces the static thread.
 3. **Translate on display**: when a reader opens a thread, for each message where `lang != reader_lang`, translate to the reader's language and show it with the "Show original" toggle you already built. **Cache** each result in `message_translations` so you translate once, not every open.
-4. **Provider**: a server-side **Edge Function** calls the MT API (DeepL — strong for RO/DE/EN and EU-hosted; or Google Cloud Translation). The frontend hits *your* function, not the MT vendor directly (keeps the API key secret + lets you cache/bill). Wire it via `IMOBIROUGC.setProvider(fn)`.
+4. **Provider**: a server-side **Edge Function** calls the MT API (DeepL — strong for RO/DE/EN and EU-hosted; or Google Cloud Translation). The frontend hits *your* function, not the MT vendor directly (keeps the API key secret + lets you cache/bill). Wire it via `LUOROUGC.setProvider(fn)`.
 5. Same provider powers listing **descriptions/reviews/bios** translation (already seamed via `ugcPara` / `tline`).
 
 > Same pattern for the deferred **AI listing-description generator** and **AI commute estimate** — both are "frontend → your Edge Function → AI API → cache".
@@ -238,7 +238,7 @@ invoices, recurring). To go live:
 
 ## 11. Config & secrets
 
-- Move `imobiro_maptiler_key` out of localStorage to a **domain-restricted** MapTiler key (locked to imobiro.ro so it can be public in the page) — or proxy tiles through your backend.
+- Move `luoro_maptiler_key` out of localStorage to a **domain-restricted** MapTiler key (locked to luoro.ro so it can be public in the page) — or proxy tiles through your backend.
 - Secrets (`STRIPE_SECRET_KEY`, MT API key, DB service key) live in **server env vars only** — never in the HTML/JS, never in git. (Public keys like `pk_live`, the Supabase anon key, and a restricted MapTiler key are fine in the page.)
 - Add a `.env` (gitignored) + your host's secret manager.
 
@@ -256,7 +256,7 @@ invoices, recurring). To go live:
 
 ## 13. Hosting & deploy
 
-- **Frontend stays static** → Netlify / Vercel / Cloudflare Pages (free tier, global CDN, custom domain `imobiro.ro`, auto-deploy from git).
+- **Frontend stays static** → Netlify / Vercel / Cloudflare Pages (free tier, global CDN, custom domain `luoro.ro`, auto-deploy from git).
 - **Backend** = Supabase (managed). **Edge Functions** for the server-only bits (Stripe, MT, transactional emails).
 - Email (verification, password reset, lead notifications) → Resend / Postmark / Supabase email.
 
@@ -267,7 +267,7 @@ invoices, recurring). To go live:
 Do it in slices; each slice is shippable.
 
 - **A — Foundation**: Supabase project (EU), create tables, load your data, point seam #1 at it. Now the site reads from a real DB. *Read-only first.*
-- **B — Auth**: wire the existing login/register/reset pages to Supabase Auth; replace `imobiro_account`; add RLS. Real accounts exist.
+- **B — Auth**: wire the existing login/register/reset pages to Supabase Auth; replace `luoro_account`; add RLS. Real accounts exist.
 - **C — Listings write + media**: list-property/list-complex actually save (drafts → published), photos upload to Storage. Owners manage their listings.
 - **D — Personal data**: favorites, saved searches + alerts, account dashboard reads real data.
 - **E — Search**: move filters/map to PostGIS queries with pagination.
@@ -290,7 +290,7 @@ Do it in slices; each slice is shippable.
 
 ### Quick-reference: the one-line version
 Stand up **Supabase (EU)**, create the tables in §4, repoint
-[`data/imobiro.js`](data/imobiro.js), wire the existing **auth pages** to Supabase Auth,
+[`data/luoro.js`](data/luoro.js), wire the existing **auth pages** to Supabase Auth,
 upload photos to **Storage**, do **search** with PostGIS, run **chat** on Realtime with
 an MT **Edge Function** behind `setProvider`, and take money with **Stripe** (fulfil on
 webhooks). Everything else you've already built stays as-is.

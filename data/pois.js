@@ -1,5 +1,5 @@
-/* imobiro mock POIs — categories: metro, school, park, shop, hospital, pharmacy. FAKE test data, clustered near Bucharest-area listings. */
-window.IMOBIRO_POIS = [
+/* luoro mock POIs — categories: metro, school, park, shop, hospital, pharmacy. FAKE test data, clustered near Bucharest-area listings. */
+window.LUORO_POIS = [
  {
   "id": "poi1",
   "cat": "metro",
@@ -323,4 +323,4 @@ window.IMOBIRO_POIS = [
   "lng": 26.11008
  }
 ];
-window.IMOBIRO_POI_CATS = {"metro": {"label": "Metro/Tram", "icon": "subway", "color": "#2563EB"}, "school": {"label": "Schools", "icon": "school", "color": "#d97706"}, "park": {"label": "Parks", "icon": "park", "color": "#059669"}, "shop": {"label": "Shopping", "icon": "storefront", "color": "#7c3aed"}, "hospital": {"label": "Hospitals", "icon": "local_hospital", "color": "#dc2626"}, "pharmacy": {"label": "Pharmacies", "icon": "local_pharmacy", "color": "#0d9488"}};
+window.LUORO_POI_CATS = {"metro": {"label": "Metro/Tram", "icon": "subway", "color": "#2563EB"}, "school": {"label": "Schools", "icon": "school", "color": "#d97706"}, "park": {"label": "Parks", "icon": "park", "color": "#059669"}, "shop": {"label": "Shopping", "icon": "storefront", "color": "#7c3aed"}, "hospital": {"label": "Hospitals", "icon": "local_hospital", "color": "#dc2626"}, "pharmacy": {"label": "Pharmacies", "icon": "local_pharmacy", "color": "#0d9488"}};

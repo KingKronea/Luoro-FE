@@ -1,7 +1,7 @@
-# Imobiro.ro — Project Context
+# Luoro.ro — Project Context
 
 ## What is this project
-Imobiro.ro is a Romanian real estate portal (competitor to imobiliare.ro). All pages are currently standalone HTML files using Tailwind CSS, built in /Users/user/Downloads/.
+Luoro.ro is a Romanian real estate portal (competitor to imobiliare.ro). All pages are currently standalone HTML files using Tailwind CSS, built in /Users/user/Downloads/.
 
 ## Notion — Source of Truth
 Always read Notion at the start of every session to know what's done and what's next.

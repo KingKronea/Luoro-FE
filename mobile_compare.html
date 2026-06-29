@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Compare Properties — Imobiro</title>
+<title>Compare Properties — Luoro</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -18,7 +18,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/luoro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="currency.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
@@ -185,7 +185,7 @@ html.dark .best-cell-hl { background:rgba(16,185,129,.09) !important; }
         <div class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center shrink-0">
           <span class="material-symbols-outlined text-white" style="font-size:15px">home_work</span>
         </div>
-        <span class="font-black text-[17px] tracking-tight text-gray-900 dark:text-white hidden sm:inline">imobiro</span>
+        <span class="font-black text-[17px] tracking-tight text-gray-900 dark:text-white hidden sm:inline">luoro</span>
       </a>
     </div>
     <div class="hidden md:flex items-center gap-2">
@@ -341,7 +341,7 @@ document.getElementById('theme-icon').textContent =
   document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
 
 // ─── ALL PROPERTY DATA ───────────────────────────────────────────────────────
-var ALL_PROPERTIES = (window.IMOBIRO ? IMOBIRO.compareView : {});
+var ALL_PROPERTIES = (window.LUORO ? LUORO.compareView : {});
 
 // ─── SECTION / ROW DEFINITIONS ───────────────────────────────────────────────
 var SECTIONS = [
@@ -488,11 +488,11 @@ function renderSingleState() {
 // ─── NAVIGATION ──────────────────────────────────────────────────────────────
 function goBack() {
   var url = localStorage.getItem('_compareReturnUrl');
-  window.location.href = url || 'ImobiroSearchMobile_v4.1.html';
+  window.location.href = url || 'LuoroSearchMobile_v4.1.html';
 }
 function goAddProperty() {
   var url = localStorage.getItem('_compareReturnUrl');
-  window.location.href = url || 'ImobiroSearchMobile_v4.1.html';
+  window.location.href = url || 'LuoroSearchMobile_v4.1.html';
 }
 function clearAll() {
   if (_properties.length && !confirm('Remove all properties from comparison?')) return;
@@ -1089,5 +1089,6 @@ document.addEventListener('DOMContentLoaded', function(){
   });
 });
 </script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>

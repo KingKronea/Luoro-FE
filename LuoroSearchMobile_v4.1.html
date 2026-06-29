@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"/>
 <meta name="theme-color" content="#000000"/>
-<title>ImobiroSearchMobile_v4.0</title>
+<title>LuoroSearchMobile_v4.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"/>
@@ -20,7 +20,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/luoro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
   darkMode: "class",
@@ -847,8 +847,7 @@ tailwind.config = {
   <div class="flex items-center gap-2.5 px-3 h-14">
     <!-- Home / logo -->
     <button onclick="goHome()" class="flex items-center gap-1.5 shrink-0 px-2 py-1 rounded-lg active:bg-gray-100 dark:active:bg-gray-900 transition" aria-label="Home">
-      <span class="material-symbols-outlined text-primary text-2xl">home</span>
-      <span class="hidden xs:inline font-extrabold text-base tracking-tight">Imobiro<span class="text-primary">.ro</span></span>
+      <span class="font-extrabold text-base tracking-tight">Luoro<span class="text-primary">.ro</span></span>
     </button>
 
     <!-- Search pill with filters chip -->
@@ -1560,7 +1559,7 @@ const MAPTILER_API_KEY = 'NpX3aDT6ZEUeVVf0C448';
 
 const state = {
   theme: 'system',
-  currency: (function(){ try { return localStorage.getItem('imobiro_currency') || 'EUR'; } catch(e) { return 'EUR'; } })(),
+  currency: (function(){ try { return localStorage.getItem('luoro_currency') || 'EUR'; } catch(e) { return 'EUR'; } })(),
   sort: 'price-asc',
   ccyRates: { EUR: 1, RON: 4.97, USD: 1.08, GBP: 0.85 },
   ccySymbol: { EUR: '€', RON: 'lei', USD: '$', GBP: '£' },
@@ -1621,7 +1620,7 @@ function toggleFilters() { openSheet('filters'); }
 /* ═══════════════════════════════════════════════════════════════════
    PROPERTY DATA
 ════════════════════════════════════════════════════════════════════ */
-const properties = (window.IMOBIRO && IMOBIRO.mobileSearchView) ? IMOBIRO.mobileSearchView : [];
+const properties = (window.LUORO && LUORO.mobileSearchView) ? LUORO.mobileSearchView : [];
 
 /* ═══════════════════════════════════════════════════════════════════
    THEME
@@ -1693,7 +1692,7 @@ function toggleCcyDropdown() {
 
 function setCurrency(ccy) {
   state.currency = ccy;
-  try { localStorage.setItem('imobiro_currency', ccy); } catch(e) {}   // sync site-wide currency
+  try { localStorage.setItem('luoro_currency', ccy); } catch(e) {}   // sync site-wide currency
   // close dropdown
   document.getElementById('ccy-menu').classList.add('hidden');
   document.getElementById('ccy-chevron').style.transform = '';
@@ -4837,5 +4836,6 @@ function toggleComplexView(){ setComplexView(!_complexViewActive); }
 })();
 
 </script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
  * ============================================================ */
 (function () {
   function hydrate(card) {
-    var p = window.IMOBIRO && IMOBIRO.propertyById(parseInt(card.getAttribute('data-prop-id'), 10));
+    var p = window.LUORO && LUORO.propertyById(parseInt(card.getAttribute('data-prop-id'), 10));
     if (!p) return;
 
     // Title — first <h3> in the card
@@ -74,7 +74,7 @@
   }
 
   function run() {
-    if (!window.IMOBIRO) return;
+    if (!window.LUORO) return;
     document.querySelectorAll('[data-prop-id]').forEach(hydrate);
   }
   if (document.readyState !== 'loading') run();

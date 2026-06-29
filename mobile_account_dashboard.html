@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Imobiro – My Account</title>
+<title>Luoro – My Account</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -18,7 +18,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/luoro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/pricing.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/dash-hydrate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="ugc-translate.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
@@ -176,8 +176,8 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
 
 <!-- ─── NAVBAR ──────────────────────────────────────────────────────── -->
 <nav class="fixed top-0 left-0 right-0 h-16 z-50 bg-white dark:bg-black border-b border-[#e5e7eb] dark:border-[#222] flex items-center px-4 sm:px-6 lg:px-8 gap-4">
-  <a href="#" class="flex items-center gap-1 shrink-0">
-    <span class="text-xl font-extrabold text-[#111827] dark:text-white">Imobiro<span class="text-[#2563EB]">.</span></span>
+  <a href="mobile_homepage_v2.html" class="flex items-center gap-1 shrink-0">
+    <span class="text-xl font-extrabold text-[#111827] dark:text-white">Luoro<span class="text-[#2563EB]">.ro</span></span>
   </a>
   <div class="hidden lg:flex items-center gap-1 ml-4">
     <a href="#" class="px-3 py-1.5 text-sm font-medium text-[#6b7280] hover:text-[#111827] dark:hover:text-white transition rounded-lg hover:bg-gray-50 dark:hover:bg-[#1a1a1a]">Buy</a>
@@ -188,8 +188,8 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
     <button onclick="toggleDark()" class="w-9 h-9 flex items-center justify-center rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition">
       <span class="material-symbols-outlined text-[#6b7280] dark:text-[#9ca3af] text-xl" id="theme-icon">light_mode</span>
     </button>
-    <a href="#" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm font-bold bg-[#2563EB] text-white rounded-lg hover:bg-[#1d4ed8] transition">
-      <span class="material-symbols-outlined text-sm">add</span> Post Listing
+    <a href="LuoroListPropertyMobile_v1.0.html" class="hidden sm:flex items-center gap-2 px-3 py-1.5 text-sm font-bold bg-[#2563EB] text-white rounded-lg hover:bg-[#1d4ed8] transition">
+      <span class="material-symbols-outlined text-sm">add</span> <span data-i18n="agd.post_listing">Post Listing</span>
     </a>
     <div class="relative" id="user-menu-wrap">
       <button onclick="toggleUserMenu()" class="flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition">
@@ -257,6 +257,11 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
         <span class="material-symbols-outlined nav-icon text-xl shrink-0">notifications</span>
         <span class="flex-1">Notifications</span>
         <span class="text-[10px] font-semibold bg-[#2563EB] text-white px-1.5 py-0.5 rounded-full">4</span>
+      </div>
+      <div class="nav-item" id="nav-rentals" onclick="switchSection('rentals')">
+        <span class="material-symbols-outlined nav-icon text-xl shrink-0">key</span>
+        <span class="flex-1">Rentals</span>
+        <span id="nav-rentals-count" class="text-[10px] font-semibold bg-[#F3F4F6] dark:bg-[#1a1a1a] text-[#6b7280] dark:text-[#9ca3af] px-1.5 py-0.5 rounded-full">0</span>
       </div>
       <div class="my-2 border-t border-[#e5e7eb] dark:border-[#222]"></div>
       <div class="nav-item" id="nav-settings" onclick="switchSection('settings')">
@@ -554,7 +559,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           <span class="material-symbols-outlined text-5xl text-[#d1d5db] dark:text-[#374151]">history</span>
           <p class="text-base font-bold mt-3">No recently viewed properties</p>
           <p class="text-sm text-[#6b7280] dark:text-[#9ca3af] mt-1">Browse listings and they'll show up here.</p>
-          <a href="ImobiroSearchMobile_v4.1.html" class="inline-flex items-center gap-1.5 mt-4 px-4 py-2 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">
+          <a href="LuoroSearchMobile_v4.1.html" class="inline-flex items-center gap-1.5 mt-4 px-4 py-2 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">
             <span class="material-symbols-outlined text-sm">search</span> Start browsing
           </a>
         </div>
@@ -1138,7 +1143,7 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
           </div>
           <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] p-5">
             <h3 class="text-sm font-bold mb-1">Account Type</h3>
-            <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mb-4">How should you be identified on Imobiro?</p>
+            <p class="text-xs text-[#6b7280] dark:text-[#9ca3af] mb-4">How should you be identified on Luoro?</p>
             <div class="flex items-center gap-3">
               <button class="flex-1 py-2.5 border-2 border-[#2563EB] bg-[rgba(37,99,235,0.05)] text-[#2563EB] text-sm font-bold rounded-lg">Private Owner</button>
               <button class="flex-1 py-2.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-sm font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition">Real Estate Agent</button>
@@ -1585,6 +1590,10 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
         </div>
       </div>
     </div><!-- /section-wallet -->
+    <!-- ═══════════ RENTALS (landlord rent/tenant management) ═══════════ -->
+    <div id="section-rentals" style="display:none;overflow-y:auto;height:100%;">
+      <div class="px-4 py-5" id="rentals-root"></div>
+    </div><!-- /section-rentals -->
 
   </main>
 </div><!-- /dashboard shell -->
@@ -1684,14 +1693,14 @@ input[type="range"] { accent-color:#2563EB; width:100%; cursor:pointer; }
 'use strict';
 
 // ── DARK MODE ────────────────────────────────────────────────────
-var _dark = localStorage.getItem('imobiro-dark') !== 'false';
+var _dark = localStorage.getItem('luoro-dark') !== 'false';
 document.documentElement.classList.toggle('dark', _dark);
 updateThemeIcon();
 
 function toggleDark() {
   _dark = !_dark;
   document.documentElement.classList.toggle('dark', _dark);
-  localStorage.setItem('imobiro-dark', _dark);
+  localStorage.setItem('luoro-dark', _dark);
   updateThemeIcon();
   ['listings','saved','searches'].forEach(function(s) {
     if (_maps[s]) {
@@ -1892,7 +1901,7 @@ function selectBundle(btn, months) {
 window.selectBundle = selectBundle;
 
 // ── SECTION SWITCHING ────────────────────────────────────────────
-var _sections = ['listings','saved','recent','searches','messages','notifications','settings','subscription','billing','wallet'];
+var _sections = ['listings','saved','recent','searches','messages','notifications','rentals','settings','subscription','billing','wallet'];
 var _flexSections = { listings:true, saved:true, messages:true };
 
 function switchSection(name) {
@@ -1919,7 +1928,7 @@ function switchSection(name) {
 window.switchSection = switchSection;
 
 // ── RECENTLY VIEWED (localStorage, shared with property detail) ──────
-var RV_KEY = 'imobiro_recently_viewed';
+var RV_KEY = 'luoro_recently_viewed';
 function getRecentlyViewed() { try { return JSON.parse(localStorage.getItem(RV_KEY) || '[]'); } catch(e){ return []; } }
 function timeAgo(ts) {
   var s = Math.floor((Date.now() - ts) / 1000);
@@ -2253,7 +2262,7 @@ window.toggleAlert = toggleAlert;
 // Incoming messages carry the sender's language and translate to the reader's
 // language with a "Show original" toggle; the owner's replies stay as written.
 // No i18n.js on mobile yet, so reader language comes from the shared
-// `imobiro_lang` preference (default 'ro'). Real MT = IMOBIROUGC.setProvider().
+// `luoro_lang` preference (default 'ro'). Real MT = LUOROUGC.setProvider().
 var _convData = {
   1: { name:'Mihai Popescu', listing:'Modern Loft in Floreasca', avatar:'https://randomuser.me/api/portraits/men/32.jpg',
        messages: [
@@ -2281,13 +2290,13 @@ var _openConvId = null;
 
 function _readerLang() {
   if (window.getLang) { try { return getLang(); } catch (e) {} }
-  try { return localStorage.getItem('imobiro_lang') || 'ro'; } catch (e) { return 'ro'; }
+  try { return localStorage.getItem('luoro_lang') || 'ro'; } catch (e) { return 'ro'; }
 }
 
 function _renderThread(id) {
   var d = _convData[id]; if (!d) return;
   var el = document.getElementById('msg-thread'); if (!el) return;
-  var U = window.IMOBIROUGC, lang = _readerLang();
+  var U = window.LUOROUGC, lang = _readerLang();
   el.innerHTML = (d.messages || []).map(function (m) {
     if (m.side === 'out') {
       return '<div class="flex justify-end"><div class="max-w-xs">'
@@ -2319,7 +2328,7 @@ function openConversation(id) {
   conv.style.display = 'flex';
   document.getElementById('conv-avatar').src = d.avatar;
   document.getElementById('conv-name').textContent = d.name;
-  var U = window.IMOBIROUGC;
+  var U = window.LUOROUGC;
   document.getElementById('conv-listing').textContent = U ? U.translate(d.listing, _readerLang()) : d.listing;
   _renderThread(id);
 }
@@ -2349,15 +2358,15 @@ function _sendCurrentMessage() {
   if (send) send.addEventListener('click', _sendCurrentMessage);
   if (input) input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); _sendCurrentMessage(); } });
 })();
-window.addEventListener('imobiro:langchange', function () { if (_openConvId != null) openConversation(_openConvId); });
+window.addEventListener('luoro:langchange', function () { if (_openConvId != null) openConversation(_openConvId); });
 
 // Minimal language control for the ported translation (no full i18n on mobile
-// yet): the Preferences "Language" select sets the shared `imobiro_lang` pref
+// yet): the Preferences "Language" select sets the shared `luoro_lang` pref
 // and re-translates UGC. UI chrome stays static until the mobile i18n port.
 window.setUgcLang = function (val) {
   var code = (val === 'ro' || val === 'Română') ? 'ro' : 'en';
-  try { localStorage.setItem('imobiro_lang', code); } catch (e) {}
-  window.dispatchEvent(new CustomEvent('imobiro:langchange', { detail: { lang: code } }));
+  try { localStorage.setItem('luoro_lang', code); } catch (e) {}
+  window.dispatchEvent(new CustomEvent('luoro:langchange', { detail: { lang: code } }));
 };
 (function _initLangSelect() {
   var s = document.getElementById('lang-pref-select');
@@ -2467,5 +2476,22 @@ renderExpiryAndCompleteness();
   });
 })();
 </script>
+<!-- ─── RENTAL MODAL (add/edit property · tenant · lease) ─────────────── -->
+<div id="rent-modal-overlay" style="display:none;" class="fixed inset-0 bg-black/50 z-[80] flex items-center justify-center p-4" onclick="if(event.target===this)closeRentModal()">
+  <div class="bg-white dark:bg-[#111] rounded-xl border border-[#e5e7eb] dark:border-[#222] w-full max-w-md max-h-[90vh] overflow-y-auto">
+    <div class="px-5 py-4 border-b border-[#e5e7eb] dark:border-[#222] flex items-center justify-between">
+      <h2 class="text-base font-bold" id="rent-modal-title">Add</h2>
+      <button onclick="closeRentModal()" class="w-8 h-8 flex items-center justify-center rounded-lg border border-[#e5e7eb] dark:border-[#222] hover:border-[#2563EB] transition"><span class="material-symbols-outlined text-sm text-[#6b7280]">close</span></button>
+    </div>
+    <div class="p-5 space-y-4" id="rent-modal-body"></div>
+    <div class="px-5 py-4 border-t border-[#e5e7eb] dark:border-[#222] flex items-center gap-3">
+      <button onclick="saveRentForm()" class="flex-1 py-2.5 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-[#1d4ed8] transition">Save</button>
+      <button onclick="closeRentModal()" class="px-4 py-2.5 border border-[#e5e7eb] dark:border-[#374151] text-[#6b7280] text-sm font-bold rounded-lg hover:border-[#2563EB] hover:text-[#2563EB] transition">Cancel</button>
+    </div>
+  </div>
+</div>
+<script src="data/rentals.js?v=20260626"></script>
+<script src="rent-module.js?v=20260626"></script>
+<script src="cookie-banner.js"></script>
 </body>
 </html>

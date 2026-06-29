@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Imobiro – Admin / Moderator Dashboard</title>
+<title>Luoro – Admin / Moderator Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -16,7 +16,7 @@
 <script>document.write('<scr'+'ipt src="data/developers.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/complexes.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>document.write('<scr'+'ipt src="data/reviews.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
-<script>document.write('<scr'+'ipt src="data/imobiro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
+<script>document.write('<scr'+'ipt src="data/luoro.js?v='+Date.now()+'"><\/scr'+'ipt>')</script>
 <script>
 tailwind.config = {
   darkMode: 'class',
@@ -94,7 +94,7 @@ html.dark .fpill:not(.active) { border-color:#374151; color:#9ca3af; }
 <!-- ─── NAVBAR ──────────────────────────────────────────────────────── -->
 <nav class="fixed top-0 left-0 right-0 h-16 z-50 bg-white dark:bg-black border-b border-[#e5e7eb] dark:border-[#222] flex items-center px-4 sm:px-6 lg:px-8 gap-4">
   <a href="mobile_homepage_v2.html" class="flex items-center gap-1 shrink-0">
-    <span class="text-xl font-extrabold text-[#111827] dark:text-white">Imobiro<span class="text-[#2563EB]">.</span></span>
+    <span class="text-xl font-extrabold text-[#111827] dark:text-white">Luoro<span class="text-[#2563EB]">.ro</span></span>
   </a>
   <span class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[rgba(239,68,68,0.1)] text-[#dc2626] ml-1">
     <span class="material-symbols-outlined text-[13px]">shield_person</span> Admin Console
@@ -417,9 +417,9 @@ window.switchSection=function(name){
 };
 
 // ════════════════════════════════════════════════════════════════════
-//  DATA — derived deterministically from the shared mock DB (IMOBIRO)
+//  DATA — derived deterministically from the shared mock DB (LUORO)
 // ════════════════════════════════════════════════════════════════════
-var DB = window.IMOBIRO || { properties:[], agencies:[], agents:[] };
+var DB = window.LUORO || { properties:[], agencies:[], agents:[] };
 var TODAY = new Date('2026-06-12');
 function daysBetween(d){ return Math.max(0, Math.round((TODAY - new Date(d)) / 86400000)); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -518,7 +518,7 @@ var USERS=[];
 (function buildUsers(){
   (DB.agents||[]).forEach(function(a){
     USERS.push({ id:'U'+a.id, name:a.name, initials:a.initials||(a.name||'?').slice(0,2).toUpperCase(),
-      email:(a.email||(a.name||'user').toLowerCase().replace(/[^a-z]/g,'.')+'@imobiro.ro'),
+      email:(a.email||(a.name||'user').toLowerCase().replace(/[^a-z]/g,'.')+'@luoro.ro'),
       role:'agent', listings:a.listingsCount||0, agencyId:a.agencyId,
       status:(a.id%9===0?'flagged':'active'), joined:'2025-'+String(1+(a.id%12)).padStart(2,'0')+'-'+String(1+(a.id%27)).padStart(2,'0') });
   });
