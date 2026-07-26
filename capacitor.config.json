@@ -1,7 +1,7 @@
 {
   "appId": "ro.luoro.app",
   "appName": "Luoro",
-  "webDir": "www",
+  "webDir": "dist",
   "backgroundColor": "#000000",
   "plugins": {
     "SplashScreen": {
