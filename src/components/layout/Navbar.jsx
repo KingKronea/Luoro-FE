@@ -136,13 +136,13 @@ export default function Navbar({ searchBar }) {
 
           {/* Right */}
           <div className="flex items-center gap-3 shrink-0">
-            <Link
-              to="/list-property"
+            <a
+              href="/list-property.html"
               className="hidden sm:flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary"
             >
               <span className="material-symbols-outlined">add_circle</span>
               <span>{t('nav.listProperty', 'List Property')}</span>
-            </Link>
+            </a>
 
             <CurrencyDropdown currency={currency} setCurrency={setCurrency} currencies={currencies} />
 

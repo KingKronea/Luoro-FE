@@ -15,6 +15,7 @@ const PROPERTY_TYPES = [
   { icon: 'storefront', label: 'Commercial', type: 'commercial', count: '380+' },
 ];
 
+// TODO: Fetch from backend to sync with actual stats (currently using fake data)
 const STATS = [
   { value: '12,400+', label: 'Active Listings', icon: 'apartment' },
   { value: '320+', label: 'Partner Agencies', icon: 'business' },
@@ -166,20 +167,26 @@ export default function Home() {
                 Search properties, save favourites, and get notified about price drops — anywhere, anytime.
               </p>
               <div className="flex gap-3 justify-center sm:justify-start">
-                <a href="#" className="flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl hover:bg-gray-900 transition">
-                  <span className="material-symbols-outlined" style={{ fontSize: 22 }}>apple</span>
-                  <div className="text-left">
-                    <div className="text-[10px] text-gray-400">Download on the</div>
-                    <div className="text-sm font-bold">App Store</div>
-                  </div>
-                </a>
-                <a href="#" className="flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl hover:bg-gray-900 transition">
-                  <span className="material-symbols-outlined" style={{ fontSize: 22 }}>android</span>
-                  <div className="text-left">
-                    <div className="text-[10px] text-gray-400">Get it on</div>
-                    <div className="text-sm font-bold">Google Play</div>
-                  </div>
-                </a>
+                <div className="relative group">
+                  <a href="#" onClick={e => e.preventDefault()} className="flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl opacity-80 cursor-default">
+                    <svg viewBox="0 0 384 512" className="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.1-44.6-35.9-2.8-74.3 22.7-93.1 22.7-18.9 0-46.5-21-79.9-20.4-39 1-81.8 26.2-104.9 68.3-46.3 84.8-23 207 20 269 22.2 31.9 49.3 64.4 82 64.4 31 0 43.6-19.1 81.3-19.1 37.7 0 49.3 19 82 19.1 34 0 57.6-28.7 78.4-60.8 14-22 23-45 23-47.3-3.7-1.4-56.7-21.7-56.7-77.5zM228.6 88.5c18.4-23 30.7-52.9 27.6-83.3-25.2 1.3-56.6 17.5-75.7 39.8-16.7 19.3-30.8 50.1-26.7 79.5 28.5 2.1 55.7-13.6 74.8-36z"/></svg>
+                    <div className="text-left">
+                      <div className="text-[10px] text-gray-400">Download on the</div>
+                      <div className="text-sm font-bold">App Store</div>
+                    </div>
+                  </a>
+                  <div className="absolute -top-3 -right-2 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow border-2 border-white dark:border-black transform rotate-12">Coming Soon</div>
+                </div>
+                <div className="relative group">
+                  <a href="#" onClick={e => e.preventDefault()} className="flex items-center gap-2 bg-black text-white px-5 py-3 rounded-xl opacity-80 cursor-default">
+                    <span className="material-symbols-outlined" style={{ fontSize: 22 }}>android</span>
+                    <div className="text-left">
+                      <div className="text-[10px] text-gray-400">Get it on</div>
+                      <div className="text-sm font-bold">Google Play</div>
+                    </div>
+                  </a>
+                  <div className="absolute -top-3 -right-2 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow border-2 border-white dark:border-black transform rotate-12">Coming Soon</div>
+                </div>
               </div>
             </div>
             <div className="w-48 h-48 bg-primary/10 rounded-2xl flex items-center justify-center shrink-0">

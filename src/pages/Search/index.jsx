@@ -391,6 +391,23 @@ export default function Search() {
     if (view === 'list') setMapBounds(null);
   }, [view]);
 
+  // Geocode and fly to query when it changes in URL
+  useEffect(() => {
+    const q = searchParams.get('q');
+    if (!q || !mapInstance) return;
+    
+    fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.length > 0) {
+          const lat = parseFloat(data[0].lat);
+          const lon = parseFloat(data[0].lon);
+          mapInstance.flyTo({ center: [lon, lat], zoom: 12 });
+        }
+      })
+      .catch(console.error);
+  }, [searchParams.get('q'), mapInstance]);
+
   const apiFilters = useMemo(() => {
     const f = { sort, limit: 500 };
     if (filterMode && filterMode !== 'all') f.mode = filterMode;
@@ -458,19 +475,24 @@ export default function Search() {
         </span>
         <div className="flex-1" />
         <SortDropdown value={sort} onChange={setSort} />
-        <div className="flex items-center gap-1">
-          {[
-            { v: 'list',  icon: 'view_list'    },
-            { v: 'split', icon: 'view_sidebar'  },
-            { v: 'map',   icon: 'map'           },
-          ].map(({ v, icon }) => (
-            <button key={v} onClick={() => setView(v)}
-              className={clsx('w-8 h-8 flex items-center justify-center rounded-lg transition',
-                view === v ? 'bg-primary text-white' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800')}
-            >
-              <span className="material-symbols-outlined" style={{ fontSize: 18 }}>{icon}</span>
-            </button>
-          ))}
+        <div className="flex items-center gap-2">
+          <button className="flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-primary transition px-2 py-1">
+            <span className="material-symbols-outlined" style={{ fontSize: 16 }}>favorite</span>
+            <span className="hidden sm:inline">Save Search</span>
+          </button>
+          <button className="flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-primary transition px-2 py-1">
+            <span className="material-symbols-outlined" style={{ fontSize: 16 }}>share</span>
+            <span className="hidden sm:inline">Share</span>
+          </button>
+          <div className="w-px h-4 bg-gray-200 dark:bg-gray-700" />
+          <button onClick={() => navigate('/search?type=complex')} className="flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-primary transition px-2 py-1">
+            <span className="material-symbols-outlined" style={{ fontSize: 16 }}>business</span>
+            <span className="hidden sm:inline">Complexes</span>
+          </button>
+          <button onClick={() => navigate('/calculators')} className="flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-primary transition px-2 py-1">
+            <span className="material-symbols-outlined" style={{ fontSize: 16 }}>calculate</span>
+            <span className="hidden md:inline">Mortgage</span>
+          </button>
         </div>
       </div>
 
@@ -491,7 +513,7 @@ export default function Search() {
       <div className="flex flex-1 min-h-0" style={{ height: showFilters ? 'calc(100vh - 64px - 48px - 226px)' : 'calc(100vh - 64px - 48px)' }}>
         {/* Property list — shows only in-viewport listings when map is visible */}
         {view !== 'map' && (
-          <div className={clsx('flex flex-col overflow-y-auto', view === 'split' ? 'w-[45%] shrink-0' : 'flex-1')}>
+          <div className={clsx('flex flex-col overflow-y-auto', view === 'split' ? 'w-[60%] shrink-0' : 'flex-1')}>
             <div className="p-4 space-y-4">
               {displayList.length === 0 ? (
                 <div className="py-20 text-center">
@@ -515,6 +537,15 @@ export default function Search() {
                 ))
               )}
             </div>
+            {view === 'list' && (
+              <button
+                onClick={() => setView('split')}
+                className="fixed bottom-6 right-6 z-[120] bg-primary hover:bg-primary-dark text-white shadow-2xl px-5 py-3 rounded-full font-bold flex items-center gap-2 transition"
+              >
+                <span className="material-symbols-outlined">map</span>
+                Show Map
+              </button>
+            )}
           </div>
         )}
 
@@ -530,7 +561,8 @@ export default function Search() {
                 map={mapInstance}
                 listingsInView={displayList.length}
                 onAreaChange={setDrawArea}
-                onViewList={() => setView('list')}
+                view={view}
+                setView={setView}
               />
             </MapContainer>
           </div>

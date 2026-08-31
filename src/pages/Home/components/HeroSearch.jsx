@@ -23,10 +23,17 @@ export default function HeroSearch() {
   const [propType, setPropType] = useState('any');
   const [location, setLocation] = useState('');
   const [typeOpen, setTypeOpen] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
   const typeRef = useRef(null);
 
   useEffect(() => {
-    const close = (e) => { if (typeRef.current && !typeRef.current.contains(e.target)) setTypeOpen(false); };
+    const close = (e) => { 
+      if (typeRef.current && !typeRef.current.contains(e.target)) setTypeOpen(false); 
+      // Close filter popup if clicking outside
+      if (!e.target.closest('.relative.shrink-0')) setFilterOpen(false);
+    };
     document.addEventListener('mousedown', close);
     return () => document.removeEventListener('mousedown', close);
   }, []);
@@ -34,12 +41,16 @@ export default function HeroSearch() {
   const handleSearch = () => {
     const params = new URLSearchParams();
     if (tab === 'rent') params.set('mode', 'rent');
-    if (propType !== 'any') params.set('type', propType);
+    if (tab === 'complex') params.set('type', 'complex');
+    else if (propType !== 'any') params.set('type', propType);
     if (location) params.set('q', location);
+    if (minPrice) params.set('minPrice', minPrice);
+    if (maxPrice) params.set('maxPrice', maxPrice);
     navigate(`/search?${params.toString()}`);
   };
 
   const currentType = PROPERTY_TYPES.find(t => t.value === propType);
+  const isComplex = tab === 'complex';
 
   return (
     <div className="bg-white dark:bg-surface-dark shadow-2xl dark:shadow-primary/10 border border-gray-200 dark:border-gray-800 rounded-xl flex flex-col lg:flex-row">
@@ -69,11 +80,13 @@ export default function HeroSearch() {
             {/* Type dropdown */}
             <div className="relative shrink-0" ref={typeRef}>
               <button
-                onClick={() => setTypeOpen(o => !o)}
-                className="flex items-center gap-1 pl-3.5 pr-2 h-full text-xs font-semibold text-primary transition border-r border-gray-300 dark:border-gray-700 whitespace-nowrap rounded-l-full hover:bg-gray-200 dark:hover:bg-gray-700"
+                onClick={() => !isComplex && setTypeOpen(o => !o)}
+                className={`flex items-center gap-1 pl-3.5 pr-2 h-full text-xs font-semibold transition border-r border-gray-300 dark:border-gray-700 whitespace-nowrap rounded-l-full ${
+                  isComplex ? 'text-gray-400 cursor-not-allowed' : 'text-primary hover:bg-gray-200 dark:hover:bg-gray-700'
+                }`}
               >
-                {currentType?.label}
-                <span className="material-symbols-outlined" style={{ fontSize: 12 }}>expand_more</span>
+                {isComplex ? 'Complex' : currentType?.label}
+                {!isComplex && <span className="material-symbols-outlined" style={{ fontSize: 12 }}>expand_more</span>}
               </button>
               {typeOpen && (
                 <div className="absolute top-full left-0 mt-1 w-48 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl py-1 z-50">
@@ -82,7 +95,7 @@ export default function HeroSearch() {
                       key={value}
                       onClick={() => { setPropType(value); setTypeOpen(false); }}
                       className={`w-full px-4 py-2.5 text-sm text-left flex items-center gap-2.5 hover:bg-primary/5 dark:hover:bg-primary/10 ${
-                        propType === value ? 'text-primary font-semibold' : 'text-gray-700 dark:text-gray-300'
+                        propType === value ? 'text-primary font-semibold bg-primary/10 dark:bg-primary/20' : 'text-gray-700 dark:text-gray-300'
                       }`}
                     >
                       {icon && <span className="material-symbols-outlined text-gray-400" style={{ fontSize: 15 }}>{icon}</span>}
@@ -104,13 +117,25 @@ export default function HeroSearch() {
             />
 
             {/* Filters button */}
-            <button
-              onClick={() => navigate(`/search?mode=${tab === 'rent' ? 'rent' : 'sale'}&filters=1`)}
-              className="shrink-0 flex items-center gap-1 px-3 py-2 text-xs font-semibold text-primary border-l border-gray-300 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700 transition whitespace-nowrap rounded-r-full"
-            >
-              <span className="material-symbols-outlined" style={{ fontSize: 13 }}>tune</span>
-              {t('search.filters', 'Filters')}
-            </button>
+            <div className="relative shrink-0">
+              <button
+                onClick={() => setFilterOpen(o => !o)}
+                className="flex items-center gap-1 px-3 py-2 h-full text-xs font-semibold text-primary border-l border-gray-300 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700 transition whitespace-nowrap rounded-r-full"
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: 13 }}>tune</span>
+                {t('search.filters', 'Filters')}
+              </button>
+              {filterOpen && (
+                <div className="absolute top-full right-0 mt-2 w-64 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl p-4 z-50">
+                  <p className="text-xs font-bold text-gray-900 dark:text-white uppercase mb-3">Quick Filters</p>
+                  <div className="space-y-3">
+                    <input type="number" placeholder="Min Price (€)" value={minPrice} onChange={e => setMinPrice(e.target.value)} className="w-full h-8 px-2 border rounded-md text-sm" />
+                    <input type="number" placeholder="Max Price (€)" value={maxPrice} onChange={e => setMaxPrice(e.target.value)} className="w-full h-8 px-2 border rounded-md text-sm" />
+                    <button onClick={handleSearch} className="w-full bg-primary text-white font-bold py-2 rounded-lg text-sm mt-2">Apply Filters</button>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           <button

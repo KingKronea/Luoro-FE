@@ -37,6 +37,13 @@ import About from '@/pages/About';
 import Neighbourhood from '@/pages/Neighbourhood';
 import ListComplex from '@/pages/ListComplex';
 
+function RedirectToListProperty() {
+  React.useEffect(() => {
+    window.location.href = '/list-property.html';
+  }, []);
+  return null;
+}
+
 function OAuthCallback() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
@@ -83,7 +90,7 @@ export default function App() {
               <Route path="/neighbourhood/:name" element={<Neighbourhood />} />
 
               {/* List Property / Complex */}
-              <Route path="/list-property" element={<ListProperty />} />
+              <Route path="/list-property" element={<RedirectToListProperty />} />
               <Route path="/list-complex" element={<ListComplex />} />
 
               {/* Account */}

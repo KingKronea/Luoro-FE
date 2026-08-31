@@ -111,8 +111,13 @@ function CommutePanel({ onClose }) {
       <div className="space-y-3">
         <div>
           <label className="text-[10px] font-bold uppercase text-gray-500 dark:text-gray-400 block mb-1">Destination</label>
-          <input value={address} onChange={e => setAddress(e.target.value)} placeholder="e.g. Piața Victoriei"
-            className="w-full h-9 border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] rounded-lg px-3 text-xs text-gray-900 dark:text-white focus:outline-none focus:border-primary" />
+          <div className="flex gap-2">
+            <input value={address} onChange={e => setAddress(e.target.value)} placeholder="e.g. Piața Victoriei"
+              className="flex-1 h-9 border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#1a1a1a] rounded-lg px-3 text-xs text-gray-900 dark:text-white focus:outline-none focus:border-primary" />
+            <button title="Drop pin on map" className="w-9 h-9 flex items-center justify-center bg-gray-100 dark:bg-gray-800 rounded-lg text-gray-600 dark:text-gray-400 hover:text-primary hover:bg-primary/10 transition">
+              <span className="material-symbols-outlined" style={{ fontSize: 18 }}>location_on</span>
+            </button>
+          </div>
         </div>
         <div>
           <label className="text-[10px] font-bold uppercase text-gray-500 dark:text-gray-400 block mb-1">Transport</label>
@@ -134,7 +139,7 @@ function CommutePanel({ onClose }) {
           </div>
           <input type="range" min={5} max={60} step={5} value={minutes} onChange={e => setMinutes(+e.target.value)} className="w-full" style={{ accentColor: '#2563EB' }} />
         </div>
-        <button className="w-full bg-primary hover:bg-primary-dark text-white py-2 rounded-lg text-xs font-bold transition">
+        <button onClick={() => alert('Commute isochrones require backend integration')} className="w-full bg-primary hover:bg-primary-dark text-white py-2 rounded-lg text-xs font-bold transition">
           Show reachable homes
         </button>
       </div>
@@ -145,45 +150,64 @@ function CommutePanel({ onClose }) {
 /* ─── Draw mode helpers (Turf.js) ───────────────────────────── */
 function useDrawMode(map, active, onAreaChange) {
   const points = useRef([]);
-  const markersRef = useRef([]);
+  const isDrawing = useRef(false);
 
-  const addVertex = useCallback((e) => {
+  const onMouseDown = useCallback((e) => {
     if (!active || !map) return;
-    const pt = [e.lngLat.lng, e.lngLat.lat];
-    points.current.push(pt);
+    e.preventDefault();
+    isDrawing.current = true;
+    points.current = [[e.lngLat.lng, e.lngLat.lat]];
+    map.getCanvas().style.cursor = 'crosshair';
+  }, [active, map]);
 
-    if (window.maptilersdk) {
-      const m = new window.maptilersdk.Marker({ color: '#2563EB', scale: 0.6 })
-        .setLngLat(pt).addTo(map);
-      markersRef.current.push(m);
+  const onMouseMove = useCallback((e) => {
+    if (!isDrawing.current || !active || !map) return;
+    points.current.push([e.lngLat.lng, e.lngLat.lat]);
+    if (points.current.length >= 3) {
+      const closed = [...points.current, points.current[0]];
+      updateDrawLayer(map, closed);
     }
+  }, [active, map]);
 
+  const onMouseUp = useCallback(() => {
+    if (!isDrawing.current || !active || !map) return;
+    isDrawing.current = false;
+    map.getCanvas().style.cursor = '';
     if (points.current.length >= 3) {
       const closed = [...points.current, points.current[0]];
       const polygon = window.turf?.polygon([closed]);
       onAreaChange?.(polygon);
-      updateDrawLayer(map, closed);
+    } else {
+      clearDrawLayer(map);
+      onAreaChange?.(null);
     }
   }, [active, map, onAreaChange]);
 
   useEffect(() => {
     if (!map) return;
     if (active) {
-      map.on('click', addVertex);
+      map.dragPan.disable();
+      map.on('mousedown', onMouseDown);
+      map.on('mousemove', onMouseMove);
+      map.on('mouseup', onMouseUp);
       map.getCanvas().style.cursor = 'crosshair';
     } else {
-      map.off('click', addVertex);
+      map.dragPan.enable();
+      map.off('mousedown', onMouseDown);
+      map.off('mousemove', onMouseMove);
+      map.off('mouseup', onMouseUp);
       map.getCanvas().style.cursor = '';
       points.current = [];
-      markersRef.current.forEach(m => m.remove());
-      markersRef.current = [];
       clearDrawLayer(map);
       onAreaChange?.(null);
     }
     return () => {
-      map.off('click', addVertex);
+      map.dragPan.enable();
+      map.off('mousedown', onMouseDown);
+      map.off('mousemove', onMouseMove);
+      map.off('mouseup', onMouseUp);
     };
-  }, [active, map, addVertex, onAreaChange]);
+  }, [active, map, onMouseDown, onMouseMove, onMouseUp, onAreaChange]);
 }
 
 function updateDrawLayer(map, coords) {
@@ -210,7 +234,7 @@ function useRadiusMode(map, active, radiusKm, onAreaChange) {
   const clickHandler = useCallback((e) => {
     if (!active || !map || !window.turf) return;
     const center = [e.lngLat.lng, e.lngLat.lat];
-    const circle = window.turf.circle(center, radiusKm, { steps: 64, units: 'kilometers' });
+    const circle = window.turf.circle(center, radiusKm, { steps: 128, units: 'kilometers' });
     onAreaChange?.(circle, center);
 
     const data = { type: 'FeatureCollection', features: [circle] };
@@ -241,7 +265,7 @@ function useRadiusMode(map, active, radiusKm, onAreaChange) {
 }
 
 /* ─── Main MapControls component ────────────────────────────── */
-export default function MapControls({ map, listingsInView = 0, onAreaChange, onViewList }) {
+export default function MapControls({ map, listingsInView = 0, onAreaChange, view, setView }) {
   const { isDark } = useTheme();
 
   const [satellite, setSatellite] = useState(false);
@@ -302,11 +326,12 @@ export default function MapControls({ map, listingsInView = 0, onAreaChange, onV
   const zoomIn = () => map?.zoomIn();
   const zoomOut = () => map?.zoomOut();
   const locate = () => {
-    navigator.geolocation?.getCurrentPosition(pos => {
-      map?.flyTo({ center: [pos.coords.longitude, pos.coords.latitude], zoom: 14 });
-    });
+    navigator.geolocation?.getCurrentPosition(
+      pos => map?.flyTo({ center: [pos.coords.longitude, pos.coords.latitude], zoom: 14 }),
+      err => alert('Could not get your location. Please check browser permissions.')
+    );
   };
-  const resetNorth = () => map?.rotateTo(0, { duration: 400 });
+  const resetNorth = () => { map?.rotateTo(0, { duration: 400 }); map?.pitchTo(0, { duration: 400 }); };
 
   /* fullscreen */
   const toggleFullscreen = () => {
@@ -368,7 +393,23 @@ export default function MapControls({ map, listingsInView = 0, onAreaChange, onV
         <CtrlBtn icon="remove" title="Zoom out" onClick={zoomOut} />
         <CtrlBtn icon="explore" title="Reset north" onClick={resetNorth} />
         <CtrlBtn icon="fullscreen" title="Fullscreen" onClick={toggleFullscreen} />
-        {onViewList && <CtrlBtn icon="view_list" title="Hide map / show listings" onClick={onViewList} />}
+        {setView && (
+          <div className="flex bg-white dark:bg-surface-dark rounded-lg shadow-lg overflow-hidden border border-gray-200 dark:border-gray-700 mt-2">
+            {[
+              { v: 'list',  icon: 'view_list', title: 'List Only' },
+              { v: 'split', icon: 'view_sidebar', title: 'Split View' },
+              { v: 'map',   icon: 'map', title: 'Map Only' },
+            ].map(({ v, icon, title }) => (
+              <button key={v} onClick={() => setView(v)} title={title}
+                className={`w-10 h-10 flex items-center justify-center transition ${
+                  view === v ? 'bg-primary text-white' : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800'
+                }`}
+              >
+                <span className="material-symbols-outlined" style={{ fontSize: 18 }}>{icon}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Slide-in panels — anchored above the toolbar */}
