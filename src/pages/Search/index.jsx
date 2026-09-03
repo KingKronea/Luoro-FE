@@ -9,6 +9,7 @@ import { useSavedProperties } from '@/hooks/useSavedProperties';
 import { useCompare } from '@/hooks/useCompare';
 import { useMapMarkers } from '@/hooks/useMapMarkers';
 import { clsx } from '@/utils/format';
+import Modal from '@/components/ui/Modal';
 
 const SORT_OPTIONS = [
   { value: 'newest',     label: 'Newest first' },
@@ -35,18 +36,29 @@ const HEATING_OPTIONS = ['Central', 'Gas', 'Electric', 'Heat pump', 'Underfloor'
 const FLOOR_OPTIONS = ['Ground', '1–3', '4–7', '8–15', '16+'];
 const YEAR_RANGES = ['Pre-1990', '1990–2000', '2000–2010', '2010–2020', '2020+'];
 
-function SearchBar({ value, onChange, onSearch }) {
+function SearchBar({ value, onChange, onSearch, onOpenFilters }) {
   return (
-    <div className="flex items-center bg-gray-100 dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-full px-3 h-10 gap-2 flex-1">
-      <span className="material-symbols-outlined text-gray-400" style={{ fontSize: 18 }}>search</span>
+    <div className="relative group flex-1 max-w-2xl">
+      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+        <span className="material-symbols-outlined text-gray-400" style={{ fontSize: 18 }}>search</span>
+      </div>
       <input
         type="text"
         value={value}
         onChange={e => onChange(e.target.value)}
         onKeyDown={e => e.key === 'Enter' && onSearch()}
-        placeholder="City, neighborhood, address…"
-        className="flex-1 bg-transparent text-sm text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none border-0"
+        placeholder="Search city, neighbourhood, address…"
+        className="block w-full pl-10 pr-24 py-2 border border-gray-300 dark:border-gray-800 rounded-full leading-5 bg-gray-100 dark:bg-surface-dark text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-colors"
       />
+      <div className="absolute inset-y-0 right-1 flex items-center my-1">
+        <button
+          title="Open advanced filters"
+          onClick={onOpenFilters}
+          className="flex items-center gap-1 text-primary px-3 py-1 border-l border-gray-300 dark:border-gray-700 h-full rounded-r-full text-xs font-medium bg-gray-50 dark:bg-black/50 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+        >
+          <span className="material-symbols-outlined text-sm">tune</span> Filters
+        </button>
+      </div>
     </div>
   );
 }
@@ -84,200 +96,200 @@ function SortDropdown({ value, onChange }) {
   );
 }
 
-function FilterPanel({ mode, onMode, rooms, onRooms, minPrice, onMinPrice, maxPrice, onMaxPrice, minArea, onMaxArea, maxArea, onMinArea, condition, onCondition, extra, onExtra }) {
+function FilterPanel({ onClose, mode, onMode, rooms, onRooms, minPrice, onMinPrice, maxPrice, onMaxPrice, minArea, onMinArea, maxArea, onMaxArea, condition, onCondition, extra, onExtra }) {
   return (
-    <div className="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-black px-4 py-3 space-y-4">
-      {/* Buy / Rent toggle */}
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase w-20 shrink-0">Listing</span>
-        <div className="flex gap-1.5">
-          {[['all','All'], ['sale','Buy'], ['rent','Rent']].map(([v, l]) => (
-            <button
-              key={v}
-              onClick={() => onMode(v)}
-              className={`px-3 py-1 rounded-full text-xs font-semibold border transition ${
-                mode === v
-                  ? 'border-primary bg-primary/10 text-primary'
-                  : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary'
-              }`}
-            >{l}</button>
-          ))}
+    <div className="flex flex-col h-full bg-white dark:bg-black text-gray-900 dark:text-white rounded-[12px]">
+      {/* Header */}
+      <div className="px-5 py-3.5 border-b border-gray-200 dark:border-gray-800 flex justify-between items-start shrink-0 gap-4">
+        <div className="flex-1 min-w-0">
+          <div className="relative inline-block">
+            <select style={{ fontSize: 17, fontWeight: 800 }} className="bg-transparent border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white rounded-[10px] focus:ring-1 focus:ring-primary focus:border-primary appearance-none cursor-pointer transition-colors h-[52px] pl-4 pr-10 min-w-[300px]">
+              <option value="any">Any type</option>
+              <option value="apartment">Apartment</option>
+              <option value="house">House</option>
+              <option value="land">Land</option>
+              <option value="commercial">Commercial</option>
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500 dark:text-gray-400">
+              <span className="material-symbols-outlined text-sm">expand_more</span>
+            </div>
+          </div>
+        </div>
+        <div className="flex items-start gap-3 flex-shrink-0">
+          <div className="flex flex-col items-stretch gap-1.5">
+            <div className="flex bg-gray-100 dark:bg-surface-dark rounded-lg p-1 border border-gray-200 dark:border-gray-800">
+              <button onClick={() => onMode('sale')} className={clsx('flex-1 px-5 py-1.5 rounded-md text-sm font-bold transition shadow-sm', mode !== 'rent' ? 'bg-primary text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#1a1a1a]')}>
+                Buy
+              </button>
+              <button onClick={() => onMode('rent')} className={clsx('flex-1 px-5 py-1.5 rounded-md text-sm font-bold transition shadow-sm', mode === 'rent' ? 'bg-primary text-white' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-[#1a1a1a]')}>
+                Rent
+              </button>
+            </div>
+          </div>
+          <button onClick={onClose} className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-surface-dark rounded-full p-2 transition">
+            <span className="material-symbols-outlined">close</span>
+          </button>
         </div>
       </div>
 
-      {/* Rooms */}
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase w-20 shrink-0">Rooms</span>
-        <div className="flex gap-1.5">
-          {ROOM_OPTIONS.map(({ value, label }) => (
-            <button
-              key={value}
-              onClick={() => onRooms(rooms === value ? '' : value)}
-              className={`w-9 h-7 rounded-full text-xs font-semibold border transition ${
-                rooms === value
-                  ? 'border-primary bg-primary/10 text-primary'
-                  : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary'
-              }`}
-            >{label}</button>
-          ))}
-        </div>
-      </div>
+      {/* Main Grid Scroll Area */}
+      <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          {/* Column 1: Interior */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 border-b border-gray-200 dark:border-gray-800 pb-2 mb-3">
+              <span className="material-symbols-outlined text-primary text-sm">chair</span>
+              <h3 className="font-bold text-sm text-gray-900 dark:text-white uppercase tracking-wider">Interior</h3>
+            </div>
+            <div>
+              <label className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Rooms</label>
+              <div className="flex gap-1.5 flex-wrap">
+                {ROOM_OPTIONS.map(({ value, label }) => (
+                  <button
+                    key={value}
+                    onClick={() => onRooms(rooms === value ? '' : value)}
+                    className={clsx('w-9 h-7 rounded-full text-xs font-semibold border transition', rooms === value ? 'border-primary bg-primary/10 text-primary' : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary')}
+                  >{label}</button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Subtype</label>
+              <div className="flex gap-1.5 flex-wrap">
+                {SUBTYPE_OPTIONS.map(st => (
+                  <button
+                    key={st}
+                    onClick={() => onExtra('subtype', extra.subtype === st ? '' : st)}
+                    className={clsx('px-2.5 py-1 rounded-full text-xs font-semibold border transition', extra.subtype === st ? 'border-primary bg-primary/10 text-primary' : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary')}
+                  >{st}</button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Floor</label>
+              <div className="flex gap-1.5 flex-wrap">
+                {FLOOR_OPTIONS.map(f => (
+                  <button
+                    key={f}
+                    onClick={() => onExtra('floor', extra.floor === f ? '' : f)}
+                    className={clsx('px-2.5 py-1 rounded-full text-xs font-semibold border transition', extra.floor === f ? 'border-primary bg-primary/10 text-primary' : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary')}
+                  >{f}</button>
+                ))}
+              </div>
+            </div>
+          </div>
 
-      {/* Price range */}
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase w-20 shrink-0">Price</span>
-        <div className="flex items-center gap-2">
-          <input
-            type="number"
-            placeholder="Min €"
-            value={minPrice}
-            onChange={e => onMinPrice(e.target.value)}
-            className="w-24 h-7 px-2 border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface-dark rounded-lg text-xs text-gray-900 dark:text-white focus:outline-none focus:border-primary"
-          />
-          <span className="text-gray-400 text-xs">—</span>
-          <input
-            type="number"
-            placeholder="Max €"
-            value={maxPrice}
-            onChange={e => onMaxPrice(e.target.value)}
-            className="w-24 h-7 px-2 border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface-dark rounded-lg text-xs text-gray-900 dark:text-white focus:outline-none focus:border-primary"
-          />
-        </div>
-      </div>
+          {/* Column 2: Basic Details */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 border-b border-gray-200 dark:border-gray-800 pb-2 mb-3">
+              <span className="material-symbols-outlined text-primary text-sm">analytics</span>
+              <h3 className="font-bold text-sm text-gray-900 dark:text-white uppercase tracking-wider">Basic Details</h3>
+            </div>
+            <div>
+              <label className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Price Range (€)</label>
+              <div className="flex gap-2">
+                <input type="number" placeholder="Min" value={minPrice} onChange={e => onMinPrice(e.target.value)} className="w-full h-10 px-3 border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-surface-dark rounded-[10px] text-sm text-gray-900 dark:text-white focus:outline-none focus:border-primary" />
+                <input type="number" placeholder="Max" value={maxPrice} onChange={e => onMaxPrice(e.target.value)} className="w-full h-10 px-3 border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-surface-dark rounded-[10px] text-sm text-gray-900 dark:text-white focus:outline-none focus:border-primary" />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Usable Area (m²)</label>
+              <div className="flex gap-2">
+                <input type="number" placeholder="Min" value={minArea} onChange={e => onMinArea(e.target.value)} className="w-full h-10 px-3 border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-surface-dark rounded-[10px] text-sm text-gray-900 dark:text-white focus:outline-none focus:border-primary" />
+                <input type="number" placeholder="Max" value={maxArea} onChange={e => onMaxArea(e.target.value)} className="w-full h-10 px-3 border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-surface-dark rounded-[10px] text-sm text-gray-900 dark:text-white focus:outline-none focus:border-primary" />
+              </div>
+            </div>
+          </div>
 
-      {/* Area range */}
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase w-20 shrink-0">Area m²</span>
-        <div className="flex items-center gap-2">
-          <input
-            type="number"
-            placeholder="Min"
-            value={minArea}
-            onChange={e => onMinArea(e.target.value)}
-            className="w-24 h-7 px-2 border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface-dark rounded-lg text-xs text-gray-900 dark:text-white focus:outline-none focus:border-primary"
-          />
-          <span className="text-gray-400 text-xs">—</span>
-          <input
-            type="number"
-            placeholder="Max"
-            value={maxArea}
-            onChange={e => onMaxArea(e.target.value)}
-            className="w-24 h-7 px-2 border border-gray-200 dark:border-gray-700 bg-white dark:bg-surface-dark rounded-lg text-xs text-gray-900 dark:text-white focus:outline-none focus:border-primary"
-          />
-        </div>
-      </div>
+          {/* Column 3: Construction */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 border-b border-gray-200 dark:border-gray-800 pb-2 mb-3">
+              <span className="material-symbols-outlined text-primary text-sm">construction</span>
+              <h3 className="font-bold text-sm text-gray-900 dark:text-white uppercase tracking-wider">Construction</h3>
+            </div>
+            <div>
+              <label className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Condition</label>
+              <div className="flex gap-1.5 flex-wrap">
+                {CONDITION_OPTIONS.map(({ value, label }) => (
+                  <button
+                    key={value}
+                    onClick={() => onCondition(condition === value ? '' : value)}
+                    className={clsx('px-3 py-1 rounded-full text-xs font-semibold border transition', condition === value ? 'border-primary bg-primary/10 text-primary' : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary')}
+                  >{label}</button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Year Built</label>
+              <div className="flex gap-1.5 flex-wrap">
+                {YEAR_RANGES.map(y => (
+                  <button
+                    key={y}
+                    onClick={() => onExtra('year', extra.year === y ? '' : y)}
+                    className={clsx('px-2.5 py-1 rounded-full text-xs font-semibold border transition', extra.year === y ? 'border-primary bg-primary/10 text-primary' : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary')}
+                  >{y}</button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className="text-xs font-bold text-gray-500 dark:text-gray-400 mb-1.5 block">Heating</label>
+              <div className="flex gap-1.5 flex-wrap">
+                {HEATING_OPTIONS.map(h => (
+                  <button
+                    key={h}
+                    onClick={() => onExtra('heating', extra.heating === h ? '' : h)}
+                    className={clsx('px-2.5 py-1 rounded-full text-xs font-semibold border transition', extra.heating === h ? 'border-primary bg-primary/10 text-primary' : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary')}
+                  >{h}</button>
+                ))}
+              </div>
+            </div>
+          </div>
 
-      {/* Condition */}
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase w-20 shrink-0">Condition</span>
-        <div className="flex gap-1.5 flex-wrap">
-          {CONDITION_OPTIONS.map(({ value, label }) => (
-            <button
-              key={value}
-              onClick={() => onCondition(condition === value ? '' : value)}
-              className={`px-3 py-1 rounded-full text-xs font-semibold border transition ${
-                condition === value
-                  ? 'border-primary bg-primary/10 text-primary'
-                  : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary'
-              }`}
-            >{label}</button>
-          ))}
-        </div>
-      </div>
+          {/* Column 4: Features */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 border-b border-gray-200 dark:border-gray-800 pb-2 mb-3">
+              <span className="material-symbols-outlined text-primary text-sm">stars</span>
+              <h3 className="font-bold text-sm text-gray-900 dark:text-white uppercase tracking-wider">Features</h3>
+            </div>
+            <div className="flex flex-col gap-3">
+              {[
+                ['parking', 'Parking'],
+                ['garden', 'Garden'],
+                ['pool', 'Pool'],
+                ['petFriendly', 'Pet-friendly'],
+                ['furnished', 'Furnished'],
+                ['enSuite', 'En-suite'],
+                ['newlyAdded', 'New this week'],
+              ].map(([key, label]) => {
+                const isActive = !!extra[key];
+                return (
+                  <label key={key} className="flex items-center gap-3 cursor-pointer group select-none">
+                    <input
+                      type="checkbox"
+                      className="sr-only"
+                      checked={isActive}
+                      onChange={e => onExtra(key, e.target.checked)}
+                    />
+                    <div
+                      className={clsx('w-4 h-4 rounded-[4px] flex items-center justify-center border transition-all',
+                        isActive
+                          ? 'bg-primary border-primary text-white shadow-sm shadow-primary/30'
+                          : 'bg-gray-50 dark:bg-surface-dark border-gray-300 dark:border-gray-700 group-hover:border-primary text-transparent'
+                      )}
+                    >
+                      <svg width="10" height="8" viewBox="0 0 12 10" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="1.5 5 4.5 8 10.5 1.5" />
+                      </svg>
+                    </div>
+                    <span className="text-sm font-normal text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white transition">{label}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
 
-      {/* Subtype */}
-      <div className="flex items-start gap-2">
-        <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase w-20 shrink-0 pt-1">Subtype</span>
-        <div className="flex gap-1.5 flex-wrap">
-          {SUBTYPE_OPTIONS.map(st => (
-            <button
-              key={st}
-              onClick={() => onExtra('subtype', extra.subtype === st ? '' : st)}
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
-                extra.subtype === st
-                  ? 'border-primary bg-primary/10 text-primary'
-                  : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary'
-              }`}
-            >{st}</button>
-          ))}
         </div>
-      </div>
-
-      {/* Floor */}
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase w-20 shrink-0">Floor</span>
-        <div className="flex gap-1.5 flex-wrap">
-          {FLOOR_OPTIONS.map(f => (
-            <button
-              key={f}
-              onClick={() => onExtra('floor', extra.floor === f ? '' : f)}
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
-                extra.floor === f
-                  ? 'border-primary bg-primary/10 text-primary'
-                  : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary'
-              }`}
-            >{f}</button>
-          ))}
-        </div>
-      </div>
-
-      {/* Year built */}
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase w-20 shrink-0">Year built</span>
-        <div className="flex gap-1.5 flex-wrap">
-          {YEAR_RANGES.map(y => (
-            <button
-              key={y}
-              onClick={() => onExtra('year', extra.year === y ? '' : y)}
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
-                extra.year === y
-                  ? 'border-primary bg-primary/10 text-primary'
-                  : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary'
-              }`}
-            >{y}</button>
-          ))}
-        </div>
-      </div>
-
-      {/* Heating */}
-      <div className="flex items-center gap-2">
-        <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase w-20 shrink-0">Heating</span>
-        <div className="flex gap-1.5 flex-wrap">
-          {HEATING_OPTIONS.map(h => (
-            <button
-              key={h}
-              onClick={() => onExtra('heating', extra.heating === h ? '' : h)}
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
-                extra.heating === h
-                  ? 'border-primary bg-primary/10 text-primary'
-                  : 'border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:border-primary hover:text-primary'
-              }`}
-            >{h}</button>
-          ))}
-        </div>
-      </div>
-
-      {/* Boolean toggles */}
-      <div className="flex flex-wrap gap-x-6 gap-y-2">
-        {[
-          ['parking', 'Parking'],
-          ['garden', 'Garden'],
-          ['pool', 'Pool'],
-          ['petFriendly', 'Pet-friendly'],
-          ['furnished', 'Furnished'],
-          ['enSuite', 'En-suite'],
-          ['newlyAdded', 'New this week'],
-        ].map(([key, label]) => (
-          <label key={key} className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={!!extra[key]}
-              onChange={e => onExtra(key, e.target.checked)}
-              style={{ accentColor: '#2563EB' }}
-            />
-            {label}
-          </label>
-        ))}
       </div>
     </div>
   );
@@ -359,7 +371,7 @@ export default function Search() {
   const [mapInstance, setMapInstance] = useState(null);
   const [mapBounds, setMapBounds]   = useState(null);
   const [drawArea, setDrawArea]     = useState(null);
-  const [showFilters, setShowFilters] = useState(true);
+  const [showFilters, setShowFilters] = useState(false);
 
   // Filter state (client-side, not reflected in URL for simplicity)
   const [filterMode,     setFilterMode]     = useState(searchParams.get('mode') || 'all');
@@ -453,52 +465,14 @@ export default function Search() {
     setSearchParams(params);
   };
 
-  const navSearchBar = <SearchBar value={query} onChange={setQuery} onSearch={handleSearch} />;
+  const navSearchBar = <SearchBar value={query} onChange={setQuery} onSearch={handleSearch} onOpenFilters={() => setShowFilters(true)} />;
 
   return (
     <Layout searchBar={navSearchBar} noFooter>
-      {/* Top bar */}
-      <div className="border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-black px-4 h-12 flex items-center gap-3">
-        <button
-          onClick={() => setShowFilters(f => !f)}
-          className={clsx('flex items-center gap-1 px-3 py-1.5 border rounded-lg text-xs font-medium transition',
-            showFilters ? 'border-primary bg-primary/10 text-primary' : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-primary hover:text-primary')}
-        >
-          <span className="material-symbols-outlined" style={{ fontSize: 14 }}>tune</span>
-          Filters
-        </button>
-        <span className="text-xs text-gray-500 dark:text-gray-400 font-medium whitespace-nowrap">
-          {view !== 'list' && mapBounds
-            ? <>{displayList.length.toLocaleString()} <span className="text-gray-400">in view</span></>
-            : <>{sorted.length.toLocaleString()} listings</>
-          }
-        </span>
-        <div className="flex-1" />
-        <SortDropdown value={sort} onChange={setSort} />
-        <div className="flex items-center gap-2">
-          <button className="flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-primary transition px-2 py-1">
-            <span className="material-symbols-outlined" style={{ fontSize: 16 }}>favorite</span>
-            <span className="hidden sm:inline">Save Search</span>
-          </button>
-          <button className="flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-primary transition px-2 py-1">
-            <span className="material-symbols-outlined" style={{ fontSize: 16 }}>share</span>
-            <span className="hidden sm:inline">Share</span>
-          </button>
-          <div className="w-px h-4 bg-gray-200 dark:bg-gray-700" />
-          <button onClick={() => navigate('/search?type=complex')} className="flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-primary transition px-2 py-1">
-            <span className="material-symbols-outlined" style={{ fontSize: 16 }}>business</span>
-            <span className="hidden sm:inline">Complexes</span>
-          </button>
-          <button onClick={() => navigate('/calculators')} className="flex items-center gap-1 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:text-primary transition px-2 py-1">
-            <span className="material-symbols-outlined" style={{ fontSize: 16 }}>calculate</span>
-            <span className="hidden md:inline">Mortgage</span>
-          </button>
-        </div>
-      </div>
-
       {/* Filter panel */}
-      {showFilters && (
+      <Modal open={showFilters} onClose={() => setShowFilters(false)} maxWidth="max-w-[88vw]" className="h-[80vh] flex flex-col overflow-hidden" contentClassName="flex-1 flex flex-col min-h-0 overflow-hidden">
         <FilterPanel
+          onClose={() => setShowFilters(false)}
           mode={filterMode}       onMode={setFilterMode}
           rooms={filterRooms}     onRooms={setFilterRooms}
           minPrice={filterMinPrice} onMinPrice={setFilterMinPrice}
@@ -508,12 +482,47 @@ export default function Search() {
           condition={filterCondition} onCondition={setFilterCondition}
           extra={filterExtra}     onExtra={updateExtra}
         />
-      )}
+      </Modal>
 
-      <div className="flex flex-1 min-h-0" style={{ height: showFilters ? 'calc(100vh - 64px - 48px - 226px)' : 'calc(100vh - 64px - 48px)' }}>
+      <div className="flex flex-1 min-h-0" style={{ height: 'calc(100vh - 64px)' }}>
         {/* Property list — shows only in-viewport listings when map is visible */}
         {view !== 'map' && (
-          <div className={clsx('flex flex-col overflow-y-auto', view === 'split' ? 'w-[60%] shrink-0' : 'flex-1')}>
+          <div className={clsx('flex flex-col overflow-y-auto border-r border-gray-200 dark:border-gray-800 bg-white dark:bg-background-dark z-10 shadow-xl', view === 'split' ? 'w-[55%] shrink-0' : 'flex-1')}>
+            
+            {/* List Header */}
+            <div className="p-4 border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-black flex flex-col gap-3 sticky top-0 z-40">
+              <div className="flex justify-between items-center">
+                <div className="flex items-center gap-3">
+                  <div className="flex flex-col gap-0.5 shrink-0">
+                    <h1 className="text-lg font-bold text-gray-900 dark:text-white whitespace-nowrap leading-tight">
+                      Homes in <span className="text-primary">{query || 'Bucharest'}</span>
+                    </h1>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
+                      {view !== 'list' && mapBounds ? `${displayList.length.toLocaleString()} in view` : `${sorted.length.toLocaleString()} Results`}
+                    </span>
+                  </div>
+                  <button className="flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full transition-colors hover:bg-gray-100 dark:hover:bg-gray-800">
+                    <span className="material-symbols-outlined text-sm">bookmark_border</span>
+                    <span className="hidden sm:inline">Save Search</span>
+                  </button>
+                  <button className="flex items-center justify-center w-7 h-7 text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 rounded-full hover:border-primary hover:text-primary transition-colors shrink-0" title="Share search">
+                    <span className="material-symbols-outlined text-sm">share</span>
+                  </button>
+                  <button onClick={() => navigate('/search?type=complex')} className="hidden sm:flex items-center gap-1 px-3 py-1 text-xs font-medium text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 rounded-full hover:border-primary hover:text-primary transition-colors">
+                    <span className="material-symbols-outlined text-sm">apartment</span>
+                    <span>Complexes</span>
+                  </button>
+                  <button onClick={() => navigate('/calculators')} className="hidden md:flex items-center gap-1 px-3 py-1 text-xs font-medium text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 rounded-full hover:border-primary hover:text-primary transition-colors">
+                    <span className="material-symbols-outlined text-sm">calculate</span>
+                    <span>Mortgage</span>
+                  </button>
+                </div>
+                <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                  <SortDropdown value={sort} onChange={setSort} />
+                </div>
+              </div>
+            </div>
+
             <div className="p-4 space-y-4">
               {displayList.length === 0 ? (
                 <div className="py-20 text-center">
