@@ -206,41 +206,40 @@ function HouseBody({ draft, onSet }) {
 }
 
 /* ── LAND ──────────────────────────────────────────────────────────────── */
-function LandBody({ draft, onSet, subtype }) {
-  const b = bind(draft, onSet);
-  if (!subtype) {
-    return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <SectionCol>
-          <SectionHeading icon="home_work">Planning</SectionHeading>
-          {b.sel('Land use destination', 'ld_any_dest', SELECTS.ld_any_dest)}
-          {b.sel('Road access', 'ld_any_road', SELECTS.ld_any_road)}
-          {b.sel('Height regime', 'ld_any_regime', SELECTS.ld_any_regime)}
-        </SectionCol>
-        <SectionCol>
-          <SectionHeading icon="analytics">Price &amp; Dimensions</SectionHeading>
-          {b.range('Total Price (€)', 'ld_any_price', PRICE_K, true)}
-          {b.range('Lot Size (m²)', 'ld_any_lot', LOT_LAND_ANY)}
-          {b.sel('Within / Outside Town', 'ld_any_intra', SELECTS.ld_any_intra)}
-        </SectionCol>
-        <SectionCol>
-          <SectionHeading icon="water_drop">Utilities</SectionHeading>
-          {b.sel('Utility connection', 'ld_any_util', SELECTS.ld_any_util)}
-          {b.check('Paved road access', 'ld_any_paved')}
-          {b.check('All utilities connected', 'ld_any_allutil')}
-          {b.check('CF clean title', 'ld_any_cf')}
-          {b.check('No litigation / encumbrances', 'ld_any_nolit')}
-        </SectionCol>
-        <SectionCol>
-          <SectionHeading icon="tune">Specific Filters</SectionHeading>
-          <p className="text-xs text-gray-400 dark:text-gray-500 italic">
-            Select a land subtype above — Residential, Agricultural, Industrial or Forest / Silvic — to access detailed filters for that land type.
-          </p>
-        </SectionCol>
-      </div>
-    );
-  }
+function LandAnyPanel({ b }) {
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <SectionCol>
+        <SectionHeading icon="home_work">Planning</SectionHeading>
+        {b.sel('Land use destination', 'ld_any_dest', SELECTS.ld_any_dest)}
+        {b.sel('Road access', 'ld_any_road', SELECTS.ld_any_road)}
+        {b.sel('Height regime', 'ld_any_regime', SELECTS.ld_any_regime)}
+      </SectionCol>
+      <SectionCol>
+        <SectionHeading icon="analytics">Price &amp; Dimensions</SectionHeading>
+        {b.range('Total Price (€)', 'ld_any_price', PRICE_K, true)}
+        {b.range('Lot Size (m²)', 'ld_any_lot', LOT_LAND_ANY)}
+        {b.sel('Within / Outside Town', 'ld_any_intra', SELECTS.ld_any_intra)}
+      </SectionCol>
+      <SectionCol>
+        <SectionHeading icon="water_drop">Utilities</SectionHeading>
+        {b.sel('Utility connection', 'ld_any_util', SELECTS.ld_any_util)}
+        {b.check('Paved road access', 'ld_any_paved')}
+        {b.check('All utilities connected', 'ld_any_allutil')}
+        {b.check('CF clean title', 'ld_any_cf')}
+        {b.check('No litigation / encumbrances', 'ld_any_nolit')}
+      </SectionCol>
+      <SectionCol>
+        <SectionHeading icon="tune">Specific Filters</SectionHeading>
+        <p className="text-xs text-gray-400 dark:text-gray-500 italic">
+          Pick one or more land subtypes above — Residential, Agricultural, Industrial, Forest / Silvic — to add detailed filters for each.
+        </p>
+      </SectionCol>
+    </div>
+  );
+}
 
+function LandSubPanel({ subtype, b }) {
   if (subtype === 'residential_land') {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -352,128 +351,148 @@ function LandBody({ draft, onSet, subtype }) {
   );
 }
 
-/* ── COMMERCIAL ────────────────────────────────────────────────────────── */
-function CommercialBody({ draft, onSet, subtype }) {
+function LandBody({ draft, onSet, subtypes }) {
   const b = bind(draft, onSet);
-  const shared = (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <SectionCol>
-        <SectionHeading icon="description">Legal</SectionHeading>
-        {b.sel('Title / Land Registry', 'cm_cf', SELECTS.cm_cf)}
-      </SectionCol>
-      <SectionCol>
-        <SectionHeading icon="analytics">Price &amp; Dimensions</SectionHeading>
-        {b.range('Rent €/m²/month', 'cm_any_rent', RENT_SQM, true)}
-        {b.range('Price (€)', 'cm_any_price', PRICE_K, true)}
-        {b.range('Usable area (m²)', 'cm_any_area', COMM_AREA)}
-      </SectionCol>
-      <SectionCol>
-        <SectionHeading icon="local_parking">Condition &amp; Parking</SectionHeading>
-        {b.sel('Space condition', 'cm_any_state', SELECTS.cm_state)}
-        {b.sel('Parking type', 'cm_any_park', SELECTS.cm_park)}
-        {b.range('Min. parking spots', 'cm_any_spots', SPOTS_COMM)}
-      </SectionCol>
+  const active = (subtypes || []).filter(Boolean);
+  return (
+    <div className="space-y-8">
+      <LandAnyPanel b={b} />
+      {active.map(st => (
+        <div key={st} className="pt-6 border-t border-gray-200 dark:border-gray-800">
+          <LandSubPanel subtype={st} b={b} />
+        </div>
+      ))}
     </div>
   );
+}
 
-  let panel = null;
+/* ── COMMERCIAL ────────────────────────────────────────────────────────── */
+function CommercialSubPanel({ subtype, b }) {
   if (subtype === 'industrial_cm') {
-    panel = (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
+    return (
+      <>
         <SectionCol>
-          <SectionHeading icon="bolt">Power &amp; Heating</SectionHeading>
+          <SectionHeading icon="bolt">Industrial · Power &amp; Heating</SectionHeading>
           {b.range('Electrical power (kW)', 'cm_kw_ind', KW_IND)}
           {b.sel('Heating type', 'cm_heating', SELECTS.cm_heating)}
           {b.sel('Column grid', 'cm_grid', SELECTS.cm_grid)}
         </SectionCol>
         <SectionCol>
-          <SectionHeading icon="straighten">Dimensions</SectionHeading>
+          <SectionHeading icon="straighten">Industrial · Dimensions</SectionHeading>
           {b.range('Clear height / H-util (m)', 'cm_hutil', H_UTIL_M)}
           {b.range('Floor load (t/m²)', 'cm_sarcina', FLOOR_LOAD)}
           {b.range('Loading docks (no.)', 'cm_docks', DOCKS)}
         </SectionCol>
         <SectionCol>
-          <SectionHeading icon="local_shipping">Access</SectionHeading>
+          <SectionHeading icon="local_shipping">Industrial · Access</SectionHeading>
           {b.sel('Road load access', 'cm_road_load', SELECTS.cm_road_load)}
           {b.sel('Power supply type', 'cm_power', SELECTS.cm_power)}
         </SectionCol>
-      </div>
+      </>
     );
-  } else if (subtype === 'commercial_dev') {
-    panel = (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
+  }
+  if (subtype === 'commercial_dev') {
+    return (
+      <>
         <SectionCol>
-          <SectionHeading icon="home_work">Planning</SectionHeading>
+          <SectionHeading icon="home_work">Commercial Land · Planning</SectionHeading>
           {b.sel('Within / Outside Town', 'cm_ld_intra', SELECTS.cm_ld_intra)}
           {b.sel('Functional zone', 'cm_ld_zone', SELECTS.cm_ld_zone)}
           {b.sel('Height regime', 'cm_ld_regime', SELECTS.cm_ld_regime)}
           {b.sel('Street type', 'cm_ld_street', SELECTS.cm_ld_street)}
         </SectionCol>
         <SectionCol>
-          <SectionHeading icon="analytics">Dimensions &amp; Price</SectionHeading>
+          <SectionHeading icon="analytics">Commercial Land · Dimensions</SectionHeading>
           {b.range('Price (€)', 'cm_ld_price', PRICE_K, true)}
           {b.range('Lot Size (m²)', 'cm_ld_lot', LOT_LAND)}
           {b.range('Price / m² (€)', 'cm_ld_ppm', PPM_COMM, true)}
           {b.range('Street Frontage (m)', 'cm_ld_front', FRONTAGE_M)}
         </SectionCol>
         <SectionCol>
-          <SectionHeading icon="architecture">Urbanism</SectionHeading>
+          <SectionHeading icon="architecture">Commercial Land · Urbanism</SectionHeading>
           {b.range('POT (%)', 'cm_ld_pot', POT_PCT)}
           {b.range('CUT', 'cm_ld_cut', CUT_RATIO)}
         </SectionCol>
-      </div>
-    );
-  } else if (subtype === 'retail') {
-    panel = (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
-        <SectionCol>
-          <SectionHeading icon="storefront">Retail</SectionHeading>
-          {b.sel('Shop window (vitrină)', 'cm_vitrina', SELECTS.cm_vitrina)}
-          {b.sel('Pedestrian flow', 'cm_flux', SELECTS.cm_flux)}
-          {b.sel('Street type', 'cm_artera', SELECTS.cm_artera)}
-          {b.sel('Access level', 'cm_access', SELECTS.cm_access)}
-        </SectionCol>
-      </div>
-    );
-  } else if (subtype === 'office') {
-    panel = (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
-        <SectionCol>
-          <SectionHeading icon="business_center">Offices</SectionHeading>
-          {b.sel('Building class', 'cm_cls', SELECTS.cm_cls)}
-          {b.sel('Layout', 'cm_config', SELECTS.cm_config)}
-          {b.sel('HVAC system', 'cm_hvac', SELECTS.cm_hvac)}
-          {b.sel('Green certification', 'cm_cert', SELECTS.cm_cert)}
-        </SectionCol>
-      </div>
-    );
-  } else if (subtype === 'horeca') {
-    panel = (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
-        <SectionCol>
-          <SectionHeading icon="restaurant">HoReCa</SectionHeading>
-          {b.range('Electrical power (kW)', 'cm_kw', KW_HORECA)}
-          {b.range('Terrace area (m²)', 'cm_terasa', TERRACE_M2)}
-          {b.sel('Natural gas', 'cm_gaze', SELECTS.cm_gaze)}
-          {b.sel('Extraction / hood flue', 'cm_hota', SELECTS.cm_hota)}
-        </SectionCol>
-      </div>
-    );
-  } else if (subtype === 'medical') {
-    panel = (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6 pt-6 border-t border-gray-200 dark:border-gray-800">
-        <SectionCol>
-          <SectionHeading icon="local_hospital">Medical</SectionHeading>
-          {b.sel('Nr. water points (sinks)', 'cm_lavoare', SELECTS.cm_lavoare)}
-          {b.sel('Floor type', 'cm_pardoseala', SELECTS.cm_pardoseala)}
-          {b.sel('Disabled access', 'cm_dizab', SELECTS.cm_dizab)}
-          {b.sel('Ventilation / A/C', 'cm_vent', SELECTS.cm_vent)}
-        </SectionCol>
-      </div>
+      </>
     );
   }
+  if (subtype === 'retail') {
+    return (
+      <SectionCol>
+        <SectionHeading icon="storefront">Retail</SectionHeading>
+        {b.sel('Shop window (vitrină)', 'cm_vitrina', SELECTS.cm_vitrina)}
+        {b.sel('Pedestrian flow', 'cm_flux', SELECTS.cm_flux)}
+        {b.sel('Street type', 'cm_artera', SELECTS.cm_artera)}
+        {b.sel('Access level', 'cm_access', SELECTS.cm_access)}
+      </SectionCol>
+    );
+  }
+  if (subtype === 'office') {
+    return (
+      <SectionCol>
+        <SectionHeading icon="business_center">Offices</SectionHeading>
+        {b.sel('Building class', 'cm_cls', SELECTS.cm_cls)}
+        {b.sel('Layout', 'cm_config', SELECTS.cm_config)}
+        {b.sel('HVAC system', 'cm_hvac', SELECTS.cm_hvac)}
+        {b.sel('Green certification', 'cm_cert', SELECTS.cm_cert)}
+      </SectionCol>
+    );
+  }
+  if (subtype === 'horeca') {
+    return (
+      <SectionCol>
+        <SectionHeading icon="restaurant">HoReCa</SectionHeading>
+        {b.range('Electrical power (kW)', 'cm_kw', KW_HORECA)}
+        {b.range('Terrace area (m²)', 'cm_terasa', TERRACE_M2)}
+        {b.sel('Natural gas', 'cm_gaze', SELECTS.cm_gaze)}
+        {b.sel('Extraction / hood flue', 'cm_hota', SELECTS.cm_hota)}
+      </SectionCol>
+    );
+  }
+  if (subtype === 'medical') {
+    return (
+      <SectionCol>
+        <SectionHeading icon="local_hospital">Medical</SectionHeading>
+        {b.sel('Nr. water points (sinks)', 'cm_lavoare', SELECTS.cm_lavoare)}
+        {b.sel('Floor type', 'cm_pardoseala', SELECTS.cm_pardoseala)}
+        {b.sel('Disabled access', 'cm_dizab', SELECTS.cm_dizab)}
+        {b.sel('Ventilation / A/C', 'cm_vent', SELECTS.cm_vent)}
+      </SectionCol>
+    );
+  }
+  return null;
+}
 
-  return <>{shared}{panel}</>;
+function CommercialBody({ draft, onSet, subtypes }) {
+  const b = bind(draft, onSet);
+  const active = (subtypes || []).filter(Boolean);
+  return (
+    <div className="space-y-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <SectionCol>
+          <SectionHeading icon="description">Legal</SectionHeading>
+          {b.sel('Title / Land Registry', 'cm_cf', SELECTS.cm_cf)}
+        </SectionCol>
+        <SectionCol>
+          <SectionHeading icon="analytics">Price &amp; Dimensions</SectionHeading>
+          {b.range('Rent €/m²/month', 'cm_any_rent', RENT_SQM, true)}
+          {b.range('Price (€)', 'cm_any_price', PRICE_K, true)}
+          {b.range('Usable area (m²)', 'cm_any_area', COMM_AREA)}
+        </SectionCol>
+        <SectionCol>
+          <SectionHeading icon="local_parking">Condition &amp; Parking</SectionHeading>
+          {b.sel('Space condition', 'cm_any_state', SELECTS.cm_state)}
+          {b.sel('Parking type', 'cm_any_park', SELECTS.cm_park)}
+          {b.range('Min. parking spots', 'cm_any_spots', SPOTS_COMM)}
+        </SectionCol>
+      </div>
+      {active.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-6 border-t border-gray-200 dark:border-gray-800">
+          {active.map(st => <CommercialSubPanel key={st} subtype={st} b={b} />)}
+        </div>
+      )}
+    </div>
+  );
 }
 
 /* ── parking section (apartment + house) ───────────────────────────────── */
@@ -569,8 +588,19 @@ function SmartFiltersRow({ draft, onSet }) {
 /* ── main panel ───────────────────────────────────────────────────────── */
 export default function FilterPanel({
   draft, onSet, onClose, onApply, onReset,
-  type, onType, subtype, onSubtype, resultCount,
+  type, onType, subtypes = [], onSubtypes, resultCount,
 }) {
+  const realSubs = (SUBTYPES[type] || []).filter(s => s.value).map(s => s.value);
+
+  /* subtypes are multi-select; the "Any" pill (value '') is the cleared state.
+   * Selecting every subtype is the same as "Any", so collapse back to []. */
+  const toggleSubtype = (v) => {
+    if (v === '') { onSubtypes([]); return; }
+    const set = new Set(subtypes.filter(Boolean));
+    set.has(v) ? set.delete(v) : set.add(v);
+    if (realSubs.length > 0 && realSubs.every(x => set.has(x))) { onSubtypes([]); return; }
+    onSubtypes([...set]);
+  };
   const [resetOpen, setResetOpen] = useState(false);
   const resetRef = useRef(null);
   useEffect(() => {
@@ -607,10 +637,10 @@ export default function FilterPanel({
               {subs.map(st => (
                 <SubtypePill
                   key={st.value || 'any'}
-                  active={(subtype || '') === st.value}
+                  active={st.value === '' ? subtypes.filter(Boolean).length === 0 : subtypes.includes(st.value)}
                   icon={st.icon}
                   label={st.label}
-                  onClick={() => onSubtype(st.value)}
+                  onClick={() => toggleSubtype(st.value)}
                 />
               ))}
             </div>
@@ -684,8 +714,8 @@ export default function FilterPanel({
         {type === 'any' && <AnyBody draft={draft} onSet={onSet} />}
         {type === 'apartment' && <ApartmentBody draft={draft} onSet={onSet} />}
         {type === 'house' && <HouseBody draft={draft} onSet={onSet} />}
-        {type === 'land' && <LandBody draft={draft} onSet={onSet} subtype={subtype} />}
-        {type === 'commercial' && <CommercialBody draft={draft} onSet={onSet} subtype={subtype} />}
+        {type === 'land' && <LandBody draft={draft} onSet={onSet} subtypes={subtypes} />}
+        {type === 'commercial' && <CommercialBody draft={draft} onSet={onSet} subtypes={subtypes} />}
         {type !== 'any' && detail === 'advanced' && <SmartFiltersRow draft={draft} onSet={onSet} />}
       </div>
 

@@ -14,7 +14,7 @@ const range = (from, to, step = 1) => {
 export const NUM_1_5    = range(1, 5);
 export const NUM_1_10   = range(1, 10);
 export const NUM_1_40   = range(1, 40);
-export const FLOOR_0_40 = ['0', ...range(1, 40)];        // 0 → "Ground"
+export const FLOOR_0_40 = [{ value: '0', label: 'Ground' }, ...range(1, 40)];
 export const COUNT_1_4  = range(1, 4);
 
 /* price ladders (label shown, numeric value stored) ------------------------- */

@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useI18n } from '@/context/I18nContext';
+import Modal from '@/components/ui/Modal';
+import FilterPanel from '@/pages/Search/filter/FilterPanel';
+import { DEFAULT_FILTERS, filtersToParams } from '@/pages/Search/filter/state';
 
 const PROPERTY_TYPES = [
   { value: 'any', label: 'Any type', icon: null },
@@ -24,36 +27,80 @@ export default function HeroSearch() {
   const [location, setLocation] = useState('');
   const [typeOpen, setTypeOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
-  const [minPrice, setMinPrice] = useState('');
-  const [maxPrice, setMaxPrice] = useState('');
+  const [draft, setDraft] = useState(DEFAULT_FILTERS);
+  const [draftSubtypes, setDraftSubtypes] = useState([]);
   const typeRef = useRef(null);
 
   useEffect(() => {
-    const close = (e) => { 
-      if (typeRef.current && !typeRef.current.contains(e.target)) setTypeOpen(false); 
-      // Close filter popup if clicking outside
-      if (!e.target.closest('.relative.shrink-0')) setFilterOpen(false);
+    const close = (e) => {
+      if (typeRef.current && !typeRef.current.contains(e.target)) setTypeOpen(false);
     };
     document.addEventListener('mousedown', close);
     return () => document.removeEventListener('mousedown', close);
   }, []);
 
-  const handleSearch = () => {
-    const params = new URLSearchParams();
-    if (tab === 'rent') params.set('mode', 'rent');
-    if (tab === 'complex') params.set('type', 'complex');
-    else if (propType !== 'any') params.set('type', propType);
-    if (location) params.set('q', location);
-    if (minPrice) params.set('minPrice', minPrice);
-    if (maxPrice) params.set('maxPrice', maxPrice);
-    navigate(`/search?${params.toString()}`);
+  const setDraftKey = (key, val) => setDraft(d => ({ ...d, [key]: val }));
+
+  const isComplex = tab === 'complex';
+
+  const buildParams = () => {
+    const effMode = tab === 'rent' ? 'rent' : draft.mode;
+    const params = filtersToParams({ ...draft, mode: effMode }, isComplex ? 'any' : propType, draftSubtypes, { q: location });
+    if (isComplex) { params.set('type', 'complex'); params.delete('subtypes'); }
+    return params;
   };
 
-  const currentType = PROPERTY_TYPES.find(t => t.value === propType);
-  const isComplex = tab === 'complex';
+  const handleSearch = () => navigate(`/search?${buildParams().toString()}`);
+
+  const openFilters = () => {
+    setDraft(d => ({ ...d, mode: tab === 'rent' ? 'rent' : 'sale' }));
+    setFilterOpen(true);
+  };
+
+  const applyFilters = () => {
+    if (!isComplex) setTab(draft.mode === 'rent' ? 'rent' : 'buy');
+    navigate(`/search?${buildParams().toString()}`);
+    setFilterOpen(false);
+  };
+
+  const resetFilters = (alsoFeatures) => {
+    setDraft(d => {
+      if (alsoFeatures) return { ...DEFAULT_FILTERS, mode: d.mode };
+      const kept = {};
+      for (const [k, v] of Object.entries(d)) {
+        if (typeof v === 'boolean' || Array.isArray(v)) kept[k] = v;
+      }
+      return { ...DEFAULT_FILTERS, ...kept, mode: d.mode };
+    });
+  };
+
+  const handleModalType = (nt) => { setPropType(nt); setDraftSubtypes([]); };
+
+  const currentType = PROPERTY_TYPES.find(tp => tp.value === propType);
 
   return (
     <div className="bg-white dark:bg-surface-dark shadow-2xl dark:shadow-primary/10 border border-gray-200 dark:border-gray-800 rounded-xl flex flex-col lg:flex-row">
+
+      <Modal
+        open={filterOpen}
+        onClose={() => setFilterOpen(false)}
+        maxWidth="max-w-[88vw]"
+        className="h-[80vh] flex flex-col overflow-hidden"
+        contentClassName="flex-1 flex flex-col min-h-0 overflow-hidden"
+      >
+        <FilterPanel
+          draft={draft}
+          onSet={setDraftKey}
+          onClose={() => setFilterOpen(false)}
+          onApply={applyFilters}
+          onReset={resetFilters}
+          type={isComplex ? 'any' : propType}
+          onType={handleModalType}
+          subtypes={draftSubtypes}
+          onSubtypes={setDraftSubtypes}
+          resultCount={null}
+        />
+      </Modal>
 
       {/* Left: search controls */}
       <div className="px-4 py-3 flex flex-col gap-2 flex-1">
@@ -93,7 +140,7 @@ export default function HeroSearch() {
                   {PROPERTY_TYPES.map(({ value, label, icon }) => (
                     <button
                       key={value}
-                      onClick={() => { setPropType(value); setTypeOpen(false); }}
+                      onClick={() => { setPropType(value); setDraftSubtypes([]); setTypeOpen(false); }}
                       className={`w-full px-4 py-2.5 text-sm text-left flex items-center gap-2.5 hover:bg-primary/5 dark:hover:bg-primary/10 ${
                         propType === value ? 'text-primary font-semibold bg-primary/10 dark:bg-primary/20' : 'text-gray-700 dark:text-gray-300'
                       }`}
@@ -116,26 +163,14 @@ export default function HeroSearch() {
               className="flex-1 min-w-0 px-3 py-2 bg-transparent text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none border-0 text-sm"
             />
 
-            {/* Filters button */}
-            <div className="relative shrink-0">
-              <button
-                onClick={() => setFilterOpen(o => !o)}
-                className="flex items-center gap-1 px-3 py-2 h-full text-xs font-semibold text-primary border-l border-gray-300 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700 transition whitespace-nowrap rounded-r-full"
-              >
-                <span className="material-symbols-outlined" style={{ fontSize: 13 }}>tune</span>
-                {t('search.filters', 'Filters')}
-              </button>
-              {filterOpen && (
-                <div className="absolute top-full right-0 mt-2 w-64 bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl p-4 z-50">
-                  <p className="text-xs font-bold text-gray-900 dark:text-white uppercase mb-3">Quick Filters</p>
-                  <div className="space-y-3">
-                    <input type="number" placeholder="Min Price (€)" value={minPrice} onChange={e => setMinPrice(e.target.value)} className="w-full h-8 px-2 border rounded-md text-sm" />
-                    <input type="number" placeholder="Max Price (€)" value={maxPrice} onChange={e => setMaxPrice(e.target.value)} className="w-full h-8 px-2 border rounded-md text-sm" />
-                    <button onClick={handleSearch} className="w-full bg-primary text-white font-bold py-2 rounded-lg text-sm mt-2">Apply Filters</button>
-                  </div>
-                </div>
-              )}
-            </div>
+            {/* Filters button — opens the full advanced FilterPanel */}
+            <button
+              onClick={openFilters}
+              className="flex items-center gap-1 px-3 py-2 h-full text-xs font-semibold text-primary border-l border-gray-300 dark:border-gray-700 hover:bg-gray-200 dark:hover:bg-gray-700 transition whitespace-nowrap rounded-r-full shrink-0"
+            >
+              <span className="material-symbols-outlined" style={{ fontSize: 13 }}>tune</span>
+              {t('search.filters', 'Filters')}
+            </button>
           </div>
 
           <button
