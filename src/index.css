@@ -15,6 +15,12 @@
 .dark ::-webkit-scrollbar-thumb { background: #333; }
 ::-webkit-scrollbar-thumb:hover { background: #2563EB; }
 
+/* scoped scrollbar used by the advanced filter panel body */
+.custom-scrollbar::-webkit-scrollbar { width: 8px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+.dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #333; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #2563EB; }
+
 /* ── Map pin pills ────────────────────────────────────────────── */
 .mp-wrap {
   display: flex;
