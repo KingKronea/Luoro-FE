@@ -534,7 +534,7 @@ function SmartFiltersRow({ draft, onSet }) {
     </button>
   );
   return (
-    <div className="rounded-[10px] border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-surface-dark/40 p-4 mb-6">
+    <div className="rounded-[10px] border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-surface-dark/40 p-4 mt-6">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <div className="flex items-center gap-2">
           <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Listing</span>
@@ -681,12 +681,12 @@ export default function FilterPanel({
 
       {/* body */}
       <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
-        {type !== 'any' && detail === 'advanced' && <SmartFiltersRow draft={draft} onSet={onSet} />}
         {type === 'any' && <AnyBody draft={draft} onSet={onSet} />}
         {type === 'apartment' && <ApartmentBody draft={draft} onSet={onSet} />}
         {type === 'house' && <HouseBody draft={draft} onSet={onSet} />}
         {type === 'land' && <LandBody draft={draft} onSet={onSet} subtype={subtype} />}
         {type === 'commercial' && <CommercialBody draft={draft} onSet={onSet} subtype={subtype} />}
+        {type !== 'any' && detail === 'advanced' && <SmartFiltersRow draft={draft} onSet={onSet} />}
       </div>
 
       {/* footer */}
